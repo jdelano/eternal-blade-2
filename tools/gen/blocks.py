@@ -1,6 +1,6 @@
-"""Draws the Fold's ground: ash and ashstone (16x16 block textures).
+"""Draws some of the companion mod's block textures (16x16): the Fold's ash and ashstone, and Ada's relay.
 
-Run from the repo's root: python3 tools/gen/fold_blocks.py
+Run from the repo's root: python3 tools/gen/blocks.py
 It writes into mod/src/main/resources/assets/eternalblade2/textures/block/. Change this script, not the PNG files.
 """
 import os
@@ -58,5 +58,40 @@ def ashstone():
     save(img, "ashstone")
 
 
+def relay():
+    """Ada's relay: a steel cabinet with a receiver ring on each side, dull until it's powered, then Ada's blue."""
+    frame, panel, plate = (112, 117, 130), (46, 49, 60), (62, 66, 78)
+    for lit in (False, True):
+        ring = (90, 170, 255) if lit else (72, 84, 104)
+        core = (210, 236, 255) if lit else (92, 104, 124)
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                edge = x in (0, 15) or y in (0, 15)
+                px[x, y] = frame + (255,) if edge else panel + (255,)
+        for x in range(1, 15):
+            px[x, 1] = shade(frame, 0.8)
+            px[x, 14] = shade(frame, 0.7)
+        for x in range(16):
+            for y in range(16):
+                d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+                if 3.2 <= d <= 4.6:
+                    px[x, y] = ring + (255,)
+                elif d < 1.8:
+                    px[x, y] = core + (255,)
+        for y in range(3, 13):
+            if px[7, y][:3] == panel:
+                px[7, y] = shade(frame, 0.55)
+        save(img, "relay_side_lit" if lit else "relay_side")
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            px[x, y] = frame + (255,) if x in (0, 15) or y in (0, 15) else (plate if (x + y) % 4 else shade(plate, 0.7)[:3]) + (255,)
+    save(img, "relay_top")
+
+
 ash()
 ashstone()
+relay()

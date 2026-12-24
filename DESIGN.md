@@ -31,6 +31,9 @@ side while the player builds one from theirs, and guides them the way her notes 
 - **At first, a broken signal.** Right after the wave, she reaches the player only in fragments. That's enough to tell
   them they're alive and to point them at the Stokehold: *"...power... get the power on... I can't hold this..."*
 - **Then, the relay.** The Stokehold's power (the first fortress) brings its relay alive, and from then on she's clear.
+- *Built:* her first fragment comes ten seconds after a player arrives, the second (with which way the stacks are)
+  thirty seconds later, then a reminder every five minutes until the relay is lit. Her lines are drafts in the lang
+  file, for John to rewrite.
 
 ### The failsafe
 
@@ -55,8 +58,8 @@ Endgame gear on day one would make everything trivial, so the failsafe takes two
 - **Power.** The wave drained every joule. The armor's shield, its MekaSuit modules and the Blade's 10,000-point hits
   all run on FE. Empty, the Blade hits like a good sword and the armor is only armor. Every fortress brought back
   online makes the gear more itself: that is the pack's real progression.
-  - *Built:* a charged Blade's hit does 10,000 and takes 1M FE of its charge (a draft: a thousand hits on a full
-    charge). An empty Blade does 8, a netherite sword's hit, which armor stops as usual. The Paxel, empty, still digs
+  - *Built:* a charged Blade's hit does 10,000 and takes 10k FE of its charge (a draft, sized for the
+    Stokehold's coal: about thirty coal a hit). An empty Blade does 8, a netherite sword's hit, which armor stops as usual. The Paxel, empty, still digs
     as fast as the Eternium tools it was made from.
 - **The Relic Core.** The core fused into the Eternal Crown is cracked, and its nine perks are silent.
   Each general's defeat wakes one Relic, and each Relic opens a biome the player couldn't survive before: a
@@ -69,8 +72,8 @@ The kit arrives on a player's first login: the armor on, the Blade and Paxel in 
 Still open:
 
 - **Recharging the shield.** In the first pack only the Dynamo Heart filled the chestplate's shield, from the Uplink.
-  The Uplink isn't here, so for now nothing refills the shield; the other pieces, the Blade and the Paxel take FE from
-  any charger. The Stokehold, the first fortress, is the natural place to give the shield its power back.
+  Here Ada's relay in the Stokehold does, once lit, for anyone standing by it, along with the rest of their Eternal
+  gear **(to confirm)**. The other pieces, the Blade and the Paxel also take FE from any charger.
 - **Dying.** The Eternal gear drops on death like anything else. Losing it for good would end the run, so it may
   need to stay with the player.
 - **The Relics' perks** came over as the first pack had them. The Purity Censer's (the Undergarden's ailments) and the
@@ -125,6 +128,20 @@ Power comes first: walking into a dead place, you turn the power on before anyth
 is no use without it. The Stokehold's generators are small ones, and the grid grows as the player takes more back, so
 the gear's charge comes back as a trickle at first and builds over the game. How fast the grid grows is the pacing to
 tune.
+
+*Built: the Stokehold.*
+
+- **Where:** chosen when a world first starts, 112 blocks from the spawn in a direction the seed picks, its gate facing
+  the spawn. It's built as soon as its chunks load, so its three smokestacks stand on the horizon from the start.
+- **What's there:** a walled forecourt; the boiler hall, with ten Mekanism Heat Generators down its walls, cold, cabled
+  to Ada's relay at the far end, and two chests of coal (768) by the door; and the furnace core behind it, the
+  Stoker's, with its great furnace. Walls of Fold brick, which can't be broken; the machines and chests are the
+  player's.
+- **Firing it up:** a Heat Generator makes about 340 FE from a coal. The relay lights once it has held 20k FE (about
+  sixty coal), and from then on Ada comes through clearly. Lit, it charges the Eternal gear of anyone within four
+  blocks from what the generators send it, the shield included. All the coal in the bunkers makes about 260k FE.
+  These numbers are drafts.
+- **Still to come:** the Stoker, its fight, the Purity Censer and the orders that point to the Hoard.
 
 ### The generals
 

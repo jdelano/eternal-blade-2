@@ -80,8 +80,8 @@ public class EternalBladeItem extends ItemMekaTool {
     public static final float DAMAGE = 10_000.0F;
     /** An empty Blade's hit: a netherite sword's. */
     public static final float EMPTY_DAMAGE = 8.0F;
-    /** FE a full-power hit takes from the Blade's charge (a draft): a thousand hits on a full charge. */
-    public static final long HIT_COST = 1_000_000L;
+    /** FE a full-power hit takes from the Blade's charge (a draft, sized for the Stokehold's coal: about thirty coal a hit). */
+    public static final long HIT_COST = 10_000L;
     private static final double SPEED = 1.6;
     /** Ticks between Arc Blades with one Arc Blade Unit (a draft, to be set in play-testing against Entropy). */
     public static final int ARC_COOLDOWN = 30;

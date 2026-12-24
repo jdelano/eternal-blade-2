@@ -1,0 +1,86 @@
+package dev.eternalblade2.story;
+
+import dev.eternalblade2.fold.FortressSites;
+import dev.eternalblade2.registry.ModAttachments;
+import java.util.Optional;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/**
+ * Ada Vane, on the outside: the pack's voice (DESIGN.md, "Ada, on the outside"). Until her relay in the Stokehold is
+ * powered she reaches a player only in broken fragments, a few seconds after they first arrive and again to point them
+ * at the Stokehold's stacks, then every few minutes until the relay is lit; once it is, every player hears her clearly.
+ * Her lines are in the lang file, drafts for John to rewrite.
+ */
+public final class Ada {
+    /** Ada's blue, for her name in chat. */
+    public static final int COLOR = 0x5AAAFF;
+    /** Ticks from a player's first arrival to her first fragment, then to her second, then between reminders. */
+    private static final int FIRST = 200, SECOND = 600, REMIND = 6000;
+    /** {@link ModAttachments#ADA_STAGE}: the first fragment heard, the second, and her clear voice. */
+    private static final int HEARD_FIRST = 1, HEARD_SECOND = 2, HEARD_CLEARLY = 3;
+    private static final String[] DIRECTIONS = {"north", "northeast", "east", "southeast", "south", "southwest", "west", "northwest"};
+
+    private Ada() {}
+
+    public static void register(IEventBus gameBus) {
+        gameBus.addListener(Ada::onPlayerTick);
+    }
+
+    private static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.level().getGameTime() % 20 != 0) return;
+        int stage = player.getData(ModAttachments.ADA_STAGE);
+        if (stage >= HEARD_CLEARLY) return;
+        long now = player.level().getGameTime();
+        FortressSites sites = FortressSites.get(player.level().getServer());
+        if (sites.relayLit()) {
+            for (int i = 1; i <= 3; i++) say(player, "ada.eternalblade2.relay." + i, false);
+            player.setData(ModAttachments.ADA_STAGE, HEARD_CLEARLY);
+            return;
+        }
+        long next = player.getData(ModAttachments.ADA_NEXT);
+        if (next == 0) {
+            player.setData(ModAttachments.ADA_NEXT, now + FIRST);
+            return;
+        }
+        if (now < next) return;
+        switch (stage) {
+            case 0 -> {
+                say(player, "ada.eternalblade2.fragment.1", true);
+                player.setData(ModAttachments.ADA_STAGE, HEARD_FIRST);
+                player.setData(ModAttachments.ADA_NEXT, now + SECOND);
+            }
+            case HEARD_FIRST -> {
+                say(player, "ada.eternalblade2.fragment.2", true, direction(player, sites));
+                player.setData(ModAttachments.ADA_STAGE, HEARD_SECOND);
+                player.setData(ModAttachments.ADA_NEXT, now + REMIND);
+            }
+            default -> {
+                say(player, "ada.eternalblade2.fragment.3", true, direction(player, sites));
+                player.setData(ModAttachments.ADA_NEXT, now + REMIND);
+            }
+        }
+    }
+
+    /** One of Ada's lines: her name in her blue, then the line, faint and broken if it's a fragment. */
+    public static void say(ServerPlayer player, String key, boolean fragment, Object... args) {
+        Component line = Component.translatable(key, args).withStyle(fragment
+                ? new ChatFormatting[]{ChatFormatting.GRAY, ChatFormatting.ITALIC} : new ChatFormatting[]{ChatFormatting.WHITE});
+        player.sendSystemMessage(Component.translatable("ada.eternalblade2.name").withColor(COLOR).append(" ").append(line));
+    }
+
+    /** Which way the Stokehold is from the player, as a word (north, southeast...). */
+    private static Component direction(ServerPlayer player, FortressSites sites) {
+        Optional<BlockPos> center = sites.stokeholdCenter(player.level());
+        if (center.isEmpty()) return Component.translatable("direction.eternalblade2.unknown");
+        double dx = center.get().getX() + 0.5 - player.getX(), dz = center.get().getZ() + 0.5 - player.getZ();
+        // Compass bearing: 0 is north (-z), turning clockwise through east (+x).
+        double bearing = Math.toDegrees(Math.atan2(dx, -dz));
+        int index = Math.floorMod((int) Math.round(bearing / 45.0), 8);
+        return Component.translatable("direction.eternalblade2." + DIRECTIONS[index]);
+    }
+}

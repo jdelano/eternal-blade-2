@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "eternalblade2:block/relay_top",
+    "side": "eternalblade2:block/relay_side"
+  }
+}

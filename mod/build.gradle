@@ -78,6 +78,8 @@ dependencies {
     var mekanism = packModJar('modern-mekanism.pw.toml')
     compileOnly mekanism
     localRuntime mekanism
+    // Mekanism Generators: the Stokehold's Heat Generators (fold/Stokehold). Placed by name, so only in test runs.
+    localRuntime packModJar('modern-mekanism-generators.pw.toml')
     // JEI, with Mezz Config, which it needs to run: only in this mod's test runs, for looking things up.
     localRuntime packModJar('jei.pw.toml')
     localRuntime packModJar('mezzconfig.pw.toml')

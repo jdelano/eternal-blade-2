@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "eternalblade2:block/relay"
+    },
+    "lit=true": {
+      "model": "eternalblade2:block/relay_lit"
+    }
+  }
+}

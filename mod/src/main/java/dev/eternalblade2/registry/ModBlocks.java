@@ -1,6 +1,7 @@
 package dev.eternalblade2.registry;
 
 import dev.eternalblade2.EternalBlade2;
+import dev.eternalblade2.fold.RelayBlock;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColoredFallingBlock;
@@ -25,7 +26,25 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> MERIDIAN_STONE = BLOCKS.registerSimpleBlock("meridian_stone", () -> stone(MapColor.COLOR_BLUE, 2.0F));
     public static final DeferredBlock<Block> MERIDIAN_BRICKS = BLOCKS.registerSimpleBlock("meridian_bricks", () -> stone(MapColor.COLOR_BLUE, 2.0F));
 
+    /**
+     * Entropy's own stone, its seams glowing violet: the fortresses its generals hold are built of it, and the unmaking
+     * can't touch it, so it can't be broken.
+     */
+    public static final DeferredBlock<Block> FOLD_STONE = BLOCKS.registerSimpleBlock("fold_stone", () -> fold(MapColor.COLOR_BLACK).sound(SoundType.DEEPSLATE));
+    public static final DeferredBlock<Block> FOLD_BRICKS = BLOCKS.registerSimpleBlock("fold_bricks", () -> fold(MapColor.COLOR_BLACK));
+    /** Gold tiles with glowing studs: the fortresses' floors where it matters, easy to tell from their dark walls. */
+    public static final DeferredBlock<Block> FOLD_TILES = BLOCKS.registerSimpleBlock("fold_tiles", () -> fold(MapColor.SAND).lightLevel(state -> 7));
+    /** Ada's relay, in the Stokehold (fold/RelayBlock): fed power, it lets her through clearly. */
+    public static final DeferredBlock<RelayBlock> RELAY = BLOCKS.registerBlock("relay", RelayBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.METAL).lightLevel(state -> state.getValue(RelayBlock.LIT) ? 10 : 0));
+
     private ModBlocks() {}
+
+    private static BlockBehaviour.Properties fold(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).instrument(NoteBlockInstrument.BASEDRUM)
+                .strength(-1.0F, 3600000.0F).noLootTable().isValidSpawn((state, level, pos, type) -> false);
+    }
 
     private static BlockBehaviour.Properties stone(MapColor color, float hardness) {
         return BlockBehaviour.Properties.of().mapColor(color).instrument(NoteBlockInstrument.BASEDRUM)

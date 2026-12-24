@@ -4,6 +4,7 @@
   "package": "dev.eternalblade2.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "compat.mekanism.HeatGeneratorMixin",
     "compat.mekanism.ItemMekaSuitArmorAccessor",
     "compat.mekanism.ModuleHelperMixin",
     "entity.LivingEntityLavaMixin",

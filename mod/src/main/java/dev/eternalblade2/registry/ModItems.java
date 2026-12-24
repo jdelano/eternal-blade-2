@@ -38,6 +38,10 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> ASHSTONE = ITEMS.registerSimpleBlockItem(ModBlocks.ASHSTONE);
     public static final DeferredItem<BlockItem> MERIDIAN_STONE = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_STONE);
     public static final DeferredItem<BlockItem> MERIDIAN_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_BRICKS);
+    public static final DeferredItem<BlockItem> FOLD_STONE = ITEMS.registerSimpleBlockItem(ModBlocks.FOLD_STONE);
+    public static final DeferredItem<BlockItem> FOLD_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.FOLD_BRICKS);
+    public static final DeferredItem<BlockItem> FOLD_TILES = ITEMS.registerSimpleBlockItem(ModBlocks.FOLD_TILES);
+    public static final DeferredItem<BlockItem> RELAY = ITEMS.registerSimpleBlockItem(ModBlocks.RELAY);
 
     static {
         for (Relic relic : Relic.values()) {

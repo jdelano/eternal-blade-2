@@ -23,5 +23,12 @@ public final class ModAttachments {
     public static final Supplier<AttachmentType<Boolean>> KIT_GIVEN = ATTACHMENTS.register("kit_given",
             () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("given")).copyOnDeath().build());
 
+    /** How far along Ada's messages to a player are (story/Ada), kept through death. */
+    public static final Supplier<AttachmentType<Integer>> ADA_STAGE = ATTACHMENTS.register("ada_stage",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("stage")).copyOnDeath().build());
+    /** The game time of Ada's next message to a player; 0 before the first is scheduled. */
+    public static final Supplier<AttachmentType<Long>> ADA_NEXT = ATTACHMENTS.register("ada_next",
+            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG.fieldOf("next")).copyOnDeath().build());
+
     private ModAttachments() {}
 }

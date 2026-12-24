@@ -8,8 +8,11 @@ import dev.eternalblade2.item.Durability;
 import dev.eternalblade2.item.EternalMekaTool;
 import dev.eternalblade2.item.SwordStats;
 import dev.eternalblade2.power.GearPower;
+import dev.eternalblade2.fold.EnergyProbe;
 import dev.eternalblade2.fold.Fold;
+import dev.eternalblade2.fold.FortressSites;
 import dev.eternalblade2.registry.ModAttachments;
+import dev.eternalblade2.registry.ModBlockEntities;
 import dev.eternalblade2.registry.ModBlocks;
 import dev.eternalblade2.registry.ModComponents;
 import dev.eternalblade2.registry.ModEntities;
@@ -20,6 +23,7 @@ import dev.eternalblade2.registry.ModTabs;
 import dev.eternalblade2.relic.CrownCore;
 import dev.eternalblade2.relic.RelicEvents;
 import dev.eternalblade2.relic.RelicNet;
+import dev.eternalblade2.story.Ada;
 import dev.eternalblade2.story.StartingKit;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
@@ -41,6 +45,7 @@ public final class EternalBlade2 {
         ArcBladeUnit.register(modBus);
         ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
+        ModBlockEntities.register(modBus);
         ModFeatures.FEATURES.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModEntities.ENTITIES.register(modBus);
@@ -58,6 +63,9 @@ public final class EternalBlade2 {
         CrownCore.register(NeoForge.EVENT_BUS);
         StartingKit.register(NeoForge.EVENT_BUS);
         Fold.register(NeoForge.EVENT_BUS);
+        FortressSites.register(NeoForge.EVENT_BUS);
+        EnergyProbe.register(NeoForge.EVENT_BUS);
+        Ada.register(NeoForge.EVENT_BUS);
     }
 
     public static Identifier id(String path) {
