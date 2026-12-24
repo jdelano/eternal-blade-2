@@ -25,9 +25,12 @@ left something running.* Entropy had a failsafe: a last order, armed to fire if 
 
 ### Ada, on the outside
 
-Ada's lock is gone, so she can't come in. Once the player has the Stokehold's power back on (the first fortress), its
-relay comes alive and she can talk to them, the way her notes in the margins did in the first pack. She's the pack's voice: she builds a way out from her
-side while the player builds one from theirs.
+Ada's lock is gone, so she can't come in, but she's the pack's voice from the first minute: she builds a way out from her
+side while the player builds one from theirs, and guides them the way her notes in the margins did in the first pack.
+
+- **At first, a broken signal.** Right after the wave, she reaches the player only in fragments. That's enough to tell
+  them they're alive and to point them at the Stokehold: *"...power... get the power on... I can't hold this..."*
+- **Then, the relay.** The Stokehold's power (the first fortress) brings its relay alive, and from then on she's clear.
 
 ### The failsafe
 
