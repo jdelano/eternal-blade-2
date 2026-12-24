@@ -10,6 +10,7 @@ import dev.eternalblade2.relic.Relic;
 import dev.eternalblade2.story.Ada;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.DoublePredicate;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -44,6 +45,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class FortressSites extends SavedData {
     /** {@link ModAttachments#SPOILS}: the Stoker's Relic, the Purity Censer. */
     private static final int STOKER_SPOILS = 1;
+    /** How far from the world spawn to look for the Blight to set the Hoard in. */
+    private static final int HOARD_SEARCH = 4096;
     /** How far the Stokehold's gate is from the world spawn: close enough for its stacks to be seen from it. */
     public static final int STOKEHOLD_DISTANCE = 112;
 
@@ -52,7 +55,10 @@ public final class FortressSites extends SavedData {
             Direction.CODEC.optionalFieldOf("stokehold_back", Direction.NORTH).forGetter(sites -> sites.back),
             Codec.BOOL.optionalFieldOf("stokehold_built", false).forGetter(sites -> sites.built),
             Codec.BOOL.optionalFieldOf("relay_lit", false).forGetter(sites -> sites.relayLit),
-            Codec.BOOL.optionalFieldOf("stoker_defeated", false).forGetter(sites -> sites.stokerDefeated)
+            Codec.BOOL.optionalFieldOf("stoker_defeated", false).forGetter(sites -> sites.stokerDefeated),
+            BlockPos.CODEC.optionalFieldOf("hoard").forGetter(sites -> sites.hoard),
+            Direction.CODEC.optionalFieldOf("hoard_back", Direction.NORTH).forGetter(sites -> sites.hoardBack),
+            Codec.BOOL.optionalFieldOf("hoard_built", false).forGetter(sites -> sites.hoardBuilt)
     ).apply(instance, FortressSites::new));
     private static final SavedDataType<FortressSites> TYPE =
             new SavedDataType<>(EternalBlade2.id("fortress_sites"), FortressSites::new, CODEC);
@@ -64,17 +70,30 @@ public final class FortressSites extends SavedData {
     private boolean built;
     private boolean relayLit;
     private boolean stokerDefeated;
+    /** The Hoard's gate, on its plinth once built (before that, at y 64); empty if the world has no Blight near enough. */
+    private Optional<BlockPos> hoard;
+    private Direction hoardBack;
+    private boolean hoardBuilt;
 
     private FortressSites() {
-        this(Optional.empty(), Direction.NORTH, false, false, false);
+        this(Optional.empty(), Direction.NORTH, false, false, false, Optional.empty(), Direction.NORTH, false);
     }
 
-    private FortressSites(Optional<BlockPos> stokehold, Direction back, boolean built, boolean relayLit, boolean stokerDefeated) {
+    private FortressSites(Optional<BlockPos> stokehold, Direction back, boolean built, boolean relayLit, boolean stokerDefeated,
+                          Optional<BlockPos> hoard, Direction hoardBack, boolean hoardBuilt) {
         this.stokehold = stokehold;
         this.back = back;
         this.built = built;
         this.relayLit = relayLit;
         this.stokerDefeated = stokerDefeated;
+        this.hoard = hoard;
+        this.hoardBack = hoardBack;
+        this.hoardBuilt = hoardBuilt;
+    }
+
+    /** The middle of the Hoard; empty if the world has none. */
+    public Optional<BlockPos> hoardCenter(ServerLevel level) {
+        return hoard.map(gate -> new Canvas(level, gate, hoardBack).pos(0, 0, Hoard.DEPTH / 2));
     }
 
     public static void register(IEventBus gameBus) {
@@ -116,6 +135,7 @@ public final class FortressSites extends SavedData {
     private static void onServerStarted(ServerStartedEvent event) {
         ServerLevel level = event.getServer().overworld();
         FortressSites sites = get(event.getServer());
+        if (sites.hoard.isEmpty()) planHoard(level, sites);
         if (sites.stokehold.isPresent()) return;
         BlockPos spawn = level.getRespawnData().pos();
         RandomSource random = RandomSource.create(level.getSeed() ^ 0x5701CE401DL);
@@ -135,26 +155,63 @@ public final class FortressSites extends SavedData {
         sites.back = back;
         sites.stokehold = Optional.of(new BlockPos(spawn.getX() + dx, 0, spawn.getZ() + dz));
         sites.setDirty();
-        EternalBlade2.LOGGER.info("The Stokehold will stand at {}, {}", spawn.getX() + dx, spawn.getZ() + dz);
+        EternalBlade2.LOGGER.info("The Stokehold will stand at {}, {}, running {} from its gate", spawn.getX() + dx, spawn.getZ() + dz, back.getName());
     }
 
-    /** Whether the Stokehold's footprint, and 24 blocks round it, is all Ashen Reach, sampled every 8 blocks. */
+    /** Whether the Stokehold's footprint, and 24 blocks round it, is all Ashen Reach. */
     private static boolean allAshenReach(ServerLevel level, Canvas plan) {
-        var biomes = level.getChunkSource().getGenerator().getBiomeSource();
+        return allRegion(level, plan, Stokehold.HALF_WIDTH, Stokehold.DEPTH, 24, region -> region >= FoldBiomeSource.BLIGHT_BELOW);
+    }
+
+    /** Whether the Hoard's footprint, and 8 blocks round it, is all deep in the Blight, where its ground is all marsh. */
+    private static boolean allMarsh(ServerLevel level, Canvas plan) {
+        return allRegion(level, plan, Hoard.HALF_WIDTH, Hoard.DEPTH, 8, region -> region < FoldBiomeSource.MARSH_BELOW);
+    }
+
+    /**
+     * Whether the region noise ({@link FoldBiomeSource#region}) passes {@code test} all over a fortress's footprint and
+     * {@code margin} blocks round it, sampled every 8 blocks.
+     */
+    private static boolean allRegion(ServerLevel level, Canvas plan, int halfWidth, int depth, int margin, DoublePredicate test) {
         var sampler = level.getChunkSource().randomState().sampler();
-        for (int x = -Stokehold.HALF_WIDTH - 24; x <= Stokehold.HALF_WIDTH + 24; x += 8) {
-            for (int z = -24; z <= Stokehold.DEPTH + 24; z += 8) {
+        for (int x = -halfWidth - margin; x <= halfWidth + margin; x += 8) {
+            for (int z = -margin; z <= depth + margin; z += 8) {
                 BlockPos at = plan.pos(x, 0, z);
-                if (biomes.getNoiseBiome(at.getX() >> 2, at.getY() >> 2, at.getZ() >> 2, sampler).is(Blight.BIOME)) return false;
+                if (!test.test(FoldBiomeSource.region(sampler, at.getX() >> 2, at.getY() >> 2, at.getZ() >> 2))) return false;
             }
         }
         return true;
+    }
+
+    /**
+     * The Hoard's site: the nearest place to the world spawn, searched ring by ring out to {@link #HOARD_SEARCH}
+     * blocks, where all of it and 8 blocks round it lie in the Blight's marsh, its gate facing the spawn.
+     */
+    private static void planHoard(ServerLevel level, FortressSites sites) {
+        BlockPos spawn = level.getRespawnData().pos();
+        for (int distance = 128; distance <= HOARD_SEARCH; distance += 64) {
+            int steps = Math.max(8, (int) (2 * Math.PI * distance / 64));
+            for (int step = 0; step < steps; step++) {
+                double angle = step * Math.PI * 2 / steps;
+                int dx = (int) Math.round(Math.cos(angle) * distance), dz = (int) Math.round(Math.sin(angle) * distance);
+                Direction back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+                BlockPos gate = new BlockPos(spawn.getX() + dx, 64, spawn.getZ() + dz);
+                if (!allMarsh(level, new Canvas(level, gate, back))) continue;
+                sites.hoard = Optional.of(gate);
+                sites.hoardBack = back;
+                sites.setDirty();
+                EternalBlade2.LOGGER.info("The Hoard will stand at {}, {}, running {} from its gate", gate.getX(), gate.getZ(), back.getName());
+                return;
+            }
+        }
+        EternalBlade2.LOGGER.warn("No Blight within {} blocks of the spawn: this world has no Hoard", HOARD_SEARCH);
     }
 
     private static void onLevelTick(LevelTickEvent.Post event) {
         if (!(event.getLevel() instanceof ServerLevel level) || level != level.getServer().overworld()) return;
         if (level.getGameTime() % 20 != 0) return;
         FortressSites sites = get(level.getServer());
+        sites.buildHoard(level);
         if (sites.built) {
             sites.wakeStoker(level);
             return;
@@ -166,13 +223,41 @@ public final class FortressSites extends SavedData {
             return;
         }
         BlockPos middle = plan.pos(0, 0, Stokehold.DEPTH / 2);
-        int floor = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, middle.getX(), middle.getZ()) - 1;
+        int floor = groundAt(level, middle) - 1;
         BlockPos gate = sites.stokehold.get().atY(floor);
         Stokehold.build(new Canvas(level, gate, sites.back));
         sites.stokehold = Optional.of(gate);
         sites.built = true;
         sites.setDirty();
         EternalBlade2.LOGGER.info("Built the Stokehold at {}", gate);
+    }
+
+    /**
+     * The first air above the terrain itself at {@code at}: the shape of the ground before anything grew or was built on
+     * it, so a huge mushroom or a ruin there doesn't lift a fortress into the air.
+     */
+    private static int groundAt(ServerLevel level, BlockPos at) {
+        return level.getChunkSource().getGenerator().getBaseHeight(at.getX(), at.getZ(), Heightmap.Types.OCEAN_FLOOR_WG, level,
+                level.getChunkSource().randomState());
+    }
+
+    /** Builds the Hoard once every chunk under it is loaded, its floor just above the highest of the marsh under it. */
+    private void buildHoard(ServerLevel level) {
+        if (hoardBuilt || hoard.isEmpty()) return;
+        Canvas plan = new Canvas(level, hoard.get(), hoardBack);
+        BlockPos a = plan.pos(-Hoard.HALF_WIDTH - 1, 0, -Hoard.MAX_STEPS - 2), b = plan.pos(Hoard.HALF_WIDTH + 1, 0, Hoard.DEPTH + 1);
+        if (!level.hasChunksAt(Math.min(a.getX(), b.getX()), Math.min(a.getZ(), b.getZ()), Math.max(a.getX(), b.getX()), Math.max(a.getZ(), b.getZ()))) {
+            return;
+        }
+        int floor = Integer.MIN_VALUE;
+        for (int x = -Hoard.HALF_WIDTH; x <= Hoard.HALF_WIDTH; x += Hoard.HALF_WIDTH) {
+            for (int z = 0; z <= Hoard.DEPTH; z += Hoard.DEPTH / 2) floor = Math.max(floor, groundAt(level, plan.pos(x, 0, z)));
+        }
+        BlockPos gate = hoard.get().atY(floor);
+        Hoard.build(new Canvas(level, gate, hoardBack));
+        hoard = Optional.of(gate);
+        hoardBuilt = true;
+        setDirty();
     }
 
     /**

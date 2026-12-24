@@ -18,6 +18,11 @@ import net.minecraft.world.level.biome.Climate;
  */
 public final class FoldBiomeSource extends BiomeSource {
     public static final float BLIGHT_BELOW = -0.25F;
+    /**
+     * Below this the Blight's ground is all marsh; between it and {@link #BLIGHT_BELOW} the Ashen Reach's dunes sink into
+     * it (worldgen/density_function/fold/blight.json).
+     */
+    public static final float MARSH_BELOW = -0.45F;
     public static final MapCodec<FoldBiomeSource> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Biome.CODEC.fieldOf("ashen_reach").forGetter(source -> source.ashenReach),
             Biome.CODEC.fieldOf("blight").forGetter(source -> source.blight)
@@ -43,7 +48,11 @@ public final class FoldBiomeSource extends BiomeSource {
 
     @Override
     public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
-        float region = Climate.unquantizeCoord(sampler.sample(x, y, z).temperature());
-        return region < BLIGHT_BELOW ? blight : ashenReach;
+        return region(sampler, x, y, z) < BLIGHT_BELOW ? blight : ashenReach;
+    }
+
+    /** The region noise at a quart position (block / 4): the Blight lies below {@link #BLIGHT_BELOW}. */
+    public static float region(Climate.Sampler sampler, int x, int y, int z) {
+        return Climate.unquantizeCoord(sampler.sample(x, y, z).temperature());
     }
 }

@@ -39,5 +39,13 @@ generals and their fortresses.
     ordering="AFTER"
     side="BOTH"
 
+# The Hoard's storage network is Iron Vault's, its drives filled as the Hoard is built.
+[[dependencies.${mod_id}]]
+    modId="ironvault"
+    type="required"
+    versionRange="[0.6.5,)"
+    ordering="AFTER"
+    side="BOTH"
+
 [[mixins]]
 config="eternalblade2.mixins.json"

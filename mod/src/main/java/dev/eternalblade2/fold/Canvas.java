@@ -1,5 +1,8 @@
 package dev.eternalblade2.fold;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -81,6 +84,23 @@ public final class Canvas {
                 }
             }
         }
+    }
+
+    /** Another mod's block by name; null if that mod isn't loaded. */
+    public static BlockState modBlock(String id) {
+        Identifier key = Identifier.parse(id);
+        return BuiltInRegistries.BLOCK.containsKey(key) ? BuiltInRegistries.BLOCK.getValue(key).defaultBlockState() : null;
+    }
+
+    /** The state turned to face {@code direction}, if it has a facing that can. */
+    public static BlockState facing(BlockState state, Direction direction) {
+        for (Property<?> property : state.getProperties()) {
+            if (property.getName().equals("facing") && property.getValueClass() == Direction.class) {
+                @SuppressWarnings("unchecked") Property<Direction> facing = (Property<Direction>) property;
+                if (facing.getPossibleValues().contains(direction)) return state.setValue(facing, direction);
+            }
+        }
+        return state;
     }
 
     public static void place(ServerLevel level, BlockPos pos, BlockState state, boolean flood) {

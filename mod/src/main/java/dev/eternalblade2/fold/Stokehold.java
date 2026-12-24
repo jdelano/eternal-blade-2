@@ -4,8 +4,6 @@ import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -13,7 +11,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.Property;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -93,14 +90,14 @@ public final class Stokehold {
 
         // Generators down both sides, facing the walls, with cable between them and the walls and across the back to
         // the relay. The two runs meet under the floor, so both sides feed it.
-        BlockState generator = block("mekanismgenerators:heat_generator");
-        BlockState cable = block("mekanism:basic_universal_cable");
+        BlockState generator = Canvas.modBlock("mekanismgenerators:heat_generator");
+        BlockState cable = Canvas.modBlock("mekanism:basic_universal_cable");
         List<BlockPos> machines = new ArrayList<>();
         for (int side = -1; side <= 1; side += 2) {
             Direction inward = side > 0 ? c.left : c.right;
             for (int z : GENERATOR_ROWS) {
                 if (generator == null) continue;
-                c.set(side * (HALL_HALF - 2), 1, z, facing(generator, inward.getOpposite()));
+                c.set(side * (HALL_HALF - 2), 1, z, Canvas.facing(generator, inward.getOpposite()));
                 machines.add(c.pos(side * (HALL_HALF - 2), 1, z));
             }
             if (cable != null) {
@@ -160,22 +157,5 @@ public final class Stokehold {
 
     private static BlockState air() {
         return Blocks.AIR.defaultBlockState();
-    }
-
-    /** Another mod's block by name; null if that mod isn't loaded. */
-    private static BlockState block(String id) {
-        Identifier key = Identifier.parse(id);
-        return BuiltInRegistries.BLOCK.containsKey(key) ? BuiltInRegistries.BLOCK.getValue(key).defaultBlockState() : null;
-    }
-
-    /** The state turned to face {@code direction}, if it has a facing that can. */
-    private static BlockState facing(BlockState state, Direction direction) {
-        for (Property<?> property : state.getProperties()) {
-            if (property.getName().equals("facing") && property.getValueClass() == Direction.class) {
-                @SuppressWarnings("unchecked") Property<Direction> facing = (Property<Direction>) property;
-                if (facing.getPossibleValues().contains(direction)) return state.setValue(facing, direction);
-            }
-        }
-        return state;
     }
 }

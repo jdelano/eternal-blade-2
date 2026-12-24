@@ -21,7 +21,9 @@ with what's built, and mark anything decided without John as **(to confirm)**.
 
 - A world keeps the generator it was made with: try anything about the Fold in a new world.
 - `./gradlew runServer` makes one without a player. With RCON switched on in `mod/run/server.properties`, commands
-  can be sent to it reliably (the dev client's typed chat drops keys). `/forceload add` over the Stokehold's chunks
-  builds it; `/eternalblade2 energy <pos>` shows a block's FE from each side.
+  can be sent to it reliably (the dev client's typed chat drops keys). Set `pause-when-empty-seconds=0` there too:
+  an empty server stops ticking after a minute, and force-loaded chunks then never load. `/forceload add` over a
+  fortress's chunks builds it (the log says where each will stand, and which way it runs from its gate);
+  `/eternalblade2 energy <pos>` shows a block's FE from each side, and `... fill <amount>` pushes FE into it.
 - Mekanism's blocks placed by code: a Heat Generator gives power only out of its front, and an energy cube comes with
   every side switched off.

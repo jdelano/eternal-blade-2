@@ -155,6 +155,23 @@ tune.
   armor. When it falls it drops Entropy's orders to it, which point to the Quartermaster's Hoard in the Blight, and
   the Purity Censer wakes in every player's Crown. These numbers are drafts.
 
+*Built: the Hoard* (its general still to come).
+
+- **Where:** chosen when a world first starts, the nearest place to the spawn where all of it lies deep in the
+  Blight, on its marsh, its gate facing the spawn; built once its chunks load. Ada's clear voice says which way it is,
+  from the Stoker's orders.
+- **What's there:** a walled warehouse of Fold brick, with merlons and corner towers, on a plinth just above the marsh,
+  up a flight of steps; a front office with the requisition chest (a Flux Plug and a Flux Point); the vault hall, lit
+  by hanging lanterns and racked with barrels along its walls and down its middle, with an Iron Vault network against
+  its back wall: four drives of salvage, a terminal and a power cell; and the counting room behind, the
+  Quartermaster's.
+- **The stores** (drafts): metals (iron, copper, gold, osmium, tin, lead), minerals (redstone, coal, lapis, quartz,
+  a few diamonds, obsidian, glowstone), building and odds and ends (glass, sand, gravel, string, leather, slime, ender
+  pearls, bone) and food. Iron Vault keeps a disk's contents in the world's data, not on the disk, so the companion mod
+  fills each disk's file as it builds the Hoard.
+- **Bringing it online:** the network is dead until it has power. A Flux Plug on the Stokehold's cables and a Flux
+  Point on the Hoard's power cell, on one Flux network, carry the Stokehold's power across.
+
 ### The generals
 
 Mini-bosses, one per fortress, each fought through the fortress's own rooms, with Eternal-scale health (like
@@ -209,13 +226,13 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 1. **Foundation:** this document, the pack skeleton and the companion mod skeleton. *Done.*
 2. **The starting kit:** the gear, ported, and the empty start (drained gear, cracked Relic Core). *Done.*
 3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
-   the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold and the Ashen
-   Reach.*
+   the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
+   Reach and the Blight, the Stokehold and its Stoker, and the Hoard's building and stores.*
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early
 
-- How Iron Vault stores what's on its drives. If the items live on the drive, a stocked network can be saved into a
-  structure file; if they live in world data, the companion mod fills it when the fortress is placed.
+- ~~How Iron Vault stores what's on its drives.~~ In world data, so the companion mod fills each disk as it builds the
+  Hoard.
 - Whether building the fortresses in creative and saving them as structure files beats building them in code (as the
   first pack's vaults are).

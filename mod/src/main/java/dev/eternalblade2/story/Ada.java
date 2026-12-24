@@ -39,6 +39,7 @@ public final class Ada {
         FortressSites sites = FortressSites.get(player.level().getServer());
         if (sites.relayLit()) {
             for (int i = 1; i <= 3; i++) say(player, "ada.eternalblade2.relay." + i, false);
+            if (sites.hoardCenter(player.level()).isPresent()) say(player, "ada.eternalblade2.relay.hoard", false, direction(player, sites.hoardCenter(player.level())));
             player.setData(ModAttachments.ADA_STAGE, HEARD_CLEARLY);
             return;
         }
@@ -55,12 +56,12 @@ public final class Ada {
                 player.setData(ModAttachments.ADA_NEXT, now + SECOND);
             }
             case HEARD_FIRST -> {
-                say(player, "ada.eternalblade2.fragment.2", true, direction(player, sites));
+                say(player, "ada.eternalblade2.fragment.2", true, direction(player, sites.stokeholdCenter(player.level())));
                 player.setData(ModAttachments.ADA_STAGE, HEARD_SECOND);
                 player.setData(ModAttachments.ADA_NEXT, now + REMIND);
             }
             default -> {
-                say(player, "ada.eternalblade2.fragment.3", true, direction(player, sites));
+                say(player, "ada.eternalblade2.fragment.3", true, direction(player, sites.stokeholdCenter(player.level())));
                 player.setData(ModAttachments.ADA_NEXT, now + REMIND);
             }
         }
@@ -79,9 +80,8 @@ public final class Ada {
         player.sendSystemMessage(Component.translatable("ada.eternalblade2.name").withColor(COLOR).append(" ").append(line));
     }
 
-    /** Which way the Stokehold is from the player, as a word (north, southeast...). */
-    private static Component direction(ServerPlayer player, FortressSites sites) {
-        Optional<BlockPos> center = sites.stokeholdCenter(player.level());
+    /** Which way a place is from the player, as a word (north, southeast...). */
+    public static Component direction(ServerPlayer player, Optional<BlockPos> center) {
         if (center.isEmpty()) return Component.translatable("direction.eternalblade2.unknown");
         double dx = center.get().getX() + 0.5 - player.getX(), dz = center.get().getZ() + 0.5 - player.getZ();
         // Compass bearing: 0 is north (-z), turning clockwise through east (+x).

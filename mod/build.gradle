@@ -80,6 +80,12 @@ dependencies {
     localRuntime mekanism
     // Mekanism Generators: the Stokehold's Heat Generators (fold/Stokehold). Placed by name, so only in test runs.
     localRuntime packModJar('modern-mekanism-generators.pw.toml')
+    // Iron Vault and Flux Networks: the Hoard's storage network and the link that powers it (fold/Hoard). Iron Vault
+    // is compiled against, to stock the Hoard's drives.
+    var ironVault = packModJar('iron-vault.pw.toml')
+    compileOnly ironVault
+    localRuntime ironVault
+    localRuntime packModJar('flux-network-recreated.pw.toml')
     // JEI, with Mezz Config, which it needs to run: only in this mod's test runs, for looking things up.
     localRuntime packModJar('jei.pw.toml')
     localRuntime packModJar('mezzconfig.pw.toml')
