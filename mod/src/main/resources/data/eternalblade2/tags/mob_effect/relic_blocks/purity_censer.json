@@ -1,12 +1,5 @@
 {
   "values": [
-    {
-      "id": "undergarden:virulence",
-      "required": false
-    },
-    {
-      "id": "undergarden:brittleness",
-      "required": false
-    }
+    "eternalblade2:blight"
   ]
 }

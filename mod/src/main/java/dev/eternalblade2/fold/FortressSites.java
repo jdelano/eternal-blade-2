@@ -34,7 +34,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * Where the fortresses are, and building them. So far there's one, the Stokehold (DESIGN.md, "The nine fortresses").
  *
  * <p>A world's Stokehold is chosen when the world first starts: {@link #STOKEHOLD_DISTANCE} blocks from the world
- * spawn, in a direction the seed picks, its gate facing the spawn. It's built once every chunk under it is loaded,
+ * spawn, in a direction the seed picks, its gate facing the spawn, and all of it and the ground round it in the Ashen
+ * Reach (where it isn't, the next direction round is tried, and failing all of them, further out), since the Blight's
+ * spores would choke a player who can't yet have the Purity Censer. It's built once every chunk under it is loaded,
  * which with any ordinary view distance is soon after the first player arrives, so its smokestacks stand on the
  * horizon from the start: nothing is generated early, and nothing is built in a chunk that isn't there yet (as The
  * Eternal Blade's vaults are).
@@ -117,12 +119,36 @@ public final class FortressSites extends SavedData {
         if (sites.stokehold.isPresent()) return;
         BlockPos spawn = level.getRespawnData().pos();
         RandomSource random = RandomSource.create(level.getSeed() ^ 0x5701CE401DL);
-        double angle = random.nextDouble() * Math.PI * 2;
-        int dx = (int) Math.round(Math.cos(angle) * STOKEHOLD_DISTANCE), dz = (int) Math.round(Math.sin(angle) * STOKEHOLD_DISTANCE);
-        sites.back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+        double start = random.nextDouble() * Math.PI * 2;
+        int dx = 0, dz = 0;
+        Direction back = Direction.NORTH;
+        search:
+        for (int distance = STOKEHOLD_DISTANCE; distance <= STOKEHOLD_DISTANCE * 4; distance += STOKEHOLD_DISTANCE / 2) {
+            for (int step = 0; step < 24; step++) {
+                double angle = start + step * Math.PI * 2 / 24;
+                dx = (int) Math.round(Math.cos(angle) * distance);
+                dz = (int) Math.round(Math.sin(angle) * distance);
+                back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+                if (allAshenReach(level, new Canvas(level, new BlockPos(spawn.getX() + dx, 72, spawn.getZ() + dz), back))) break search;
+            }
+        }
+        sites.back = back;
         sites.stokehold = Optional.of(new BlockPos(spawn.getX() + dx, 0, spawn.getZ() + dz));
         sites.setDirty();
         EternalBlade2.LOGGER.info("The Stokehold will stand at {}, {}", spawn.getX() + dx, spawn.getZ() + dz);
+    }
+
+    /** Whether the Stokehold's footprint, and 24 blocks round it, is all Ashen Reach, sampled every 8 blocks. */
+    private static boolean allAshenReach(ServerLevel level, Canvas plan) {
+        var biomes = level.getChunkSource().getGenerator().getBiomeSource();
+        var sampler = level.getChunkSource().randomState().sampler();
+        for (int x = -Stokehold.HALF_WIDTH - 24; x <= Stokehold.HALF_WIDTH + 24; x += 8) {
+            for (int z = -24; z <= Stokehold.DEPTH + 24; z += 8) {
+                BlockPos at = plan.pos(x, 0, z);
+                if (biomes.getNoiseBiome(at.getX() >> 2, at.getY() >> 2, at.getZ() >> 2, sampler).is(Blight.BIOME)) return false;
+            }
+        }
+        return true;
     }
 
     private static void onLevelTick(LevelTickEvent.Post event) {

@@ -1,0 +1,60 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#8c9468",
+    "minecraft:visual/fog_color": "#6b7348",
+    "minecraft:visual/water_fog_color": "#232317",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:spore_blossom_air"
+        },
+        "probability": 0.03
+      }
+    ]
+  },
+  "carvers": [],
+  "downfall": 0.9,
+  "effects": {
+    "water_color": "#4a5530",
+    "foliage_color": "#5e6432",
+    "grass_color_modifier": "swamp"
+  },
+  "features": [
+    [],
+    [
+      "eternalblade2:blight_pool"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+      "eternalblade2:ore_coal_ashstone",
+      "eternalblade2:ore_iron_ashstone",
+      "eternalblade2:ore_copper_ashstone",
+      "eternalblade2:ore_gold_ashstone"
+    ],
+    [],
+    [],
+    [
+      "eternalblade2:blight_huge_brown_mushroom",
+      "eternalblade2:blight_huge_red_mushroom",
+      "eternalblade2:blight_brown_mushroom",
+      "eternalblade2:blight_red_mushroom"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.8
+}

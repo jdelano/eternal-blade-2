@@ -4,8 +4,9 @@
     "type": "minecraft:noise",
     "settings": "eternalblade2:fold",
     "biome_source": {
-      "type": "minecraft:fixed",
-      "biome": "eternalblade2:ashen_reach"
+      "type": "eternalblade2:fold",
+      "ashen_reach": "eternalblade2:ashen_reach",
+      "blight": "eternalblade2:blight"
     }
   }
 }

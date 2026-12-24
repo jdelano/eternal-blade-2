@@ -76,8 +76,9 @@ Still open:
   gear **(to confirm)**. The other pieces, the Blade and the Paxel also take FE from any charger.
 - **Dying.** The Eternal gear stays with the player through death: it's taken out of what they drop and given back
   when they respawn, the armor worn again **(to confirm)**. Losing it for good would end the run.
-- **The Relics' perks** came over as the first pack had them. The Purity Censer's (the Undergarden's ailments) and the
-  Dynamo Heart's (the Uplink) refer to things this pack doesn't have, and get new perks with their fortresses.
+- **The Relics' perks** came over as the first pack had them. The Purity Censer's is now immunity to the Blight's
+  spores. The Dynamo Heart's (the Uplink) refers to something this pack doesn't have, and gets a new perk with its
+  fortress.
 
 ## The Fold, unfolded
 
@@ -99,9 +100,15 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
 
 - **The Fold takes the overworld's place.** The companion mod's data replaces the overworld's generator, so every new
   world is the Fold and the player starts in it. There's no Nether or End to reach: no Nether portal lights.
-- **The Ashen Reach** is the only biome yet, so for now it's everywhere. Grey ash a few blocks deep over ashstone, in
-  rolling hills crossed by sharp-crested dunes, under a pale grey sky with drifting ash. Dry grass and dead bushes, and
-  coal, iron, copper and a little gold in the ashstone. No creatures yet.
+- **The Ashen Reach** is most of the Fold so far, and where every world's spawn is. Grey ash a few blocks deep over
+  ashstone, in rolling hills crossed by sharp-crested dunes, under a pale grey sky with drifting ash. Dry grass and
+  dead bushes, and coal, iron, copper and a little gold in the ashstone. No creatures yet.
+- **The Blight** lies in patches beyond it, the nearest usually a few hundred blocks from spawn. One slow noise across
+  the Fold decides where; the same noise sinks the dunes into marsh as they near it, so the ground runs down into the
+  Blight rather than meeting it at a seam. Mycelium, podzol and mud, murky pools, huge brown and red mushrooms, a
+  sickly green sky and fog, spores drifting in the air. Without the Purity Censer its spores give **Blight**, a point
+  of damage a second through armor that can kill; Ada's broken voice warns a player off the first time. No creatures
+  yet. Each further biome will get a noise of its own.
 - **The Meridian towns' ruins:** houses, tower stumps, colonnades and arches of Meridian stone and brick, half-buried in
   ash. Most are cut through by a clean slant where the unmaking took the rest of them. They gather in towns, a tower
   standing at the middle of each, with lone ruins between.

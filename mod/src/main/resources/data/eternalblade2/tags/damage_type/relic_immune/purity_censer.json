@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "undergarden:utheric_infection",
-      "required": false
-    }
+    "eternalblade2:blight"
   ]
 }
