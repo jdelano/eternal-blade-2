@@ -20,7 +20,7 @@ public final class ModEntities {
 
     /** The Stokehold's general (fold/Stoker). */
     public static final DeferredHolder<EntityType<?>, EntityType<Stoker>> STOKER = ENTITIES.registerEntityType("stoker",
-            Stoker::new, MobCategory.MONSTER, builder -> builder.sized(1.2F, 3.4F).fireImmune().clientTrackingRange(6));
+            Stoker::new, MobCategory.MONSTER, builder -> builder.sized(1.9F, 3.9F).fireImmune().clientTrackingRange(6));
 
     private ModEntities() {}
 

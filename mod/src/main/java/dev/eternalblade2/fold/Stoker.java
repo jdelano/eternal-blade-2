@@ -141,6 +141,27 @@ public class Stoker extends Monster {
         }
     }
 
+    /** Smoke from its chimney, thicker once it's stoked, and sparks from its grate. Client side only. */
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!level().isClientSide()) return;
+        double yaw = Math.toRadians(yBodyRot);
+        // The chimney stands at its back, to its left (StokerModel, drawn 1.25 times its size): 5/16 of a block each
+        // way and 50/16 up from its feet, before the scaling.
+        double leftX = Math.cos(yaw), leftZ = Math.sin(yaw), backX = Math.sin(yaw), backZ = -Math.cos(yaw);
+        double x = getX() + (leftX + backX) * 0.39, z = getZ() + (leftZ + backZ) * 0.39, y = getY() + 3.95;
+        boolean stoked = getHealth() < getMaxHealth() / 2;
+        if (getRandom().nextFloat() < (stoked ? 0.9F : 0.5F)) {
+            level().addParticle(stoked ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, x, y, z, 0.0, 0.06, 0.0);
+        }
+        if (getRandom().nextFloat() < 0.15F) {
+            double frontX = -backX, frontZ = -backZ;
+            level().addParticle(ParticleTypes.FLAME, getX() + frontX * 0.6, getY() + 1.6, getZ() + frontZ * 0.6,
+                    frontX * 0.02, 0.01, frontZ * 0.02);
+        }
+    }
+
     @Override
     public boolean doHurtTarget(ServerLevel level, Entity target) {
         boolean hit = super.doHurtTarget(level, target);

@@ -96,43 +96,92 @@ def relay():
 
 
 def stoker():
-    """The Stoker, on the blaze's model layout (64x32): a head of charred, riveted iron with a furnace's face (two hot
-    eyes over a barred mouth) and a vent on top, and rods of glowing coal."""
+    """The Stoker (128x128), on client/StokerModel's boxes: charred, riveted iron; a firebox body with a barred grate
+    glowing from within; a hooded head with two hot eye slits; heavy fists with fire in their seams; a sooty chimney
+    with embers at its mouth."""
     rnd = random.Random(31)
-    iron, plate, rivet = (58, 48, 46), (84, 70, 64), (122, 104, 92)
-    glow, hot, ember = (255, 150, 40), (255, 224, 130), (196, 66, 18)
-    img = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+    iron, plate, rivet, soot = (62, 52, 50), (88, 74, 68), (128, 110, 96), (34, 30, 30)
+    glow, hot, ember = (255, 140, 36), (255, 228, 140), (190, 60, 16)
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
     px = img.load()
 
-    def iron_box(x0, y0, w, h):
+    def faces(u, v, w, h, d):
+        # Minecraft's layout for a box: top and bottom along the first row, then the four sides; "front" faces -z.
+        return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+                "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+    def iron_face(x0, y0, w, h, base=iron, rivets=True):
         for x in range(x0, x0 + w):
             for y in range(y0, y0 + h):
                 edge = x in (x0, x0 + w - 1) or y in (y0, y0 + h - 1)
-                px[x, y] = shade(plate if edge else iron, 1 + rnd.uniform(-0.08, 0.08))
-        for x, y in ((x0 + 1, y0 + 1), (x0 + w - 2, y0 + 1), (x0 + 1, y0 + h - 2), (x0 + w - 2, y0 + h - 2)):
-            px[x, y] = rivet + (255,)
+                px[x, y] = shade(plate if edge else base, 1 + rnd.uniform(-0.07, 0.07))
+        if rivets and w > 3 and h > 3:
+            for x, y in ((x0 + 1, y0 + 1), (x0 + w - 2, y0 + 1), (x0 + 1, y0 + h - 2), (x0 + w - 2, y0 + h - 2)):
+                px[x, y] = rivet + (255,)
 
-    # The head: an 8x8x8 box from (0, 0): top, bottom, then right, front, left and back.
-    for x0, y0 in ((8, 0), (16, 0), (0, 8), (8, 8), (16, 8), (24, 8)):
-        iron_box(x0, y0, 8, 8)
-    for x in range(10, 14):  # the vent on top
-        for y in (2, 4, 6):
-            px[x, y] = glow + (255,)
-    for x in (9, 10, 13, 14):  # the face: eyes...
-        px[x, 10] = hot + (255,)
-        px[x, 11] = glow + (255,)
-    for x in range(9, 15):  # ...and a barred mouth
-        for y in (13, 14):
-            px[x, y] = (iron if x in (10, 12) else glow) + (255,)
-    # The rods: 2x8x2 boxes from (0, 16), glowing coal with cracks of fire.
-    for x in range(0, 8):
-        for y in range(16, 26):
-            if y < 18 and not (2 <= x < 6):
-                continue
-            base = (40, 34, 32) if rnd.random() < 0.6 else ember
-            px[x, y] = shade(base, 1 + rnd.uniform(-0.1, 0.1))
-    for _ in range(10):
-        px[rnd.randrange(8), rnd.randrange(18, 26)] = glow + (255,)
+    def box(u, v, w, h, d, base=iron):
+        for name, (x0, y0, fw, fh) in faces(u, v, w, h, d).items():
+            iron_face(x0, y0, fw, fh, base)
+        return faces(u, v, w, h, d)
+
+    # The firebox: a grate across its front, glowing hottest low in the middle.
+    body = box(0, 0, 20, 22, 14)
+    fx, fy, _, _ = body["front"]
+    for x in range(fx + 3, fx + 17):
+        for y in range(fy + 9, fy + 19):
+            heat = 1.0 - abs(x - (fx + 9.5)) / 9.0 - (fy + 18 - y) / 16.0
+            px[x, y] = (hot if heat > 0.55 else glow if heat > 0.15 else ember) + (255,)
+    for x in range(fx + 3, fx + 17):
+        px[x, fy + 8] = plate + (255,)
+        px[x, fy + 19] = plate + (255,)
+        px[x, fy + 13] = soot + (255,)
+    for x in range(fx + 4, fx + 17, 3):
+        for y in range(fy + 9, fy + 19):
+            px[x, y] = soot + (255,)
+    for x in range(fx + 3, fx + 17):  # a dark band above the grate, as on a stove
+        for y in (fy + 4, fy + 5):
+            px[x, y] = shade(iron, 0.7)
+    # The head: a hood with two eye slits.
+    head = box(68, 0, 10, 7, 8, base=shade(iron, 0.85)[:3])
+    hx, hy, _, _ = head["front"]
+    for x in (hx + 1, hx + 2, hx + 3, hx + 6, hx + 7, hx + 8):
+        px[x, hy + 3] = hot + (255,)
+        px[x, hy + 4] = glow + (255,)
+    for x in range(hx, hx + 10):
+        px[x, hy + 1] = plate + (255,)
+    # The chimney: sooty, banded, embers in its mouth.
+    chimney = box(104, 0, 6, 14, 6, base=soot)
+    for name in ("right", "front", "left", "back"):
+        x0, y0, w, h = chimney[name]
+        for y in range(y0 + 3, y0 + h, 4):
+            for x in range(x0, x0 + w):
+                px[x, y] = plate + (255,)
+    tx, ty, _, _ = chimney["top"]
+    for x in range(tx + 1, tx + 5):
+        for y in range(ty + 1, ty + 5):
+            px[x, y] = (glow if 2 <= x - tx <= 3 and 2 <= y - ty <= 3 else (12, 10, 10)) + (255,)
+    # The arms: a band at the elbow, then fists of heavy dark iron with fire in the seams of their knuckles.
+    for u in (0, 24):
+        arm = box(u, 36, 6, 18, 6)
+        for name in ("right", "front", "left", "back"):
+            x0, y0, w, h = arm[name]
+            for x in range(x0, x0 + w):
+                px[x, y0 + 9] = plate + (255,)
+    for u in (0, 32):
+        fist = box(u, 64, 8, 9, 8, base=shade(soot, 1.35)[:3])
+        for name in ("right", "front", "left", "back"):
+            x0, y0, w, h = fist[name]
+            for x in range(x0, x0 + w):
+                px[x, y0 + 4] = (glow if name == "front" or x % 2 else ember) + (255,)
+    # The legs: a band at the knee and dark feet.
+    for u in (48, 76):
+        leg = box(u, 36, 7, 14, 7)
+        for name in ("right", "front", "left", "back"):
+            x0, y0, w, h = leg[name]
+            for x in range(x0, x0 + w):
+                px[x, y0 + 5] = plate + (255,)
+                for y in range(y0 + h - 3, y0 + h):
+                    px[x, y] = shade(soot, 1.3)
     save(img, "stoker", "entity")
 
 

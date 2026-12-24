@@ -24,6 +24,7 @@ public final class ClientRenderers {
     @SubscribeEvent
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CrownModel.LAYER, CrownModel::createLayer);
+        event.registerLayerDefinition(StokerModel.LAYER, StokerModel::createLayer);
     }
 
     @SubscribeEvent
