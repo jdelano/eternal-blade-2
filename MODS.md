@@ -8,9 +8,9 @@ ships, so they're known to work together on 26.1.2.
 
 | Mod | Where it comes in |
 |---|---|
-| Iron Vault | The Hoard: a storage network stocked with salvage |
 | Modern Mekanism: Generators | The Stokehold: the power plant |
-| Flux Network Recreated | The Stokehold: power carried back to the Hoard, and on to every fortress |
+| Flux Network Recreated | The Stokehold: power carried to the Hoard, and on to every fortress |
+| Iron Vault | The Hoard: a storage network stocked with salvage |
 | Modern Mekanism | The Drowned Foundry: ore processing; also the gear itself (below) |
 | Super Factory Manager | The Crucible: automation |
 | Mystical Agriculture (and Cucumber Library) | The Sealed Garden: farms |

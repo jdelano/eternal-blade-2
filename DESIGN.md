@@ -25,8 +25,8 @@ left something running.* Entropy had a failsafe: a last order, armed to fire if 
 
 ### Ada, on the outside
 
-Ada's lock is gone, so she can't come in. Once the player has a relay powered (the second fortress), she can talk to
-them, the way her notes in the margins did in the first pack. She's the pack's voice: she builds a way out from her
+Ada's lock is gone, so she can't come in. Once the player has the Stokehold's power back on (the first fortress), its
+relay comes alive and she can talk to them, the way her notes in the margins did in the first pack. She's the pack's voice: she builds a way out from her
 side while the player builds one from theirs.
 
 ### The failsafe
@@ -67,7 +67,7 @@ Still open:
 
 - **Recharging the shield.** In the first pack only the Dynamo Heart filled the chestplate's shield, from the Uplink.
   The Uplink isn't here, so for now nothing refills the shield; the other pieces, the Blade and the Paxel take FE from
-  any charger. The Stokehold is the natural place to give the shield its power back.
+  any charger. The Stokehold, the first fortress, is the natural place to give the shield its power back.
 - **Dying.** The Eternal gear drops on death like anything else. Losing it for good would end the run, so it may
   need to stay with the player.
 - **The Relics' perks** came over as the first pack had them. The Purity Censer's (the Undergarden's ailments) and the
@@ -97,8 +97,8 @@ wake.
 
 | # | Fortress (biome) | General | What you restore | Relic that wakes |
 |---|---|---|---|---|
-| 1 | The Hoard (Ashen Reach) | The Quartermaster | An Iron Vault network stocked with salvage, but no power | Purity Censer |
-| 2 | The Stokehold (Blight) | The Stoker | Generators, and a Flux Network link back to the Hoard; Ada's relay comes alive | Tidewalker's Astrolabe |
+| 1 | The Stokehold (Ashen Reach) | The Stoker | Generators, cold, to fire back up; Ada's relay comes alive | Purity Censer |
+| 2 | The Hoard (Blight) | The Quartermaster | An Iron Vault network stocked with salvage, brought online by a Flux Network link from the Stokehold | Tidewalker's Astrolabe |
 | 3 | The Drowned Foundry (Static Sea) | The Drowned Smith | Ore processing, and the Remaker | Ember Core |
 | 4 | The Crucible (Cinderfields) | The Crucible Lord | Autocrafting and Super Factory Manager | Leadheart Filter |
 | 5 | The Sealed Garden (Glow) | The Gardener | Mystical Agriculture farms under glass | Stormeye Anchor |
@@ -106,6 +106,11 @@ wake.
 | 7 | The Bastion (Lightless) | The Siegebreaker | Force fields and defences | Skyward Gyroscope |
 | 8 | The Waystation (Heights) | The Wayfinder | A Waystones network linking every fortress | Dynamo Heart: gear recharges from your grid anywhere |
 | 9 | The Signal Spire (Seam) | The Herald | The plans for the way out | Last Breath Locket |
+
+Power comes first: walking into a dead place, you turn the power on before anything else, and a full storage network
+is no use without it. The Stokehold's generators are small ones, and the grid grows as the player takes more back, so
+the gear's charge comes back as a trickle at first and builds over the game. How fast the grid grows is the pacing to
+tune.
 
 ### The generals
 
@@ -160,8 +165,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 
 1. **Foundation:** this document, the pack skeleton and the companion mod skeleton. *Done.*
 2. **The starting kit:** the gear, ported, and the empty start (drained gear, cracked Relic Core). *Done.*
-3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach, the Hoard and the Stokehold. If
-   the empty-gear loop feels good here, the rest is more of the same.
+3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
+   the Hoard. If the empty-gear loop feels good here, the rest is more of the same.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early
