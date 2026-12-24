@@ -11,6 +11,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.equipment.EquipmentAsset;
@@ -32,6 +33,11 @@ public final class ModItems {
     public static final DeferredItem<EternalBladeItem> ETERNAL_BLADE;
     /** The Eternium Paxel (item/EterniumPaxelItem). */
     public static final DeferredItem<EterniumPaxelItem> ETERNIUM_PAXEL;
+    /** The Fold's blocks (registry/ModBlocks). */
+    public static final DeferredItem<BlockItem> ASH = ITEMS.registerSimpleBlockItem(ModBlocks.ASH);
+    public static final DeferredItem<BlockItem> ASHSTONE = ITEMS.registerSimpleBlockItem(ModBlocks.ASHSTONE);
+    public static final DeferredItem<BlockItem> MERIDIAN_STONE = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_STONE);
+    public static final DeferredItem<BlockItem> MERIDIAN_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_BRICKS);
 
     static {
         for (Relic relic : Relic.values()) {

@@ -8,8 +8,9 @@ from Entropy's generals, one system at a time, and finds a way home.
 - [DESIGN.md](DESIGN.md): the story, the fortresses, the Fold and how it's built.
 - [MODS.md](MODS.md): the mod list, and why each mod is there.
 
-It's early: this repo holds the design, the pack's mod list and the companion mod's first piece, the starting kit:
-the Eternal Armor, Blade and Paxel, drained, with the Crown's Relics asleep.
+It's early: this repo holds the design, the pack's mod list and the companion mod's first pieces: the starting kit
+(the Eternal Armor, Blade and Paxel, drained, with the Crown's Relics asleep) and the Fold, which takes the
+overworld's place, with its first biome, the Ashen Reach.
 
 ## How this repo works
 
@@ -22,6 +23,7 @@ pack.toml        name, version, Minecraft and NeoForge versions
 index.toml       generated: every file in the pack and its hash
 mods/            one .pw.toml per mod
 mod/             the companion mod's source (Eternal Blade 2 Core); not part of the pack's files
+tools/gen/       scripts that draw some of the companion mod's textures
 ```
 
 ## Setup

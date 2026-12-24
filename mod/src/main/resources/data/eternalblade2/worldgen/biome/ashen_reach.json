@@ -1,0 +1,55 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#b2aea8",
+    "minecraft:visual/fog_color": "#c8c2b7",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.02
+      }
+    ]
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#6f7a80"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "eternalblade2:unmade_ruin"
+    ],
+    [],
+    [
+      "eternalblade2:ore_coal_ashstone",
+      "eternalblade2:ore_iron_ashstone",
+      "eternalblade2:ore_copper_ashstone",
+      "eternalblade2:ore_gold_ashstone"
+    ],
+    [],
+    [],
+    [
+      "eternalblade2:ashen_dead_bush",
+      "eternalblade2:ashen_dry_grass"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 2.0
+}

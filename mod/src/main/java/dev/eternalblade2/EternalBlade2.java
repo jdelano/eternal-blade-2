@@ -8,9 +8,12 @@ import dev.eternalblade2.item.Durability;
 import dev.eternalblade2.item.EternalMekaTool;
 import dev.eternalblade2.item.SwordStats;
 import dev.eternalblade2.power.GearPower;
+import dev.eternalblade2.fold.Fold;
 import dev.eternalblade2.registry.ModAttachments;
+import dev.eternalblade2.registry.ModBlocks;
 import dev.eternalblade2.registry.ModComponents;
 import dev.eternalblade2.registry.ModEntities;
+import dev.eternalblade2.registry.ModFeatures;
 import dev.eternalblade2.registry.ModItems;
 import dev.eternalblade2.registry.ModSounds;
 import dev.eternalblade2.registry.ModTabs;
@@ -36,7 +39,9 @@ public final class EternalBlade2 {
     public EternalBlade2(IEventBus modBus, ModContainer container) {
         // Registers the Arc Blade Unit's item too, so it has to come before the items are registered.
         ArcBladeUnit.register(modBus);
+        ModBlocks.BLOCKS.register(modBus);
         ModItems.ITEMS.register(modBus);
+        ModFeatures.FEATURES.register(modBus);
         ModSounds.SOUNDS.register(modBus);
         ModEntities.ENTITIES.register(modBus);
         ModComponents.COMPONENTS.register(modBus);
@@ -52,6 +57,7 @@ public final class EternalBlade2 {
         GearPower.register(modBus);
         CrownCore.register(NeoForge.EVENT_BUS);
         StartingKit.register(NeoForge.EVENT_BUS);
+        Fold.register(NeoForge.EVENT_BUS);
     }
 
     public static Identifier id(String path) {

@@ -1,4 +1,8 @@
 {
+  "block.eternalblade2.ash": "Ash",
+  "block.eternalblade2.ashstone": "Ashstone",
+  "block.eternalblade2.meridian_bricks": "Meridian Bricks",
+  "block.eternalblade2.meridian_stone": "Meridian Stone",
   "curios.identifier.relic": "Relic",
   "curios.modifiers.relic": "When worn as a Relic:",
   "death.attack.eternalblade2.eternal_blade": "%1$s met eternity with the help of %2$s's Eternal Blade",

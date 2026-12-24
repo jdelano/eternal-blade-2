@@ -4,8 +4,8 @@ The sequel to The Eternal Blade, for NeoForge 26.1.2. Where the first pack was a
 fight, this one starts at the top: the player begins with the Eternal Armor, the Eternal Blade and the Eternium Paxel,
 trapped in the Fold, and the game is about putting those tools, and the systems the player takes back, to use.
 
-This is a working draft. Names, order and numbers are all open to change. Decisions marked **(to confirm)** were made to
-get started and wait on John.
+This is a working draft. Names, order and numbers are all open to change. Decisions marked **(to confirm)** were
+made to get started and wait on John.
 
 ## The story
 
@@ -14,7 +14,7 @@ get started and wait on John.
 The Eternal Blade ends with the player and Ada Vane stepping out of the Fold, Entropy in pieces behind a lock it can
 never open. Its epilogue, *Pieces of Entropy*, sends players back in to break it again for its Cores.
 
-The Eternal Blade 2 opens on one of those trips **(to confirm)**. *You'd broken it a dozen times. The last time, it
+The Eternal Blade 2 opens on one of those trips. *You'd broken it a dozen times. The last time, it
 left something running.* Entropy had a failsafe: a last order, armed to fire if it ever fell for good.
 
 - The Fold Gate and Ada's lock unmake themselves. There's no way out.
@@ -46,7 +46,7 @@ from inside, and when the walls go, everything in the Fold spills out.
 
 The nine generals' Cores power a gate that unmakes a hole in the Fold's wall: Entropy's own power, turned to get the
 player out, while whatever is left of Entropy tries to stop them. Stepping out to Ada mirrors the first pack's ending.
-The player stays in the Fold until then **(to confirm)**.
+The player stays in the Fold until then.
 
 ## The empty start
 
@@ -58,7 +58,7 @@ Endgame gear on day one would make everything trivial, so the failsafe takes two
   - *Built:* a charged Blade's hit does 10,000 and takes 1M FE of its charge (a draft: a thousand hits on a full
     charge). An empty Blade does 8, a netherite sword's hit, which armor stops as usual. The Paxel, empty, still digs
     as fast as the Eternium tools it was made from.
-- **The Relic Core.** The core fused into the Eternal Crown is cracked, and its nine perks are silent **(to confirm)**.
+- **The Relic Core.** The core fused into the Eternal Crown is cracked, and its nine perks are silent.
   Each general's defeat wakes one Relic, and each Relic opens a biome the player couldn't survive before: a
   metroidvania loop, built from the nine Relics players already know.
   - *Built:* the Crown keeps which Relics are awake, so they go wherever the Crown goes. Its tooltip counts them.
@@ -91,6 +91,17 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
 | The Lightless | Darkness that blinds | Lumen Lens |
 | The Shattered Heights | Floating islands over the void | Skyward Gyroscope (flight) |
 | The Seam (finale) | Where the Fold's wall is tearing, home glimpsed through the cracks | All nine |
+
+*Built so far:*
+
+- **The Fold takes the overworld's place.** The companion mod's data replaces the overworld's generator, so every new
+  world is the Fold and the player starts in it. There's no Nether or End to reach: no Nether portal lights.
+- **The Ashen Reach** is the only biome yet, so for now it's everywhere. Grey ash a few blocks deep over ashstone, in
+  rolling hills crossed by sharp-crested dunes, under a pale grey sky with drifting ash. Dry grass and dead bushes, and
+  coal, iron, copper and a little gold in the ashstone. No creatures yet.
+- **The Meridian towns' ruins:** houses, tower stumps, colonnades and arches of Meridian stone and brick, half-buried in
+  ash. Most are cut through by a clean slant where the unmaking took the rest of them. They gather in towns, a tower
+  standing at the middle of each, with lone ruins between.
 
 ## The nine fortresses
 
@@ -169,7 +180,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 1. **Foundation:** this document, the pack skeleton and the companion mod skeleton. *Done.*
 2. **The starting kit:** the gear, ported, and the empty start (drained gear, cracked Relic Core). *Done.*
 3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
-   the Hoard. If the empty-gear loop feels good here, the rest is more of the same.
+   the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold and the Ashen
+   Reach.*
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early
