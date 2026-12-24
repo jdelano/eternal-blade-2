@@ -2,6 +2,8 @@ package dev.eternalblade2.registry;
 
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.entity.ArcBlade;
+import dev.eternalblade2.fold.Crate;
+import dev.eternalblade2.fold.Quartermaster;
 import dev.eternalblade2.fold.Stoker;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -22,10 +24,19 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<Stoker>> STOKER = ENTITIES.registerEntityType("stoker",
             Stoker::new, MobCategory.MONSTER, builder -> builder.sized(1.9F, 3.9F).fireImmune().clientTrackingRange(6));
 
+    /** The Hoard's general (fold/Quartermaster), and the crates it throws (fold/Crate). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Quartermaster>> QUARTERMASTER = ENTITIES.registerEntityType("quartermaster",
+            Quartermaster::new, MobCategory.MONSTER, builder -> builder.sized(1.6F, 3.4F).clientTrackingRange(6));
+    public static final DeferredHolder<EntityType<?>, EntityType<Crate>> CRATE = ENTITIES.registerEntityType("crate",
+            Crate::new, MobCategory.MISC, builder -> builder.sized(0.6F, 0.6F).noLootTable().clientTrackingRange(6).updateInterval(5));
+
     private ModEntities() {}
 
     public static void register(IEventBus modBus) {
         ENTITIES.register(modBus);
-        modBus.addListener((EntityAttributeCreationEvent event) -> event.put(STOKER.get(), Stoker.createAttributes().build()));
+        modBus.addListener((EntityAttributeCreationEvent event) -> {
+            event.put(STOKER.get(), Stoker.createAttributes().build());
+            event.put(QUARTERMASTER.get(), Quartermaster.createAttributes().build());
+        });
     }
 }

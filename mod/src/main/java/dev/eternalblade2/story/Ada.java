@@ -73,6 +73,21 @@ public final class Ada {
         player.setData(ModAttachments.ADA_NEXT, player.level().getGameTime() + REMIND);
     }
 
+    /** {@link ModAttachments#ADA_HINTS}: Ada has told this player their Blade is too empty to hurt a general. */
+    public static final int HINT_EMPTY_BLADE = 2;
+
+    /**
+     * Once per player: what Ada says the first time they hit a general built on the Eternal scale with an empty Blade
+     * (fold/Quartermaster). Clear once her relay is lit, broken before.
+     */
+    public static void emptyBladeOnGeneral(ServerPlayer player) {
+        int hints = player.getData(ModAttachments.ADA_HINTS);
+        if ((hints & HINT_EMPTY_BLADE) != 0) return;
+        player.setData(ModAttachments.ADA_HINTS, hints | HINT_EMPTY_BLADE);
+        boolean clear = FortressSites.get(player.level().getServer()).relayLit();
+        say(player, clear ? "ada.eternalblade2.empty_blade" : "ada.eternalblade2.fragment.empty_blade", !clear);
+    }
+
     /** One of Ada's lines: her name in her blue, then the line, faint and broken if it's a fragment. */
     public static void say(ServerPlayer player, String key, boolean fragment, Object... args) {
         Component line = Component.translatable(key, args).withStyle(fragment

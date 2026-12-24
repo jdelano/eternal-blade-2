@@ -155,7 +155,7 @@ tune.
   armor. When it falls it drops Entropy's orders to it, which point to the Quartermaster's Hoard in the Blight, and
   the Purity Censer wakes in every player's Crown. These numbers are drafts.
 
-*Built: the Hoard* (its general still to come).
+*Built: the Hoard.*
 
 - **Where:** chosen when a world first starts, the nearest place to the spawn where all of it lies deep in the
   Blight, on its marsh, its gate facing the spawn; built once its chunks load. Ada's clear voice says which way it is,
@@ -164,13 +164,28 @@ tune.
   up a flight of steps; a front office with the requisition chest (a Flux Plug and a Flux Point); the vault hall, lit
   by hanging lanterns and racked with barrels along its walls and down its middle, with an Iron Vault network against
   its back wall: four drives of salvage, a terminal and a power cell; and the counting room behind, the
-  Quartermaster's.
+  Quartermaster's arena, with its ledger stands and its strongbox on a dais. Its doors are five blocks wide and high,
+  for the Quartermaster and for carts of stores.
 - **The stores** (drafts): metals (iron, copper, gold, osmium, tin, lead), minerals (redstone, coal, lapis, quartz,
   a few diamonds, obsidian, glowstone), building and odds and ends (glass, sand, gravel, string, leather, slime, ender
   pearls, bone) and food. Iron Vault keeps a disk's contents in the world's data, not on the disk, so the companion mod
   fills each disk's file as it builds the Hoard.
 - **Bringing it online:** the network is dead until it has power. A Flux Plug on the Stokehold's cables and a Flux
   Point on the Hoard's power cell, on one Flux network, carry the Stokehold's power across.
+- **The Quartermaster:** a strongbox on legs, crates of stock strapped on its back, a great key in one hand and its
+  ledger in the other. It comes out of its counting room the first time a player walks into the Hoard, and keeps to
+  the Hoard, giving up on anyone more than 32 blocks from where it woke. It's the first general on the Eternal scale:
+  a body of 60,000, so only the charged Blade really harms it (six landed hits, 60k FE, about 180 coal at the relay);
+  any other hit does at most 20, and the first empty-Blade hit brings Ada's word to charge it. Nothing heals it, so
+  the power spent on it stays spent. It swings its key, hurls crates at anyone out of reach, and every 25 seconds
+  takes its count: it stands still with its ledger open for five seconds while crates fall from the roof round every
+  player near, each landing marked in gold. It doesn't fight back while it counts, so that's the time to hit it.
+  Below half its body it's stocked up: faster, three crates to a throw, counting more often, two crates at a time.
+  When it falls it drops Entropy's orders to it, which point to the Drowned Smith under the Static Sea, and its key;
+  the Tidewalker's Astrolabe wakes in every player's Crown. These numbers are drafts.
+- **The strongbox:** locked to the Quartermaster's key, and it can't be broken open. Inside (drafts): a crafting
+  terminal and two more storage disks for the network, and a Flux Plug, two Flux Points and Flux dust, to carry power
+  further.
 
 ### The generals
 
@@ -227,7 +242,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 2. **The starting kit:** the gear, ported, and the empty start (drained gear, cracked Relic Core). *Done.*
 3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
    the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
-   Reach and the Blight, the Stokehold and its Stoker, and the Hoard's building and stores.*
+   Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.*
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

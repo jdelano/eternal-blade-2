@@ -37,6 +37,12 @@ public final class ModItems {
     /** Entropy's orders to the Stoker, dropped when it falls: they point to the Hoard. */
     public static final DeferredItem<LoreItem> STOKER_ORDERS = ITEMS.registerItem("stoker_orders", LoreItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+    /** Entropy's orders to the Quartermaster, dropped when it falls: they point to the Drowned Foundry. */
+    public static final DeferredItem<LoreItem> QUARTERMASTER_ORDERS = ITEMS.registerItem("quartermaster_orders", LoreItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+    /** The Quartermaster's key, dropped when it falls: the strongbox in its counting room opens only to it (fold/Hoard). */
+    public static final DeferredItem<LoreItem> QUARTERMASTER_KEY = ITEMS.registerItem("quartermaster_key", LoreItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
     /** The Fold's blocks (registry/ModBlocks). */
     public static final DeferredItem<BlockItem> ASH = ITEMS.registerSimpleBlockItem(ModBlocks.ASH);
     public static final DeferredItem<BlockItem> ASHSTONE = ITEMS.registerSimpleBlockItem(ModBlocks.ASHSTONE);

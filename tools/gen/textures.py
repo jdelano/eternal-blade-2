@@ -1,5 +1,5 @@
-"""Draws some of the companion mod's textures: the Fold's ash and ashstone, Ada's relay, the Stoker and Entropy's
-orders to it.
+"""Draws some of the companion mod's textures: the Fold's ash and ashstone, Ada's relay, the generals (the Stoker and the
+Quartermaster), Entropy's orders to them and the Quartermaster's key.
 
 Run from the repo's root: python3 tools/gen/textures.py
 It writes into mod/src/main/resources/assets/eternalblade2/textures/. Change this script, not the PNG files.
@@ -185,9 +185,10 @@ def stoker():
     save(img, "stoker", "entity")
 
 
-def orders():
-    """Entropy's orders: a folded sheet of grey vellum, lines of violet writing, sealed in violet."""
-    sheet, ink, seal = (196, 188, 176), (110, 70, 170), (150, 80, 220)
+def orders(name="stoker_orders", seal=(150, 80, 220)):
+    """Entropy's orders to a general: a folded sheet of grey vellum, lines of violet writing, sealed in the general's
+    colour."""
+    sheet, ink = (196, 188, 176), (110, 70, 170)
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     px = img.load()
     for x in range(3, 13):
@@ -203,7 +204,161 @@ def orders():
             if (x - 10.5) ** 2 + (y - 11.5) ** 2 <= 3:
                 px[x, y] = seal + (255,)
     px[10, 11] = shade(seal, 1.4)
-    save(img, "stoker_orders", "item")
+    save(img, name, "item")
+
+
+def quartermaster():
+    """The Quartermaster (128x128), on client/QuartermasterModel's boxes: a dark oak strongbox banded and riveted in
+    iron, a brass lock plate; two pale crates on its back; a brass head with one violet lens under a violet cap; dark
+    iron arms and legs with brass joints; a brass key with a violet stone in its bow; a violet ledger edged in brass."""
+    rnd = random.Random(47)
+    oak, oak_dark, band, rivet = (86, 58, 36), (58, 38, 24), (66, 66, 74), (156, 156, 168)
+    brass, brass_dark, brass_light = (184, 138, 60), (120, 86, 34), (232, 196, 110)
+    crate, crate_dark = (164, 124, 74), (112, 80, 44)
+    iron, iron_dark = (64, 62, 70), (40, 38, 46)
+    violet, violet_dark, lens, lens_hot = (84, 46, 120), (52, 28, 76), (176, 112, 244), (244, 228, 255)
+    leather, page = (98, 48, 138), (222, 212, 190)
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    px = img.load()
+
+    def faces(u, v, w, h, d):
+        return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+                "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+    def fill(x0, y0, w, h, color, jitter=0.06, edge=None):
+        for x in range(x0, x0 + w):
+            for y in range(y0, y0 + h):
+                c = edge if edge and (x in (x0, x0 + w - 1) or y in (y0, y0 + h - 1)) else color
+                px[x, y] = shade(c, 1 + rnd.uniform(-jitter, jitter))
+
+    def box(u, v, w, h, d, color, edge=None):
+        f = faces(u, v, w, h, d)
+        for (x0, y0, fw, fh) in f.values():
+            fill(x0, y0, fw, fh, color, edge=edge)
+        return f
+
+    def sides(f):
+        return [f[n] for n in ("right", "front", "left", "back")]
+
+    # The strongbox: planks running across, iron bands near the top and bottom and up its corners, rivets on the bands.
+    body = box(0, 0, 18, 18, 12, oak)
+    for x0, y0, w, h in sides(body):
+        for y in range(y0 + 3, y0 + h, 4):
+            for x in range(x0, x0 + w):
+                px[x, y] = shade(oak_dark, 1.0)
+        for y in (y0 + 1, y0 + 2, y0 + h - 3, y0 + h - 2):
+            for x in range(x0, x0 + w):
+                px[x, y] = shade(band, 1 + rnd.uniform(-0.05, 0.05))
+        for x in (x0, x0 + w - 1):
+            for y in range(y0, y0 + h):
+                px[x, y] = shade(band, 0.9)
+        for x in range(x0 + 2, x0 + w - 1, 3):
+            px[x, y0 + 1] = rivet + (255,)
+            px[x, y0 + h - 2] = rivet + (255,)
+    for name in ("top", "bottom"):
+        x0, y0, w, h = body[name]
+        for x in range(x0, x0 + w):
+            for y in (y0, y0 + h - 1):
+                px[x, y] = shade(band, 0.9)
+    # The lock plate: brass, a dark keyhole, a violet glint.
+    plate = box(60, 0, 5, 6, 1, brass, edge=brass_dark)
+    x0, y0, _, _ = plate["front"]
+    px[x0 + 2, y0 + 2] = (20, 14, 10, 255)
+    px[x0 + 2, y0 + 3] = (20, 14, 10, 255)
+    px[x0 + 1, y0 + 1] = brass_light + (255,)
+    px[x0 + 3, y0 + 4] = lens + (255,)
+    # The crates on its back: pale boards, a dark frame and a brace corner to corner on each side.
+    for u, v, w, h, d in ((0, 30, 16, 12, 8), (48, 30, 12, 10, 7)):
+        f = box(u, v, w, h, d, crate, edge=crate_dark)
+        for (x0, y0, fw, fh) in f.values():
+            for i in range(max(fw, fh)):
+                x = x0 + round(i * (fw - 1) / max(1, max(fw, fh) - 1))
+                y = y0 + round(i * (fh - 1) / max(1, max(fw, fh) - 1))
+                px[x, y] = shade(crate_dark, 1.05)
+            for y in range(y0 + 2, y0 + fh - 1, 3):
+                px[x0 + fw // 2, y] = shade(crate_dark, 1.2)
+    # The head: brass, darker at its edges, a seam across where a face would be.
+    head = box(72, 0, 9, 8, 9, brass, edge=brass_dark)
+    for x0, y0, w, h in sides(head):
+        for x in range(x0 + 1, x0 + w - 1):
+            px[x, y0 + h - 3] = shade(brass_dark, 1.1)
+    # The lens: a brass rim round a violet glow, white-hot at its heart.
+    lens_box = box(108, 0, 4, 4, 2, brass_dark)
+    x0, y0, _, _ = lens_box["front"]
+    for x in range(x0, x0 + 4):
+        for y in range(y0, y0 + 4):
+            inner = x0 < x < x0 + 3 and y0 < y < y0 + 3
+            px[x, y] = (lens_hot if inner else lens) + (255,)
+    # The cap: violet cloth, a brass band round its foot; the visor darker.
+    cap = box(86, 17, 10, 2, 10, violet)
+    for x0, y0, w, h in sides(cap):
+        for x in range(x0, x0 + w):
+            px[x, y0 + h - 1] = brass + (255,)
+    box(86, 47, 8, 1, 3, violet_dark)
+    # The arms: dark iron, a brass band at the elbow; the hands with brass knuckles.
+    for u in (0, 20):
+        arm = box(u, 50, 5, 16, 5, iron, edge=iron_dark)
+        for x0, y0, w, h in sides(arm):
+            for x in range(x0, x0 + w):
+                px[x, y0 + 7] = brass + (255,)
+                px[x, y0 + 8] = brass_dark + (255,)
+    for u in (0, 24):
+        hand = box(u, 71, 6, 7, 6, iron_dark)
+        for x0, y0, w, h in sides(hand):
+            for x in range(x0, x0 + w, 2):
+                px[x, y0 + 1] = brass + (255,)
+    # The legs: iron, a brass band at the knee, dark feet.
+    for u in (40, 68):
+        leg = box(u, 51, 7, 12, 7, iron, edge=iron_dark)
+        for x0, y0, w, h in sides(leg):
+            for x in range(x0, x0 + w):
+                px[x, y0 + 4] = brass + (255,)
+                for y in range(y0 + h - 3, y0 + h):
+                    px[x, y] = shade(iron_dark, 0.9)
+    # The key: brass shaft and bit, the bow's faces with a violet stone in the middle.
+    box(0, 84, 2, 2, 19, brass, edge=brass_dark)
+    box(42, 84, 2, 5, 4, brass, edge=brass_dark)
+    box(54, 84, 2, 3, 2, brass, edge=brass_dark)
+    bow = box(62, 84, 2, 8, 8, brass, edge=brass_dark)
+    for name in ("right", "left"):
+        x0, y0, w, h = bow[name]
+        for x in range(x0 + 2, x0 + w - 2):
+            for y in range(y0 + 2, y0 + h - 2):
+                px[x, y] = (lens if 3 <= x - x0 <= 4 and 3 <= y - y0 <= 4 else (24, 16, 12)) + (255,)
+    # The ledger: violet leather covers, brass corners, pale page edges.
+    ledger = box(82, 84, 2, 10, 9, leather)
+    for name in ("right", "left"):
+        x0, y0, w, h = ledger[name]
+        for x, y in ((x0, y0), (x0 + w - 1, y0), (x0, y0 + h - 1), (x0 + w - 1, y0 + h - 1)):
+            px[x, y] = brass + (255,)
+        for y in range(y0 + 2, y0 + h - 2):
+            px[x0 + w // 2, y] = shade(leather, 0.8)
+    for name in ("front", "back", "top", "bottom"):
+        x0, y0, w, h = ledger[name]
+        for x in range(x0, x0 + w):
+            for y in range(y0, y0 + h):
+                px[x, y] = shade(page, 1 + rnd.uniform(-0.05, 0.05)) if name != "back" else shade(leather, 0.85)
+    save(img, "quartermaster", "entity")
+
+
+def key():
+    """The Quartermaster's key: a brass key, its bow round a violet stone."""
+    brass, dark, light, stone = (184, 138, 60), (110, 78, 30), (236, 200, 116), (176, 112, 244)
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for x in range(2, 8):
+        for y in range(2, 8):
+            d = (x - 4.5) ** 2 + (y - 4.5) ** 2
+            if d <= 8.5:
+                px[x, y] = (stone if d <= 1.5 else dark if d > 5.5 else brass) + (255,)
+    for i in range(6, 13):
+        px[i, i] = brass + (255,)
+        px[i + 1, i] = dark + (255,)
+    px[6, 6] = light + (255,)
+    for x, y in ((11, 13), (12, 14), (13, 12), (14, 13), (10, 12)):
+        px[x, y] = brass + (255,)
+    px[13, 13] = dark + (255,)
+    save(img, "quartermaster_key", "item")
 
 
 ash()
@@ -211,3 +366,6 @@ ashstone()
 relay()
 stoker()
 orders()
+orders("quartermaster_orders", (214, 162, 52))
+quartermaster()
+key()

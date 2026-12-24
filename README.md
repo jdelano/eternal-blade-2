@@ -11,7 +11,7 @@ from Entropy's generals, one system at a time, and finds a way home.
 It's early: this repo holds the design, the pack's mod list and the companion mod's first pieces: the starting kit
 (the Eternal Armor, Blade and Paxel, drained, with the Crown's Relics asleep) and the Fold, which takes the
 overworld's place, with its two biomes, the Ashen Reach and the Blight, and its first two fortresses: the Stokehold,
-with Ada's relay and the Stoker, and the Hoard, with its stocked storage network (its general is still to come).
+with Ada's relay and the Stoker, and the Hoard, with its stocked storage network and the Quartermaster.
 
 ## How this repo works
 

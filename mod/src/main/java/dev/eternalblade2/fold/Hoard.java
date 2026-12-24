@@ -3,12 +3,19 @@ package dev.eternalblade2.fold;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.compat.ironvault.HoardStores;
 import dev.eternalblade2.registry.ModBlocks;
+import dev.eternalblade2.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.advancements.criterion.ItemPredicate;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.LockCode;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -32,18 +39,27 @@ import net.neoforged.fml.ModList;
  *   <li>The vault hall, its walls racked with barrels, and against its back wall an Iron Vault network: four drives
  *       full of salvage ({@link HoardStores}), a terminal and a power cell, cabled together under the floor. It's dead
  *       until it has power.</li>
- *   <li>The counting room behind, the Quartermaster's.</li>
+ *   <li>The counting room behind, the Quartermaster's ({@link Quartermaster}) and its arena, with its strongbox, locked to
+ *       the key it drops.</li>
  * </ul>
  *
  * <p>Walls of Fold brick, which can't be broken; the network, racks and chest are the player's.
  */
 public final class Hoard {
     public static final int HALF_WIDTH = 15;
-    public static final int DEPTH = 36;
+    public static final int DEPTH = 48;
+    /** Where the Quartermaster wakes: in its counting room, before its desk. */
+    public static final int QUARTERMASTER_SPAWN = 38;
     /** The most steps down from the gate to the marsh. */
     public static final int MAX_STEPS = 16;
     private static final int OFFICE_BACK = 7, HALL_BACK = 28, HEIGHT = 10;
     private static final int NETWORK_ROW = HALL_BACK - 1;
+    /** The doors: wide and high enough for the Quartermaster, and for carts of stores. */
+    private static final int DOOR_HALF = 2, DOOR_HEIGHT = 5;
+    /** The strongbox's stock (drafts): more of Iron Vault and Flux Networks, to grow the network and carry power further. */
+    private static final List<Map.Entry<String, Integer>> STRONGBOX = List.of(
+            Map.entry("ironvault:crafting_terminal", 1), Map.entry("ironvault:iron_storage_disk", 2),
+            Map.entry("fluxnetworks:flux_plug", 1), Map.entry("fluxnetworks:flux_point", 2), Map.entry("fluxnetworks:flux_dust", 32));
 
     private Hoard() {}
 
@@ -65,7 +81,7 @@ public final class Hoard {
             for (int x = -2; x <= 2; x++) {
                 c.set(x, 1 - step, -step, stone);
                 for (int y = -step; y >= -16 && !c.get(x, y, -step).isSolidRender(); y--) c.set(x, y, -step, stone);
-                for (int y = 2 - step; y <= 4; y++) c.air(x, y, -step);
+                for (int y = 2 - step; y <= DOOR_HEIGHT + 1; y++) c.air(x, y, -step);
             }
             if (grounded) break;
         }
@@ -74,7 +90,7 @@ public final class Hoard {
         c.room(-HALF_WIDTH, 0, 0, HALF_WIDTH, HEIGHT + 1, DEPTH, bricks, stone, bricks);
         c.fill(-HALF_WIDTH, 1, OFFICE_BACK, HALF_WIDTH, HEIGHT, OFFICE_BACK, bricks);
         c.fill(-HALF_WIDTH, 1, HALL_BACK, HALF_WIDTH, HEIGHT, HALL_BACK, bricks);
-        for (int z : new int[] {0, OFFICE_BACK, HALL_BACK}) c.fill(-1, 1, z, 1, 3, z, air());
+        for (int z : new int[] {0, OFFICE_BACK, HALL_BACK}) c.fill(-DOOR_HALF, 1, z, DOOR_HALF, DOOR_HEIGHT, z, air());
         c.fill(-1, 0, 1, 1, 0, DEPTH - 1, tiles);
         c.fill(-HALF_WIDTH + 3, 0, OFFICE_BACK + 2, -HALF_WIDTH + 3, 0, HALL_BACK - 2, tiles);
         c.fill(HALF_WIDTH - 3, 0, OFFICE_BACK + 2, HALF_WIDTH - 3, 0, HALL_BACK - 2, tiles);
@@ -131,8 +147,11 @@ public final class Hoard {
         }
         for (int x : new int[] {-8, 0, 8}) {
             lantern(c, x, OFFICE_BACK / 2);
-            lantern(c, x, (HALL_BACK + DEPTH) / 2);
+            lantern(c, x, HALL_BACK + 5);
+            lantern(c, x, DEPTH - 7);
         }
+
+        countingRoom(c, bricks, tiles);
 
         network(c);
         EternalBlade2.LOGGER.info("Built the Hoard at {}", c.origin);
@@ -181,6 +200,50 @@ public final class Hoard {
         Container disks = drive.getDisks();
         disks.setItem(0, disk);
         drive.setChanged();
+    }
+
+    /**
+     * The Quartermaster's counting room, its arena: clear floor, barrels racked down its sides, and at the back a dais
+     * with its two ledger stands and the strongbox, locked to its key.
+     */
+    private static void countingRoom(Canvas c, BlockState bricks, BlockState tiles) {
+        for (int side = -1; side <= 1; side += 2) {
+            Direction inward = side > 0 ? c.left : c.right;
+            for (int z = HALL_BACK + 2; z <= DEPTH - 2; z++) {
+                if (z % 4 == 0) continue;
+                for (int y = 1; y <= 4; y++) c.set(side * (HALF_WIDTH - 1), y, z, Blocks.BARREL.defaultBlockState().setValue(BarrelBlock.FACING, inward));
+            }
+        }
+        int dais = DEPTH - 5;
+        c.fill(-6, 1, dais, 6, 1, DEPTH - 1, bricks);
+        c.fill(-5, 1, dais, 5, 1, DEPTH - 2, tiles);
+        c.fill(-2, 1, dais - 1, 2, 1, dais - 1, bricks);
+        for (int x : new int[] {-3, 3}) {
+            c.set(x, 2, dais + 1, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, c.front));
+        }
+        strongbox(c, 0, 2, DEPTH - 2);
+    }
+
+    /** The strongbox: a chest of the Hoard's best stock, which only the Quartermaster's key opens. */
+    private static void strongbox(Canvas c, int x, int y, int z) {
+        c.set(x, y, z, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, c.front));
+        if (!(c.level.getBlockEntity(c.pos(x, y, z)) instanceof ChestBlockEntity chest)) return;
+        ItemStack locked = new ItemStack(Items.CHEST);
+        locked.set(DataComponents.LOCK, new LockCode(ItemPredicate.Builder.item().of(BuiltInRegistries.ITEM, ModItems.QUARTERMASTER_KEY.get()).build()));
+        locked.set(DataComponents.CUSTOM_NAME, Component.translatable("container.eternalblade2.strongbox"));
+        chest.applyComponentsFromItemStack(locked);
+        int slot = 0;
+        for (Map.Entry<String, Integer> entry : STRONGBOX) {
+            Identifier key = Identifier.parse(entry.getKey());
+            if (!BuiltInRegistries.ITEM.containsKey(key)) continue;
+            ItemStack stock = new ItemStack(BuiltInRegistries.ITEM.getValue(key));
+            for (int left = entry.getValue(); left > 0 && slot < chest.getContainerSize(); slot += 2) {
+                int count = Math.min(left, stock.getMaxStackSize());
+                chest.setItem(slot, stock.copyWithCount(count));
+                left -= count;
+            }
+        }
+        chest.setChanged();
     }
 
     /** The front office's chest: what it takes to bring the Stokehold's power here over a Flux link. */

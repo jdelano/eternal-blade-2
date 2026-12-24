@@ -45,6 +45,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class FortressSites extends SavedData {
     /** {@link ModAttachments#SPOILS}: the Stoker's Relic, the Purity Censer. */
     private static final int STOKER_SPOILS = 1;
+    /** {@link ModAttachments#SPOILS}: the Tidewalker's Astrolabe has woken in this player's Crown for the Quartermaster. */
+    private static final int QUARTERMASTER_SPOILS = 2;
     /** How far from the world spawn to look for the Blight to set the Hoard in. */
     private static final int HOARD_SEARCH = 4096;
     /** How far the Stokehold's gate is from the world spawn: close enough for its stacks to be seen from it. */
@@ -58,7 +60,8 @@ public final class FortressSites extends SavedData {
             Codec.BOOL.optionalFieldOf("stoker_defeated", false).forGetter(sites -> sites.stokerDefeated),
             BlockPos.CODEC.optionalFieldOf("hoard").forGetter(sites -> sites.hoard),
             Direction.CODEC.optionalFieldOf("hoard_back", Direction.NORTH).forGetter(sites -> sites.hoardBack),
-            Codec.BOOL.optionalFieldOf("hoard_built", false).forGetter(sites -> sites.hoardBuilt)
+            Codec.BOOL.optionalFieldOf("hoard_built", false).forGetter(sites -> sites.hoardBuilt),
+            Codec.BOOL.optionalFieldOf("quartermaster_defeated", false).forGetter(sites -> sites.quartermasterDefeated)
     ).apply(instance, FortressSites::new));
     private static final SavedDataType<FortressSites> TYPE =
             new SavedDataType<>(EternalBlade2.id("fortress_sites"), FortressSites::new, CODEC);
@@ -74,13 +77,14 @@ public final class FortressSites extends SavedData {
     private Optional<BlockPos> hoard;
     private Direction hoardBack;
     private boolean hoardBuilt;
+    private boolean quartermasterDefeated;
 
     private FortressSites() {
-        this(Optional.empty(), Direction.NORTH, false, false, false, Optional.empty(), Direction.NORTH, false);
+        this(Optional.empty(), Direction.NORTH, false, false, false, Optional.empty(), Direction.NORTH, false, false);
     }
 
     private FortressSites(Optional<BlockPos> stokehold, Direction back, boolean built, boolean relayLit, boolean stokerDefeated,
-                          Optional<BlockPos> hoard, Direction hoardBack, boolean hoardBuilt) {
+                          Optional<BlockPos> hoard, Direction hoardBack, boolean hoardBuilt, boolean quartermasterDefeated) {
         this.stokehold = stokehold;
         this.back = back;
         this.built = built;
@@ -89,6 +93,7 @@ public final class FortressSites extends SavedData {
         this.hoard = hoard;
         this.hoardBack = hoardBack;
         this.hoardBuilt = hoardBuilt;
+        this.quartermasterDefeated = quartermasterDefeated;
     }
 
     /** The middle of the Hoard; empty if the world has none. */
@@ -129,6 +134,12 @@ public final class FortressSites extends SavedData {
     public void markStokerDefeated() {
         if (stokerDefeated) return;
         stokerDefeated = true;
+        setDirty();
+    }
+
+    public void markQuartermasterDefeated() {
+        if (quartermasterDefeated) return;
+        quartermasterDefeated = true;
         setDirty();
     }
 
@@ -212,6 +223,7 @@ public final class FortressSites extends SavedData {
         if (level.getGameTime() % 20 != 0) return;
         FortressSites sites = get(level.getServer());
         sites.buildHoard(level);
+        sites.wakeQuartermaster(level);
         if (sites.built) {
             sites.wakeStoker(level);
             return;
@@ -268,11 +280,35 @@ public final class FortressSites extends SavedData {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.level().getGameTime() % 20 != 0) return;
         FortressSites sites = get(player.level().getServer());
         int spoils = player.getData(ModAttachments.SPOILS);
-        if (!sites.stokerDefeated || (spoils & STOKER_SPOILS) != 0) return;
-        if (!CrownCore.wake(player, List.of(Relic.PURITY_CENSER))) return;
-        player.setData(ModAttachments.SPOILS, spoils | STOKER_SPOILS);
-        player.sendSystemMessage(Component.translatable("message.eternalblade2.stoker.falls"));
-        if (!sites.relayLit) Ada.stokerFallen(player);
+        if (sites.stokerDefeated && (spoils & STOKER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.PURITY_CENSER))) {
+            spoils |= STOKER_SPOILS;
+            player.setData(ModAttachments.SPOILS, spoils);
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.stoker.falls"));
+            if (!sites.relayLit) Ada.stokerFallen(player);
+        }
+        if (sites.quartermasterDefeated && (spoils & QUARTERMASTER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.TIDEWALKERS_ASTROLABE))) {
+            player.setData(ModAttachments.SPOILS, spoils | QUARTERMASTER_SPOILS);
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.quartermaster.falls"));
+        }
+    }
+
+    /** Wakes the Quartermaster in its counting room the first time a player walks into the Hoard, and not again once it's fallen. */
+    private void wakeQuartermaster(ServerLevel level) {
+        if (quartermasterDefeated || !hoardBuilt || hoard.isEmpty()) return;
+        Canvas c = new Canvas(level, hoard.get(), hoardBack);
+        AABB fortress = new AABB(Vec3.atLowerCornerOf(c.pos(-Hoard.HALF_WIDTH - 1, -2, -1)),
+                Vec3.atLowerCornerOf(c.pos(Hoard.HALF_WIDTH + 1, 18, Hoard.DEPTH + 1)));
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, fortress, player -> !player.isSpectator());
+        // It may have followed someone out, up to its leash: look that far round the Hoard for it.
+        if (inside.isEmpty() || !level.getEntitiesOfClass(Quartermaster.class, fortress.inflate(Quartermaster.LEASH + 8)).isEmpty()) return;
+        Quartermaster quartermaster = ModEntities.QUARTERMASTER.get().create(level, EntitySpawnReason.EVENT);
+        if (quartermaster == null) return;
+        BlockPos at = c.pos(0, 1, Hoard.QUARTERMASTER_SPAWN);
+        quartermaster.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
+        quartermaster.setHome(at);
+        level.addFreshEntity(quartermaster);
+        level.playSound(null, at, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.HOSTILE, 4.0F, 0.4F);
+        for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.quartermaster.wakes"));
     }
 
     /**

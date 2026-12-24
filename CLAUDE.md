@@ -25,5 +25,9 @@ with what's built, and mark anything decided without John as **(to confirm)**.
   an empty server stops ticking after a minute, and force-loaded chunks then never load. `/forceload add` over a
   fortress's chunks builds it (the log says where each will stand, and which way it runs from its gate);
   `/eternalblade2 energy <pos>` shows a block's FE from each side, and `... fill <amount>` pushes FE into it.
+- A general on the Eternal scale (the Quartermaster) keeps its body in its `body` tag. `/damage <it> 10000
+  eternalblade2:eternal_blade` lands a charged Blade hit; a charged Blade is
+  `eternalblade2:eternal_blade[eternalblade2:energy=60000L]`. The dev client's chat log goes to `run/logs/latest.log`
+  (`[CHAT]` lines), which is the way to read a command's answer there.
 - Mekanism's blocks placed by code: a Heat Generator gives power only out of its front, and an energy cube comes with
   every side switched off.
