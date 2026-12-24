@@ -3,7 +3,20 @@ package dev.eternalblade2.fold;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade2.EternalBlade2;
+import dev.eternalblade2.registry.ModAttachments;
+import dev.eternalblade2.registry.ModEntities;
+import dev.eternalblade2.relic.CrownCore;
+import dev.eternalblade2.relic.Relic;
+import dev.eternalblade2.story.Ada;
+import java.util.List;
 import java.util.Optional;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
@@ -15,6 +28,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Where the fortresses are, and building them. So far there's one, the Stokehold (DESIGN.md, "The nine fortresses").
@@ -26,6 +40,8 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
  * Eternal Blade's vaults are).
  */
 public final class FortressSites extends SavedData {
+    /** {@link ModAttachments#SPOILS}: the Stoker's Relic, the Purity Censer. */
+    private static final int STOKER_SPOILS = 1;
     /** How far the Stokehold's gate is from the world spawn: close enough for its stacks to be seen from it. */
     public static final int STOKEHOLD_DISTANCE = 112;
 
@@ -33,7 +49,8 @@ public final class FortressSites extends SavedData {
             BlockPos.CODEC.optionalFieldOf("stokehold").forGetter(sites -> sites.stokehold),
             Direction.CODEC.optionalFieldOf("stokehold_back", Direction.NORTH).forGetter(sites -> sites.back),
             Codec.BOOL.optionalFieldOf("stokehold_built", false).forGetter(sites -> sites.built),
-            Codec.BOOL.optionalFieldOf("relay_lit", false).forGetter(sites -> sites.relayLit)
+            Codec.BOOL.optionalFieldOf("relay_lit", false).forGetter(sites -> sites.relayLit),
+            Codec.BOOL.optionalFieldOf("stoker_defeated", false).forGetter(sites -> sites.stokerDefeated)
     ).apply(instance, FortressSites::new));
     private static final SavedDataType<FortressSites> TYPE =
             new SavedDataType<>(EternalBlade2.id("fortress_sites"), FortressSites::new, CODEC);
@@ -44,21 +61,24 @@ public final class FortressSites extends SavedData {
     private Direction back;
     private boolean built;
     private boolean relayLit;
+    private boolean stokerDefeated;
 
     private FortressSites() {
-        this(Optional.empty(), Direction.NORTH, false, false);
+        this(Optional.empty(), Direction.NORTH, false, false, false);
     }
 
-    private FortressSites(Optional<BlockPos> stokehold, Direction back, boolean built, boolean relayLit) {
+    private FortressSites(Optional<BlockPos> stokehold, Direction back, boolean built, boolean relayLit, boolean stokerDefeated) {
         this.stokehold = stokehold;
         this.back = back;
         this.built = built;
         this.relayLit = relayLit;
+        this.stokerDefeated = stokerDefeated;
     }
 
     public static void register(IEventBus gameBus) {
         gameBus.addListener(FortressSites::onServerStarted);
         gameBus.addListener(FortressSites::onLevelTick);
+        gameBus.addListener(FortressSites::onPlayerTick);
     }
 
     public static FortressSites get(MinecraftServer server) {
@@ -80,6 +100,17 @@ public final class FortressSites extends SavedData {
         setDirty();
     }
 
+    /** Whether the Stoker has fallen: until it has, Ada's relay won't light. */
+    public boolean stokerDefeated() {
+        return stokerDefeated;
+    }
+
+    public void markStokerDefeated() {
+        if (stokerDefeated) return;
+        stokerDefeated = true;
+        setDirty();
+    }
+
     private static void onServerStarted(ServerStartedEvent event) {
         ServerLevel level = event.getServer().overworld();
         FortressSites sites = get(event.getServer());
@@ -98,7 +129,11 @@ public final class FortressSites extends SavedData {
         if (!(event.getLevel() instanceof ServerLevel level) || level != level.getServer().overworld()) return;
         if (level.getGameTime() % 20 != 0) return;
         FortressSites sites = get(level.getServer());
-        if (sites.built || sites.stokehold.isEmpty()) return;
+        if (sites.built) {
+            sites.wakeStoker(level);
+            return;
+        }
+        if (sites.stokehold.isEmpty()) return;
         Canvas plan = new Canvas(level, sites.stokehold.get(), sites.back);
         BlockPos a = plan.pos(-Stokehold.HALF_WIDTH - 1, 0, -1), b = plan.pos(Stokehold.HALF_WIDTH + 1, 0, Stokehold.DEPTH + 1);
         if (!level.hasChunksAt(Math.min(a.getX(), b.getX()), Math.min(a.getZ(), b.getZ()), Math.max(a.getX(), b.getX()), Math.max(a.getZ(), b.getZ()))) {
@@ -112,5 +147,40 @@ public final class FortressSites extends SavedData {
         sites.built = true;
         sites.setDirty();
         EternalBlade2.LOGGER.info("Built the Stokehold at {}", gate);
+    }
+
+    /**
+     * Once the Stoker has fallen, wakes the Purity Censer in each player's Crown, wherever they are and whenever they
+     * next play, once a player (an operator can put it back to sleep).
+     */
+    private static void onPlayerTick(PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.level().getGameTime() % 20 != 0) return;
+        FortressSites sites = get(player.level().getServer());
+        int spoils = player.getData(ModAttachments.SPOILS);
+        if (!sites.stokerDefeated || (spoils & STOKER_SPOILS) != 0) return;
+        if (!CrownCore.wake(player, List.of(Relic.PURITY_CENSER))) return;
+        player.setData(ModAttachments.SPOILS, spoils | STOKER_SPOILS);
+        player.sendSystemMessage(Component.translatable("message.eternalblade2.stoker.falls"));
+        if (!sites.relayLit) Ada.stokerFallen(player);
+    }
+
+    /**
+     * Brings the Stoker out of its furnace core when a player first walks into the Stokehold, and again if it's been
+     * lost somehow before it was beaten: whenever there's a player inside and no Stoker.
+     */
+    private void wakeStoker(ServerLevel level) {
+        if (stokerDefeated || stokehold.isEmpty()) return;
+        Canvas c = new Canvas(level, stokehold.get(), back);
+        AABB fortress = new AABB(Vec3.atLowerCornerOf(c.pos(-Stokehold.HALF_WIDTH - 1, -2, -1)),
+                Vec3.atLowerCornerOf(c.pos(Stokehold.HALF_WIDTH + 1, 24, Stokehold.DEPTH + 1)));
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, fortress, player -> !player.isSpectator());
+        if (inside.isEmpty() || !level.getEntitiesOfClass(Stoker.class, fortress).isEmpty()) return;
+        Stoker stoker = ModEntities.STOKER.get().create(level, EntitySpawnReason.EVENT);
+        if (stoker == null) return;
+        BlockPos at = c.pos(0, 1, Stokehold.STOKER_SPAWN);
+        stoker.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
+        level.addFreshEntity(stoker);
+        level.playSound(null, at, SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 4.0F, 0.4F);
+        for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.stoker.wakes"));
     }
 }

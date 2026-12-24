@@ -24,6 +24,7 @@ import dev.eternalblade2.relic.CrownCore;
 import dev.eternalblade2.relic.RelicEvents;
 import dev.eternalblade2.relic.RelicNet;
 import dev.eternalblade2.story.Ada;
+import dev.eternalblade2.story.KeptGear;
 import dev.eternalblade2.story.StartingKit;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
@@ -48,7 +49,7 @@ public final class EternalBlade2 {
         ModBlockEntities.register(modBus);
         ModFeatures.FEATURES.register(modBus);
         ModSounds.SOUNDS.register(modBus);
-        ModEntities.ENTITIES.register(modBus);
+        ModEntities.register(modBus);
         ModComponents.COMPONENTS.register(modBus);
         ModAttachments.ATTACHMENTS.register(modBus);
         ModTabs.TABS.register(modBus);
@@ -62,6 +63,7 @@ public final class EternalBlade2 {
         GearPower.register(modBus);
         CrownCore.register(NeoForge.EVENT_BUS);
         StartingKit.register(NeoForge.EVENT_BUS);
+        KeptGear.register(NeoForge.EVENT_BUS);
         Fold.register(NeoForge.EVENT_BUS);
         FortressSites.register(NeoForge.EVENT_BUS);
         EnergyProbe.register(NeoForge.EVENT_BUS);

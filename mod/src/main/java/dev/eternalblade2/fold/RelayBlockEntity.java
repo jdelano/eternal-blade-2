@@ -3,7 +3,6 @@ package dev.eternalblade2.fold;
 import dev.eternalblade2.armor.EternalShield;
 import dev.eternalblade2.power.GearPower;
 import dev.eternalblade2.registry.ModBlockEntities;
-import dev.eternalblade2.registry.ModItems;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -28,7 +27,8 @@ import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
 
 /**
  * Ada's relay's charge. It takes power on any side, as fast as it comes, and lights once it has held
- * {@link #LIGHT_AT}; lit, it stays lit. Lighting it is what lets Ada through ({@link FortressSites#markRelayLit}).
+ * {@link #LIGHT_AT}, but not while the Stoker holds the Stokehold; lit, it stays lit. Lighting it is what lets Ada
+ * through ({@link FortressSites#markRelayLit}).
  *
  * <p>Lit, it also charges the Eternal gear of everyone within {@link #REACH} blocks from what it holds (DESIGN.md, "The
  * empty start"): the Blade or Paxel in hand first, then the armor, the chestplate's shield no faster than
@@ -63,7 +63,7 @@ public class RelayBlockEntity extends BlockEntity {
             relay.chargeGear(server, pos);
             return;
         }
-        if (relay.energy.getAmountAsInt() < LIGHT_AT) return;
+        if (relay.energy.getAmountAsInt() < LIGHT_AT || !FortressSites.get(server.getServer()).stokerDefeated()) return;
         level.setBlock(pos, state.setValue(RelayBlock.LIT, true), Block.UPDATE_ALL);
         level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 2.0F, 1.2F);
         FortressSites.get(server.getServer()).markRelayLit();
@@ -97,21 +97,19 @@ public class RelayBlockEntity extends BlockEntity {
             if (given > 0) EternalShield.setCharge(stack, EternalShield.charge(stack) + given);
             return Math.max(0, given);
         }
-        if (!isGear(stack)) return 0;
+        if (!GearPower.isEternalGear(stack)) return 0;
         long given = Math.min(GearPower.CAPACITY - GearPower.charge(stack), fe);
         if (given > 0) GearPower.setCharge(stack, GearPower.charge(stack) + given);
         return Math.max(0, given);
-    }
-
-    private static boolean isGear(ItemStack stack) {
-        if (stack.is(ModItems.ETERNAL_BLADE.get()) || stack.is(ModItems.ETERNIUM_PAXEL.get())) return true;
-        return ModItems.ETERNAL_ARMOR.values().stream().anyMatch(piece -> stack.is(piece.get()));
     }
 
     public Component status() {
         NumberFormat format = NumberFormat.getIntegerInstance(Locale.ROOT);
         if (getBlockState().getValue(RelayBlock.LIT)) {
             return Component.translatable("message.eternalblade2.relay.live", format.format(energy.getAmountAsInt()), format.format(CAPACITY));
+        }
+        if (level instanceof ServerLevel server && !FortressSites.get(server.getServer()).stokerDefeated()) {
+            return Component.translatable("message.eternalblade2.relay.held");
         }
         return Component.translatable("message.eternalblade2.relay.charging", format.format(energy.getAmountAsInt()), format.format(LIGHT_AT));
     }

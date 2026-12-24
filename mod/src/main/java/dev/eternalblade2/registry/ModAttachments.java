@@ -2,7 +2,9 @@ package dev.eternalblade2.registry;
 
 import com.mojang.serialization.Codec;
 import dev.eternalblade2.EternalBlade2;
+import java.util.List;
 import java.util.function.Supplier;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -29,6 +31,14 @@ public final class ModAttachments {
     /** The game time of Ada's next message to a player; 0 before the first is scheduled. */
     public static final Supplier<AttachmentType<Long>> ADA_NEXT = ATTACHMENTS.register("ada_next",
             () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG.fieldOf("next")).copyOnDeath().build());
+
+    /** The Eternal gear a player had on them when they died, given back when they respawn (story/KeptGear). */
+    public static final Supplier<AttachmentType<List<ItemStack>>> KEPT_GEAR = ATTACHMENTS.register("kept_gear",
+            () -> AttachmentType.<List<ItemStack>>builder(() -> List.of()).serialize(ItemStack.CODEC.listOf().fieldOf("gear")).copyOnDeath().build());
+
+    /** Which generals' falls a player has had their Relic for (fold/FortressSites): bit 0 the Stoker's. */
+    public static final Supplier<AttachmentType<Integer>> SPOILS = ATTACHMENTS.register("spoils",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("spoils")).copyOnDeath().build());
 
     private ModAttachments() {}
 }

@@ -43,6 +43,8 @@ public final class Stokehold {
     private static final int[] GENERATOR_ROWS = {13, 16, 19, 22, 25};
     private static final int CABLE_ROW = 29;
     private static final int STACK_TOP = 46;
+    /** Where the Stoker comes out: in the core, just past the door from the hall. */
+    public static final int STOKER_SPAWN = HALL_BACK + 3;
 
     private Stokehold() {}
 

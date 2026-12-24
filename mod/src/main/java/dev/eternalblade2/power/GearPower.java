@@ -57,6 +57,12 @@ public final class GearPower {
         }
     }
 
+    /** The Eternal Armor's pieces, the Blade or the Paxel. */
+    public static boolean isEternalGear(ItemStack stack) {
+        if (stack.is(ModItems.ETERNAL_BLADE.get()) || stack.is(ModItems.ETERNIUM_PAXEL.get())) return true;
+        return ModItems.ETERNAL_ARMOR.values().stream().anyMatch(piece -> stack.is(piece.get()));
+    }
+
     /** The FE on a piece (not the chestplate: see {@link EternalShield#charge}). */
     public static long charge(ItemStack stack) {
         return Math.max(0, Math.min(CAPACITY, stack.getOrDefault(ModComponents.ENERGY.get(), 0L)));

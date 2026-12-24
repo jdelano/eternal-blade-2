@@ -5,6 +5,7 @@ import dev.eternalblade2.armor.EternalArmor;
 import dev.eternalblade2.armor.EternalArmorItem;
 import dev.eternalblade2.item.EternalBladeItem;
 import dev.eternalblade2.item.EterniumPaxelItem;
+import dev.eternalblade2.item.LoreItem;
 import dev.eternalblade2.relic.Relic;
 import dev.eternalblade2.relic.RelicItem;
 import java.util.EnumMap;
@@ -33,6 +34,9 @@ public final class ModItems {
     public static final DeferredItem<EternalBladeItem> ETERNAL_BLADE;
     /** The Eternium Paxel (item/EterniumPaxelItem). */
     public static final DeferredItem<EterniumPaxelItem> ETERNIUM_PAXEL;
+    /** Entropy's orders to the Stoker, dropped when it falls: they point to the Hoard. */
+    public static final DeferredItem<LoreItem> STOKER_ORDERS = ITEMS.registerItem("stoker_orders", LoreItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     /** The Fold's blocks (registry/ModBlocks). */
     public static final DeferredItem<BlockItem> ASH = ITEMS.registerSimpleBlockItem(ModBlocks.ASH);
     public static final DeferredItem<BlockItem> ASHSTONE = ITEMS.registerSimpleBlockItem(ModBlocks.ASHSTONE);

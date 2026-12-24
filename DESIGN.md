@@ -74,8 +74,8 @@ Still open:
 - **Recharging the shield.** In the first pack only the Dynamo Heart filled the chestplate's shield, from the Uplink.
   Here Ada's relay in the Stokehold does, once lit, for anyone standing by it, along with the rest of their Eternal
   gear **(to confirm)**. The other pieces, the Blade and the Paxel also take FE from any charger.
-- **Dying.** The Eternal gear drops on death like anything else. Losing it for good would end the run, so it may
-  need to stay with the player.
+- **Dying.** The Eternal gear stays with the player through death: it's taken out of what they drop and given back
+  when they respawn, the armor worn again **(to confirm)**. Losing it for good would end the run.
 - **The Relics' perks** came over as the first pack had them. The Purity Censer's (the Undergarden's ailments) and the
   Dynamo Heart's (the Uplink) refer to things this pack doesn't have, and get new perks with their fortresses.
 
@@ -141,7 +141,12 @@ tune.
   sixty coal), and from then on Ada comes through clearly. Lit, it charges the Eternal gear of anyone within four
   blocks from what the generators send it, the shield included. All the coal in the bunkers makes about 260k FE.
   These numbers are drafts.
-- **Still to come:** the Stoker, its fight, the Purity Censer and the orders that point to the Hoard.
+- **The Stoker:** it comes out of the furnace core the first time a player walks into the Stokehold, and while it
+  lives the relay won't light, so the fight comes first. It's fought with the empty gear, so it's sized for an
+  8-damage sword: 240 health, slams that set you alight, a volley of fireballs every seven seconds; below half health
+  it speeds up, throws bigger volleys and bursts into rings of fire. Its fire is the danger, since fire goes through
+  armor. When it falls it drops Entropy's orders to it, which point to the Quartermaster's Hoard in the Blight, and
+  the Purity Censer wakes in every player's Crown. These numbers are drafts.
 
 ### The generals
 

@@ -66,6 +66,12 @@ public final class Ada {
         }
     }
 
+    /** Ada's fragment when the Stoker falls, before her relay is lit; her next reminder waits its full time after it. */
+    public static void stokerFallen(ServerPlayer player) {
+        say(player, "ada.eternalblade2.fragment.stoker", true);
+        player.setData(ModAttachments.ADA_NEXT, player.level().getGameTime() + REMIND);
+    }
+
     /** One of Ada's lines: her name in her blue, then the line, faint and broken if it's a fragment. */
     public static void say(ServerPlayer player, String key, boolean fragment, Object... args) {
         Component line = Component.translatable(key, args).withStyle(fragment

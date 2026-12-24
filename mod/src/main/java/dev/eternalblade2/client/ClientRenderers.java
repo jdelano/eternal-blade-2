@@ -10,7 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
-/** The companion mod's entity renderers and the Eternal Crown's model. */
+/** The companion mod's entity renderers (the Arc Blade, the Stoker) and the Eternal Crown's model. */
 @EventBusSubscriber(modid = EternalBlade2.MODID, value = Dist.CLIENT)
 public final class ClientRenderers {
     private ClientRenderers() {}
@@ -18,6 +18,7 @@ public final class ClientRenderers {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.ARC_BLADE.get(), SpinningGlowRenderer::arcBlade);
+        event.registerEntityRenderer(ModEntities.STOKER.get(), StokerRenderer::new);
     }
 
     @SubscribeEvent
