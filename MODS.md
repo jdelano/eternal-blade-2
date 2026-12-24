@@ -1,0 +1,50 @@
+# The mods
+
+The Eternal Blade 2 is a smaller pack than the first. Each mod is here because a fortress hands the player its system,
+because the gear needs it, or because it makes the game run and read well. The versions are the ones The Eternal Blade
+ships, so they're known to work together on 26.1.2.
+
+## The fortresses' systems
+
+| Mod | Where it comes in |
+|---|---|
+| Iron Vault | The Hoard: a storage network stocked with salvage |
+| Modern Mekanism: Generators | The Stokehold: the power plant |
+| Flux Network Recreated | The Stokehold: power carried back to the Hoard, and on to every fortress |
+| Modern Mekanism | The Drowned Foundry: ore processing; also the gear itself (below) |
+| Super Factory Manager | The Crucible: automation |
+| Mystical Agriculture (and Cucumber Library) | The Sealed Garden: farms |
+| Hostile Neural Networks (and Placebo) | The Menagerie: drops from simulated fights |
+| Modular Force Field Systems (MFFS) | The Bastion: force fields against the waves |
+| Waystones (and Balm, Shogi) | The Waystation: travel between fortresses |
+| Storms | The Endless Gale's storm |
+
+## The gear
+
+| Mod | Why |
+|---|---|
+| Modern Mekanism | The Eternal Armor is a MekaSuit underneath, and the Eternal Blade and Eternium Paxel are Meka-Tools |
+| Curios API | The Relics |
+| GeckoLib | Models for the Fold's creatures |
+
+## Quests, reading and the menus
+
+| Mod | Why |
+|---|---|
+| FTB Quests, FTB Teams, FTB Library | The quest book |
+| Patchouli | Books in game |
+| Just Enough Items (and MezzConfig) | Recipes |
+| Jade | What you're looking at |
+| JourneyMap | The map of the Fold |
+| FancyMenu (and Konkrete, Melody), Drippy Loading Screen | The pack's own title and loading screens |
+| KubeGroovy | Recipe and data changes |
+| AppleSkin, Mouse Tweaks, Controlling (and Searchables), Clumps | Small comforts |
+
+## Performance
+
+Sodium, ModernFix, FerriteCore, ImmediatelyFast and spark.
+
+## Not here yet
+
+The companion mod, Eternal Blade 2 Core, joins the pack once it's on CurseForge. Until then it's built from `mod/` and
+put in the instance's mods folder by hand.

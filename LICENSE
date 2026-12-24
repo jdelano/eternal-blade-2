@@ -1,0 +1,27 @@
+The Eternal Blade 2
+Copyright (c) 2026 Dr_Delano. All rights reserved.
+
+This repository holds The Eternal Blade 2, a Minecraft modpack, and its companion mod. This notice covers everything in
+it that was made for The Eternal Blade 2: the quests, the story and the rest of the writing; the configuration and data
+files; the scripts and generators; the companion mod's source code; and the textures, models, artwork, music and
+sounds.
+
+You may:
+
+- download the modpack and the companion mod from their CurseForge pages and play them, and change your own copy for
+  your own play;
+- run the modpack, unchanged, on a server you host;
+- record, stream and post videos and screenshots of it;
+- read this repository and open issues in it. GitHub's terms of service also let you view and fork it on GitHub.
+
+You may not, without written permission:
+
+- redistribute the modpack, the companion mod or any part of this repository, changed or unchanged, anywhere else;
+- publish a modpack, mod or other work based on them;
+- use the music, artwork or writing anywhere else.
+
+Not covered by this notice: the other mods in the pack belong to their authors and keep their own licences. The pack
+only names them, and players download them from CurseForge. Files that change other mods' recipes or settings (in
+config) are built on those mods' own files, which stay under those mods' licences.
+
+To ask for permission, open an issue at https://github.com/jdelano/eternal-blade-2/issues.

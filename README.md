@@ -1,0 +1,65 @@
+# The Eternal Blade 2
+
+The sequel to [The Eternal Blade](https://github.com/jdelano/eternal-blade): a modpack for **Minecraft 26.1.2 on
+NeoForge** that picks up where the first one leaves off. Trapped in the Fold with nothing but the Eternal Armor, the
+Eternal Blade and the Eternium Paxel, all three drained by Entropy's failsafe, the player takes back nine fortresses
+from Entropy's generals, one system at a time, and finds a way home.
+
+- [DESIGN.md](DESIGN.md): the story, the fortresses, the Fold and how it's built.
+- [MODS.md](MODS.md): the mod list, and why each mod is there.
+
+It's early: this repo holds the design, the pack's mod list and the companion mod's first pieces.
+
+## How this repo works
+
+The pack is managed with [packwiz](https://packwiz.infra.link/). Mods are not stored here: each one is a small
+`mods/<name>.pw.toml` file that names its CurseForge project and file. Configs and quests are stored as normal files and
+ship in the pack's overrides.
+
+```
+pack.toml        name, version, Minecraft and NeoForge versions
+index.toml       generated: every file in the pack and its hash
+mods/            one .pw.toml per mod
+mod/             the companion mod's source (Eternal Blade 2 Core); not part of the pack's files
+```
+
+## Setup
+
+- [packwiz](https://packwiz.infra.link/installation/), to change the mod list.
+- A JDK 25, to build the companion mod.
+
+## Everyday tasks
+
+Add or update a mod with packwiz, then refresh the index:
+
+```bash
+packwiz curseforge add <project>
+packwiz refresh
+```
+
+Build the companion mod (the jar lands in `mod/build/libs/`):
+
+```bash
+cd mod
+./gradlew build
+```
+
+Try it in game. `runClient` starts Minecraft with the companion mod, Curios, Mekanism and JEI:
+
+```bash
+cd mod
+./gradlew runClient
+```
+
+## The companion mod
+
+`mod/` is Eternal Blade 2 Core, mod ID `eternalblade2`, Java package `dev.eternalblade2`. It starts from The Eternal
+Blade's companion mod (`mod/` in jdelano/eternal-blade): code is carried over from there as the sequel needs it, renamed
+into this mod's namespace.
+
+The mods it builds against are downloaded at exactly the versions the pack ships, from the files in `mods/`, so updating
+a mod with packwiz updates it here too.
+
+## License
+
+All rights reserved: see [LICENSE](LICENSE). The other mods in the pack belong to their authors.

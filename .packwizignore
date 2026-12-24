@@ -1,0 +1,17 @@
+# Repo files that are not part of the pack
+README.md
+DESIGN.md
+MODS.md
+CLAUDE.md
+CURSEFORGE.md
+LICENSE
+.github/
+.gitignore
+.gitattributes
+.packwizignore
+*.zip
+tools/
+update-profile.sh
+report.json
+# The companion mod's source: it reaches the pack as a jar on CurseForge, not as files
+mod/

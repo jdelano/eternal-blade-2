@@ -1,0 +1,21 @@
+# Built packs
+*.zip
+*.mrpack
+# Never commit mod jars; mods are .pw.toml metadata
+*.jar
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+report.json
+# The companion mod's build output (mod/)
+mod/.gradle/
+mod/build/
+mod/run/
+mod/runs/
+mod/repo/
+mod/src/generated/**/.cache/
+# ...but keep the Gradle wrapper, which *.jar above would hide
+!mod/gradle/wrapper/gradle-wrapper.jar
+# Python bytecode from the scripts in tools/
+__pycache__/

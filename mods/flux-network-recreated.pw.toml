@@ -1,0 +1,13 @@
+name = "Flux Network Recreated"
+filename = "FluxNetworks-26.1.2-8.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "57cfa768734cbe2384fb465e3dc8b317550a296e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9562229
+project-id = 1774010

@@ -1,0 +1,157 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+    id 'idea'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// Mojang ships Java 25 to players in 26.1, so the mod targets Java 25.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets.main.resources {
+    // Resources written by the data generators.
+    srcDir('src/generated/resources')
+    exclude('**/*.bbmodel')
+}
+
+// Mods the companion mod compiles against, downloaded from CurseForge's file CDN at exactly the version the pack ships.
+// Each one is read from its file in ../mods (file name, CurseForge file ID and SHA-1), so updating the mod in the pack
+// with packwiz updates it here too. Their own mavens (and CurseMaven) aren't reachable from every machine this is built
+// on; the CDN is, because the pack's downloads come from it.
+abstract class PackModJar extends DefaultTask {
+    @Input abstract Property<String> getFileName()
+    @Input abstract Property<Long> getFileId()
+    @Input abstract Property<String> getSha1()
+    @OutputFile abstract RegularFileProperty getJar()
+
+    @TaskAction
+    void download() {
+        File out = jar.get().asFile
+        if (out.exists() && sha1Of(out) == sha1.get()) return
+        long id = fileId.get()
+        String url = "https://edge.forgecdn.net/files/${id.intdiv(1000)}/${id % 1000}/" +
+                URLEncoder.encode(fileName.get(), 'UTF-8').replace('+', '%20')
+        out.parentFile.mkdirs()
+        new URI(url).toURL().withInputStream { input -> out.withOutputStream { it << input } }
+        String got = sha1Of(out)
+        if (got != sha1.get()) {
+            out.delete()
+            throw new GradleException("${fileName.get()}: expected SHA-1 ${sha1.get()}, got ${got}")
+        }
+    }
+
+    static String sha1Of(File f) {
+        java.security.MessageDigest.getInstance('SHA-1').digest(f.bytes).encodeHex().toString()
+    }
+}
+
+def packModJar(String pwToml) {
+    String toml = file("../mods/${pwToml}").text
+    def field = { String key -> (toml =~ /(?m)^${key} = "?([^"\n]+)"?$/)[0][1] }
+    String name = field('filename')
+    var task = tasks.register("download_${pwToml.replace('.pw.toml', '').replace('-', '_')}", PackModJar) {
+        fileName = name
+        fileId = field('file-id') as long
+        sha1 = field('hash')
+        jar = layout.buildDirectory.file("packMods/${name}")
+    }
+    return files(task.flatMap { it.jar })
+}
+
+// Mods that are only loaded in this mod's own test runs (./gradlew runClient), not published as dependencies.
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+dependencies {
+    // Curios API: the Relics are Curios accessories.
+    var curios = packModJar('curios.pw.toml')
+    compileOnly curios
+    localRuntime curios
+    // Mekanism: the Eternal Armor is a MekaSuit underneath, and the Eternal Blade and Eternium Paxel are Meka-Tools.
+    var mekanism = packModJar('modern-mekanism.pw.toml')
+    compileOnly mekanism
+    localRuntime mekanism
+    // JEI, with Mezz Config, which it needs to run: only in this mod's test runs, for looking things up.
+    localRuntime packModJar('jei.pw.toml')
+    localRuntime packModJar('mezzconfig.pw.toml')
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // ./gradlew runClient -PquickPlay=<world> opens a singleplayer world straight away.
+            if (project.hasProperty('quickPlay')) {
+                programArguments.addAll '--quickPlaySingleplayer', project.property('quickPlay').toString()
+            }
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        }
+
+        data {
+            clientData()
+            programArguments.addAll '--mod', project.mod_id, '--all',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            logLevel = org.slf4j.event.Level.INFO
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// Fills in the ${...} values in src/main/templates (the mod's metadata).
+var generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from 'src/main/templates'
+    into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

@@ -1,0 +1,13 @@
+name = "Storms"
+filename = "storms-1.11.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "df10ad0b66764a665c9e2996f429c37e11cb45c7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10203507
+project-id = 1861959

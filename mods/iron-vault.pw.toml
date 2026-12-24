@@ -1,0 +1,13 @@
+name = "Iron Vault"
+filename = "ironvault-0.6.5.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "2e3827a92029fe25a007a324b1cd6ef8e4d38aaf"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10526631
+project-id = 1860140

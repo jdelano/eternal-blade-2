@@ -1,0 +1,13 @@
+name = "Placebo"
+filename = "Placebo-26.1.2-10.0.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "55cd44d69c4b9390751033e49dd4a4b3d3d46f9f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10477815
+project-id = 283644

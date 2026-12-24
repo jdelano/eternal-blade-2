@@ -1,0 +1,155 @@
+# The Eternal Blade 2: design
+
+The sequel to The Eternal Blade, for NeoForge 26.1.2. Where the first pack was a climb through dozens of mods toward one
+fight, this one starts at the top: the player begins with the Eternal Armor, the Eternal Blade and the Eternium Paxel,
+trapped in the Fold, and the game is about putting those tools, and the systems the player takes back, to use.
+
+This is a working draft. Names, order and numbers are all open to change. Decisions marked **(to confirm)** were made to
+get started and wait on John.
+
+## The story
+
+### Where it picks up
+
+The Eternal Blade ends with the player and Ada Vane stepping out of the Fold, Entropy in pieces behind a lock it can
+never open. Its epilogue, *Pieces of Entropy*, sends players back in to break it again for its Cores.
+
+The Eternal Blade 2 opens on one of those trips **(to confirm)**. *You'd broken it a dozen times. The last time, it
+left something running.* Entropy had a failsafe: a last order, armed to fire if it ever fell for good.
+
+- The Fold Gate and Ada's lock unmake themselves. There's no way out.
+- A wave of unmaking strips everything the player carries, except what's made of Eternium, the one alloy Entropy
+  can't unmake. So the player keeps exactly the Eternal Armor, the Eternal Blade and the Eternium Paxel, and nothing
+  else.
+- The Fold, which was only ever everything Entropy unmade, packed small, unfolds into a world.
+
+### Ada, on the outside
+
+Ada's lock is gone, so she can't come in. Once the player has a relay powered (the second fortress), she can talk to
+them, the way her notes in the margins did in the first pack. She's the pack's voice: she builds a way out from her
+side while the player builds one from theirs.
+
+### The failsafe
+
+Entropy's generals carried it out. Without its Cores Entropy can't unmake anything, so it gave each of nine generals a
+Core of its own: the failsafe was Entropy splitting itself so it could outlive its own death. The generals ran its
+installations, and each holds a fortress in the unfolded Fold.
+
+After each general's fight the player finds Entropy's orders to it. Like the journals in the first pack, each points to
+the next fortress, and together they reveal the failsafe's last step: the generals are wearing down the Fold's walls
+from inside, and when the walls go, everything in the Fold spills out.
+
+### The end
+
+The nine generals' Cores power a gate that unmakes a hole in the Fold's wall: Entropy's own power, turned to get the
+player out, while whatever is left of Entropy tries to stop them. Stepping out to Ada mirrors the first pack's ending.
+The player stays in the Fold until then **(to confirm)**.
+
+## The empty start
+
+Endgame gear on day one would make everything trivial, so the failsafe takes two things back.
+
+- **Power.** The wave drained every joule. The armor's shield, its MekaSuit modules and the Blade's 10,000-point hits
+  all run on FE. Empty, the Blade hits like a good sword and the armor is only armor. Every fortress brought back
+  online makes the gear more itself: that is the pack's real progression.
+- **The Relic Core.** The core fused into the Eternal Crown is cracked, and its nine perks are silent **(to confirm)**.
+  Each general's defeat wakes one Relic, and each Relic opens a biome the player couldn't survive before: a
+  metroidvania loop, built from the nine Relics players already know.
+
+## The Fold, unfolded
+
+One dimension, made of half-unmade pieces of Halcyon and stranger things. Each biome is a hazard one Relic answers.
+
+| Biome | Its danger | Relic that lets you in |
+|---|---|---|
+| The Ashen Reach (start) | None: grey ash dunes and the ruins of unmade Meridian towns | None |
+| The Blight | A rotting fungal marsh, poison spores | Purity Censer |
+| The Static Sea | Water frozen mid-wave, drowned towers beneath | Tidewalker's Astrolabe |
+| The Cinderfields | Rivers of lava | Ember Core |
+| The Glow | Irradiated crystal flats | Leadheart Filter |
+| The Endless Gale | A storm that never stops (Storms can drive it) | Stormeye Anchor |
+| The Lightless | Darkness that blinds | Lumen Lens |
+| The Shattered Heights | Floating islands over the void | Skyward Gyroscope (flight) |
+| The Seam (finale) | Where the Fold's wall is tearing, home glimpsed through the cracks | All nine |
+
+## The nine fortresses
+
+Each fortress was one of Entropy's installations, so it holds a working system when the player takes it back: the pack
+is about using the tools, not climbing through mods. Each has a general to beat, a system to restore and a Relic to
+wake.
+
+| # | Fortress (biome) | General | What you restore | Relic that wakes |
+|---|---|---|---|---|
+| 1 | The Hoard (Ashen Reach) | The Quartermaster | An Iron Vault network stocked with salvage, but no power | Purity Censer |
+| 2 | The Stokehold (Blight) | The Stoker | Generators, and a Flux Network link back to the Hoard; Ada's relay comes alive | Tidewalker's Astrolabe |
+| 3 | The Drowned Foundry (Static Sea) | The Drowned Smith | Ore processing, and the Remaker | Ember Core |
+| 4 | The Crucible (Cinderfields) | The Crucible Lord | Autocrafting and Super Factory Manager | Leadheart Filter |
+| 5 | The Sealed Garden (Glow) | The Gardener | Mystical Agriculture farms under glass | Stormeye Anchor |
+| 6 | The Menagerie (Gale) | The Beastmaster | Hostile Neural Networks, and pens for the Fold's animals | Lumen Lens |
+| 7 | The Bastion (Lightless) | The Siegebreaker | Force fields and defences | Skyward Gyroscope |
+| 8 | The Waystation (Heights) | The Wayfinder | A Waystones network linking every fortress | Dynamo Heart: gear recharges from your grid anywhere |
+| 9 | The Signal Spire (Seam) | The Herald | The plans for the way out | Last Breath Locket |
+
+### The generals
+
+Mini-bosses, one per fortress, each fought through the fortress's own rooms, with Eternal-scale health (like
+Entropy's constructs, built to take several Blade hits) and phases that use the fortress: power conduits to cut, rooms
+to flood, defences to turn.
+
+### Waves
+
+The failsafe keeps sending waves at fortresses the player has retaken, like raids. That's what makes the Bastion matter,
+and it gives the late game a reason to automate defence.
+
+## Living in the Fold
+
+### Eternal animals
+
+Creatures the unmaking couldn't finish, each feeding a resource loop.
+
+| Animal | Where | What it gives |
+|---|---|---|
+| Ashgrazer | Ashen Reach | Meat and ashwool |
+| Glassback | Ashen Reach, the Glow | Crystal shell shards: glass and silicon |
+| Lanternmoth | The Lightless | Glowstone dust; fed, it lights your way |
+| Tideskate | The Static Sea | A ray you can ride across the sea |
+| Cinder goat | The Cinderfields | Fireproof hide and milk |
+| Stormfinch | The Endless Gale | Feathers; flocks flee before storms, an early warning |
+
+### Salvage instead of mining
+
+There's no overworld to mine. Each biome has some ore, and ruins and enemies give unmade ash, which the Drowned
+Foundry's Remaker turns back into materials: Entropy's unmaking, run backwards. Each fortress's stored goods are a head
+start, not the whole economy.
+
+### Food
+
+The player arrives with nothing to eat. Early food is hunting the Fold's animals. Once power is back, the Eternal
+Crown's MekaSuit Nutritional Infusion Unit can feed them from nutritional paste.
+
+## How it's built
+
+### The companion mod
+
+`mod/` holds the companion mod, *Eternal Blade 2 Core* (mod ID `eternalblade2`). It starts from the first pack's
+companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and leaving the rest:
+
+- Kept: the Eternal Armor, the Eternal Blade and the Eternium Paxel, the Relics (through the Crown), gear power, the
+  telling screen, the music and stings, and the quest and text tools. Entropy's constructs come later, as the
+  rank-and-file enemies.
+- Left: the vaults, Halcyon, the Breach, the Eternal Forge, the dig sites and the chapter content.
+
+### Building it in order
+
+1. **Foundation:** this document, the pack skeleton and the companion mod skeleton.
+2. **The starting kit:** the gear, ported, and the empty start (drained gear, cracked Relic Core).
+3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach, the Hoard and the Stokehold. If
+   the empty-gear loop feels good here, the rest is more of the same.
+4. The remaining biomes, fortresses, generals and animals, in fortress order.
+
+### To check early
+
+- How Iron Vault stores what's on its drives. If the items live on the drive, a stocked network can be saved into a
+  structure file; if they live in world data, the companion mod fills it when the fortress is placed.
+- Whether building the fortresses in creative and saving them as structure files beats building them in code (as the
+  first pack's vaults are).

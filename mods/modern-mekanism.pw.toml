@@ -1,0 +1,13 @@
+name = "Modern Mekanism"
+filename = "Mekanism-26.1.2-10.8.8-NeoForge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5ca5a329aed8770a2ed2275ced0a0aa4f4fcabeb"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10540369
+project-id = 1850483

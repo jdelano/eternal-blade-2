@@ -1,0 +1,43 @@
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+description='''
+The companion mod for The Eternal Blade 2 modpack: the Eternal Armor, Blade and Paxel, the unfolded Fold, Entropy's
+generals and their fortresses.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# The Relics are Curios accessories.
+[[dependencies.${mod_id}]]
+    modId="curios"
+    type="required"
+    versionRange="[15.0.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+# The Eternal Armor is a MekaSuit underneath, and the Eternal Blade and Eternium Paxel are Meka-Tools.
+[[dependencies.${mod_id}]]
+    modId="mekanism"
+    type="required"
+    versionRange="[10.8.3,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[mixins]]
+config="eternalblade2.mixins.json"

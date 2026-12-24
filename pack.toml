@@ -1,0 +1,13 @@
+name = "The Eternal Blade 2"
+author = "jdelano"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "29dc955414c9896cae65671af50cf58a01d262a6e92f1afcceb7fdfd7f40e89a"
+
+[versions]
+minecraft = "26.1.2"
+neoforge = "26.1.2.130"
