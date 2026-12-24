@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:wither",
+    {
+      "id": "mekanism:radiation",
+      "required": false
+    }
+  ]
+}

@@ -52,9 +52,26 @@ Endgame gear on day one would make everything trivial, so the failsafe takes two
 - **Power.** The wave drained every joule. The armor's shield, its MekaSuit modules and the Blade's 10,000-point hits
   all run on FE. Empty, the Blade hits like a good sword and the armor is only armor. Every fortress brought back
   online makes the gear more itself: that is the pack's real progression.
+  - *Built:* a charged Blade's hit does 10,000 and takes 1M FE of its charge (a draft: a thousand hits on a full
+    charge). An empty Blade does 8, a netherite sword's hit, which armor stops as usual. The Paxel, empty, still digs
+    as fast as the Eternium tools it was made from.
 - **The Relic Core.** The core fused into the Eternal Crown is cracked, and its nine perks are silent **(to confirm)**.
   Each general's defeat wakes one Relic, and each Relic opens a biome the player couldn't survive before: a
   metroidvania loop, built from the nine Relics players already know.
+  - *Built:* the Crown keeps which Relics are awake, so they go wherever the Crown goes. Its tooltip counts them.
+    `/eternalblade2 relics wake|sleep <relic|all>` sets them by hand until the generals exist.
+
+The kit arrives on a player's first login: the armor on, the Blade and Paxel in the inventory, all of it empty.
+
+Still open:
+
+- **Recharging the shield.** In the first pack only the Dynamo Heart filled the chestplate's shield, from the Uplink.
+  The Uplink isn't here, so for now nothing refills the shield; the other pieces, the Blade and the Paxel take FE from
+  any charger. The Stokehold is the natural place to give the shield its power back.
+- **Dying.** The Eternal gear drops on death like anything else. Losing it for good would end the run, so it may
+  need to stay with the player.
+- **The Relics' perks** came over as the first pack had them. The Purity Censer's (the Undergarden's ailments) and the
+  Dynamo Heart's (the Uplink) refer to things this pack doesn't have, and get new perks with their fortresses.
 
 ## The Fold, unfolded
 
@@ -141,8 +158,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 
 ### Building it in order
 
-1. **Foundation:** this document, the pack skeleton and the companion mod skeleton.
-2. **The starting kit:** the gear, ported, and the empty start (drained gear, cracked Relic Core).
+1. **Foundation:** this document, the pack skeleton and the companion mod skeleton. *Done.*
+2. **The starting kit:** the gear, ported, and the empty start (drained gear, cracked Relic Core). *Done.*
 3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach, the Hoard and the Stokehold. If
    the empty-gear loop feels good here, the rest is more of the same.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.

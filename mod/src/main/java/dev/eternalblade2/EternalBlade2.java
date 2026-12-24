@@ -1,10 +1,28 @@
 package dev.eternalblade2;
 
 import com.mojang.logging.LogUtils;
+import dev.eternalblade2.armor.ArmorStats;
+import dev.eternalblade2.armor.EternalMekaSuit;
+import dev.eternalblade2.item.ArcBladeUnit;
+import dev.eternalblade2.item.Durability;
+import dev.eternalblade2.item.EternalMekaTool;
+import dev.eternalblade2.item.SwordStats;
+import dev.eternalblade2.power.GearPower;
+import dev.eternalblade2.registry.ModAttachments;
+import dev.eternalblade2.registry.ModComponents;
+import dev.eternalblade2.registry.ModEntities;
+import dev.eternalblade2.registry.ModItems;
+import dev.eternalblade2.registry.ModSounds;
+import dev.eternalblade2.registry.ModTabs;
+import dev.eternalblade2.relic.CrownCore;
+import dev.eternalblade2.relic.RelicEvents;
+import dev.eternalblade2.relic.RelicNet;
+import dev.eternalblade2.story.StartingKit;
 import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
 /**
@@ -16,6 +34,24 @@ public final class EternalBlade2 {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public EternalBlade2(IEventBus modBus, ModContainer container) {
+        // Registers the Arc Blade Unit's item too, so it has to come before the items are registered.
+        ArcBladeUnit.register(modBus);
+        ModItems.ITEMS.register(modBus);
+        ModSounds.SOUNDS.register(modBus);
+        ModEntities.ENTITIES.register(modBus);
+        ModComponents.COMPONENTS.register(modBus);
+        ModAttachments.ATTACHMENTS.register(modBus);
+        ModTabs.TABS.register(modBus);
+        ArmorStats.register(modBus);
+        SwordStats.register(modBus, NeoForge.EVENT_BUS);
+        Durability.register(modBus);
+        EternalMekaSuit.register(modBus);
+        EternalMekaTool.register(modBus);
+        RelicEvents.register(NeoForge.EVENT_BUS);
+        RelicNet.register(modBus);
+        GearPower.register(modBus);
+        CrownCore.register(NeoForge.EVENT_BUS);
+        StartingKit.register(NeoForge.EVENT_BUS);
     }
 
     public static Identifier id(String path) {

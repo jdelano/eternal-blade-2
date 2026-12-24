@@ -1,0 +1,11 @@
+{
+  "shield.hit": {
+    "sounds": [
+      "eternalblade2:shield_hit1",
+      "eternalblade2:shield_hit2",
+      "eternalblade2:shield_hit3",
+      "eternalblade2:shield_hit4"
+    ],
+    "subtitle": "subtitles.eternalblade2.shield.hit"
+  }
+}

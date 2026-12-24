@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "eternalblade2:eternium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "eternalblade2:eternium"
+      }
+    ]
+  }
+}

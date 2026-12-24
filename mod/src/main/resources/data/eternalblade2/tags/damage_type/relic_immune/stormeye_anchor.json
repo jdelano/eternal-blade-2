@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:lightning_bolt",
+    {
+      "id": "storms:hail",
+      "required": false
+    },
+    {
+      "id": "storms:tornado",
+      "required": false
+    },
+    {
+      "id": "storms:flying_debris",
+      "required": false
+    }
+  ]
+}

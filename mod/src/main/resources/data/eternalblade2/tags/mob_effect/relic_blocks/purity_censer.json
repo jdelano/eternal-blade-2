@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "undergarden:virulence",
+      "required": false
+    },
+    {
+      "id": "undergarden:brittleness",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+package dev.eternalblade2.registry;
+
+import dev.eternalblade2.EternalBlade2;
+import dev.eternalblade2.armor.EternalArmor;
+import dev.eternalblade2.armor.EternalArmorItem;
+import dev.eternalblade2.item.EternalBladeItem;
+import dev.eternalblade2.item.EterniumPaxelItem;
+import dev.eternalblade2.relic.Relic;
+import dev.eternalblade2.relic.RelicItem;
+import java.util.EnumMap;
+import java.util.Map;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/** The companion mod's items: the Eternal gear the player starts with, and the Relics its Crown carries. */
+public final class ModItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(EternalBlade2.MODID);
+
+    /** The nine Relics, by Relic: their perks reach the player through the Eternal Crown (relic/Relics). */
+    public static final Map<Relic, DeferredItem<RelicItem>> RELICS = new EnumMap<>(Relic.class);
+    /** How the Eternal Armor looks worn (assets/eternalblade2/equipment/eternium.json). */
+    public static final ResourceKey<EquipmentAsset> ETERNIUM_ARMOR = ResourceKey.create(EquipmentAssets.ROOT_ID, EternalBlade2.id("eternium"));
+    /** The Eternal Armor's pieces by slot: a full set takes hits on the chestplate's shield first (armor/EternalShield). */
+    public static final Map<EquipmentSlot, DeferredItem<EternalArmorItem>> ETERNAL_ARMOR = new EnumMap<>(EquipmentSlot.class);
+    /** The Eternal Blade (item/EternalBladeItem). */
+    public static final DeferredItem<EternalBladeItem> ETERNAL_BLADE;
+    /** The Eternium Paxel (item/EterniumPaxelItem). */
+    public static final DeferredItem<EterniumPaxelItem> ETERNIUM_PAXEL;
+
+    static {
+        for (Relic relic : Relic.values()) {
+            var item = ITEMS.registerItem(relic.id(), props -> new RelicItem(relic, props),
+                    () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+            RELICS.put(relic, item);
+            relic.bind(item);
+        }
+        for (var entry : Map.of("eternal_crown", EquipmentSlot.HEAD, "eternal_chestplate", EquipmentSlot.CHEST,
+                "eternal_leggings", EquipmentSlot.LEGS, "eternal_boots", EquipmentSlot.FEET).entrySet()) {
+            EquipmentSlot slot = entry.getValue();
+            ETERNAL_ARMOR.put(slot, ITEMS.registerItem(entry.getKey(), props -> new EternalArmorItem(slot, props),
+                    () -> EternalArmor.properties(slot)));
+        }
+        ETERNAL_BLADE = ITEMS.registerItem("eternal_blade", EternalBladeItem::new, EternalBladeItem::properties);
+        ETERNIUM_PAXEL = ITEMS.registerItem("eternium_paxel", EterniumPaxelItem::new, EterniumPaxelItem::properties);
+    }
+
+    private ModItems() {}
+}

@@ -1,0 +1,27 @@
+package dev.eternalblade2.registry;
+
+import com.mojang.serialization.Codec;
+import dev.eternalblade2.EternalBlade2;
+import java.util.function.Supplier;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.neoforged.neoforge.attachment.AttachmentType;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+public final class ModAttachments {
+    public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, EternalBlade2.MODID);
+
+    /**
+     * The game time from which the Last Breath Locket (or the Crown) can save its wearer again, kept through death.
+     * See {@link dev.eternalblade2.relic.RelicEvents#locketLeft}.
+     */
+    public static final Supplier<AttachmentType<Long>> LOCKET_READY = ATTACHMENTS.register("locket_ready",
+            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG.fieldOf("ready")).copyOnDeath()
+                    .sync((holder, to) -> holder == to, ByteBufCodecs.VAR_LONG).build());
+
+    /** Whether a player has had the starting kit (story/StartingKit), kept through death. */
+    public static final Supplier<AttachmentType<Boolean>> KIT_GIVEN = ATTACHMENTS.register("kit_given",
+            () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("given")).copyOnDeath().build());
+
+    private ModAttachments() {}
+}

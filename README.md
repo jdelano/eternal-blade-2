@@ -8,7 +8,8 @@ from Entropy's generals, one system at a time, and finds a way home.
 - [DESIGN.md](DESIGN.md): the story, the fortresses, the Fold and how it's built.
 - [MODS.md](MODS.md): the mod list, and why each mod is there.
 
-It's early: this repo holds the design, the pack's mod list and the companion mod's first pieces.
+It's early: this repo holds the design, the pack's mod list and the companion mod's first piece, the starting kit:
+the Eternal Armor, Blade and Paxel, drained, with the Crown's Relics asleep.
 
 ## How this repo works
 
