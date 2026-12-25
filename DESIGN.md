@@ -243,6 +243,36 @@ tune.
   Core wakes in every player's Crown; and the Foundry's pumps wake: it drains a layer a second, from the roof down,
   and the tide veil keeps it dry after, a workshop under the sea.
 
+*Built: the Crucible.*
+
+- **Where:** chosen when a world first starts, the nearest place to the spawn where all of it lies well inside the
+  Cinderfields, on fairly level ground clear of the lava gorges, its gate facing the spawn; built once its chunks load.
+  After the Smith falls, Ada says which way it is, and that with the Ember Core the heat can't touch the player. Its
+  two smokestacks smoke from glowing mouths.
+- **What's there:** a works of Fold brick, buttressed with Fold stone, slit and banded with glowing magma. The works
+  hall has a **smelting line** down one wall, run by a Super Factory Manager: an intake chest (raw iron, copper and
+  gold), a fuel chest (coal), four blast furnaces and a store chest, joined by SFM cable. The manager stands empty:
+  the Crucible Lord carries its program. Down the other wall is Iron Vault's **autocrafting**: a power cell, a drive
+  with an empty disk, crafting, pattern and crafting status terminals, a pattern provider and two autocrafters, cabled
+  under the floor, dead until a Flux Point brings power. A chest by the gate holds blank patterns and a Flux Point.
+  Behind is the crucible hall, the Lord's: the crucible, a pool of lava in a brick rim, with magma channels running to
+  it from four **feed valves** in the walls.
+- **The Crucible Lord:** a great iron crucible on four short legs, a figure of molten metal risen from it to the
+  waist, a ladle in its fist. It rises out of its crucible the first time a player walks into the Crucible and keeps
+  to it. It's on the Eternal scale: a body of 100,000, ten charged Blade hits. But it's **fed**: while any feed valve
+  is open, every hit glances off it and the Blade's charge isn't spent, and the first time, Ada says to shut the
+  valves. A player shuts a valve by hand. With all four shut, its fire sinks and its crust cracks, and it can be hurt;
+  twelve seconds later it stokes the feeds and opens them all again. It swings its ladle at anyone close, casts slag
+  at anyone out of reach, and every twenty seconds **pours**: it stands and tips its crucible, and a wave of molten
+  metal rolls out across the floor, hurting and throwing back anyone it catches on the ground. Jump it. The Ember Core
+  doesn't help there: the pour and the slag are weight as much as heat. Below half its body it's stoked: faster, three
+  globs to a cast, pouring more often with two waves, and the feeds stay shut only eight seconds. These numbers are
+  drafts.
+- **When it falls:** it drops Entropy's orders to it, which point to the Gardener in the Glow, and the line's
+  **program disk**, labelled for this Crucible's chests and furnaces: put in the manager, it shares the ore out among
+  the furnaces, keeps them in fuel and takes the metal to the store. The Leadheart Filter wakes in every player's
+  Crown.
+
 ### The generals
 
 Mini-bosses, one per fortress, each fought through the fortress's own rooms, with Eternal-scale health (like
@@ -299,7 +329,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
    the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
-   Drowned Foundry, with its Remaker and its Smith, and the Cinderfields are built too: the first steps of step 4.
+   Drowned Foundry, with its Remaker and its Smith, the Cinderfields, and the Crucible and its Lord are built too:
+   the first steps of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

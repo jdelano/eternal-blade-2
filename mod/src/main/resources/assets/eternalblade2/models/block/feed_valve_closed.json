@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "eternalblade2:block/fold_bricks",
+    "front": "eternalblade2:block/feed_valve_closed",
+    "side": "eternalblade2:block/fold_bricks"
+  }
+}

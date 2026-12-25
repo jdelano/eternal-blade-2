@@ -22,9 +22,10 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * A glob of slag the Drowned Smith ({@link DrownedSmith}) flings from its forge: it goes straight through the water,
- * the sea doesn't slow it, trailing bubbles. It hits for {@link #DAMAGE} and weighs whoever it hits down: Slowness for
- * a few seconds. It never hits the Smith.
+ * A glob of slag the Drowned Smith ({@link DrownedSmith}) flings from its forge, and the Crucible Lord
+ * ({@link CrucibleLord}) casts from its ladle: it goes straight through the water, the sea doesn't slow it, trailing
+ * bubbles there and smoke in the air. It hits for {@link #DAMAGE} and weighs whoever it hits down: Slowness for a few
+ * seconds. It never hits a general.
  */
 public class Slag extends Fireball {
     public static final float DAMAGE = 7.0F;
@@ -46,7 +47,7 @@ public class Slag extends Fireball {
 
     @Override
     protected ParticleOptions getTrailParticle() {
-        return ParticleTypes.BUBBLE;
+        return isInWater() ? ParticleTypes.BUBBLE : ParticleTypes.LARGE_SMOKE;
     }
 
     @Override
@@ -61,7 +62,7 @@ public class Slag extends Fireball {
 
     @Override
     protected boolean canHitEntity(Entity entity) {
-        return !(entity instanceof DrownedSmith) && !(entity instanceof Slag) && super.canHitEntity(entity);
+        return !(entity instanceof EternalGeneral) && !(entity instanceof Slag) && super.canHitEntity(entity);
     }
 
     @Override

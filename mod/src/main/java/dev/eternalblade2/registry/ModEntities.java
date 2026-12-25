@@ -1,6 +1,7 @@
 package dev.eternalblade2.registry;
 
 import dev.eternalblade2.fold.Slag;
+import dev.eternalblade2.fold.CrucibleLord;
 import dev.eternalblade2.fold.DrownedSmith;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.entity.ArcBlade;
@@ -38,6 +39,10 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<Slag>> SLAG = ENTITIES.registerEntityType("slag",
             Slag::new, MobCategory.MISC, builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(6).updateInterval(5));
 
+    /** The Crucible's general (fold/CrucibleLord); it casts the Smith's slag. */
+    public static final DeferredHolder<EntityType<?>, EntityType<CrucibleLord>> CRUCIBLE_LORD = ENTITIES.registerEntityType("crucible_lord",
+            CrucibleLord::new, MobCategory.MONSTER, builder -> builder.sized(1.9F, 3.6F).fireImmune().clientTrackingRange(6));
+
     private ModEntities() {}
 
     public static void register(IEventBus modBus) {
@@ -46,6 +51,7 @@ public final class ModEntities {
             event.put(STOKER.get(), Stoker.createAttributes().build());
             event.put(QUARTERMASTER.get(), Quartermaster.createAttributes().build());
             event.put(DROWNED_SMITH.get(), DrownedSmith.createAttributes().build());
+            event.put(CRUCIBLE_LORD.get(), CrucibleLord.createAttributes().build());
         });
     }
 }

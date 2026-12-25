@@ -79,6 +79,17 @@ public final class Ada {
     public static final int HINT_STILLWATER = 4;
     /** {@link ModAttachments#ADA_HINTS}: Ada has warned this player off the Cinderfields' heat (fold/Cinderfields). */
     public static final int HINT_CINDERS = 8;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has told this player to shut the Crucible Lord's feeds (fold/CrucibleLord). */
+    public static final int HINT_FEEDS = 16;
+
+    /** Once per player: Ada's word the first time a hit glances off the fed Crucible Lord. */
+    public static void feedsOnLord(ServerPlayer player) {
+        int hints = player.getData(ModAttachments.ADA_HINTS);
+        if ((hints & HINT_FEEDS) != 0) return;
+        player.setData(ModAttachments.ADA_HINTS, hints | HINT_FEEDS);
+        boolean clear = FortressSites.get(player.level().getServer()).relayLit();
+        say(player, clear ? "ada.eternalblade2.feeds" : "ada.eternalblade2.fragment.feeds", !clear);
+    }
 
     /**
      * Once per player: what Ada says the first time they hit a general built on the Eternal scale with an empty Blade

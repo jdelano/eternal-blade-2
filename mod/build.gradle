@@ -86,6 +86,8 @@ dependencies {
     compileOnly ironVault
     localRuntime ironVault
     localRuntime packModJar('flux-network-recreated.pw.toml')
+    // Super Factory Manager: the Crucible's automation (fold/Crucible); placed by name, so only run here.
+    localRuntime packModJar('super-factory-manager.pw.toml')
     // JEI, with Mezz Config, which it needs to run: only in this mod's test runs, for looking things up.
     localRuntime packModJar('jei.pw.toml')
     localRuntime packModJar('mezzconfig.pw.toml')

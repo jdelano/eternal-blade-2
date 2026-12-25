@@ -33,7 +33,8 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Where the fortresses are, and building them. So far there's one, the Stokehold (DESIGN.md, "The nine fortresses").
+ * Where the fortresses are, and building them: so far the Stokehold, the Hoard, the Drowned Foundry and the Crucible
+ * (DESIGN.md, "The nine fortresses").
  *
  * <p>A world's Stokehold is chosen when the world first starts: {@link #STOKEHOLD_DISTANCE} blocks from the world
  * spawn, in a direction the seed picks, its gate facing the spawn, and all of it and the ground round it in the Ashen
@@ -50,6 +51,8 @@ public final class FortressSites extends SavedData {
     private static final int QUARTERMASTER_SPOILS = 2;
     /** {@link ModAttachments#SPOILS}: the Ember Core has woken in this player's Crown for the Drowned Smith. */
     private static final int SMITH_SPOILS = 4;
+    /** {@link ModAttachments#SPOILS}: the Leadheart Filter has woken in this player's Crown for the Crucible Lord. */
+    private static final int LORD_SPOILS = 8;
     private static final int FOUNDRY_PLANNED = 0, FOUNDRY_FLOODED = 1, FOUNDRY_DRAINED = 2;
     /** How far from the world spawn to look for the Blight to set the Hoard in. */
     private static final int HOARD_SEARCH = 4096;
@@ -57,6 +60,12 @@ public final class FortressSites extends SavedData {
     private static final int FOUNDRY_SEARCH = 4096;
     /** The sea noise all of the Foundry and round it must be above: deep in a Static Sea, where its floor is level. */
     private static final float FOUNDRY_SEA = 0.42F;
+    /** How far from the world spawn to look for the Cinderfields to set the Crucible in. */
+    private static final int CRUCIBLE_SEARCH = 4096;
+    /** The cinder noise all of the Crucible and round it must be above: well inside the Cinderfields. */
+    private static final float CRUCIBLE_CINDER = 0.36F;
+    /** The most the ground under the Crucible may rise and fall, and the least it may be: off the lava gorges. */
+    private static final int CRUCIBLE_ROUGHNESS = 7, CRUCIBLE_LOWEST = 70;
     /** How far the Stokehold's gate is from the world spawn: close enough for its stacks to be seen from it. */
     public static final int STOKEHOLD_DISTANCE = 112;
 
@@ -73,7 +82,8 @@ public final class FortressSites extends SavedData {
             BlockPos.CODEC.optionalFieldOf("foundry").forGetter(sites -> sites.foundry),
             Direction.CODEC.optionalFieldOf("foundry_back", Direction.NORTH).forGetter(sites -> sites.foundryBack),
             Codec.INT.optionalFieldOf("foundry_state", 0).forGetter(sites -> sites.foundryState),
-            Codec.BOOL.optionalFieldOf("smith_defeated", false).forGetter(sites -> sites.smithDefeated)
+            Codec.BOOL.optionalFieldOf("smith_defeated", false).forGetter(sites -> sites.smithDefeated),
+            CrucibleSite.CODEC.optionalFieldOf("crucible").forGetter(sites -> Optional.of(sites.crucible))
     ).apply(instance, FortressSites::new));
     private static final SavedDataType<FortressSites> TYPE =
             new SavedDataType<>(EternalBlade2.id("fortress_sites"), FortressSites::new, CODEC);
@@ -96,15 +106,47 @@ public final class FortressSites extends SavedData {
     /** {@link #FOUNDRY_PLANNED}, {@link #FOUNDRY_FLOODED} or {@link #FOUNDRY_DRAINED}. */
     private int foundryState;
     private boolean smithDefeated;
+    private CrucibleSite crucible;
+
+    /**
+     * The Crucible's record, kept apart (a record codec takes at most sixteen fields): its gate, on its plinth once
+     * built (before that, at y 64), empty if the world has no Cinderfields near enough; the way in; built; the Lord
+     * fallen.
+     */
+    private static final class CrucibleSite {
+        static final Codec<CrucibleSite> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                BlockPos.CODEC.optionalFieldOf("gate").forGetter(site -> site.gate),
+                Direction.CODEC.optionalFieldOf("back", Direction.NORTH).forGetter(site -> site.back),
+                Codec.BOOL.optionalFieldOf("built", false).forGetter(site -> site.built),
+                Codec.BOOL.optionalFieldOf("lord_defeated", false).forGetter(site -> site.lordDefeated)
+        ).apply(instance, CrucibleSite::new));
+
+        Optional<BlockPos> gate;
+        Direction back;
+        boolean built;
+        boolean lordDefeated;
+
+        CrucibleSite() {
+            this(Optional.empty(), Direction.NORTH, false, false);
+        }
+
+        CrucibleSite(Optional<BlockPos> gate, Direction back, boolean built, boolean lordDefeated) {
+            this.gate = gate;
+            this.back = back;
+            this.built = built;
+            this.lordDefeated = lordDefeated;
+        }
+    }
 
     private FortressSites() {
         this(Optional.empty(), Direction.NORTH, false, false, false, Optional.empty(), Direction.NORTH, false, false,
-                Optional.empty(), Direction.NORTH, 0, false);
+                Optional.empty(), Direction.NORTH, 0, false, Optional.empty());
     }
 
     private FortressSites(Optional<BlockPos> stokehold, Direction back, boolean built, boolean relayLit, boolean stokerDefeated,
                           Optional<BlockPos> hoard, Direction hoardBack, boolean hoardBuilt, boolean quartermasterDefeated,
-                          Optional<BlockPos> foundry, Direction foundryBack, int foundryState, boolean smithDefeated) {
+                          Optional<BlockPos> foundry, Direction foundryBack, int foundryState, boolean smithDefeated,
+                          Optional<CrucibleSite> crucible) {
         this.stokehold = stokehold;
         this.back = back;
         this.built = built;
@@ -118,6 +160,27 @@ public final class FortressSites extends SavedData {
         this.foundryBack = foundryBack;
         this.foundryState = foundryState;
         this.smithDefeated = smithDefeated;
+        this.crucible = crucible.orElseGet(CrucibleSite::new);
+    }
+
+    /** The Crucible, laid out from its gate, once built; empty before, or if the world has none. */
+    public Optional<Canvas> crucibleCanvas(ServerLevel level) {
+        return crucible.built ? crucible.gate.map(gate -> new Canvas(level, gate, crucible.back)) : Optional.empty();
+    }
+
+    /** The middle of the Crucible; empty if the world has none. */
+    public Optional<BlockPos> crucibleCenter(ServerLevel level) {
+        return crucible.gate.map(gate -> new Canvas(level, gate, crucible.back).pos(0, 0, Crucible.DEPTH / 2));
+    }
+
+    public boolean lordDefeated() {
+        return crucible.lordDefeated;
+    }
+
+    public void markLordDefeated() {
+        if (crucible.lordDefeated) return;
+        crucible.lordDefeated = true;
+        setDirty();
     }
 
     public boolean smithDefeated() {
@@ -187,6 +250,7 @@ public final class FortressSites extends SavedData {
         FortressSites sites = get(event.getServer());
         if (sites.hoard.isEmpty()) planHoard(level, sites);
         if (sites.foundry.isEmpty()) planFoundry(level, sites);
+        if (sites.crucible.gate.isEmpty()) planCrucible(level, sites);
         if (sites.stokehold.isPresent()) return;
         BlockPos spawn = level.getRespawnData().pos();
         RandomSource random = RandomSource.create(level.getSeed() ^ 0x5701CE401DL);
@@ -277,6 +341,49 @@ public final class FortressSites extends SavedData {
         EternalBlade2.LOGGER.warn("No deep sea within {} blocks of the spawn: this world has no Drowned Foundry", FOUNDRY_SEARCH);
     }
 
+    /**
+     * The Crucible's site: the nearest place to the world spawn, searched ring by ring out to {@link #CRUCIBLE_SEARCH}
+     * blocks, where all of it and 10 blocks round it lie well inside the Cinderfields, its gate facing the spawn, on
+     * ground that's fairly level and clear of the lava gorges (the terrain's own height, read from the noise, so
+     * nothing is generated to look).
+     */
+    private static void planCrucible(ServerLevel level, FortressSites sites) {
+        BlockPos spawn = level.getRespawnData().pos();
+        for (int distance = 160; distance <= CRUCIBLE_SEARCH; distance += 64) {
+            int steps = Math.max(8, (int) (2 * Math.PI * distance / 64));
+            for (int step = 0; step < steps; step++) {
+                double angle = step * Math.PI * 2 / steps;
+                int dx = (int) Math.round(Math.cos(angle) * distance), dz = (int) Math.round(Math.sin(angle) * distance);
+                Direction back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+                BlockPos gate = new BlockPos(spawn.getX() + dx, 64, spawn.getZ() + dz);
+                Canvas plan = new Canvas(level, gate, back);
+                if (!allRegion(level, plan, Crucible.HALF_WIDTH, Crucible.DEPTH, 10, (region, sea, cinder) -> cinder > CRUCIBLE_CINDER
+                        && sea < FoldBiomeSource.SHORE_BELOW && region > FoldBiomeSource.BLIGHT_BELOW + 0.05F)) continue;
+                if (!levelGround(level, plan, Crucible.HALF_WIDTH, Crucible.DEPTH)) continue;
+                sites.crucible.gate = Optional.of(gate);
+                sites.crucible.back = back;
+                sites.setDirty();
+                EternalBlade2.LOGGER.info("The Crucible will stand at {}, {}, running {} from its gate", gate.getX(), gate.getZ(), back.getName());
+                return;
+            }
+        }
+        EternalBlade2.LOGGER.warn("No Cinderfields within {} blocks of the spawn: this world has no Crucible", CRUCIBLE_SEARCH);
+    }
+
+    /** Whether the ground under a fortress, and just in front of its gate, is all high and fairly level, sampled every 8 blocks. */
+    private static boolean levelGround(ServerLevel level, Canvas plan, int halfWidth, int depth) {
+        int low = Integer.MAX_VALUE, high = Integer.MIN_VALUE;
+        for (int x = -halfWidth; x <= halfWidth; x += 8) {
+            for (int z = -8; z <= depth; z += 8) {
+                int ground = groundAt(level, plan.pos(x, 0, z));
+                low = Math.min(low, ground);
+                high = Math.max(high, ground);
+                if (low < CRUCIBLE_LOWEST || high - low > CRUCIBLE_ROUGHNESS) return false;
+            }
+        }
+        return true;
+    }
+
     private static void planHoard(ServerLevel level, FortressSites sites) {
         BlockPos spawn = level.getRespawnData().pos();
         for (int distance = 128; distance <= HOARD_SEARCH; distance += 64) {
@@ -306,6 +413,8 @@ public final class FortressSites extends SavedData {
         sites.buildFoundry(level);
         sites.wakeSmith(level);
         sites.drainFoundry(level);
+        sites.buildCrucible(level);
+        sites.wakeLord(level);
         if (sites.built) {
             sites.wakeStoker(level);
             return;
@@ -379,8 +488,18 @@ public final class FortressSites extends SavedData {
             }
         }
         if (sites.smithDefeated && (spoils & SMITH_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.EMBER_CORE))) {
-            player.setData(ModAttachments.SPOILS, spoils | SMITH_SPOILS);
+            spoils |= SMITH_SPOILS;
+            player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.smith.falls"));
+            Optional<BlockPos> crucible = sites.crucibleCenter(player.level());
+            if (crucible.isPresent()) {
+                Ada.say(player, sites.relayLit ? "ada.eternalblade2.crucible" : "ada.eternalblade2.fragment.crucible", !sites.relayLit,
+                        Ada.direction(player, crucible));
+            }
+        }
+        if (sites.crucible.lordDefeated && (spoils & LORD_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.LEADHEART_FILTER))) {
+            player.setData(ModAttachments.SPOILS, spoils | LORD_SPOILS);
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.crucible_lord.falls"));
         }
     }
 
@@ -464,6 +583,59 @@ public final class FortressSites extends SavedData {
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, foundryBox(level))) {
             player.sendSystemMessage(Component.translatable("message.eternalblade2.foundry.drained"));
         }
+    }
+
+    /** Builds the Crucible once every chunk under it is loaded, its floor just above the highest of the ground under it. */
+    private void buildCrucible(ServerLevel level) {
+        if (crucible.built || crucible.gate.isEmpty()) return;
+        Canvas plan = new Canvas(level, crucible.gate.get(), crucible.back);
+        if (!loaded(level, plan, Crucible.HALF_WIDTH + 1, -Crucible.MAX_STEPS - 2, Crucible.DEPTH + 1)) return;
+        int floor = Integer.MIN_VALUE;
+        for (int x = -Crucible.HALF_WIDTH; x <= Crucible.HALF_WIDTH; x += Crucible.HALF_WIDTH / 2) {
+            for (int z = 0; z <= Crucible.DEPTH; z += Crucible.DEPTH / 4) floor = Math.max(floor, groundAt(level, plan.pos(x, 0, z)));
+        }
+        BlockPos gate = crucible.gate.get().atY(floor);
+        Crucible.build(new Canvas(level, gate, crucible.back));
+        crucible.gate = Optional.of(gate);
+        crucible.built = true;
+        setDirty();
+    }
+
+    /** The Crucible's walls, from 2 below its floor to 3 over its roof. */
+    private AABB crucibleBox(Canvas c) {
+        return new AABB(Vec3.atLowerCornerOf(c.pos(-Crucible.HALF_WIDTH - 1, -2, -1)),
+                Vec3.atLowerCornerOf(c.pos(Crucible.HALF_WIDTH + 1, Crucible.HEIGHT + 3, Crucible.DEPTH + 1)));
+    }
+
+    /**
+     * Brings the Crucible Lord up out of its crucible the first time a player walks into the Crucible, and again if it's
+     * been lost before it was beaten. Its feed valves are opened as it wakes.
+     */
+    private void wakeLord(ServerLevel level) {
+        if (crucible.lordDefeated || !crucible.built || crucible.gate.isEmpty()) return;
+        Canvas c = new Canvas(level, crucible.gate.get(), crucible.back);
+        AABB box = crucibleBox(c);
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
+        if (inside.isEmpty() || !level.getEntitiesOfClass(CrucibleLord.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        CrucibleLord lord = ModEntities.CRUCIBLE_LORD.get().create(level, EntitySpawnReason.EVENT);
+        if (lord == null) return;
+        BlockPos at = c.pos(0, 1, Crucible.LORD_SPAWN);
+        lord.snapTo(at.getX() + 0.5, at.getY() - 1, at.getZ() + 0.5, c.front.toYRot(), 0.0F);
+        lord.setHome(at);
+        List<BlockPos> valves = new java.util.ArrayList<>();
+        for (int[] valve : Crucible.VALVES) {
+            BlockPos pos = c.pos(valve[0], valve[1], valve[2]);
+            valves.add(pos);
+            BlockState state = level.getBlockState(pos);
+            if (state.is(dev.eternalblade2.registry.ModBlocks.FEED_VALVE.get())) {
+                level.setBlock(pos, state.setValue(FeedValveBlock.OPEN, true), Block.UPDATE_ALL);
+            }
+        }
+        lord.setValves(valves);
+        level.addFreshEntity(lord);
+        level.playSound(null, at, SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 4.0F, 0.3F);
+        level.playSound(null, at, SoundEvents.LAVA_POP, SoundSource.HOSTILE, 4.0F, 0.5F);
+        for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.crucible_lord.wakes"));
     }
 
     /** Wakes the Quartermaster in its counting room the first time a player walks into the Hoard, and not again once it's fallen. */

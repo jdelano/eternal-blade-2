@@ -1,6 +1,7 @@
 package dev.eternalblade2.registry;
 
 import dev.eternalblade2.fold.TideVeilBlock;
+import dev.eternalblade2.fold.FeedValveBlock;
 import dev.eternalblade2.fold.RemakerBlock;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import dev.eternalblade2.EternalBlade2;
@@ -56,6 +57,10 @@ public final class ModBlocks {
                     .noLootTable().sound(SoundType.GLASS).lightLevel(state -> 6).isValidSpawn((state, level, pos, type) -> false)
                     .isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)
                     .isViewBlocking((state, level, pos) -> false));
+    /** The Crucible's feed valves (fold/FeedValveBlock): open, they feed the Crucible Lord. Like the Fold's stone, they can't be broken. */
+    public static final DeferredBlock<FeedValveBlock> FEED_VALVE = BLOCKS.registerBlock("feed_valve", FeedValveBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.METAL).lightLevel(state -> state.getValue(FeedValveBlock.OPEN) ? 12 : 2));
     /** The Drowned Foundry's Remaker (fold/RemakerBlock): ash and power in, materials out. */
     public static final DeferredBlock<RemakerBlock> REMAKER = BLOCKS.registerBlock("remaker", RemakerBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(3.5F)

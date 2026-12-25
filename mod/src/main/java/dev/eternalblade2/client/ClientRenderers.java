@@ -24,6 +24,7 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.STOKER.get(), StokerRenderer::new);
         event.registerEntityRenderer(ModEntities.QUARTERMASTER.get(), QuartermasterRenderer::new);
         event.registerEntityRenderer(ModEntities.DROWNED_SMITH.get(), DrownedSmithRenderer::new);
+        event.registerEntityRenderer(ModEntities.CRUCIBLE_LORD.get(), CrucibleLordRenderer::new);
         // Slag is drawn as a small block of magma, as a thrown item is.
         event.registerEntityRenderer(ModEntities.SLAG.get(), context -> new ThrownItemRenderer<>(context, 1.6F, true));
         // A crate is drawn as a barrel the size of a crate, as a thrown item is.
@@ -41,6 +42,7 @@ public final class ClientRenderers {
         event.registerLayerDefinition(StokerModel.LAYER, StokerModel::createLayer);
         event.registerLayerDefinition(QuartermasterModel.LAYER, QuartermasterModel::createLayer);
         event.registerLayerDefinition(DrownedSmithModel.LAYER, DrownedSmithModel::createLayer);
+        event.registerLayerDefinition(CrucibleLordModel.LAYER, CrucibleLordModel::createLayer);
     }
 
     @SubscribeEvent

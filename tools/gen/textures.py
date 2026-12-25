@@ -1,6 +1,7 @@
 """Draws some of the companion mod's textures: the Fold's ash and ashstone, Ada's relay, the generals (the Stoker and the
 Quartermaster and the Drowned Smith), Entropy's orders to them and the Quartermaster's key, and the Static Sea's stilled water and foam
-and its Stillwater effect, and the Drowned Foundry's Remaker.
+and its Stillwater effect, the Drowned Foundry's Remaker, the Cinderfields' cinders, and the Crucible Lord and the
+Crucible's feed valves.
 
 Run from the repo's root: python3 tools/gen/textures.py
 It writes into mod/src/main/resources/assets/eternalblade2/textures/. Change this script, not the PNG files.
@@ -580,6 +581,111 @@ def cinders():
     save(img, "cinders")
 
 
+def crucible_lord(crusted=False):
+    """The Crucible Lord (128x128), on client/CrucibleLordModel's boxes: a crucible of dark iron, riveted, banded and
+    streaked with rust and drips of cooled metal, its top a pool of molten metal; a figure of molten metal risen from it,
+    orange and yellow in a net of dark crust, with crusted plates on its shoulders and burning eyes; iron legs; a ladle
+    of iron, its cup glowing. Crusted (its feeds shut), the metal has gone dark, a few red cracks still glowing."""
+    rnd = random.Random(73)
+    iron, iron_dark, rivet, rust = (52, 50, 54), (32, 30, 34), (110, 108, 112), (112, 62, 38)
+    band = (78, 74, 78)
+    if crusted:
+        hot, hotter, white, crust = (130, 40, 22), (170, 62, 26), (196, 90, 40), (40, 34, 34)
+    else:
+        hot, hotter, white, crust = (236, 108, 24), (252, 170, 44), (255, 236, 150), (70, 34, 24)
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    px = img.load()
+
+    def faces(u, v, w, h, d):
+        return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+                "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+    def box(u, v, w, h, d, paint):
+        for name, (x0, y0, fw, fh) in faces(u, v, w, h, d).items():
+            for x in range(x0, x0 + fw):
+                for y in range(y0, y0 + fh):
+                    px[x, y] = paint(x - x0, y - y0, fw, fh, name) + (255,)
+
+    def j(c, amount=0.07):
+        return shade(c, 1 + rnd.uniform(-amount, amount))[:3]
+
+    # Molten metal: bright, in a net of crust; crusted, mostly crust with a few red cracks.
+    def molten(x, y, w, h, name):
+        r = rnd.random()
+        if crusted:
+            return j(hotter) if r < 0.05 else j(hot) if r < 0.16 else j(crust, 0.12)
+        return j(white) if r < 0.08 else j(crust, 0.1) if r < 0.2 else j(hotter) if r < 0.55 else j(hot)
+
+    def iron_skin(x, y, w, h, name):
+        if name == "top":
+            return molten(x, y, w, h, name)
+        if w > 6 and h > 6 and x in (1, w - 2) and y % 4 == 1:
+            return rivet
+        if h > 8 and y in (2, h - 3):
+            return j(band)
+        if name != "bottom" and h > 8 and y > 3 and rnd.random() < 0.04:
+            return j(rust, 0.1)
+        drip = name not in ("top", "bottom") and h > 8 and y < 5 and (x * 7) % 11 == 0
+        if drip:
+            return j(hot if not crusted else crust)
+        return j(iron if 0 < x < w - 1 and 0 < y < h - 1 else iron_dark, 0.06)
+
+    box(0, 0, 20, 14, 20, iron_skin)
+    rim = lambda x, y, w, h, name: j(band if y == 0 else iron_dark, 0.06)
+    box(0, 34, 22, 3, 1, rim)
+    box(84, 0, 1, 3, 20, rim)
+    box(48, 34, 4, 2, 3, lambda x, y, w, h, name: molten(x, y, w, h, name) if name == "top" else j(iron_dark))
+    box(0, 40, 12, 16, 8, molten)
+
+    def head(x, y, w, h, name):
+        if name == "front" and y in (3, 4) and x in (1, 2, 5, 6):
+            return white if not crusted else hotter
+        if name == "front" and y == 6 and 2 <= x <= 5:
+            return j(crust)
+        return molten(x, y, w, h, name)
+    box(40, 40, 8, 8, 8, head)
+    box(72, 40, 5, 16, 5, molten)
+    box(92, 40, 5, 16, 5, molten)
+    box(112, 40, 4, 10, 4, lambda x, y, w, h, name: j(iron if 0 < x < w - 1 else iron_dark, 0.06) if y < h - 2 else j(rivet, 0.05))
+    box(64, 64, 6, 3, 6, lambda x, y, w, h, name: j(crust if not crusted else iron_dark, 0.12) if rnd.random() > 0.1 else j(hot))
+    box(0, 64, 2, 2, 18, lambda x, y, w, h, name: j(iron_dark, 0.08))
+    box(40, 64, 6, 4, 6, lambda x, y, w, h, name: molten(x, y, w, h, name) if name == "top" else j(iron, 0.06))
+    save(img, "crucible_lord_crusted" if crusted else "crucible_lord", "entity")
+
+
+def feed_valve():
+    """The Crucible's feed valves (16x16 fronts, set in Fold brick): an iron plate with a spout, a wheel on it. Open,
+    the spout's mouth glows with molten metal; shut, it's dark, the wheel turned a quarter."""
+    for state in ("open", "closed"):
+        rnd = random.Random(79)
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                edge = x in (0, 15) or y in (0, 15)
+                c = (34, 32, 36) if edge else (64, 62, 66)
+                if not edge and (x, y) in ((2, 2), (13, 2), (2, 13), (13, 13)):
+                    c = (120, 118, 122)
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.07, 0.07))
+        for x in range(5, 11):
+            for y in range(8, 14):
+                mouth = 6 <= x <= 9 and 9 <= y <= 12
+                if state == "open":
+                    c = (255, 220, 120) if mouth and 7 <= x <= 8 and 10 <= y <= 11 else (240, 120, 30) if mouth else (40, 36, 38)
+                else:
+                    c = (24, 22, 24) if mouth else (40, 36, 38)
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.05, 0.05))
+        wheel = (170, 60, 40) if state == "open" else (110, 64, 50)
+        cx, cy = 7.5, 5.0
+        for x in range(16):
+            for y in range(10):
+                d = math.hypot(x - cx, y - cy)
+                spoke = (abs(x - cx) < 0.6 or abs(y - cy) < 0.6) if state == "open" else abs(abs(x - cx) - abs(y - cy)) < 0.8
+                if 2.6 <= d <= 3.6 or (d < 2.6 and spoke):
+                    px[x, y] = shade(wheel, 1 + rnd.uniform(-0.08, 0.08))
+        save(img, "feed_valve_" + state)
+
+
 ash()
 ashstone()
 relay()
@@ -595,3 +701,7 @@ tide_veil()
 drowned_smith()
 cinders()
 orders("smith_orders", (64, 156, 132))
+crucible_lord()
+crucible_lord(crusted=True)
+feed_valve()
+orders("crucible_orders", (230, 110, 36))

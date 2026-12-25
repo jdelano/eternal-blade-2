@@ -43,6 +43,9 @@ public final class ModItems {
     /** Entropy's orders to the Drowned Smith, dropped when it falls: they point to the Crucible. */
     public static final DeferredItem<LoreItem> SMITH_ORDERS = ITEMS.registerItem("smith_orders", LoreItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+    /** Entropy's orders to the Crucible Lord, dropped when it falls: they point to the Sealed Garden. */
+    public static final DeferredItem<LoreItem> CRUCIBLE_ORDERS = ITEMS.registerItem("crucible_orders", LoreItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     /** The Quartermaster's key, dropped when it falls: the strongbox in its counting room opens only to it (fold/Hoard). */
     public static final DeferredItem<LoreItem> QUARTERMASTER_KEY = ITEMS.registerItem("quartermaster_key", LoreItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
@@ -58,6 +61,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> RELAY = ITEMS.registerSimpleBlockItem(ModBlocks.RELAY);
     public static final DeferredItem<BlockItem> REMAKER = ITEMS.registerSimpleBlockItem(ModBlocks.REMAKER);
     public static final DeferredItem<BlockItem> TIDE_VEIL = ITEMS.registerSimpleBlockItem(ModBlocks.TIDE_VEIL);
+    public static final DeferredItem<BlockItem> FEED_VALVE = ITEMS.registerSimpleBlockItem(ModBlocks.FEED_VALVE);
     public static final DeferredItem<BlockItem> STILLED_WATER = ITEMS.registerSimpleBlockItem(ModBlocks.STILLED_WATER);
     public static final DeferredItem<BlockItem> STILLED_FOAM = ITEMS.registerSimpleBlockItem(ModBlocks.STILLED_FOAM);
 
