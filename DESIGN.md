@@ -122,6 +122,18 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
   swimmer with **Stillwater**: four times the weight and a fifth of the stroke, so even swimming up they sink, and
   digging slowed to a tenth; it lasts only while they're in the water, so they can climb out at a shore or a wave.
   Ada warns them off the first time. A boat breaks up on it. No creatures yet. The numbers are drafts.
+- **The Cinderfields** lie in patches a little higher than the Ashen Reach, on a third slow noise of their own: a
+  plain of dark **cinders** (a new block that falls like gravel), basalt, blackstone and smooth basalt, with magma
+  showing through, under a smouldering brown sky with ash falling. Rivers of lava wind across them, a few blocks to a
+  dozen wide, in gorges cut down to y 63 between walls of columnar basalt, the lava two blocks deep and level, so it
+  lies still; any hollow that low fills with lava too. Clusters of basalt spires and smoking vents (a blackstone cone ringed with magma round a fire) stand across the
+  plain. Their danger is the heat: without the Ember Core a player is set alight there and kept burning while they
+  stay, a point of damage a second through armor; Ada warns them off the first time. Water evaporates there, as in
+  the Nether, so a bucket is no way across. They cover a seventh of the Fold or so. No creatures yet. The numbers are
+  drafts.
+- **Where biomes meet, the earlier one wins:** the Blight over the Static Sea and the Cinderfields, the Static Sea
+  over the Cinderfields, and the ground follows suit, so the Blight, needed second, is never crowded out, and the
+  spawn and the first fortresses keep clear of the later biomes.
 - **The Meridian towns' ruins:** houses, tower stumps, colonnades and arches of Meridian stone and brick, half-buried in
   ash. Most are cut through by a clean slant where the unmaking took the rest of them. They gather in towns, a tower
   standing at the middle of each, with lone ruins between.
@@ -287,7 +299,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
    the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
-   Drowned Foundry, with its Remaker and its Smith, are built too: the first steps of step 4.
+   Drowned Foundry, with its Remaker and its Smith, and the Cinderfields are built too: the first steps of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

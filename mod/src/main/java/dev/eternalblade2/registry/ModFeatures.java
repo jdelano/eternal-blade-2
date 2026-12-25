@@ -1,5 +1,6 @@
 package dev.eternalblade2.registry;
 
+import dev.eternalblade2.fold.CinderFeature;
 import dev.eternalblade2.fold.DrownedTowerFeature;
 import dev.eternalblade2.fold.StillWaveFeature;
 import dev.eternalblade2.EternalBlade2;
@@ -27,6 +28,12 @@ public final class ModFeatures {
             FEATURES.register("still_swell", () -> new StillWaveFeature(false));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> DROWNED_TOWER =
             FEATURES.register("drowned_tower", DrownedTowerFeature::new);
+
+    /** The Cinderfields' basalt spires and smoking vents (fold/CinderFeature). */
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> CINDER_SPIRES =
+            FEATURES.register("cinder_spires", () -> new CinderFeature(CinderFeature.Kind.SPIRES));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> CINDER_VENT =
+            FEATURES.register("cinder_vent", () -> new CinderFeature(CinderFeature.Kind.VENT));
 
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, EternalBlade2.MODID);

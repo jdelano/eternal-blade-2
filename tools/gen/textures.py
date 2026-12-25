@@ -564,6 +564,22 @@ def drowned_smith():
     save(img, "drowned_smith", "entity")
 
 
+def cinders():
+    """The Cinderfields' ground: dark cinders, black and rust-brown, a few still glowing."""
+    rnd = random.Random(71)
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            r = rnd.random()
+            c = (30, 24, 24) if r < 0.4 else (58, 42, 36) if r < 0.75 else (82, 56, 44) if r < 0.95 else (150, 60, 24)
+            px[x, y] = shade(c, 1 + rnd.uniform(-0.08, 0.08))
+    for _ in range(4):
+        x, y = rnd.randrange(16), rnd.randrange(16)
+        px[x, y] = (230, 120, 40, 255)
+    save(img, "cinders")
+
+
 ash()
 ashstone()
 relay()
@@ -577,4 +593,5 @@ stillwater_icon()
 remaker()
 tide_veil()
 drowned_smith()
+cinders()
 orders("smith_orders", (64, 156, 132))

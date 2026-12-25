@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:clamp",
+      "min": 0.0,
+      "max": 1.0,
+      "input": {
+        "type": "minecraft:add",
+        "argument1": 1.6,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": -20.0,
+          "argument2": {
+            "type": "minecraft:abs",
+            "argument": {
+              "type": "minecraft:noise",
+              "noise": "eternalblade2:fold/cinder_river",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            }
+          }
+        }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": "eternalblade2:fold/cinder_presence",
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 1.0,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": -1.0,
+          "argument2": "eternalblade2:fold/sea_factor"
+        }
+      }
+    }
+  }
+}

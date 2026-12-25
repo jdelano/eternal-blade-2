@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:add",
+  "argument1": "eternalblade2:fold/land_offset",
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": 0.15,
+    "argument2": "eternalblade2:fold/cinder_factor"
+  }
+}

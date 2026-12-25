@@ -23,6 +23,11 @@ public final class ModBlocks {
             props -> new ColoredFallingBlock(new ColorRGBA(0xFFA8A39C), props),
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GRAY).instrument(NoteBlockInstrument.SNARE)
                     .strength(0.5F).sound(SoundType.SAND));
+    /** The Cinderfields' ground: dark, still-warm cinders that fall like gravel. */
+    public static final DeferredBlock<ColoredFallingBlock> CINDERS = BLOCKS.registerBlock("cinders",
+            props -> new ColoredFallingBlock(new ColorRGBA(0xFF3A2C28), props),
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).instrument(NoteBlockInstrument.SNARE)
+                    .strength(0.6F).sound(SoundType.GRAVEL));
     /** Ash pressed into rock: the Fold's stone, under the Ashen Reach's ash. */
     public static final DeferredBlock<Block> ASHSTONE = BLOCKS.registerSimpleBlock("ashstone", () -> stone(MapColor.COLOR_GRAY, 1.5F));
     /** What the Meridian built their towns of, in The Eternal Blade; their ruins stand in the Ashen Reach. */

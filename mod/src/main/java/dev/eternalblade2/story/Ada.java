@@ -77,6 +77,8 @@ public final class Ada {
     public static final int HINT_EMPTY_BLADE = 2;
     /** {@link ModAttachments#ADA_HINTS}: Ada has warned this player off the Static Sea's water (fold/StaticSea). */
     public static final int HINT_STILLWATER = 4;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has warned this player off the Cinderfields' heat (fold/Cinderfields). */
+    public static final int HINT_CINDERS = 8;
 
     /**
      * Once per player: what Ada says the first time they hit a general built on the Eternal scale with an empty Blade

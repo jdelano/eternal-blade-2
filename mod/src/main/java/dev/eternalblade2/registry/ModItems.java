@@ -49,6 +49,7 @@ public final class ModItems {
     /** The Fold's blocks (registry/ModBlocks). */
     public static final DeferredItem<BlockItem> ASH = ITEMS.registerSimpleBlockItem(ModBlocks.ASH);
     public static final DeferredItem<BlockItem> ASHSTONE = ITEMS.registerSimpleBlockItem(ModBlocks.ASHSTONE);
+    public static final DeferredItem<BlockItem> CINDERS = ITEMS.registerSimpleBlockItem(ModBlocks.CINDERS);
     public static final DeferredItem<BlockItem> MERIDIAN_STONE = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_STONE);
     public static final DeferredItem<BlockItem> MERIDIAN_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_BRICKS);
     public static final DeferredItem<BlockItem> FOLD_STONE = ITEMS.registerSimpleBlockItem(ModBlocks.FOLD_STONE);

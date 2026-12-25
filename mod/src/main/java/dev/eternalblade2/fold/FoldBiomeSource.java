@@ -25,26 +25,38 @@ public final class FoldBiomeSource extends BiomeSource {
     public static final float MARSH_BELOW = -0.45F;
     /**
      * The Static Sea lies above this in the sea noise, which takes the router's vegetation slot; it starts where the
-     * ground has begun to fall (worldgen/density_function/fold/sea_factor.json, from 0.2 to 0.35) and wins over the
-     * Blight where they meet.
+     * ground has begun to fall (worldgen/density_function/fold/sea_factor.json, from 0.2 to 0.35). Where biomes meet,
+     * the earlier one in the pack wins: the Blight over the Static Sea, which wins over the Cinderfields, and the
+     * terrain follows suit (worldgen/density_function/fold/blight_presence.json).
      */
     public static final float SEA_ABOVE = 0.25F;
     /** Below this in the sea noise the ground hasn't begun to fall toward a sea. */
     public static final float SHORE_BELOW = 0.2F;
+    /**
+     * The Cinderfields lie above this in the cinder noise, which takes the router's continents slot; the land rises and
+     * the lava canyons begin from {@link #CINDER_EDGE} (worldgen/density_function/fold/cinder_factor.json). The Blight
+     * and the Static Sea win over them where they meet.
+     */
+    public static final float CINDER_ABOVE = 0.3F;
+    /** Below this in the cinder noise the land hasn't begun to change toward the Cinderfields. */
+    public static final float CINDER_EDGE = 0.25F;
     public static final MapCodec<FoldBiomeSource> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Biome.CODEC.fieldOf("ashen_reach").forGetter(source -> source.ashenReach),
             Biome.CODEC.fieldOf("blight").forGetter(source -> source.blight),
-            Biome.CODEC.fieldOf("static_sea").forGetter(source -> source.staticSea)
+            Biome.CODEC.fieldOf("static_sea").forGetter(source -> source.staticSea),
+            Biome.CODEC.fieldOf("cinderfields").forGetter(source -> source.cinderfields)
     ).apply(instance, FoldBiomeSource::new));
 
     private final Holder<Biome> ashenReach;
     private final Holder<Biome> blight;
     private final Holder<Biome> staticSea;
+    private final Holder<Biome> cinderfields;
 
-    public FoldBiomeSource(Holder<Biome> ashenReach, Holder<Biome> blight, Holder<Biome> staticSea) {
+    public FoldBiomeSource(Holder<Biome> ashenReach, Holder<Biome> blight, Holder<Biome> staticSea, Holder<Biome> cinderfields) {
         this.ashenReach = ashenReach;
         this.blight = blight;
         this.staticSea = staticSea;
+        this.cinderfields = cinderfields;
     }
 
     @Override
@@ -54,14 +66,21 @@ public final class FoldBiomeSource extends BiomeSource {
 
     @Override
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        return Stream.of(ashenReach, blight, staticSea);
+        return Stream.of(ashenReach, blight, staticSea, cinderfields);
     }
 
     @Override
     public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
         Climate.TargetPoint point = sampler.sample(x, y, z);
+        if (Climate.unquantizeCoord(point.temperature()) < BLIGHT_BELOW) return blight;
         if (Climate.unquantizeCoord(point.humidity()) > SEA_ABOVE) return staticSea;
-        return Climate.unquantizeCoord(point.temperature()) < BLIGHT_BELOW ? blight : ashenReach;
+        if (Climate.unquantizeCoord(point.continentalness()) > CINDER_ABOVE) return cinderfields;
+        return ashenReach;
+    }
+
+    /** The cinder noise at a quart position (block / 4): the Cinderfields lie above {@link #CINDER_ABOVE}. */
+    public static float cinder(Climate.Sampler sampler, int x, int y, int z) {
+        return Climate.unquantizeCoord(sampler.sample(x, y, z).continentalness());
     }
 
     /** The sea noise at a quart position (block / 4): the Static Sea lies above {@link #SEA_ABOVE}. */
