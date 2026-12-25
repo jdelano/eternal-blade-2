@@ -1,7 +1,7 @@
 """Draws some of the companion mod's textures: the Fold's ash and ashstone, Ada's relay, the generals (the Stoker and the
 Quartermaster and the Drowned Smith), Entropy's orders to them and the Quartermaster's key, and the Static Sea's stilled water and foam
 and its Stillwater effect, the Drowned Foundry's Remaker, the Cinderfields' cinders, and the Crucible Lord and the
-Crucible's feed valves.
+Crucible's feed valves; and the menus' copy of the pack's key art.
 
 Run from the repo's root: python3 tools/gen/textures.py
 It writes into mod/src/main/resources/assets/eternalblade2/textures/. Change this script, not the PNG files.
@@ -686,6 +686,13 @@ def feed_valve():
         save(img, "feed_valve_" + state)
 
 
+def menu_art():
+    """The pack's key art behind the menus a FancyMenu layout doesn't reach (client/MenuArt): the loading screen's
+    image, config/fml/eternal-blade-2-loading.png, scaled to 1280x720. Change that image, not this copy."""
+    art = Image.open(os.path.join(os.path.dirname(__file__), "../../config/fml/eternal-blade-2-loading.png")).convert("RGB")
+    save(art.resize((1280, 720), Image.LANCZOS), "menu_art", "gui")
+
+
 ash()
 ashstone()
 relay()
@@ -705,3 +712,4 @@ crucible_lord()
 crucible_lord(crusted=True)
 feed_valve()
 orders("crucible_orders", (230, 110, 36))
+menu_art()

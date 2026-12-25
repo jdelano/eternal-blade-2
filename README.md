@@ -25,8 +25,11 @@ ship in the pack's overrides.
 pack.toml        name, version, Minecraft and NeoForge versions
 index.toml       generated: every file in the pack and its hash
 mods/            one .pw.toml per mod
+config/          configs the pack ships: config/fml holds the loading screen's art and the theme that sizes it,
+                 config/fancymenu the layouts that put the same art behind the title screen, the world and server
+                 menus and the world-loading screens
 mod/             the companion mod's source (Eternal Blade 2 Core); not part of the pack's files
-tools/gen/       scripts that draw some of the companion mod's textures
+tools/           set_version.py (below), and gen/, scripts that draw some of the companion mod's textures
 ```
 
 ## Setup
@@ -49,6 +52,18 @@ Build the companion mod (the jar lands in `mod/build/libs/`):
 cd mod
 ./gradlew build
 ```
+
+Change the pack's version with `tools/set_version.py`, then refresh the index. It sets `version` in `pack.toml` and the
+version on the title screen; with no version, it checks that the two agree:
+
+```bash
+python3 tools/set_version.py 0.2.0
+packwiz refresh
+```
+
+The pack's key art is `config/fml/eternal-blade-2-loading.png`. The loading screen, the FancyMenu layouts and (through
+a copy `tools/gen/textures.py` makes from it) the companion mod's other menus all show it, so a new picture goes there,
+then run the script.
 
 Try it in game. `runClient` starts Minecraft with the companion mod, Curios, Mekanism and JEI:
 

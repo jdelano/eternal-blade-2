@@ -12,7 +12,8 @@
     "entity.LivingEntityTotemMixin"
   ],
   "client": [
-    "compat.mekanism.RenderTickHandlerMixin"
+    "compat.mekanism.RenderTickHandlerMixin",
+    "client.ScreenPanoramaMixin"
   ],
   "injectors": {
     "defaultRequire": 1

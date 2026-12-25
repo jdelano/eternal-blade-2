@@ -1,0 +1,54 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = title_screen
+  render_custom_elements_behind_vanilla = false
+  last_edited_time = 0
+  is_enabled = true
+  widget_identifier_revision = 2
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 0
+}
+
+menu_background {
+  background_type = image
+  instance_identifier = eternal_blade_2_title_background
+  show_background = true
+  image_path = [source:local]/config/fml/eternal-blade-2-loading.png
+  slide = false
+  repeat_texture = false
+  parallax = false
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_logo_widget
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_splash_widget
+  is_hidden = true
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = eternal_blade_2_pack_version
+  source_mode = direct
+  source = The Eternal Blade 2 0.1.0
+  interactable = false
+  auto_line_wrapping = false
+  anchor_point = top-left
+  x = 2
+  y = 2
+  width = 200
+  height = 24
+}

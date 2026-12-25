@@ -1,6 +1,58 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/fancymenu/customizablemenus.txt"
+hash = "8acd25d14f84e85bdf8f56f877a684d680ace1eae712d4400b14214fc2039e2e"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_2_create_world_screen.txt"
+hash = "bc5789b66bd2c654d03e089c7d73a49a3f411e12f39085fe70f787dd65835126"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_2_direct_join_server_screen.txt"
+hash = "c10ca15eae4716f74c83405af2f6c2ad531fb6df2f5ae97504862fd96ae32c65"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_2_edit_server_screen.txt"
+hash = "43c1eb88fb4fa3bf2a6fcb468e4994aa26a6e14a3530932bdb5455b0a27b52b6"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_2_edit_world_screen.txt"
+hash = "05919a031ea44a6ffc37a977133ff71a8bfe6a3c78a46b0e7318782c1669609c"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_2_join_multiplayer_screen.txt"
+hash = "a5c713210da37ccf6225c7f0a595219e6b4efeb2cb93a8fa9afd8c1598e11c1d"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_2_level_loading_screen.txt"
+hash = "1ffd56afe0bb3820516f98cb7a03278a8e031b1e2766209cd6c5faa38e74a78c"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_2_message_screen.txt"
+hash = "ef31aa6b921f5653b1a6da2ede2c3aad763c598965b888a7f1fb8dcf7a0a369b"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_2_progress_screen.txt"
+hash = "4e65a7bc556105cbd52469537503b2e334e4872ef5c33a645ad1bc2def673824"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_2_safety_screen.txt"
+hash = "746604be954bcd640c1d5ae19534c5d01621c4b8860c98c3f9f1233971c356ea"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_2_select_world_screen.txt"
+hash = "8fa99cba3333ac3574986e24d7e53777f709abe5137c5c50c75a7a711b6315b3"
+
+[[files]]
+file = "config/fancymenu/customization/eternal_blade_2_title_screen.txt"
+hash = "de28cea181e940eb8ba2a2d4a5c864c622fa17ec1d091da8c32df1cf4207b48a"
+
+[[files]]
+file = "config/fancymenu/options.txt"
+hash = "01384dc21b2674b9da92596efdefb1da87e0edf160ce97e8e815f0e065f93acf"
+
+[[files]]
 file = "config/fml/eternal-blade-2-loading.png"
 hash = "c2393b0e9b3e7f06566c2f8619cfc0e8567126a75de5d1d4f8ee264d2aae24df"
 

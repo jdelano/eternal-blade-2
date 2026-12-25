@@ -12,7 +12,10 @@ with what's built, and mark anything decided without John as **(to confirm)**.
   (jdelano/eternal-blade, `mod/src/main/java/dev/eternalblade`) is renamed into them; say in the commit where it came
   from, so fixes can travel between the two.
 - Textures drawn by `tools/gen/textures.py` (the Fold's ash and ashstone, Ada's relay, the Stoker, the orders) are
-  changed in the script, not the PNG files; run it from the repo's root.
+  changed in the script, not the PNG files; run it from the repo's root. The menus' copy of the key art
+  (`textures/gui/menu_art.png`) is made by it from `config/fml/eternal-blade-2-loading.png`, which the loading screen
+  and the FancyMenu layouts also show: change that picture, then run the script.
+- Set the pack's version with `tools/set_version.py`: the title screen shows it too.
 - Write player-facing text in the lang file (`assets/eternalblade2/lang/en_us.json`), not in code.
 - Keep the pack small: a mod comes in because a fortress hands its system to the player, the gear needs it, or it makes
   the game run or read better (MODS.md says which).

@@ -36,7 +36,7 @@ ships, so they're known to work together on 26.1.2.
 | Just Enough Items (and MezzConfig) | Recipes |
 | Jade | What you're looking at |
 | JourneyMap | The map of the Fold |
-| FancyMenu (and Konkrete, Melody), Drippy Loading Screen | The pack's own title and loading screens |
+| FancyMenu (and Konkrete, Melody), Drippy Loading Screen | The pack's own title and loading screens: its key art behind the title screen (with the pack's version, in place of Minecraft's logo), the world and server menus and the world-loading screens |
 | KubeGroovy | Recipe and data changes |
 | AppleSkin, Mouse Tweaks, Controlling (and Searchables), Clumps | Small comforts |
 
