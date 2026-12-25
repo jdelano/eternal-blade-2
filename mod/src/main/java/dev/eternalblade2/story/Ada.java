@@ -81,6 +81,8 @@ public final class Ada {
     public static final int HINT_CINDERS = 8;
     /** {@link ModAttachments#ADA_HINTS}: Ada has told this player to shut the Crucible Lord's feeds (fold/CrucibleLord). */
     public static final int HINT_FEEDS = 16;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has warned this player off the Glow's light (fold/Glow). */
+    public static final int HINT_GLOW = 32;
 
     /** Once per player: Ada's word the first time a hit glances off the fed Crucible Lord. */
     public static void feedsOnLord(ServerPlayer player) {

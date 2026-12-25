@@ -1,0 +1,68 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.warped_forest.additions",
+        "tick_chance": 0.0111
+      },
+      "loop": "minecraft:ambient.warped_forest.loop",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.warped_forest.mood",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:end_rod"
+        },
+        "probability": 0.004
+      }
+    ],
+    "minecraft:visual/fog_color": "#c6e8cc",
+    "minecraft:visual/sky_color": "#a6dcb4",
+    "minecraft:visual/water_fog_color": "#3a6a52"
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#5ab89a"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "eternalblade2:glow_spires"
+    ],
+    [],
+    [
+      "eternalblade2:ore_coal_ashstone",
+      "eternalblade2:ore_iron_ashstone",
+      "eternalblade2:ore_copper_ashstone",
+      "eternalblade2:ore_uranium_ashstone"
+    ],
+    [],
+    [],
+    [
+      "eternalblade2:glow_shards"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 1.0
+}

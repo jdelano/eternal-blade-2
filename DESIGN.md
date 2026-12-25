@@ -131,8 +131,19 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
   stay, a point of damage a second through armor; Ada warns them off the first time. Water evaporates there, as in
   the Nether, so a bucket is no way across. They cover a seventh of the Fold or so. No creatures yet. The numbers are
   drafts.
-- **Where biomes meet, the earlier one wins:** the Blight over the Static Sea and the Cinderfields, the Static Sea
-  over the Cinderfields, and the ground follows suit, so the Blight, needed second, is never crowded out, and the
+- **The Glow** lies in patches on a fourth slow noise of its own, flattened into still flats a little above the
+  Ashen Reach: **fused ash** (ash melted to a pale greenish glass by the light) patched with calcite, a streak of
+  crystal showing through here and there, under a sickly pale green sky with bright motes drifting. Its **glow
+  crystal**, which glows and lets light through, grows up out of the flats in leaning clusters of prisms, the tallest
+  two blocks thick, and **glow shards** stand about like grass; at night the crystal lights the flats round it.
+  Mekanism's uranium ore lies in its ashstone. Its danger is **Glow sickness**: without the Leadheart Filter, the
+  light burns through armor and the Eternal shield alike, a point of damage every two seconds and a point more for
+  each level, and it tires the player as hunger does. It worsens a level every fifteen seconds they stay, up to three,
+  and the screen washes pale green, stronger at each level. Out of the Glow it wears off in a few seconds, and what
+  they'd built up ebbs at twice the rate it came. Ada warns them off the first time. An unprotected player lasts about
+  half a minute there. The numbers are drafts.
+- **Where biomes meet, the earlier one wins:** the Blight over the Static Sea, the Cinderfields and the Glow; the
+  Static Sea over the Cinderfields and the Glow; the Cinderfields over the Glow. The ground follows suit, so the Blight, needed second, is never crowded out, and the
   spawn and the first fortresses keep clear of the later biomes.
 - **The Meridian towns' ruins:** houses, tower stumps, colonnades and arches of Meridian stone and brick, half-buried in
   ash. Most are cut through by a clean slant where the unmaking took the rest of them. They gather in towns, a tower
@@ -329,8 +340,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
    the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
-   Drowned Foundry, with its Remaker and its Smith, the Cinderfields, and the Crucible and its Lord are built too:
-   the first steps of step 4.
+   Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, and the Glow are
+   built too: the first steps of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

@@ -3,6 +3,7 @@ package dev.eternalblade2.registry;
 import dev.eternalblade2.fold.StillwaterEffect;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.fold.BlightEffect;
+import dev.eternalblade2.fold.GlowSicknessEffect;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -16,6 +17,9 @@ public final class ModEffects {
 
     /** The Static Sea's dead water holding a swimmer down (fold/StillwaterEffect). */
     public static final DeferredHolder<MobEffect, StillwaterEffect> STILLWATER = EFFECTS.register("stillwater", StillwaterEffect::new);
+
+    /** The Glow's light burning through whoever stands in it (fold/GlowSicknessEffect). */
+    public static final DeferredHolder<MobEffect, GlowSicknessEffect> GLOW_SICKNESS = EFFECTS.register("glow_sickness", GlowSicknessEffect::new);
 
     private ModEffects() {}
 }

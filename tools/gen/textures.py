@@ -693,6 +693,72 @@ def menu_art():
     save(art.resize((1280, 720), Image.LANCZOS), "menu_art", "gui")
 
 
+def glow():
+    """The Glow's blocks: fused ash, ash melted to a pale greenish glass, crazed with fine cracks; glow crystal, a pale
+    green crystal that light shows through (its texture's part-clear pixels make it draw translucent), brighter at
+    its facets' edges; and a glow shard, a few slivers of the same crystal standing up out of the ground."""
+    rnd = random.Random(83)
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            px[x, y] = shade((196, 208, 196), 1 + rnd.uniform(-0.05, 0.05))
+    # Crazing: a few random walks of darker, greener lines, a glint along some.
+    for _ in range(5):
+        x, y = rnd.randrange(16), rnd.randrange(16)
+        for _ in range(rnd.randrange(6, 14)):
+            px[x, y] = shade((150, 172, 156), 1 + rnd.uniform(-0.05, 0.05))
+            if rnd.random() < 0.25:
+                px[(x + 1) % 16, y] = (232, 244, 232, 255)
+            x = (x + rnd.choice((-1, 0, 1))) % 16
+            y = (y + rnd.choice((0, 1))) % 16
+    save(img, "fused_ash")
+
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            edge = x in (0, 15) or y in (0, 15)
+            facet = (x + y) % 11 == 0 or (x - y) % 13 == 0
+            if edge:
+                c, a = (214, 255, 222), 235
+            elif facet:
+                c, a = (176, 246, 196), 200
+            else:
+                c, a = (110, 222, 156), 150
+            v = 1 + rnd.uniform(-0.06, 0.06)
+            px[x, y] = shade(c, v)[:3] + (a,)
+    save(img, "glow_crystal")
+
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for base, top, lean in ((4, 4, -1), (8, 1, 0), (11, 6, 1)):
+        for y in range(top, 16):
+            x = base + (lean * (16 - y)) // 6
+            for dx in (0, 1):
+                if y == top and dx == 1:
+                    continue
+                c = (214, 255, 222) if dx == 0 else (110, 222, 156)
+                px[x + dx, y] = shade(c, 1 + rnd.uniform(-0.05, 0.05))
+    save(img, "glow_shard")
+
+
+def glow_sickness_icon():
+    """The Glow sickness effect's icon (18x18): a crystal shard giving off rays of pale green light."""
+    img = Image.new("RGBA", (18, 18), (0, 0, 0, 0))
+    px = img.load()
+    bright, mid, dark = (214, 255, 222), (110, 222, 156), (46, 120, 82)
+    for y in range(4, 15):
+        half = 1 if y < 7 or y > 12 else 2
+        for x in range(9 - half, 9 + half):
+            px[x, y] = (bright if x == 9 - half else mid) + (255,)
+    px[8, 3] = bright + (255,)
+    for x0, y0, dx, dy in ((4, 4, -1, -1), (13, 4, 1, -1), (3, 10, -1, 0), (14, 10, 1, 0), (5, 15, -1, 1), (12, 15, 1, 1)):
+        for k in range(2):
+            px[x0 + dx * k, y0 + dy * k] = (mid if k == 0 else dark) + (255,)
+    save(img, "glow_sickness", "mob_effect")
+
+
 ash()
 ashstone()
 relay()
@@ -713,3 +779,5 @@ crucible_lord(crusted=True)
 feed_valve()
 orders("crucible_orders", (230, 110, 36))
 menu_art()
+glow()
+glow_sickness_icon()

@@ -1,6 +1,7 @@
 package dev.eternalblade2.registry;
 
 import dev.eternalblade2.fold.CinderFeature;
+import dev.eternalblade2.fold.GlowFeature;
 import dev.eternalblade2.fold.DrownedTowerFeature;
 import dev.eternalblade2.fold.StillWaveFeature;
 import dev.eternalblade2.EternalBlade2;
@@ -34,6 +35,11 @@ public final class ModFeatures {
             FEATURES.register("cinder_spires", () -> new CinderFeature(CinderFeature.Kind.SPIRES));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> CINDER_VENT =
             FEATURES.register("cinder_vent", () -> new CinderFeature(CinderFeature.Kind.VENT));
+    /** The Glow's crystal spires and the shards scattered about them (fold/GlowFeature). */
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> GLOW_SPIRES =
+            FEATURES.register("glow_spires", () -> new GlowFeature(GlowFeature.Kind.SPIRES));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> GLOW_SHARDS =
+            FEATURES.register("glow_shards", () -> new GlowFeature(GlowFeature.Kind.SHARDS));
 
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, EternalBlade2.MODID);

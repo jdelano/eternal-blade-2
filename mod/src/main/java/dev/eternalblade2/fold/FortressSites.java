@@ -275,11 +275,12 @@ public final class FortressSites extends SavedData {
 
     /**
      * Whether the Stokehold's footprint, and 12 blocks round it, is all Ashen Reach: a little way off the Blight's edge,
-     * and clear of any sea's shore and the Cinderfields.
+     * and clear of any sea's shore, the Cinderfields and the Glow.
      */
     private static boolean allAshenReach(ServerLevel level, Canvas plan) {
-        return allRegion(level, plan, Stokehold.HALF_WIDTH, Stokehold.DEPTH, 12, (region, sea, cinder) ->
-                region >= FoldBiomeSource.BLIGHT_BELOW + 0.03F && sea < FoldBiomeSource.SHORE_BELOW && cinder < FoldBiomeSource.CINDER_EDGE);
+        return allRegion(level, plan, Stokehold.HALF_WIDTH, Stokehold.DEPTH, 12, (region, sea, cinder, glow) ->
+                region >= FoldBiomeSource.BLIGHT_BELOW + 0.03F && sea < FoldBiomeSource.SHORE_BELOW && cinder < FoldBiomeSource.CINDER_EDGE
+                        && glow < FoldBiomeSource.GLOW_EDGE);
     }
 
     /**
@@ -287,16 +288,17 @@ public final class FortressSites extends SavedData {
      * (the Blight wins over any sea or Cinderfields there).
      */
     private static boolean allMarsh(ServerLevel level, Canvas plan) {
-        return allRegion(level, plan, Hoard.HALF_WIDTH, Hoard.DEPTH, 8, (region, sea, cinder) -> region < FoldBiomeSource.MARSH_BELOW);
+        return allRegion(level, plan, Hoard.HALF_WIDTH, Hoard.DEPTH, 8, (region, sea, cinder, glow) -> region < FoldBiomeSource.MARSH_BELOW);
     }
 
     /**
-     * Whether the biome noises ({@link FoldBiomeSource#region}, {@link FoldBiomeSource#sea}, {@link FoldBiomeSource#cinder}) pass {@code test}
+     * Whether the biome noises ({@link FoldBiomeSource#region}, {@link FoldBiomeSource#sea}, {@link FoldBiomeSource#cinder},
+     * {@link FoldBiomeSource#glow}) pass {@code test}
      * all over a fortress's footprint and {@code margin} blocks round it, sampled every 8 blocks.
      */
-    /** A test on the Fold's three biome noises at a point: region (the Blight), sea and cinder. */
+    /** A test on the Fold's biome noises at a point: region (the Blight), sea, cinder and glow. */
     private interface RegionTest {
-        boolean test(float region, float sea, float cinder);
+        boolean test(float region, float sea, float cinder, float glow);
     }
 
     private static boolean allRegion(ServerLevel level, Canvas plan, int halfWidth, int depth, int margin, RegionTest test) {
@@ -306,7 +308,7 @@ public final class FortressSites extends SavedData {
                 BlockPos at = plan.pos(x, 0, z);
                 int qx = at.getX() >> 2, qy = at.getY() >> 2, qz = at.getZ() >> 2;
                 if (!test.test(FoldBiomeSource.region(sampler, qx, qy, qz), FoldBiomeSource.sea(sampler, qx, qy, qz),
-                        FoldBiomeSource.cinder(sampler, qx, qy, qz))) return false;
+                        FoldBiomeSource.cinder(sampler, qx, qy, qz), FoldBiomeSource.glow(sampler, qx, qy, qz))) return false;
             }
         }
         return true;
@@ -330,7 +332,7 @@ public final class FortressSites extends SavedData {
                 int dx = (int) Math.round(Math.cos(angle) * distance), dz = (int) Math.round(Math.sin(angle) * distance);
                 Direction back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
                 BlockPos gate = new BlockPos(spawn.getX() + dx, 24, spawn.getZ() + dz);
-                if (!allRegion(level, new Canvas(level, gate, back), Foundry.HALF_WIDTH, Foundry.DEPTH, 10, (region, sea, cinder) -> sea > FOUNDRY_SEA && region > FoldBiomeSource.BLIGHT_BELOW + 0.05F)) continue;
+                if (!allRegion(level, new Canvas(level, gate, back), Foundry.HALF_WIDTH, Foundry.DEPTH, 10, (region, sea, cinder, glow) -> sea > FOUNDRY_SEA && region > FoldBiomeSource.BLIGHT_BELOW + 0.05F)) continue;
                 sites.foundry = Optional.of(gate);
                 sites.foundryBack = back;
                 sites.setDirty();
@@ -357,7 +359,7 @@ public final class FortressSites extends SavedData {
                 Direction back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
                 BlockPos gate = new BlockPos(spawn.getX() + dx, 64, spawn.getZ() + dz);
                 Canvas plan = new Canvas(level, gate, back);
-                if (!allRegion(level, plan, Crucible.HALF_WIDTH, Crucible.DEPTH, 10, (region, sea, cinder) -> cinder > CRUCIBLE_CINDER
+                if (!allRegion(level, plan, Crucible.HALF_WIDTH, Crucible.DEPTH, 10, (region, sea, cinder, glow) -> cinder > CRUCIBLE_CINDER
                         && sea < FoldBiomeSource.SHORE_BELOW && region > FoldBiomeSource.BLIGHT_BELOW + 0.05F)) continue;
                 if (!levelGround(level, plan, Crucible.HALF_WIDTH, Crucible.DEPTH)) continue;
                 sites.crucible.gate = Optional.of(gate);

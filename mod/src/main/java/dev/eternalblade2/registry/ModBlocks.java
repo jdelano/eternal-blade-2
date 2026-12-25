@@ -2,6 +2,7 @@ package dev.eternalblade2.registry;
 
 import dev.eternalblade2.fold.TideVeilBlock;
 import dev.eternalblade2.fold.FeedValveBlock;
+import dev.eternalblade2.fold.GlowShardBlock;
 import dev.eternalblade2.fold.RemakerBlock;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import dev.eternalblade2.EternalBlade2;
@@ -57,6 +58,21 @@ public final class ModBlocks {
                     .noLootTable().sound(SoundType.GLASS).lightLevel(state -> 6).isValidSpawn((state, level, pos, type) -> false)
                     .isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)
                     .isViewBlocking((state, level, pos) -> false));
+    /** The Glow's ground: ash fused to a pale glass by its light. */
+    public static final DeferredBlock<Block> FUSED_ASH = BLOCKS.registerBlock("fused_ash", Block::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops().strength(1.2F, 4.0F)
+                    .sound(SoundType.GLASS));
+    /** The Glow's crystal (fold/GlowFeature): it glows, and light shows through it. */
+    public static final DeferredBlock<HalfTransparentBlock> GLOW_CRYSTAL = BLOCKS.registerBlock("glow_crystal", HalfTransparentBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).requiresCorrectToolForDrops().strength(1.5F)
+                    .sound(SoundType.AMETHYST).lightLevel(state -> 12).noOcclusion().isValidSpawn((state, level, pos, type) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false));
+    /** A sliver of the Glow's crystal standing up out of its ground (fold/GlowShardBlock). */
+    public static final DeferredBlock<GlowShardBlock> GLOW_SHARD = BLOCKS.registerBlock("glow_shard", GlowShardBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).noCollision().instabreak()
+                    .sound(SoundType.SMALL_AMETHYST_BUD).lightLevel(state -> 7).offsetType(BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
     /** The Crucible's feed valves (fold/FeedValveBlock): open, they feed the Crucible Lord. Like the Fold's stone, they can't be broken. */
     public static final DeferredBlock<FeedValveBlock> FEED_VALVE = BLOCKS.registerBlock("feed_valve", FeedValveBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
