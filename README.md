@@ -10,9 +10,9 @@ from Entropy's generals, one system at a time, and finds a way home.
 
 It's early: this repo holds the design, the pack's mod list and the companion mod's first pieces: the starting kit
 (the Eternal Armor, Blade and Paxel, drained, with the Crown's Relics asleep) and the Fold, which takes the
-overworld's place, with its first three biomes, the Ashen Reach, the Blight and the Static Sea, and its first two
-fortresses: the Stokehold, with Ada's relay and the Stoker, and the Hoard, with its stocked storage network and the
-Quartermaster.
+overworld's place, with its first three biomes, the Ashen Reach, the Blight and the Static Sea, and its first three
+fortresses: the Stokehold, with Ada's relay and the Stoker; the Hoard, with its stocked storage network and the
+Quartermaster; and the Drowned Foundry under the sea, with its ore works, the Remaker and the Drowned Smith.
 
 ## How this repo works
 

@@ -200,6 +200,37 @@ tune.
   terminal and two more storage disks for the network, and a Flux Plug, two Flux Points and Flux dust, to carry power
   further.
 
+*Built: the Drowned Foundry.*
+
+- **Where:** chosen when a world first starts, the nearest place to the spawn where all of it lies deep in a Static
+  Sea, its gate facing the spawn; built on the sea floor once its chunks load. Its chimney rises out of the still water,
+  its mouth glowing, so it can be found from the shore. After the Quartermaster falls, Ada says which way it is, and
+  that the Astrolabe is what lets a player breathe down there.
+- **What's there:** a fortress of Fold brick, flooded. Its gate is hung with a **tide veil**, a shimmer a player walks
+  straight through but the sea can't. The sluice holds two ore bins (raw iron, copper, gold, osmium, tin and lead,
+  coal and ash: drafts). The ore hall has Mekanism's machines down its walls, three Enrichment Chambers, three
+  Energized Smelters, a Crusher and a Metallurgic Infuser, cabled under the floor to a cable stub by the door, where a
+  Flux Point brings the Stokehold's power, and the **Remaker** on its own cable at the back. The forge hall behind,
+  the Smith's, has the great forge with its glowing mouth, the anvil, quench troughs, and magma vents that drag the
+  water down.
+- **The Remaker** is the unmaking run backwards: given ash and power, it remakes each ash into a little of what it
+  was, mostly nuggets and common stuff (iron, copper, gold, osmium, tin, lead, coal, redstone, quartz, lapis, flint,
+  clay, bone meal), now and then nothing, very rarely an emerald or a diamond; two seconds and 2,000 FE an ash. Hoppers
+  and pipes put ash in and take the rest out. The Ashen Reach is endless ash, so this is the renewable salvage loop.
+  It stays asleep until the Smith falls. The numbers and the table are drafts.
+- **The Drowned Smith:** a smith in a diving helmet, verdigris and iron, kelp hanging off it, a great hammer in its
+  right hand. It comes out of the forge hall the first time a player walks into the Foundry and keeps to it. It's on
+  the Eternal scale: a body of 80,000, eight charged Blade hits. It's heavy: it walks the sea floor, the water doesn't
+  slow or push it, and it never drowns. It brings its hammer down on anyone close, flings slag (which the water
+  doesn't slow, and which weighs whoever it hits down) at anyone out of reach, and every eighteen seconds works the
+  forge's bellows: it stands, and for three seconds a current drags every player near toward it (a block and a half
+  a second, which swimming with the Astrolabe can beat), then it slams the floor, a shockwave hurting and throwing back anyone close. It doesn't fight back while it works the bellows, so
+  that's the time to hit it, if you can keep out of the slam. Below half its body it's stoked: faster, three globs to a
+  throw, the bellows more often, the shockwave wider. These numbers are drafts.
+- **When it falls:** it drops Entropy's orders to it, which point to the Crucible Lord in the Cinderfields; the Ember
+  Core wakes in every player's Crown; and the Foundry's pumps wake: it drains a layer a second, from the roof down,
+  and the tide veil keeps it dry after, a workshop under the sea.
+
 ### The generals
 
 Mini-bosses, one per fortress, each fought through the fortress's own rooms, with Eternal-scale health (like
@@ -255,7 +286,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 2. **The starting kit:** the gear, ported, and the empty start (drained gear, cracked Relic Core). *Done.*
 3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
    the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
-   Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.*
+   Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
+   Drowned Foundry, with its Remaker and its Smith, are built too: the first steps of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

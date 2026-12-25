@@ -1,5 +1,7 @@
 package dev.eternalblade2.registry;
 
+import dev.eternalblade2.fold.TideVeilBlock;
+import dev.eternalblade2.fold.RemakerBlock;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.fold.RelayBlock;
@@ -43,6 +45,16 @@ public final class ModBlocks {
             () -> stilled(MapColor.ICE));
     public static final DeferredBlock<HalfTransparentBlock> STILLED_FOAM = BLOCKS.registerBlock("stilled_foam", HalfTransparentBlock::new,
             () -> stilled(MapColor.SNOW));
+    /** The Drowned Foundry's gate (fold/TideVeilBlock): players pass, the sea doesn't. Like the Fold's stone, it can't be broken. */
+    public static final DeferredBlock<TideVeilBlock> TIDE_VEIL = BLOCKS.registerBlock("tide_veil", TideVeilBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).noCollision().noOcclusion().strength(-1.0F, 3600000.0F)
+                    .noLootTable().sound(SoundType.GLASS).lightLevel(state -> 6).isValidSpawn((state, level, pos, type) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false).isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false));
+    /** The Drowned Foundry's Remaker (fold/RemakerBlock): ash and power in, materials out. */
+    public static final DeferredBlock<RemakerBlock> REMAKER = BLOCKS.registerBlock("remaker", RemakerBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(3.5F)
+                    .sound(SoundType.METAL).lightLevel(state -> state.getValue(RemakerBlock.LIT) ? 9 : 0));
     /** Ada's relay, in the Stokehold (fold/RelayBlock): fed power, it lets her through clearly. */
     public static final DeferredBlock<RelayBlock> RELAY = BLOCKS.registerBlock("relay", RelayBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F).noLootTable()

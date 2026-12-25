@@ -31,5 +31,8 @@ with what's built, and mark anything decided without John as **(to confirm)**.
   eternalblade2:eternal_blade` lands a charged Blade hit; a charged Blade is
   `eternalblade2:eternal_blade[eternalblade2:energy=60000L]`. The dev client's chat log goes to `run/logs/latest.log`
   (`[CHAT]` lines), which is the way to read a command's answer there.
-- Mekanism's blocks placed by code: a Heat Generator gives power only out of its front, and an energy cube comes with
-  every side switched off.
+- Mekanism's blocks placed by code: a Heat Generator gives power only out of its front, and a machine or energy cube
+  comes with every side switched off, because Mekanism keeps the default side configuration on the item. Give the
+  block entity a fresh stack's components (`applyComponentsFromItemStack`, as fold/Foundry does) to set them.
+- `getEntitiesOfClass` without a predicate skips spectators, so messages sent to the players in a fortress don't reach
+  a spectating tester.

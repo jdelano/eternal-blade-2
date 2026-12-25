@@ -1,5 +1,7 @@
 package dev.eternalblade2.client;
 
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import dev.eternalblade2.registry.ModMenus;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.registry.ModEntities;
@@ -21,8 +23,16 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.ARC_BLADE.get(), SpinningGlowRenderer::arcBlade);
         event.registerEntityRenderer(ModEntities.STOKER.get(), StokerRenderer::new);
         event.registerEntityRenderer(ModEntities.QUARTERMASTER.get(), QuartermasterRenderer::new);
+        event.registerEntityRenderer(ModEntities.DROWNED_SMITH.get(), DrownedSmithRenderer::new);
+        // Slag is drawn as a small block of magma, as a thrown item is.
+        event.registerEntityRenderer(ModEntities.SLAG.get(), context -> new ThrownItemRenderer<>(context, 1.6F, true));
         // A crate is drawn as a barrel the size of a crate, as a thrown item is.
         event.registerEntityRenderer(ModEntities.CRATE.get(), context -> new ThrownItemRenderer<>(context, 3.5F, false));
+    }
+
+    @SubscribeEvent
+    public static void onRegisterScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenus.REMAKER.get(), RemakerScreen::new);
     }
 
     @SubscribeEvent
@@ -30,6 +40,7 @@ public final class ClientRenderers {
         event.registerLayerDefinition(CrownModel.LAYER, CrownModel::createLayer);
         event.registerLayerDefinition(StokerModel.LAYER, StokerModel::createLayer);
         event.registerLayerDefinition(QuartermasterModel.LAYER, QuartermasterModel::createLayer);
+        event.registerLayerDefinition(DrownedSmithModel.LAYER, DrownedSmithModel::createLayer);
     }
 
     @SubscribeEvent

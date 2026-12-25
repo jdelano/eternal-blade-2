@@ -1,6 +1,6 @@
 """Draws some of the companion mod's textures: the Fold's ash and ashstone, Ada's relay, the generals (the Stoker and the
-Quartermaster), Entropy's orders to them and the Quartermaster's key, and the Static Sea's stilled water and foam
-and its Stillwater effect.
+Quartermaster and the Drowned Smith), Entropy's orders to them and the Quartermaster's key, and the Static Sea's stilled water and foam
+and its Stillwater effect, and the Drowned Foundry's Remaker.
 
 Run from the repo's root: python3 tools/gen/textures.py
 It writes into mod/src/main/resources/assets/eternalblade2/textures/. Change this script, not the PNG files.
@@ -407,6 +407,163 @@ def stillwater_icon():
     save(img, "stillwater", "mob_effect")
 
 
+def remaker():
+    """The Remaker: a casing of dark iron framed in bronze, violet seams; on its front a porthole on the unmaking run
+    backwards, a violet swirl, glowing while it works; a grate on top."""
+    rnd = random.Random(61)
+    iron, iron_dark, bronze, bronze_dark = (46, 44, 54), (28, 26, 34), (176, 132, 62), (110, 80, 34)
+    violet, violet_deep, glow = (166, 100, 236), (48, 18, 90), (244, 226, 255)
+
+    def casing():
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                edge = x in (0, 15) or y in (0, 15)
+                px[x, y] = shade(bronze_dark if edge else iron, 1 + rnd.uniform(-0.06, 0.06))
+        for x, y in ((1, 1), (14, 1), (1, 14), (14, 14)):
+            px[x, y] = bronze + (255,)
+        return img, px
+
+    img, px = casing()
+    for y in range(2, 14):
+        px[7, y] = violet_deep + (255,)
+        px[8, y] = (violet if y % 4 == 0 else violet_deep) + (255,)
+    save(img, "remaker_side")
+    img, px = casing()
+    for y in range(3, 13, 2):
+        for x in range(3, 13):
+            px[x, y] = iron_dark + (255,)
+    save(img, "remaker_top")
+    for name, lit in (("remaker_front", False), ("remaker_front_on", True)):
+        img, px = casing()
+        for x in range(16):
+            for y in range(16):
+                dx, dy = x - 7.5, y - 7.5
+                d = math.hypot(dx, dy)
+                if d > 6.2:
+                    continue
+                if d > 5.2:
+                    px[x, y] = bronze + (255,)
+                    continue
+                swirl = 0.5 + 0.5 * math.sin(math.atan2(dy, dx) * 2 + d * 1.3)
+                if lit:
+                    c = glow if d < 1.3 else tuple(int(violet[i] * (0.6 + 0.4 * swirl) + glow[i] * 0.2 * swirl) for i in range(3))
+                else:
+                    c = tuple(int(violet_deep[i] * (0.7 + 0.6 * swirl)) for i in range(3))
+                px[x, y] = tuple(min(255, v) for v in c) + (255,)
+        save(img, name)
+
+
+def tide_veil():
+    """The Drowned Foundry's tide veil: a thin, bright shimmer of blue and violet, mostly see-through, rippling down."""
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            ripple = 0.5 + 0.5 * math.sin(y * 0.8 + math.sin(x * 0.6) * 1.8)
+            r, g, b = int(120 + 60 * ripple), int(170 + 50 * ripple), 245
+            px[x, y] = (r, g, b, int(60 + 70 * ripple))
+    for x in range(0, 16, 5):
+        for y in range(16):
+            px[(x + y // 3) % 16, y] = (220, 200, 255, 150)
+    save(img, "tide_veil")
+
+
+def drowned_smith():
+    """The Drowned Smith (128x128), on client/DrownedSmithModel's boxes: dark riveted iron under a scorched leather
+    apron; a diving helmet of verdigris copper, mottled with patina and a little bare copper, small dark portholes on
+    its sides and a violet one glowing on its front; copper pauldrons; a hammer of iron on a dark haft; kelp."""
+    rnd = random.Random(67)
+    iron, iron_dark, rivet = (58, 58, 66), (36, 36, 42), (120, 124, 130)
+    verdigris, patina, copper = (78, 146, 124), (46, 98, 86), (172, 100, 62)
+    brass, violet, glow = (176, 132, 62), (166, 100, 236), (244, 226, 255)
+    leather, leather_dark, stitch = (106, 70, 44), (70, 44, 28), (150, 118, 80)
+    wood, kelp, kelp_dark = (60, 42, 30), (70, 122, 52), (44, 84, 36)
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    px = img.load()
+
+    def faces(u, v, w, h, d):
+        return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+                "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+    def box(u, v, w, h, d, paint):
+        f = faces(u, v, w, h, d)
+        for name, (x0, y0, fw, fh) in f.items():
+            for x in range(x0, x0 + fw):
+                for y in range(y0, y0 + fh):
+                    px[x, y] = paint(x - x0, y - y0, fw, fh, name) + (255,)
+        return f
+
+    def plain(color, edge=None, jitter=0.07):
+        def paint(x, y, w, h, name):
+            c = edge if edge and (x in (0, w - 1) or y in (0, h - 1)) else color
+            return shade(c, 1 + rnd.uniform(-jitter, jitter))[:3]
+        return paint
+
+    def copper_skin(x, y, w, h, name):
+        r = rnd.random()
+        c = copper if r < 0.06 else patina if r < 0.4 else verdigris
+        return shade(c, 1 + rnd.uniform(-0.08, 0.08))[:3]
+
+    def iron_skin(x, y, w, h, name):
+        if (x in (1, w - 2)) and (y in (1, h - 2)) and w > 4 and h > 4:
+            return rivet
+        if y in (2, h - 3) and h > 8:
+            return shade(copper, 0.8)[:3]
+        return shade(iron if 0 < x < w - 1 and 0 < y < h - 1 else iron_dark, 1 + rnd.uniform(-0.06, 0.06))[:3]
+
+    box(0, 0, 20, 16, 12, iron_skin)
+    def apron(x, y, w, h, name):
+        if name != "front":
+            return shade(leather_dark, 1.0)[:3]
+        if x in (0, w - 1) or y == h - 1:
+            return stitch if (x + y) % 2 else leather_dark
+        scorch = rnd.random() < 0.08
+        return shade(leather_dark if scorch else leather, 1 + rnd.uniform(-0.08, 0.08))[:3]
+    box(64, 0, 18, 14, 1, apron)
+    helmet = box(0, 28, 12, 12, 12, copper_skin)
+    for name in ("right", "left", "back"):
+        x0, y0, w, h = helmet[name]
+        for x in range(x0, x0 + w):
+            px[x, y0 + 1] = brass + (255,)
+            px[x, y0 + h - 2] = brass + (255,)
+        if name != "back":
+            for x in range(x0 + 4, x0 + 8):
+                for y in range(y0 + 4, y0 + 8):
+                    ring = x in (x0 + 4, x0 + 7) or y in (y0 + 4, y0 + 7)
+                    px[x, y] = (brass if ring else (18, 30, 34)) + (255,)
+    def porthole(x, y, w, h, name):
+        if name != "front":
+            return brass
+        if x in (0, w - 1) or y in (0, h - 1):
+            return brass
+        return glow if 2 <= x <= 3 and 2 <= y <= 3 else violet
+    box(102, 0, 6, 6, 1, porthole)
+    box(116, 0, 2, 2, 2, plain(brass))
+    for u, v in ((48, 28), (0, 52)):
+        box(u, v, 7, 16, 7, iron_skin)
+    for u, v in ((76, 28), (28, 52)):
+        box(u, v, 8, 8, 8, lambda x, y, w, h, name: (copper if y == 1 and x % 2 == 0 else shade(iron_dark, 1 + rnd.uniform(-0.06, 0.06))[:3]))
+    def leg(x, y, w, h, name):
+        if y >= h - 4:
+            return shade(leather_dark, 1 + rnd.uniform(-0.06, 0.06))[:3]
+        return shade(iron if 0 < x < w - 1 else iron_dark, 1 + rnd.uniform(-0.06, 0.06))[:3]
+    for u, v in ((60, 52), (88, 52)):
+        box(u, v, 7, 12, 7, leg)
+    box(0, 75, 2, 2, 22, plain(wood, jitter=0.1))
+    def hammer(x, y, w, h, name):
+        if x in (0, w - 1) or y in (0, h - 1):
+            return shade(iron_dark, 0.9)[:3]
+        if name in ("front", "back") and 2 <= x < w - 2 and h // 2 - 1 <= y <= h // 2:
+            return violet
+        return copper_skin(x, y, w, h, name) if y == 2 else shade(iron, 1 + rnd.uniform(-0.06, 0.06))[:3]
+    box(48, 75, 10, 8, 8, hammer)
+    box(84, 75, 1, 8, 1, lambda x, y, w, h, name: kelp_dark if (y + x) % 3 == 0 else kelp)
+    box(88, 75, 8, 4, 9, lambda x, y, w, h, name: rivet if (x in (1, w - 2) and y == 1) else copper_skin(x, y, w, h, name))
+    save(img, "drowned_smith", "entity")
+
+
 ash()
 ashstone()
 relay()
@@ -417,3 +574,7 @@ quartermaster()
 key()
 stilled()
 stillwater_icon()
+remaker()
+tide_veil()
+drowned_smith()
+orders("smith_orders", (64, 156, 132))

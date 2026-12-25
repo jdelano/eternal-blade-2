@@ -1,5 +1,7 @@
 package dev.eternalblade2.fold;
 
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Block;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade2.EternalBlade2;
@@ -47,8 +49,15 @@ public final class FortressSites extends SavedData {
     private static final int STOKER_SPOILS = 1;
     /** {@link ModAttachments#SPOILS}: the Tidewalker's Astrolabe has woken in this player's Crown for the Quartermaster. */
     private static final int QUARTERMASTER_SPOILS = 2;
+    /** {@link ModAttachments#SPOILS}: the Ember Core has woken in this player's Crown for the Drowned Smith. */
+    private static final int SMITH_SPOILS = 4;
+    private static final int FOUNDRY_PLANNED = 0, FOUNDRY_FLOODED = 1, FOUNDRY_DRAINED = 2;
     /** How far from the world spawn to look for the Blight to set the Hoard in. */
     private static final int HOARD_SEARCH = 4096;
+    /** How far from the world spawn to look for a sea deep enough for the Drowned Foundry. */
+    private static final int FOUNDRY_SEARCH = 4096;
+    /** The sea noise all of the Foundry and round it must be above: deep in a Static Sea, where its floor is level. */
+    private static final float FOUNDRY_SEA = 0.42F;
     /** How far the Stokehold's gate is from the world spawn: close enough for its stacks to be seen from it. */
     public static final int STOKEHOLD_DISTANCE = 112;
 
@@ -61,7 +70,11 @@ public final class FortressSites extends SavedData {
             BlockPos.CODEC.optionalFieldOf("hoard").forGetter(sites -> sites.hoard),
             Direction.CODEC.optionalFieldOf("hoard_back", Direction.NORTH).forGetter(sites -> sites.hoardBack),
             Codec.BOOL.optionalFieldOf("hoard_built", false).forGetter(sites -> sites.hoardBuilt),
-            Codec.BOOL.optionalFieldOf("quartermaster_defeated", false).forGetter(sites -> sites.quartermasterDefeated)
+            Codec.BOOL.optionalFieldOf("quartermaster_defeated", false).forGetter(sites -> sites.quartermasterDefeated),
+            BlockPos.CODEC.optionalFieldOf("foundry").forGetter(sites -> sites.foundry),
+            Direction.CODEC.optionalFieldOf("foundry_back", Direction.NORTH).forGetter(sites -> sites.foundryBack),
+            Codec.INT.optionalFieldOf("foundry_state", 0).forGetter(sites -> sites.foundryState),
+            Codec.BOOL.optionalFieldOf("smith_defeated", false).forGetter(sites -> sites.smithDefeated)
     ).apply(instance, FortressSites::new));
     private static final SavedDataType<FortressSites> TYPE =
             new SavedDataType<>(EternalBlade2.id("fortress_sites"), FortressSites::new, CODEC);
@@ -78,13 +91,21 @@ public final class FortressSites extends SavedData {
     private Direction hoardBack;
     private boolean hoardBuilt;
     private boolean quartermasterDefeated;
+    /** The Drowned Foundry's gate, on the sea floor once built (before that, at y 24); empty if the world has no sea near enough. */
+    private Optional<BlockPos> foundry;
+    private Direction foundryBack;
+    /** {@link #FOUNDRY_PLANNED}, {@link #FOUNDRY_FLOODED} or {@link #FOUNDRY_DRAINED}. */
+    private int foundryState;
+    private boolean smithDefeated;
 
     private FortressSites() {
-        this(Optional.empty(), Direction.NORTH, false, false, false, Optional.empty(), Direction.NORTH, false, false);
+        this(Optional.empty(), Direction.NORTH, false, false, false, Optional.empty(), Direction.NORTH, false, false,
+                Optional.empty(), Direction.NORTH, 0, false);
     }
 
     private FortressSites(Optional<BlockPos> stokehold, Direction back, boolean built, boolean relayLit, boolean stokerDefeated,
-                          Optional<BlockPos> hoard, Direction hoardBack, boolean hoardBuilt, boolean quartermasterDefeated) {
+                          Optional<BlockPos> hoard, Direction hoardBack, boolean hoardBuilt, boolean quartermasterDefeated,
+                          Optional<BlockPos> foundry, Direction foundryBack, int foundryState, boolean smithDefeated) {
         this.stokehold = stokehold;
         this.back = back;
         this.built = built;
@@ -94,6 +115,14 @@ public final class FortressSites extends SavedData {
         this.hoardBack = hoardBack;
         this.hoardBuilt = hoardBuilt;
         this.quartermasterDefeated = quartermasterDefeated;
+        this.foundry = foundry;
+        this.foundryBack = foundryBack;
+        this.foundryState = foundryState;
+        this.smithDefeated = smithDefeated;
+    }
+
+    public boolean smithDefeated() {
+        return smithDefeated;
     }
 
     /** The middle of the Hoard; empty if the world has none. */
@@ -137,6 +166,17 @@ public final class FortressSites extends SavedData {
         setDirty();
     }
 
+    /** The middle of the Drowned Foundry; empty if the world has none. */
+    public Optional<BlockPos> foundryCenter(ServerLevel level) {
+        return foundry.map(gate -> new Canvas(level, gate, foundryBack).pos(0, 0, Foundry.DEPTH / 2));
+    }
+
+    public void markSmithDefeated() {
+        if (smithDefeated) return;
+        smithDefeated = true;
+        setDirty();
+    }
+
     public void markQuartermasterDefeated() {
         if (quartermasterDefeated) return;
         quartermasterDefeated = true;
@@ -147,6 +187,7 @@ public final class FortressSites extends SavedData {
         ServerLevel level = event.getServer().overworld();
         FortressSites sites = get(event.getServer());
         if (sites.hoard.isEmpty()) planHoard(level, sites);
+        if (sites.foundry.isEmpty()) planFoundry(level, sites);
         if (sites.stokehold.isPresent()) return;
         BlockPos spawn = level.getRespawnData().pos();
         RandomSource random = RandomSource.create(level.getSeed() ^ 0x5701CE401DL);
@@ -204,6 +245,31 @@ public final class FortressSites extends SavedData {
      * The Hoard's site: the nearest place to the world spawn, searched ring by ring out to {@link #HOARD_SEARCH}
      * blocks, where all of it and 8 blocks round it lie in the Blight's marsh, its gate facing the spawn.
      */
+    /**
+     * The Drowned Foundry's site: the nearest place to the world spawn, searched ring by ring out to
+     * {@link #FOUNDRY_SEARCH} blocks, where all of it and 10 blocks round it lie deep in a Static Sea, its gate facing
+     * the spawn.
+     */
+    private static void planFoundry(ServerLevel level, FortressSites sites) {
+        BlockPos spawn = level.getRespawnData().pos();
+        for (int distance = 160; distance <= FOUNDRY_SEARCH; distance += 64) {
+            int steps = Math.max(8, (int) (2 * Math.PI * distance / 64));
+            for (int step = 0; step < steps; step++) {
+                double angle = step * Math.PI * 2 / steps;
+                int dx = (int) Math.round(Math.cos(angle) * distance), dz = (int) Math.round(Math.sin(angle) * distance);
+                Direction back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+                BlockPos gate = new BlockPos(spawn.getX() + dx, 24, spawn.getZ() + dz);
+                if (!allRegion(level, new Canvas(level, gate, back), Foundry.HALF_WIDTH, Foundry.DEPTH, 10, (region, sea) -> sea > FOUNDRY_SEA)) continue;
+                sites.foundry = Optional.of(gate);
+                sites.foundryBack = back;
+                sites.setDirty();
+                EternalBlade2.LOGGER.info("The Drowned Foundry will stand at {}, {}, running {} from its gate", gate.getX(), gate.getZ(), back.getName());
+                return;
+            }
+        }
+        EternalBlade2.LOGGER.warn("No deep sea within {} blocks of the spawn: this world has no Drowned Foundry", FOUNDRY_SEARCH);
+    }
+
     private static void planHoard(ServerLevel level, FortressSites sites) {
         BlockPos spawn = level.getRespawnData().pos();
         for (int distance = 128; distance <= HOARD_SEARCH; distance += 64) {
@@ -230,6 +296,9 @@ public final class FortressSites extends SavedData {
         FortressSites sites = get(level.getServer());
         sites.buildHoard(level);
         sites.wakeQuartermaster(level);
+        sites.buildFoundry(level);
+        sites.wakeSmith(level);
+        sites.drainFoundry(level);
         if (sites.built) {
             sites.wakeStoker(level);
             return;
@@ -293,8 +362,100 @@ public final class FortressSites extends SavedData {
             if (!sites.relayLit) Ada.stokerFallen(player);
         }
         if (sites.quartermasterDefeated && (spoils & QUARTERMASTER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.TIDEWALKERS_ASTROLABE))) {
-            player.setData(ModAttachments.SPOILS, spoils | QUARTERMASTER_SPOILS);
+            spoils |= QUARTERMASTER_SPOILS;
+            player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.quartermaster.falls"));
+            Optional<BlockPos> foundry = sites.foundryCenter(player.level());
+            if (foundry.isPresent()) {
+                Ada.say(player, sites.relayLit ? "ada.eternalblade2.foundry" : "ada.eternalblade2.fragment.foundry", !sites.relayLit,
+                        Ada.direction(player, foundry));
+            }
+        }
+        if (sites.smithDefeated && (spoils & SMITH_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.EMBER_CORE))) {
+            player.setData(ModAttachments.SPOILS, spoils | SMITH_SPOILS);
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.smith.falls"));
+        }
+    }
+
+    /** The Foundry's walls, from 2 below its floor to 3 over its roof: who is inside, and where the Smith may be. */
+    private AABB foundryBox(ServerLevel level) {
+        Canvas c = new Canvas(level, foundry.orElseThrow(), foundryBack);
+        return new AABB(Vec3.atLowerCornerOf(c.pos(-Foundry.HALF_WIDTH - 1, -2, -1)),
+                Vec3.atLowerCornerOf(c.pos(Foundry.HALF_WIDTH + 1, Foundry.HEIGHT + 3, Foundry.DEPTH + 1)));
+    }
+
+    /**
+     * Builds the Drowned Foundry, flooded, once every chunk under it is loaded: its floor just above the highest of the
+     * sea floor under it, and its roof kept below the surface.
+     */
+    private void buildFoundry(ServerLevel level) {
+        if (foundryState != FOUNDRY_PLANNED || foundry.isEmpty()) return;
+        Canvas plan = new Canvas(level, foundry.get(), foundryBack);
+        if (!loaded(level, plan, Foundry.HALF_WIDTH + 1, -8, Foundry.DEPTH + 1)) return;
+        int floor = Integer.MIN_VALUE;
+        for (int x = -Foundry.HALF_WIDTH; x <= Foundry.HALF_WIDTH; x += Foundry.HALF_WIDTH) {
+            for (int z = 0; z <= Foundry.DEPTH; z += Foundry.DEPTH / 2) floor = Math.max(floor, groundAt(level, plan.pos(x, 0, z)));
+        }
+        floor = Math.min(floor, level.getSeaLevel() - Foundry.HEIGHT - 4);
+        BlockPos gate = foundry.get().atY(floor);
+        Foundry.build(new Canvas(level, gate, foundryBack), level.getSeaLevel());
+        foundry = Optional.of(gate);
+        foundryState = FOUNDRY_FLOODED;
+        setDirty();
+    }
+
+    private static boolean loaded(ServerLevel level, Canvas plan, int halfWidth, int front, int back) {
+        BlockPos a = plan.pos(-halfWidth, 0, front), b = plan.pos(halfWidth, 0, back);
+        return level.hasChunksAt(Math.min(a.getX(), b.getX()), Math.min(a.getZ(), b.getZ()), Math.max(a.getX(), b.getX()), Math.max(a.getZ(), b.getZ()));
+    }
+
+    /** Wakes the Drowned Smith in its forge hall the first time a player walks into the Foundry, and not again once it's fallen. */
+    private void wakeSmith(ServerLevel level) {
+        if (smithDefeated || foundryState == FOUNDRY_PLANNED || foundry.isEmpty()) return;
+        AABB box = foundryBox(level);
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
+        if (inside.isEmpty() || !level.getEntitiesOfClass(DrownedSmith.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        DrownedSmith smith = ModEntities.DROWNED_SMITH.get().create(level, EntitySpawnReason.EVENT);
+        if (smith == null) return;
+        Canvas c = new Canvas(level, foundry.get(), foundryBack);
+        BlockPos at = c.pos(0, 1, Foundry.SMITH_SPAWN);
+        smith.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
+        smith.setHome(at);
+        level.addFreshEntity(smith);
+        level.playSound(null, at, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 4.0F, 0.4F);
+        for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.smith.wakes"));
+    }
+
+    /** The next layer of the Foundry's water to drain, from the roof down; not saved, so a restart begins again at the top. */
+    private int drainLayer = Foundry.INNER_TOP;
+
+    /**
+     * Once the Smith has fallen, drains the Foundry a layer a second, from the roof down: the sea taken out, waterlogged
+     * things dried. The tide veil keeps it dry after.
+     */
+    private void drainFoundry(ServerLevel level) {
+        if (!smithDefeated || foundryState != FOUNDRY_FLOODED || foundry.isEmpty()) return;
+        Canvas c = new Canvas(level, foundry.get(), foundryBack);
+        if (!loaded(level, c, Foundry.HALF_WIDTH, 0, Foundry.DEPTH)) return;
+        for (int x = -Foundry.INNER_HALF; x <= Foundry.INNER_HALF; x++) {
+            for (int z = 1; z <= Foundry.INNER_DEPTH; z++) {
+                BlockPos at = c.pos(x, drainLayer, z);
+                BlockState dry = Foundry.drained(level.getBlockState(at));
+                if (dry != null) level.setBlock(at, dry, Block.UPDATE_CLIENTS);
+            }
+        }
+        BlockPos middle = c.pos(0, drainLayer, Foundry.DEPTH / 2);
+        level.playSound(null, middle, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 3.0F, 0.6F);
+        if (drainLayer == Foundry.INNER_TOP) {
+            for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, foundryBox(level))) {
+                player.sendSystemMessage(Component.translatable("message.eternalblade2.foundry.draining"));
+            }
+        }
+        if (--drainLayer >= 0) return;
+        foundryState = FOUNDRY_DRAINED;
+        setDirty();
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, foundryBox(level))) {
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.foundry.drained"));
         }
     }
 

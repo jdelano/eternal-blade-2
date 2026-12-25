@@ -1,5 +1,6 @@
 package dev.eternalblade2;
 
+import dev.eternalblade2.registry.ModMenus;
 import com.mojang.logging.LogUtils;
 import dev.eternalblade2.armor.ArmorStats;
 import dev.eternalblade2.armor.EternalMekaSuit;
@@ -51,6 +52,7 @@ public final class EternalBlade2 {
         ModItems.ITEMS.register(modBus);
         ModEffects.EFFECTS.register(modBus);
         ModBlockEntities.register(modBus);
+        ModMenus.MENUS.register(modBus);
         ModFeatures.FEATURES.register(modBus);
         ModFeatures.BIOME_SOURCES.register(modBus);
         ModSounds.SOUNDS.register(modBus);

@@ -66,12 +66,8 @@ import org.jspecify.annotations.Nullable;
  * <p>When it falls it drops Entropy's orders to it and its key, which opens the strongbox in its counting room, and the
  * Tidewalker's Astrolabe wakes in every player's Crown ({@link FortressSites}).
  */
-public class Quartermaster extends Monster {
+public class Quartermaster extends EternalGeneral {
     public static final float BODY = 60_000.0F;
-    /** The most any hit but the charged Blade's does. */
-    public static final float OTHER_HIT = 20.0F;
-    /** How far from where it woke it will follow anyone. */
-    public static final double LEASH = 32.0;
     /** Ticks between throws, then between counts, how long a count lasts and how often crates fall in one. */
     private static final int TOSS_GAP = 100, TOSS_GAP_STOCKED = 60;
     private static final int COUNT_GAP = 500, COUNT_GAP_STOCKED = 320, COUNT_TIME = 100, RAIN_GAP = 12, RAIN_GAP_STOCKED = 9;
@@ -82,18 +78,13 @@ public class Quartermaster extends Monster {
     private static final EntityDataAccessor<Boolean> COUNTING = SynchedEntityData.defineId(Quartermaster.class, EntityDataSerializers.BOOLEAN);
     private static final DustParticleOptions MARK = new DustParticleOptions(0xE8B840, 1.4F);
 
-    private final ServerBossEvent bossEvent = new ServerBossEvent(UUID.randomUUID(), Component.translatable("entity.eternalblade2.quartermaster"),
-            BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
-    private float body = BODY;
-    private @Nullable BlockPos home;
     private int nextToss = 60, nextCount = 300, count;
     /** Client side: ticks left of its throwing swing. */
     private int throwTicks;
 
     public Quartermaster(EntityType<? extends Quartermaster> type, Level level) {
-        super(type, level);
+        super(type, level, BODY, BossEvent.BossBarColor.YELLOW);
         this.xpReward = 100;
-        setPersistenceRequired();
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -124,69 +115,18 @@ public class Quartermaster extends Monster {
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
-    /** Where it woke, which it keeps to. */
-    public void setHome(BlockPos home) {
-        this.home = home.immutable();
-    }
-
-    public float getBody() {
-        return body;
-    }
-
     public boolean isCounting() {
         return entityData.get(COUNTING);
     }
 
+    /** Stocked up: below half its body. */
     private boolean stocked() {
-        return body < BODY / 2;
-    }
-
-    // --- Its body
-
-    @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
-        if (!source.is(EternalBladeItem.DAMAGE_TYPE) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            damage = Math.min(damage, OTHER_HIT);
-            if (source.getEntity() instanceof ServerPlayer player && player.getMainHandItem().getItem() instanceof EternalBladeItem) {
-                Ada.emptyBladeOnGeneral(player);
-            }
-        }
-        return super.hurtServer(level, source, damage);
-    }
-
-    /** Takes the damage, after its armor, from its body; its health follows. */
-    @Override
-    protected void actuallyHurt(ServerLevel level, DamageSource source, float damage) {
-        if (isInvulnerableTo(level, source)) return;
-        damage = getDamageAfterMagicAbsorb(source, getDamageAfterArmorAbsorb(source, damage));
-        if (damage <= 0.0F) return;
-        float health = getHealth();
-        setBody(body - damage);
-        getCombatTracker().recordDamage(source, health - getHealth());
-        gameEvent(GameEvent.ENTITY_DAMAGE);
-    }
-
-    private void setBody(float value) {
-        body = Mth.clamp(value, 0.0F, BODY);
-        super.setHealth(body <= 0.0F ? 0.0F : Math.max(0.01F, getMaxHealth() * body / BODY));
-    }
-
-    /** Stores don't mend. */
-    @Override
-    public void heal(float amount) {}
-
-    @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
-        super.addAdditionalSaveData(output);
-        output.putFloat("body", body);
-        if (home != null) output.store("home", BlockPos.CODEC, home);
+        return stoked();
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
-        super.readAdditionalSaveData(input);
-        home = input.read("home", BlockPos.CODEC).orElse(null);
-        setBody(input.getFloatOr("body", BODY));
+    protected boolean busy() {
+        return count > 0;
     }
 
     // --- How it fights
@@ -194,16 +134,11 @@ public class Quartermaster extends Monster {
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
-        bossEvent.setProgress(body / BODY);
         if (stocked() && getAttributeBaseValue(Attributes.MOVEMENT_SPEED) < STOCKED_SPEED) {
             getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(STOCKED_SPEED);
             level.playSound(null, blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0F, 0.7F);
         }
         LivingEntity target = getTarget();
-        if (target != null && home != null && target.distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > LEASH * LEASH) {
-            setTarget(null);
-            target = null;
-        }
         if (count > 0) {
             countTick(level);
             return;
@@ -336,23 +271,6 @@ public class Quartermaster extends Monster {
         return 0.6F;
     }
 
-    @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        bossEvent.addPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        super.stopSeenByPlayer(player);
-        bossEvent.removePlayer(player);
-    }
-
-    @Override
-    public boolean removeWhenFarAway(double distance) {
-        return false;
-    }
-
     /** While it counts it stands still, ledger open, and fights no one. */
     private final class CountGoal extends Goal {
         CountGoal() {
@@ -373,42 +291,6 @@ public class Quartermaster extends Monster {
         public void tick() {
             getNavigation().stop();
             setDeltaMovement(getDeltaMovement().multiply(0.0, 1.0, 0.0));
-        }
-    }
-
-    /** With no one to fight, it walks back to where it woke. */
-    private final class HomeGoal extends Goal {
-        private int recalc;
-
-        HomeGoal() {
-            setFlags(EnumSet.of(Flag.MOVE));
-        }
-
-        private boolean away() {
-            return home != null && distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > 9.0;
-        }
-
-        @Override
-        public boolean canUse() {
-            return getTarget() == null && count == 0 && away();
-        }
-
-        @Override
-        public void start() {
-            recalc = 0;
-        }
-
-        @Override
-        public void stop() {
-            getNavigation().stop();
-        }
-
-        @Override
-        public void tick() {
-            if (home != null && --recalc <= 0) {
-                recalc = 40;
-                getNavigation().moveTo(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, 0.9);
-            }
         }
     }
 }

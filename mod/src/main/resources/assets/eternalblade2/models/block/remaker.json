@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "eternalblade2:block/remaker_top",
+    "front": "eternalblade2:block/remaker_front",
+    "side": "eternalblade2:block/remaker_side"
+  }
+}

@@ -1,5 +1,7 @@
 package dev.eternalblade2.registry;
 
+import dev.eternalblade2.fold.Slag;
+import dev.eternalblade2.fold.DrownedSmith;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.entity.ArcBlade;
 import dev.eternalblade2.fold.Crate;
@@ -30,6 +32,12 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<Crate>> CRATE = ENTITIES.registerEntityType("crate",
             Crate::new, MobCategory.MISC, builder -> builder.sized(0.6F, 0.6F).noLootTable().clientTrackingRange(6).updateInterval(5));
 
+    /** The Drowned Foundry's general (fold/DrownedSmith), and the slag it flings (fold/Slag). */
+    public static final DeferredHolder<EntityType<?>, EntityType<DrownedSmith>> DROWNED_SMITH = ENTITIES.registerEntityType("drowned_smith",
+            DrownedSmith::new, MobCategory.MONSTER, builder -> builder.sized(1.8F, 3.4F).clientTrackingRange(6));
+    public static final DeferredHolder<EntityType<?>, EntityType<Slag>> SLAG = ENTITIES.registerEntityType("slag",
+            Slag::new, MobCategory.MISC, builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(6).updateInterval(5));
+
     private ModEntities() {}
 
     public static void register(IEventBus modBus) {
@@ -37,6 +45,7 @@ public final class ModEntities {
         modBus.addListener((EntityAttributeCreationEvent event) -> {
             event.put(STOKER.get(), Stoker.createAttributes().build());
             event.put(QUARTERMASTER.get(), Quartermaster.createAttributes().build());
+            event.put(DROWNED_SMITH.get(), DrownedSmith.createAttributes().build());
         });
     }
 }

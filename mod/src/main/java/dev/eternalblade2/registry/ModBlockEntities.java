@@ -1,5 +1,7 @@
 package dev.eternalblade2.registry;
 
+import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
+import dev.eternalblade2.fold.RemakerBlockEntity;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.fold.RelayBlockEntity;
 import java.util.function.Supplier;
@@ -16,6 +18,9 @@ public final class ModBlockEntities {
     public static final Supplier<BlockEntityType<RelayBlockEntity>> RELAY = BLOCK_ENTITIES.register("relay",
             () -> new BlockEntityType<>(RelayBlockEntity::new, ModBlocks.RELAY.get()));
 
+    public static final Supplier<BlockEntityType<RemakerBlockEntity>> REMAKER = BLOCK_ENTITIES.register("remaker",
+            () -> new BlockEntityType<>(RemakerBlockEntity::new, ModBlocks.REMAKER.get()));
+
     private ModBlockEntities() {}
 
     public static void register(IEventBus modBus) {
@@ -25,5 +30,7 @@ public final class ModBlockEntities {
 
     private static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, RELAY.get(), (relay, side) -> relay.energy());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, REMAKER.get(), (remaker, side) -> remaker.energy());
+        event.registerBlockEntity(Capabilities.Item.BLOCK, REMAKER.get(), WorldlyContainerWrapper::new);
     }
 }
