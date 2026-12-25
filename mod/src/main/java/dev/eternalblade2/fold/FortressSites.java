@@ -33,7 +33,8 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Where the fortresses are, and building them: so far the Stokehold, the Hoard, the Drowned Foundry and the Crucible
+ * Where the fortresses are, and building them: so far the Stokehold, the Hoard, the Drowned Foundry, the Crucible and
+ * the Sealed Garden
  * (DESIGN.md, "The nine fortresses").
  *
  * <p>A world's Stokehold is chosen when the world first starts: {@link #STOKEHOLD_DISTANCE} blocks from the world
@@ -53,6 +54,10 @@ public final class FortressSites extends SavedData {
     private static final int SMITH_SPOILS = 4;
     /** {@link ModAttachments#SPOILS}: the Leadheart Filter has woken in this player's Crown for the Crucible Lord. */
     private static final int LORD_SPOILS = 8;
+    /** {@link ModAttachments#SPOILS}: the Stormeye Anchor has woken in this player's Crown for the Gardener. */
+    private static final int GARDENER_SPOILS = 16;
+    /** The Garden's state: planned; built, its glass sealed; the Gardener fallen and its glass clearing; all clear. */
+    private static final int GARDEN_PLANNED = 0, GARDEN_SEALED = 1, GARDEN_CLEARING = 2, GARDEN_CLEAR = 3;
     private static final int FOUNDRY_PLANNED = 0, FOUNDRY_FLOODED = 1, FOUNDRY_DRAINED = 2;
     /** How far from the world spawn to look for the Blight to set the Hoard in. */
     private static final int HOARD_SEARCH = 4096;
@@ -66,6 +71,10 @@ public final class FortressSites extends SavedData {
     private static final float CRUCIBLE_CINDER = 0.36F;
     /** The most the ground under the Crucible may rise and fall, and the least it may be: off the lava gorges. */
     private static final int CRUCIBLE_ROUGHNESS = 7, CRUCIBLE_LOWEST = 70;
+    /** How far from the world spawn to look for the Glow to set the Sealed Garden in. */
+    private static final int GARDEN_SEARCH = 4096;
+    /** The glow noise all of the Garden and round it must be above: well inside the Glow. */
+    private static final float GARDEN_GLOW = 0.36F;
     /** How far the Stokehold's gate is from the world spawn: close enough for its stacks to be seen from it. */
     public static final int STOKEHOLD_DISTANCE = 112;
 
@@ -83,7 +92,8 @@ public final class FortressSites extends SavedData {
             Direction.CODEC.optionalFieldOf("foundry_back", Direction.NORTH).forGetter(sites -> sites.foundryBack),
             Codec.INT.optionalFieldOf("foundry_state", 0).forGetter(sites -> sites.foundryState),
             Codec.BOOL.optionalFieldOf("smith_defeated", false).forGetter(sites -> sites.smithDefeated),
-            CrucibleSite.CODEC.optionalFieldOf("crucible").forGetter(sites -> Optional.of(sites.crucible))
+            CrucibleSite.CODEC.optionalFieldOf("crucible").forGetter(sites -> Optional.of(sites.crucible)),
+            GardenSite.CODEC.optionalFieldOf("garden").forGetter(sites -> Optional.of(sites.garden))
     ).apply(instance, FortressSites::new));
     private static final SavedDataType<FortressSites> TYPE =
             new SavedDataType<>(EternalBlade2.id("fortress_sites"), FortressSites::new, CODEC);
@@ -107,6 +117,37 @@ public final class FortressSites extends SavedData {
     private int foundryState;
     private boolean smithDefeated;
     private CrucibleSite crucible;
+    private GardenSite garden;
+
+    /**
+     * The Sealed Garden's record, kept apart as the Crucible's is: its gate, on its plinth once built (before that, at
+     * y 64), empty if the world has no Glow near enough; the way in; its state ({@link #GARDEN_PLANNED} and on); the
+     * Gardener fallen.
+     */
+    private static final class GardenSite {
+        static final Codec<GardenSite> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                BlockPos.CODEC.optionalFieldOf("gate").forGetter(site -> site.gate),
+                Direction.CODEC.optionalFieldOf("back", Direction.NORTH).forGetter(site -> site.back),
+                Codec.INT.optionalFieldOf("state", 0).forGetter(site -> site.state),
+                Codec.BOOL.optionalFieldOf("gardener_defeated", false).forGetter(site -> site.gardenerDefeated)
+        ).apply(instance, GardenSite::new));
+
+        Optional<BlockPos> gate;
+        Direction back;
+        int state;
+        boolean gardenerDefeated;
+
+        GardenSite() {
+            this(Optional.empty(), Direction.NORTH, GARDEN_PLANNED, false);
+        }
+
+        GardenSite(Optional<BlockPos> gate, Direction back, int state, boolean gardenerDefeated) {
+            this.gate = gate;
+            this.back = back;
+            this.state = state;
+            this.gardenerDefeated = gardenerDefeated;
+        }
+    }
 
     /**
      * The Crucible's record, kept apart (a record codec takes at most sixteen fields): its gate, on its plinth once
@@ -140,13 +181,13 @@ public final class FortressSites extends SavedData {
 
     private FortressSites() {
         this(Optional.empty(), Direction.NORTH, false, false, false, Optional.empty(), Direction.NORTH, false, false,
-                Optional.empty(), Direction.NORTH, 0, false, Optional.empty());
+                Optional.empty(), Direction.NORTH, 0, false, Optional.empty(), Optional.empty());
     }
 
     private FortressSites(Optional<BlockPos> stokehold, Direction back, boolean built, boolean relayLit, boolean stokerDefeated,
                           Optional<BlockPos> hoard, Direction hoardBack, boolean hoardBuilt, boolean quartermasterDefeated,
                           Optional<BlockPos> foundry, Direction foundryBack, int foundryState, boolean smithDefeated,
-                          Optional<CrucibleSite> crucible) {
+                          Optional<CrucibleSite> crucible, Optional<GardenSite> garden) {
         this.stokehold = stokehold;
         this.back = back;
         this.built = built;
@@ -161,6 +202,19 @@ public final class FortressSites extends SavedData {
         this.foundryState = foundryState;
         this.smithDefeated = smithDefeated;
         this.crucible = crucible.orElseGet(CrucibleSite::new);
+        this.garden = garden.orElseGet(GardenSite::new);
+    }
+
+    /** The middle of the Sealed Garden; empty if the world has none. */
+    public Optional<BlockPos> gardenCenter(ServerLevel level) {
+        return garden.gate.map(gate -> new Canvas(level, gate, garden.back).pos(0, 0, Garden.DEPTH / 2));
+    }
+
+    public void markGardenerDefeated() {
+        if (garden.gardenerDefeated) return;
+        garden.gardenerDefeated = true;
+        if (garden.state == GARDEN_SEALED) garden.state = GARDEN_CLEARING;
+        setDirty();
     }
 
     /** The Crucible, laid out from its gate, once built; empty before, or if the world has none. */
@@ -251,6 +305,7 @@ public final class FortressSites extends SavedData {
         if (sites.hoard.isEmpty()) planHoard(level, sites);
         if (sites.foundry.isEmpty()) planFoundry(level, sites);
         if (sites.crucible.gate.isEmpty()) planCrucible(level, sites);
+        if (sites.garden.gate.isEmpty()) planGarden(level, sites);
         if (sites.stokehold.isPresent()) return;
         BlockPos spawn = level.getRespawnData().pos();
         RandomSource random = RandomSource.create(level.getSeed() ^ 0x5701CE401DL);
@@ -372,6 +427,34 @@ public final class FortressSites extends SavedData {
         EternalBlade2.LOGGER.warn("No Cinderfields within {} blocks of the spawn: this world has no Crucible", CRUCIBLE_SEARCH);
     }
 
+    /**
+     * The Sealed Garden's site: the nearest place to the world spawn, out to {@link #GARDEN_SEARCH} blocks, where all
+     * of it and 10 blocks round it lie well inside the Glow, on level ground, its gate facing the spawn.
+     */
+    private static void planGarden(ServerLevel level, FortressSites sites) {
+        BlockPos spawn = level.getRespawnData().pos();
+        for (int distance = 160; distance <= GARDEN_SEARCH; distance += 64) {
+            int steps = Math.max(8, (int) (2 * Math.PI * distance / 64));
+            for (int step = 0; step < steps; step++) {
+                double angle = step * Math.PI * 2 / steps;
+                int dx = (int) Math.round(Math.cos(angle) * distance), dz = (int) Math.round(Math.sin(angle) * distance);
+                Direction back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+                BlockPos gate = new BlockPos(spawn.getX() + dx, 64, spawn.getZ() + dz);
+                Canvas plan = new Canvas(level, gate, back);
+                if (!allRegion(level, plan, Garden.HALF_WIDTH, Garden.DEPTH, 10, (region, sea, cinder, glow) -> glow > GARDEN_GLOW
+                        && sea < FoldBiomeSource.SHORE_BELOW && cinder < FoldBiomeSource.CINDER_EDGE
+                        && region > FoldBiomeSource.BLIGHT_BELOW + 0.05F)) continue;
+                if (!levelGround(level, plan, Garden.HALF_WIDTH, Garden.DEPTH)) continue;
+                sites.garden.gate = Optional.of(gate);
+                sites.garden.back = back;
+                sites.setDirty();
+                EternalBlade2.LOGGER.info("The Sealed Garden will stand at {}, {}, running {} from its gate", gate.getX(), gate.getZ(), back.getName());
+                return;
+            }
+        }
+        EternalBlade2.LOGGER.warn("No Glow within {} blocks of the spawn: this world has no Sealed Garden", GARDEN_SEARCH);
+    }
+
     /** Whether the ground under a fortress, and just in front of its gate, is all high and fairly level, sampled every 8 blocks. */
     private static boolean levelGround(ServerLevel level, Canvas plan, int halfWidth, int depth) {
         int low = Integer.MAX_VALUE, high = Integer.MIN_VALUE;
@@ -417,6 +500,9 @@ public final class FortressSites extends SavedData {
         sites.drainFoundry(level);
         sites.buildCrucible(level);
         sites.wakeLord(level);
+        sites.buildGarden(level);
+        sites.wakeGardener(level);
+        sites.clearGarden(level);
         if (sites.built) {
             sites.wakeStoker(level);
             return;
@@ -500,8 +586,18 @@ public final class FortressSites extends SavedData {
             }
         }
         if (sites.crucible.lordDefeated && (spoils & LORD_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.LEADHEART_FILTER))) {
-            player.setData(ModAttachments.SPOILS, spoils | LORD_SPOILS);
+            spoils |= LORD_SPOILS;
+            player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.crucible_lord.falls"));
+            Optional<BlockPos> garden = sites.gardenCenter(player.level());
+            if (garden.isPresent()) {
+                Ada.say(player, sites.relayLit ? "ada.eternalblade2.garden" : "ada.eternalblade2.fragment.garden", !sites.relayLit,
+                        Ada.direction(player, garden));
+            }
+        }
+        if (sites.garden.gardenerDefeated && (spoils & GARDENER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.STORMEYE_ANCHOR))) {
+            player.setData(ModAttachments.SPOILS, spoils | GARDENER_SPOILS);
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.gardener.falls"));
         }
     }
 
@@ -638,6 +734,76 @@ public final class FortressSites extends SavedData {
         level.playSound(null, at, SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 4.0F, 0.3F);
         level.playSound(null, at, SoundEvents.LAVA_POP, SoundSource.HOSTILE, 4.0F, 0.5F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.crucible_lord.wakes"));
+    }
+
+    /** Builds the Sealed Garden once every chunk under it is loaded, its floor just above the highest of the ground under it. */
+    private void buildGarden(ServerLevel level) {
+        if (garden.state != GARDEN_PLANNED || garden.gate.isEmpty()) return;
+        Canvas plan = new Canvas(level, garden.gate.get(), garden.back);
+        if (!loaded(level, plan, Garden.HALF_WIDTH + 1, -Garden.MAX_STEPS - 2, Garden.DEPTH + 1)) return;
+        int floor = Integer.MIN_VALUE;
+        for (int x = -Garden.HALF_WIDTH; x <= Garden.HALF_WIDTH; x += Garden.HALF_WIDTH / 2) {
+            for (int z = 0; z <= Garden.DEPTH; z += Garden.DEPTH / 4) floor = Math.max(floor, groundAt(level, plan.pos(x, 0, z)));
+        }
+        BlockPos gate = garden.gate.get().atY(floor);
+        Garden.build(new Canvas(level, gate, garden.back));
+        garden.gate = Optional.of(gate);
+        garden.state = garden.gardenerDefeated ? GARDEN_CLEARING : GARDEN_SEALED;
+        setDirty();
+    }
+
+    /** The Garden's walls, from 2 below its floor to 3 over its roof. */
+    private static AABB gardenBox(Canvas c) {
+        return new AABB(Vec3.atLowerCornerOf(c.pos(-Garden.HALF_WIDTH - 1, -2, -1)),
+                Vec3.atLowerCornerOf(c.pos(Garden.HALF_WIDTH + 1, Garden.HEIGHT + 3, Garden.DEPTH + 1)));
+    }
+
+    /** Brings the Gardener out of its arbour the first time a player walks into the Garden, and again if it's been lost before it was beaten. */
+    private void wakeGardener(ServerLevel level) {
+        if (garden.gardenerDefeated || garden.state == GARDEN_PLANNED || garden.gate.isEmpty()) return;
+        Canvas c = new Canvas(level, garden.gate.get(), garden.back);
+        AABB box = gardenBox(c);
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
+        if (inside.isEmpty() || !level.getEntitiesOfClass(Gardener.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        Gardener gardener = ModEntities.GARDENER.get().create(level, EntitySpawnReason.EVENT);
+        if (gardener == null) return;
+        BlockPos at = c.pos(0, 1, Garden.GARDENER_SPAWN - 4);
+        gardener.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
+        gardener.setHome(at);
+        level.addFreshEntity(gardener);
+        level.playSound(null, at, SoundEvents.CREAKING_ACTIVATE, SoundSource.HOSTILE, 4.0F, 0.5F);
+        for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.gardener.wakes"));
+    }
+
+    /** The next row of the glasshouse to clear; not saved, so a restart begins again at the first. */
+    private int clearRow = Garden.FIRST_ROW;
+
+    /**
+     * Once the Gardener has fallen, clears the glasshouse's sealed glass a row a second, from the front, letting the
+     * light in, and sprouts each row's beds a second after its glass clears.
+     */
+    private void clearGarden(ServerLevel level) {
+        if (garden.state != GARDEN_CLEARING || garden.gate.isEmpty()) return;
+        Canvas c = new Canvas(level, garden.gate.get(), garden.back);
+        if (!loaded(level, c, Garden.HALF_WIDTH, 0, Garden.DEPTH)) return;
+        if (clearRow == Garden.FIRST_ROW) {
+            for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, gardenBox(c))) {
+                player.sendSystemMessage(Component.translatable("message.eternalblade2.garden.clearing"));
+            }
+        }
+        // The row cleared a second ago sprouts, now the light has reached it; then the next row's glass clears.
+        if (clearRow > Garden.FIRST_ROW) Garden.plantRow(c, clearRow - 1, level.getRandom());
+        if (clearRow <= Garden.LAST_ROW) {
+            Garden.clearRow(c, clearRow);
+            level.playSound(null, c.pos(0, Garden.HEIGHT, clearRow), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 3.0F, 0.8F);
+            clearRow++;
+            return;
+        }
+        garden.state = GARDEN_CLEAR;
+        setDirty();
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, gardenBox(c))) {
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.garden.clear"));
+        }
     }
 
     /** Wakes the Quartermaster in its counting room the first time a player walks into the Hoard, and not again once it's fallen. */

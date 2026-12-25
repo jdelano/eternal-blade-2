@@ -46,6 +46,9 @@ public final class ModItems {
     /** Entropy's orders to the Crucible Lord, dropped when it falls: they point to the Sealed Garden. */
     public static final DeferredItem<LoreItem> CRUCIBLE_ORDERS = ITEMS.registerItem("crucible_orders", LoreItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+    /** Entropy's orders to the Gardener, dropped when it falls: they point to the Menagerie. */
+    public static final DeferredItem<LoreItem> GARDENER_ORDERS = ITEMS.registerItem("gardener_orders", LoreItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     /** The Quartermaster's key, dropped when it falls: the strongbox in its counting room opens only to it (fold/Hoard). */
     public static final DeferredItem<LoreItem> QUARTERMASTER_KEY = ITEMS.registerItem("quartermaster_key", LoreItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
@@ -56,6 +59,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FUSED_ASH = ITEMS.registerSimpleBlockItem(ModBlocks.FUSED_ASH);
     public static final DeferredItem<BlockItem> GLOW_CRYSTAL = ITEMS.registerSimpleBlockItem(ModBlocks.GLOW_CRYSTAL);
     public static final DeferredItem<BlockItem> GLOW_SHARD = ITEMS.registerSimpleBlockItem(ModBlocks.GLOW_SHARD);
+    public static final DeferredItem<BlockItem> THORNBRIAR = ITEMS.registerSimpleBlockItem(ModBlocks.THORNBRIAR);
     public static final DeferredItem<BlockItem> MERIDIAN_STONE = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_STONE);
     public static final DeferredItem<BlockItem> MERIDIAN_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_BRICKS);
     public static final DeferredItem<BlockItem> FOLD_STONE = ITEMS.registerSimpleBlockItem(ModBlocks.FOLD_STONE);

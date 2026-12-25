@@ -284,6 +284,33 @@ tune.
   the furnaces, keeps them in fuel and takes the metal to the store. The Leadheart Filter wakes in every player's
   Crown.
 
+*Built: the Sealed Garden.*
+
+- **Where:** chosen when a world first starts, the nearest place to the spawn where all of it lies well inside the
+  Glow, on level ground, its gate facing the spawn; built once its chunks load. After the Crucible Lord falls, Ada
+  says which way it is, and that with the Leadheart Filter the light can't touch the player there.
+- **What's there:** a glasshouse of Fold brick, sealed. The potting room has Mystical Agriculture's infusion altar on
+  its ring of eight pedestals and a chest of stores (inferium essence and seeds, prosperity shards, seed bases,
+  fertilizer, bone meal: drafts). The glasshouse behind is beds of inferium farmland down both sides of a tiled aisle,
+  watered by channels, with walkways across them. Its upper walls and roof are glass between brick ribs, but tinted:
+  no light gets through, so the beds lie bare, since a crop can't live in the dark. It's lit only dimly, by glow
+  shards along the aisle and soul lanterns high up. At the back, the arbour, the Gardener's: a great tree in a mossy
+  planter, its canopy of flowering azalea under the roof hung with glowing berries.
+- **The Gardener:** a tall, gaunt figure of wicker and vine, a hood like a closed bud, a crystal heart glowing in its
+  chest, a ruff of petals and a pruning hook. It comes out of its arbour the first time a player walks into the
+  Garden and keeps to it. It's on the Eternal scale: a body of 120,000, twelve charged Blade hits. It sweeps its hook
+  at anyone close and lobs seed pods at anyone out of reach, which sprout **thornbriar** where they land: briars that
+  slow and hurt anyone wading through them, until they wither twenty seconds later or are cut. Every sixteen seconds
+  it **burrows**: it sinks into the earth, where nothing reaches it, and the ground churns under whoever it's after,
+  following them; then the churning stops, marking a spot, and a moment later it bursts up out of it, hurting and
+  throwing anyone still there. Coming up it's stuck fast in the ground for three and a half seconds and fights no
+  one: the time to hit it. Below half its body it's stoked: faster, three pods to a throw, wider briars, burrowing
+  every eleven seconds and stuck for less. These numbers are drafts.
+- **When it falls:** it drops Entropy's orders to it, which point to the Beastmaster in the Gale; the Stormeye Anchor
+  wakes in every player's Crown; and the glasshouse's tinted glass clears to green glass, a row a second from the
+  front, each row's beds sprouting a second later: inferium mostly, with coal, iron, copper, nature, water, dirt,
+  stone and wood (drafts). The garden is the player's to tend.
+
 ### The generals
 
 Mini-bosses, one per fortress, each fought through the fortress's own rooms, with Eternal-scale health (like
@@ -340,8 +367,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
    the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
-   Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, and the Glow are
-   built too: the first steps of step 4.
+   Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, and the
+   Sealed Garden and its Gardener are built too: the first steps of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

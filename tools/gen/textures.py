@@ -759,6 +759,79 @@ def glow_sickness_icon():
     save(img, "glow_sickness", "mob_effect")
 
 
+def gardener():
+    """The Gardener (128x128), on client/GardenerModel's boxes: a body of woven withies, pale and dark strands
+    crossing, green vine wound through; a crystal heart glowing pale green in its chest; a hood like a closed bud,
+    green-grey petals overlapping, a slit of light for eyes; a ruff of pink-white petals; a flower on each shoulder;
+    long wicker arms and legs, roots splayed at the feet; a hook of dark iron on an ash-pale haft."""
+    rnd = random.Random(89)
+    withy, withy_dark, vine, vine_dark = (150, 118, 78), (92, 68, 44), (86, 130, 66), (52, 88, 44)
+    petal, petal_dark, bud, bud_dark = (236, 196, 210), (196, 140, 168), (120, 150, 112), (78, 104, 74)
+    crystal, glow, iron, iron_dark, haft = (110, 222, 156), (214, 255, 222), (70, 72, 78), (40, 40, 46), (196, 184, 160)
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    px = img.load()
+
+    def faces(u, v, w, h, d):
+        return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+                "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+    def box(u, v, w, h, d, paint):
+        for name, (x0, y0, fw, fh) in faces(u, v, w, h, d).items():
+            for x in range(x0, x0 + fw):
+                for y in range(y0, y0 + fh):
+                    px[x, y] = paint(x - x0, y - y0, fw, fh, name) + (255,)
+
+    def j(c, a=0.07):
+        return shade(c, 1 + rnd.uniform(-a, a))[:3]
+
+    # Woven withies: strands crossing on the diagonal, a vine wound through now and then.
+    def wicker(x, y, w, h, name):
+        if (x + 2 * y) % 9 == 0 and rnd.random() < 0.8:
+            return j(vine if rnd.random() < 0.7 else vine_dark)
+        strand = ((x + y) // 2) % 2 == 0
+        return j(withy if strand else withy_dark, 0.1)
+
+    box(0, 0, 10, 16, 6, wicker)
+    box(36, 0, 4, 4, 1, lambda x, y, w, h, n: glow if 1 <= x <= 2 and 1 <= y <= 2 else crystal)
+    def ruff(x, y, w, h, name):
+        return j(petal if (x * 3 + y) % 4 else petal_dark)
+    box(32, 24, 10, 3, 10, ruff)
+    def head(x, y, w, h, name):
+        if name == "front" and y == 5 and 1 <= x <= 6:
+            return glow if 2 <= x <= 5 else crystal
+        overlap = (y + (x // 3) * 2) % 4 == 0
+        return j(bud_dark if overlap else bud)
+    box(0, 24, 8, 10, 8, head)
+    box(0, 44, 4, 18, 4, wicker)
+    box(16, 44, 4, 18, 4, wicker)
+    box(32, 44, 5, 20, 5, wicker)
+    box(52, 44, 5, 20, 5, wicker)
+    box(72, 44, 4, 4, 4, lambda x, y, w, h, n: (255, 236, 150) if (x, y) in ((1, 1), (2, 2)) else j(petal if (x + y) % 2 else petal_dark))
+    box(88, 44, 7, 2, 7, lambda x, y, w, h, n: j(withy_dark if (x + y) % 3 else vine_dark, 0.1))
+    box(0, 70, 2, 2, 26, lambda x, y, w, h, n: j(haft, 0.06))
+    def blade(x, y, w, h, name):
+        edge = (name in ("front", "back") and (x == 0 or y == h - 1)) or name == "bottom"
+        return (200, 204, 210) if edge else j(iron if y > 1 else iron_dark)
+    box(60, 70, 1, 8, 6, blade)
+    save(img, "gardener", "entity")
+
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    stems = [(3, 15, 1), (7, 15, -1), (10, 15, 1), (13, 15, -1), (5, 15, 0), (11, 15, 0)]
+    for x0, y0, lean in stems:
+        x = x0
+        for y in range(y0, 3 + rnd.randrange(4), -1):
+            if 0 <= x < 16:
+                px[x, y] = j(vine_dark if y % 3 else vine) + (255,)
+                if y % 3 == 0:
+                    tx = x + (1 if (x + y) % 2 else -1)
+                    if 0 <= tx < 16:
+                        px[tx, y] = (176, 246, 196, 255)
+            if y % 4 == 0:
+                x += lean
+    save(img, "thornbriar")
+
+
 ash()
 ashstone()
 relay()
@@ -781,3 +854,5 @@ orders("crucible_orders", (230, 110, 36))
 menu_art()
 glow()
 glow_sickness_icon()
+gardener()
+orders("gardener_orders", (120, 200, 120))

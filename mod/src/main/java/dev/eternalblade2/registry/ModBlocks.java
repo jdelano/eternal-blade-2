@@ -3,6 +3,7 @@ package dev.eternalblade2.registry;
 import dev.eternalblade2.fold.TideVeilBlock;
 import dev.eternalblade2.fold.FeedValveBlock;
 import dev.eternalblade2.fold.GlowShardBlock;
+import dev.eternalblade2.fold.ThornbriarBlock;
 import dev.eternalblade2.fold.RemakerBlock;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import dev.eternalblade2.EternalBlade2;
@@ -73,6 +74,10 @@ public final class ModBlocks {
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).noCollision().instabreak()
                     .sound(SoundType.SMALL_AMETHYST_BUD).lightLevel(state -> 7).offsetType(BlockBehaviour.OffsetType.XZ)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
+    /** Thornbriar, sprouted where the Gardener's seed pods land (fold/ThornbriarBlock); it withers by itself. */
+    public static final DeferredBlock<ThornbriarBlock> THORNBRIAR = BLOCKS.registerBlock("thornbriar", ThornbriarBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().noLootTable()
+                    .sound(SoundType.SWEET_BERRY_BUSH).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY));
     /** The Crucible's feed valves (fold/FeedValveBlock): open, they feed the Crucible Lord. Like the Fold's stone, they can't be broken. */
     public static final DeferredBlock<FeedValveBlock> FEED_VALVE = BLOCKS.registerBlock("feed_valve", FeedValveBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()

@@ -13,7 +13,7 @@ ships, so they're known to work together on 26.1.2.
 | Iron Vault | The Hoard: a storage network stocked with salvage; the Crucible: autocrafting |
 | Modern Mekanism | The Drowned Foundry: ore processing; also the gear itself (below) |
 | Super Factory Manager | The Crucible: its smelting line, run from a program disk the Crucible Lord carries |
-| Mystical Agriculture (and Cucumber Library) | The Sealed Garden: farms |
+| Mystical Agriculture (and Cucumber Library) | The Sealed Garden: its farms under glass and the infusion altar |
 | Hostile Neural Networks (and Placebo) | The Menagerie: drops from simulated fights |
 | Modular Force Field Systems (MFFS) | The Bastion: force fields against the waves |
 | Waystones (and Balm, Shogi) | The Waystation: travel between fortresses |
