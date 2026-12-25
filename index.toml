@@ -1,6 +1,18 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/fml/eternal-blade-2-loading.png"
+hash = "c2393b0e9b3e7f06566c2f8619cfc0e8567126a75de5d1d4f8ee264d2aae24df"
+
+[[files]]
+file = "config/fml/theme-darkmode.json"
+hash = "638c07e9f6925f07dfde2ae8ccb036a5d4da5b5d59af3e409060128add9ca15f"
+
+[[files]]
+file = "config/fml/theme-default.json"
+hash = "80fa16ab6125bb1ea7a7bd6188d54324363f73de8b2ed134da5fa65831635629"
+
+[[files]]
 file = "mods/appleskin.pw.toml"
 hash = "de7c7b5b18ca4d989b40dc3a2d2f6508af2af418558ae4f08af2c2b4635648b1"
 metafile = true

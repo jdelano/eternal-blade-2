@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "extends": "builtin:default",
+  "colorScheme": {
+    "screenBackground": "#151027"
+  },
+  "loadingScreen": {
+    "background": {
+      "type": "image",
+      "visible": true,
+      "texture": {
+        "resource": "eternal-blade-2-loading.png",
+        "scaling": {
+          "type": "stretch",
+          "width": 1672,
+          "height": 941,
+          "linearScaling": true
+        }
+      },
+      "maintainAspectRatio": false,
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "centerHorizontally": false,
+      "centerVertically": false,
+      "font": "default"
+    },
+    "performance": {
+      "top": 120
+    },
+    "progressBars": {
+      "top": 174
+    },
+    "mojangLogo": {
+      "visible": false
+    }
+  }
+}
