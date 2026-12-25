@@ -142,9 +142,25 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
   and the screen washes pale green, stronger at each level. Out of the Glow it wears off in a few seconds, and what
   they'd built up ebbs at twice the rate it came. Ada warns them off the first time. An unprotected player lasts about
   half a minute there. The numbers are drafts.
-- **Where biomes meet, the earlier one wins:** the Blight over the Static Sea, the Cinderfields and the Glow; the
-  Static Sea over the Cinderfields and the Glow; the Cinderfields over the Glow. The ground follows suit, so the Blight, needed second, is never crowded out, and the
-  spawn and the first fortresses keep clear of the later biomes.
+- **The Endless Gale** lies in patches on a fifth slow noise of its own, raised into a rugged moor of wet grass,
+  scoured through to gravel, coarse earth and tuff, its steep faces bare tuff, with tors of stacked tuff and stone and
+  dead trees bent flat (of Storms' twisted wood, with Storms), all leaning north-east, the way the wind blows. It rains
+  there, under a dark grey sky. Its dangers are the storm's, and the Stormeye Anchor answers all of them:
+  - **The wind:** out under the sky, a gale from the south-west shoves the player toward the north-east, gusting and
+    veering, about two and a half blocks a second at its height on the ground (crouching halves it), and it carries
+    them further in the air. Storms' wind resistance takes its share off, and the Anchor gives all of it.
+  - **Lightning** comes down round anyone out in it without the Anchor, now and then on them. It's marked as a
+    storm's lightning, which the Anchor turns aside.
+  - **The storms themselves,** with Storms: over each deep patch of the Gale within 600 blocks of a player (on a
+    512-block grid), a rain storm and a supercell are pinned by Storms' own commands, the supercell making tornadoes
+    of EF1 or worse one after another. Once no player has been near for a minute they're released, to carry on and
+    die away, so only the Gale's storms near players are kept. Storms' tornadoes, hail and debris can't touch the
+    Anchor's wearer, and its rain doesn't blind them.
+
+  Ada warns them off the first time. The numbers are drafts.
+- **Where biomes meet, the earlier one wins:** each over all the biomes after it, in the pack's order: the Blight, the
+  Static Sea, the Cinderfields, the Glow, the Endless Gale. The ground follows suit, so the Blight, needed second, is
+  never crowded out, and the spawn and the first fortresses keep clear of the later biomes.
 - **The Meridian towns' ruins:** houses, tower stumps, colonnades and arches of Meridian stone and brick, half-buried in
   ash. Most are cut through by a clean slant where the unmaking took the rest of them. They gather in towns, a tower
   standing at the middle of each, with lone ruins between.
@@ -367,8 +383,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
    the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
-   Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, and the
-   Sealed Garden and its Gardener are built too: the first steps of step 4.
+   Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, the Sealed
+   Garden and its Gardener, and the Endless Gale are built too: the first steps of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

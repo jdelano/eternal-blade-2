@@ -2,6 +2,7 @@ package dev.eternalblade2;
 
 import dev.eternalblade2.fold.Cinderfields;
 import dev.eternalblade2.fold.Glow;
+import dev.eternalblade2.fold.Gale;
 import dev.eternalblade2.registry.ModMenus;
 import com.mojang.logging.LogUtils;
 import dev.eternalblade2.armor.ArmorStats;
@@ -78,6 +79,7 @@ public final class EternalBlade2 {
         StaticSea.register(NeoForge.EVENT_BUS);
         Cinderfields.register(NeoForge.EVENT_BUS);
         Glow.register(NeoForge.EVENT_BUS);
+        Gale.register(NeoForge.EVENT_BUS);
         FortressSites.register(NeoForge.EVENT_BUS);
         EnergyProbe.register(NeoForge.EVENT_BUS);
         Ada.register(NeoForge.EVENT_BUS);

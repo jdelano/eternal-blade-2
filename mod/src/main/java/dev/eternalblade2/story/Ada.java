@@ -83,6 +83,8 @@ public final class Ada {
     public static final int HINT_FEEDS = 16;
     /** {@link ModAttachments#ADA_HINTS}: Ada has warned this player off the Glow's light (fold/Glow). */
     public static final int HINT_GLOW = 32;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has warned this player off the Endless Gale (fold/Gale). */
+    public static final int HINT_GALE = 64;
 
     /** Once per player: Ada's word the first time a hit glances off the fed Crucible Lord. */
     public static void feedsOnLord(ServerPlayer player) {

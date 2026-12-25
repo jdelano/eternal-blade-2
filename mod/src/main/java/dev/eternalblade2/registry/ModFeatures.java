@@ -2,6 +2,7 @@ package dev.eternalblade2.registry;
 
 import dev.eternalblade2.fold.CinderFeature;
 import dev.eternalblade2.fold.GlowFeature;
+import dev.eternalblade2.fold.GaleFeature;
 import dev.eternalblade2.fold.DrownedTowerFeature;
 import dev.eternalblade2.fold.StillWaveFeature;
 import dev.eternalblade2.EternalBlade2;
@@ -40,6 +41,11 @@ public final class ModFeatures {
             FEATURES.register("glow_spires", () -> new GlowFeature(GlowFeature.Kind.SPIRES));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> GLOW_SHARDS =
             FEATURES.register("glow_shards", () -> new GlowFeature(GlowFeature.Kind.SHARDS));
+    /** The Endless Gale's tors and storm-bent snags (fold/GaleFeature). */
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> GALE_TORS =
+            FEATURES.register("gale_tors", () -> new GaleFeature(GaleFeature.Kind.TORS));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> GALE_SNAGS =
+            FEATURES.register("gale_snags", () -> new GaleFeature(GaleFeature.Kind.SNAGS));
 
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, EternalBlade2.MODID);

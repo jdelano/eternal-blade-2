@@ -1,0 +1,62 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "additions": {
+        "sound": "minecraft:ambient.basalt_deltas.additions",
+        "tick_chance": 0.006
+      },
+      "loop": "minecraft:weather.rain",
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:visual/fog_color": "#6b737c",
+    "minecraft:visual/sky_color": "#4a535e",
+    "minecraft:visual/water_fog_color": "#2c3640"
+  },
+  "carvers": [],
+  "downfall": 1.0,
+  "effects": {
+    "water_color": "#4a5a66",
+    "grass_color": "#6e7d58",
+    "foliage_color": "#5d6b4c"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "eternalblade2:gale_tors"
+    ],
+    [],
+    [
+      "eternalblade2:ore_coal_ashstone",
+      "eternalblade2:ore_iron_ashstone",
+      "eternalblade2:ore_copper_ashstone"
+    ],
+    [],
+    [],
+    [
+      "eternalblade2:gale_snags",
+      "eternalblade2:gale_grass"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.7
+}

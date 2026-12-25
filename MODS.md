@@ -17,7 +17,7 @@ ships, so they're known to work together on 26.1.2.
 | Hostile Neural Networks (and Placebo) | The Menagerie: drops from simulated fights |
 | Modular Force Field Systems (MFFS) | The Bastion: force fields against the waves |
 | Waystones (and Balm, Shogi) | The Waystation: travel between fortresses |
-| Storms | The Endless Gale's storm |
+| Storms | The Endless Gale's storms: rain storms and tornado-making supercells pinned over it near players, and the wind resistance the Stormeye Anchor gives |
 
 ## The gear
 

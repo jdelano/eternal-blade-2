@@ -1,0 +1,76 @@
+{
+  "type": "minecraft:mul",
+  "argument1": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "minecraft:clamp",
+        "min": 0.0,
+        "max": 1.0,
+        "input": {
+          "type": "minecraft:mul",
+          "argument1": 5.0,
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": "eternalblade2:fold/gale",
+            "argument2": -0.25
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 1.0,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": -1.0,
+          "argument2": "eternalblade2:fold/blight_presence"
+        }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": 1.0,
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": -1.0,
+        "argument2": {
+          "type": "minecraft:clamp",
+          "min": 0.0,
+          "max": 1.0,
+          "input": {
+            "type": "minecraft:mul",
+            "argument1": 20.0,
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": "eternalblade2:fold/cinder",
+              "argument2": -0.25
+            }
+          }
+        }
+      }
+    }
+  },
+  "argument2": {
+    "type": "minecraft:add",
+    "argument1": 1.0,
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": -1.0,
+      "argument2": {
+        "type": "minecraft:clamp",
+        "min": 0.0,
+        "max": 1.0,
+        "input": {
+          "type": "minecraft:mul",
+          "argument1": 20.0,
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": "eternalblade2:fold/glow",
+            "argument2": -0.25
+          }
+        }
+      }
+    }
+  }
+}

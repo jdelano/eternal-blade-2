@@ -27,7 +27,7 @@ public final class FoldBiomeSource extends BiomeSource {
      * The Static Sea lies above this in the sea noise, which takes the router's vegetation slot; it starts where the
      * ground has begun to fall (worldgen/density_function/fold/sea_factor.json, from 0.2 to 0.35). Where biomes meet,
      * the earlier one in the pack wins: the Blight over the Static Sea, which wins over the Cinderfields, which win
-     * over the Glow, and the terrain follows suit (worldgen/density_function/fold/blight_presence.json).
+     * over the Glow, which wins over the Endless Gale, and the terrain follows suit (worldgen/density_function/fold/blight_presence.json).
      */
     public static final float SEA_ABOVE = 0.25F;
     /** Below this in the sea noise the ground hasn't begun to fall toward a sea. */
@@ -47,12 +47,21 @@ public final class FoldBiomeSource extends BiomeSource {
     public static final float GLOW_ABOVE = 0.3F;
     /** Below this in the glow noise the land hasn't begun to flatten toward the Glow. */
     public static final float GLOW_EDGE = 0.25F;
+    /**
+     * The Endless Gale lies above this in the gale noise, which takes the router's ridges slot; the land rises into
+     * its moor from {@link #GALE_EDGE} (worldgen/density_function/fold/gale_factor.json). Every biome before it wins
+     * over it.
+     */
+    public static final float GALE_ABOVE = 0.3F;
+    /** Below this in the gale noise the land hasn't begun to rise toward the Gale. */
+    public static final float GALE_EDGE = 0.25F;
     public static final MapCodec<FoldBiomeSource> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Biome.CODEC.fieldOf("ashen_reach").forGetter(source -> source.ashenReach),
             Biome.CODEC.fieldOf("blight").forGetter(source -> source.blight),
             Biome.CODEC.fieldOf("static_sea").forGetter(source -> source.staticSea),
             Biome.CODEC.fieldOf("cinderfields").forGetter(source -> source.cinderfields),
-            Biome.CODEC.fieldOf("glow").forGetter(source -> source.glow)
+            Biome.CODEC.fieldOf("glow").forGetter(source -> source.glow),
+            Biome.CODEC.fieldOf("endless_gale").forGetter(source -> source.gale)
     ).apply(instance, FoldBiomeSource::new));
 
     private final Holder<Biome> ashenReach;
@@ -60,14 +69,16 @@ public final class FoldBiomeSource extends BiomeSource {
     private final Holder<Biome> staticSea;
     private final Holder<Biome> cinderfields;
     private final Holder<Biome> glow;
+    private final Holder<Biome> gale;
 
     public FoldBiomeSource(Holder<Biome> ashenReach, Holder<Biome> blight, Holder<Biome> staticSea, Holder<Biome> cinderfields,
-                           Holder<Biome> glow) {
+                           Holder<Biome> glow, Holder<Biome> gale) {
         this.ashenReach = ashenReach;
         this.blight = blight;
         this.staticSea = staticSea;
         this.cinderfields = cinderfields;
         this.glow = glow;
+        this.gale = gale;
     }
 
     @Override
@@ -77,7 +88,7 @@ public final class FoldBiomeSource extends BiomeSource {
 
     @Override
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        return Stream.of(ashenReach, blight, staticSea, cinderfields, glow);
+        return Stream.of(ashenReach, blight, staticSea, cinderfields, glow, gale);
     }
 
     @Override
@@ -87,12 +98,18 @@ public final class FoldBiomeSource extends BiomeSource {
         if (Climate.unquantizeCoord(point.humidity()) > SEA_ABOVE) return staticSea;
         if (Climate.unquantizeCoord(point.continentalness()) > CINDER_ABOVE) return cinderfields;
         if (Climate.unquantizeCoord(point.erosion()) > GLOW_ABOVE) return glow;
+        if (Climate.unquantizeCoord(point.weirdness()) > GALE_ABOVE) return gale;
         return ashenReach;
     }
 
     /** The cinder noise at a quart position (block / 4): the Cinderfields lie above {@link #CINDER_ABOVE}. */
     public static float cinder(Climate.Sampler sampler, int x, int y, int z) {
         return Climate.unquantizeCoord(sampler.sample(x, y, z).continentalness());
+    }
+
+    /** The gale noise at a quart position (block / 4): the Endless Gale lies above {@link #GALE_ABOVE}. */
+    public static float gale(Climate.Sampler sampler, int x, int y, int z) {
+        return Climate.unquantizeCoord(sampler.sample(x, y, z).weirdness());
     }
 
     /** The glow noise at a quart position (block / 4): the Glow lies above {@link #GLOW_ABOVE}. */
