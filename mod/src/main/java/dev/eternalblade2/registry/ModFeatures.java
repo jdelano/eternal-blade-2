@@ -1,5 +1,7 @@
 package dev.eternalblade2.registry;
 
+import dev.eternalblade2.fold.DrownedTowerFeature;
+import dev.eternalblade2.fold.StillWaveFeature;
 import dev.eternalblade2.EternalBlade2;
 import com.mojang.serialization.MapCodec;
 import dev.eternalblade2.fold.FoldBiomeSource;
@@ -17,6 +19,14 @@ public final class ModFeatures {
     /** The ruins of the Meridian towns in the Ashen Reach. */
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> UNMADE_RUIN =
             FEATURES.register("unmade_ruin", UnmadeRuinFeature::new);
+
+    /** The Static Sea's frozen waves, great and small (fold/StillWaveFeature), and its drowned towers. */
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> STILL_WAVE =
+            FEATURES.register("still_wave", () -> new StillWaveFeature(true));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> STILL_SWELL =
+            FEATURES.register("still_swell", () -> new StillWaveFeature(false));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> DROWNED_TOWER =
+            FEATURES.register("drowned_tower", DrownedTowerFeature::new);
 
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, EternalBlade2.MODID);

@@ -23,17 +23,28 @@ public final class FoldBiomeSource extends BiomeSource {
      * it (worldgen/density_function/fold/blight.json).
      */
     public static final float MARSH_BELOW = -0.45F;
+    /**
+     * The Static Sea lies above this in the sea noise, which takes the router's vegetation slot; it starts where the
+     * ground has begun to fall (worldgen/density_function/fold/sea_factor.json, from 0.2 to 0.35) and wins over the
+     * Blight where they meet.
+     */
+    public static final float SEA_ABOVE = 0.25F;
+    /** Below this in the sea noise the ground hasn't begun to fall toward a sea. */
+    public static final float SHORE_BELOW = 0.2F;
     public static final MapCodec<FoldBiomeSource> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Biome.CODEC.fieldOf("ashen_reach").forGetter(source -> source.ashenReach),
-            Biome.CODEC.fieldOf("blight").forGetter(source -> source.blight)
+            Biome.CODEC.fieldOf("blight").forGetter(source -> source.blight),
+            Biome.CODEC.fieldOf("static_sea").forGetter(source -> source.staticSea)
     ).apply(instance, FoldBiomeSource::new));
 
     private final Holder<Biome> ashenReach;
     private final Holder<Biome> blight;
+    private final Holder<Biome> staticSea;
 
-    public FoldBiomeSource(Holder<Biome> ashenReach, Holder<Biome> blight) {
+    public FoldBiomeSource(Holder<Biome> ashenReach, Holder<Biome> blight, Holder<Biome> staticSea) {
         this.ashenReach = ashenReach;
         this.blight = blight;
+        this.staticSea = staticSea;
     }
 
     @Override
@@ -43,12 +54,19 @@ public final class FoldBiomeSource extends BiomeSource {
 
     @Override
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        return Stream.of(ashenReach, blight);
+        return Stream.of(ashenReach, blight, staticSea);
     }
 
     @Override
     public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
-        return region(sampler, x, y, z) < BLIGHT_BELOW ? blight : ashenReach;
+        Climate.TargetPoint point = sampler.sample(x, y, z);
+        if (Climate.unquantizeCoord(point.humidity()) > SEA_ABOVE) return staticSea;
+        return Climate.unquantizeCoord(point.temperature()) < BLIGHT_BELOW ? blight : ashenReach;
+    }
+
+    /** The sea noise at a quart position (block / 4): the Static Sea lies above {@link #SEA_ABOVE}. */
+    public static float sea(Climate.Sampler sampler, int x, int y, int z) {
+        return Climate.unquantizeCoord(sampler.sample(x, y, z).humidity());
     }
 
     /** The region noise at a quart position (block / 4): the Blight lies below {@link #BLIGHT_BELOW}. */

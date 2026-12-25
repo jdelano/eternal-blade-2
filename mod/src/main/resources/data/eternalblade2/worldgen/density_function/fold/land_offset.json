@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:add",
+  "argument1": "eternalblade2:fold/ash_offset",
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": "eternalblade2:fold/blight",
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": "eternalblade2:fold/marsh_offset",
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": -1.0,
+        "argument2": "eternalblade2:fold/ash_offset"
+      }
+    }
+  }
+}

@@ -1,5 +1,6 @@
 package dev.eternalblade2.registry;
 
+import net.minecraft.world.level.block.HalfTransparentBlock;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.fold.RelayBlock;
 import net.minecraft.util.ColorRGBA;
@@ -34,6 +35,14 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> FOLD_BRICKS = BLOCKS.registerSimpleBlock("fold_bricks", () -> fold(MapColor.COLOR_BLACK));
     /** Gold tiles with glowing studs: the fortresses' floors where it matters, easy to tell from their dark walls. */
     public static final DeferredBlock<Block> FOLD_TILES = BLOCKS.registerSimpleBlock("fold_tiles", () -> fold(MapColor.SAND).lightLevel(state -> 7));
+    /**
+     * The Static Sea's waves, frozen mid-break: water stilled into a clear, glassy solid, and the white of their crests.
+     * Like ice, they show no faces against each other and drop only to Silk Touch, but they don't melt.
+     */
+    public static final DeferredBlock<HalfTransparentBlock> STILLED_WATER = BLOCKS.registerBlock("stilled_water", HalfTransparentBlock::new,
+            () -> stilled(MapColor.ICE));
+    public static final DeferredBlock<HalfTransparentBlock> STILLED_FOAM = BLOCKS.registerBlock("stilled_foam", HalfTransparentBlock::new,
+            () -> stilled(MapColor.SNOW));
     /** Ada's relay, in the Stokehold (fold/RelayBlock): fed power, it lets her through clearly. */
     public static final DeferredBlock<RelayBlock> RELAY = BLOCKS.registerBlock("relay", RelayBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F).noLootTable()
@@ -44,6 +53,12 @@ public final class ModBlocks {
     private static BlockBehaviour.Properties fold(MapColor color) {
         return BlockBehaviour.Properties.of().mapColor(color).instrument(NoteBlockInstrument.BASEDRUM)
                 .strength(-1.0F, 3600000.0F).noLootTable().isValidSpawn((state, level, pos, type) -> false);
+    }
+
+    private static BlockBehaviour.Properties stilled(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(0.5F).sound(SoundType.GLASS).noOcclusion()
+                .isValidSpawn((state, level, pos, type) -> false).isRedstoneConductor((state, level, pos) -> false)
+                .isSuffocating((state, level, pos) -> false).isViewBlocking((state, level, pos) -> false);
     }
 
     private static BlockBehaviour.Properties stone(MapColor color, float hardness) {

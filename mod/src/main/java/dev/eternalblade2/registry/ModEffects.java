@@ -1,5 +1,6 @@
 package dev.eternalblade2.registry;
 
+import dev.eternalblade2.fold.StillwaterEffect;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.fold.BlightEffect;
 import net.minecraft.core.registries.Registries;
@@ -12,6 +13,9 @@ public final class ModEffects {
 
     /** The Blight's spore sickness (fold/BlightEffect). */
     public static final DeferredHolder<MobEffect, BlightEffect> BLIGHT = EFFECTS.register("blight", BlightEffect::new);
+
+    /** The Static Sea's dead water holding a swimmer down (fold/StillwaterEffect). */
+    public static final DeferredHolder<MobEffect, StillwaterEffect> STILLWATER = EFFECTS.register("stillwater", StillwaterEffect::new);
 
     private ModEffects() {}
 }

@@ -108,7 +108,20 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
   Blight rather than meeting it at a seam. Mycelium, podzol and mud, murky pools, huge brown and red mushrooms, a
   sickly green sky and fog, spores drifting in the air. Without the Purity Censer its spores give **Blight**, a point
   of damage a second through armor that can kill; Ada's broken voice warns a player off the first time. No creatures
-  yet. Each further biome will get a noise of its own.
+  yet. Each further biome gets a noise of its own.
+- **The Static Sea** lies in great basins, a quarter of the Fold or so, the nearest often in sight of spawn (which is
+  kept off its shores): a second slow noise
+  sinks the ground from the ash down to a sea floor around y 24, and the Fold's sea level (y 48) floods it, about
+  twenty-five blocks deep, so the sea sits sunk below the Ashen Reach with long ash slopes running down to it. The
+  water is dead still under a pale steel sky. Its waves stand frozen mid-break: ridges of **stilled water**, clear and
+  glassy, capped with **stilled foam**, every one rolling east, the great ones curled over a tube a player can walk
+  through, spray hanging frozen before their lips, with small frozen swells between, and open still water round
+  them. On its floor of gravel, clay,
+  tuff and dead coral stand **drowned Meridian towers**, their broken tops anywhere from deep under the water to
+  breaking its surface, most of them cut through by the unmaking. Without the Tidewalker's Astrolabe its water holds a
+  swimmer with **Stillwater**: four times the weight and a fifth of the stroke, so even swimming up they sink, and
+  digging slowed to a tenth; it lasts only while they're in the water, so they can climb out at a shore or a wave.
+  Ada warns them off the first time. A boat breaks up on it. No creatures yet. The numbers are drafts.
 - **The Meridian towns' ruins:** houses, tower stumps, colonnades and arches of Meridian stone and brick, half-buried in
   ash. Most are cut through by a clean slant where the unmaking took the rest of them. They gather in towns, a tower
   standing at the middle of each, with lone ruins between.

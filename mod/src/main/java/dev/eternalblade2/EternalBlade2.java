@@ -9,6 +9,7 @@ import dev.eternalblade2.item.EternalMekaTool;
 import dev.eternalblade2.item.SwordStats;
 import dev.eternalblade2.power.GearPower;
 import dev.eternalblade2.fold.Blight;
+import dev.eternalblade2.fold.StaticSea;
 import dev.eternalblade2.fold.EnergyProbe;
 import dev.eternalblade2.fold.Fold;
 import dev.eternalblade2.fold.FortressSites;
@@ -70,6 +71,7 @@ public final class EternalBlade2 {
         KeptGear.register(NeoForge.EVENT_BUS);
         Fold.register(NeoForge.EVENT_BUS);
         Blight.register(NeoForge.EVENT_BUS);
+        StaticSea.register(NeoForge.EVENT_BUS);
         FortressSites.register(NeoForge.EVENT_BUS);
         EnergyProbe.register(NeoForge.EVENT_BUS);
         Ada.register(NeoForge.EVENT_BUS);

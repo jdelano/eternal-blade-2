@@ -71,7 +71,7 @@ public final class UnmadeRuinFeature extends Feature<NoneFeatureConfiguration> {
      * The slant the unmaking cut a ruin along: everything on one side of a tilted plane through it is gone. The plane
      * always leans so that what's above a missing block is missing too, so nothing is left hanging.
      */
-    private record Cut(double px, double py, double pz, double nx, double ny, double nz) {
+    record Cut(double px, double py, double pz, double nx, double ny, double nz) {
         static Cut random(BlockPos center, RandomSource random) {
             double angle = random.nextDouble() * Math.PI * 2;
             double up = 0.15 + random.nextDouble() * 0.65;

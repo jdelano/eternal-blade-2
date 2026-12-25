@@ -10,7 +10,7 @@ import dev.eternalblade2.relic.Relic;
 import dev.eternalblade2.story.Ada;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.DoublePredicate;
+import java.util.function.BiPredicate;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -169,26 +169,32 @@ public final class FortressSites extends SavedData {
         EternalBlade2.LOGGER.info("The Stokehold will stand at {}, {}, running {} from its gate", spawn.getX() + dx, spawn.getZ() + dz, back.getName());
     }
 
-    /** Whether the Stokehold's footprint, and 24 blocks round it, is all Ashen Reach. */
+    /** Whether the Stokehold's footprint, and 24 blocks round it, is all Ashen Reach, clear of any sea's shore. */
     private static boolean allAshenReach(ServerLevel level, Canvas plan) {
-        return allRegion(level, plan, Stokehold.HALF_WIDTH, Stokehold.DEPTH, 24, region -> region >= FoldBiomeSource.BLIGHT_BELOW);
-    }
-
-    /** Whether the Hoard's footprint, and 8 blocks round it, is all deep in the Blight, where its ground is all marsh. */
-    private static boolean allMarsh(ServerLevel level, Canvas plan) {
-        return allRegion(level, plan, Hoard.HALF_WIDTH, Hoard.DEPTH, 8, region -> region < FoldBiomeSource.MARSH_BELOW);
+        return allRegion(level, plan, Stokehold.HALF_WIDTH, Stokehold.DEPTH, 24,
+                (region, sea) -> region >= FoldBiomeSource.BLIGHT_BELOW && sea < FoldBiomeSource.SHORE_BELOW);
     }
 
     /**
-     * Whether the region noise ({@link FoldBiomeSource#region}) passes {@code test} all over a fortress's footprint and
-     * {@code margin} blocks round it, sampled every 8 blocks.
+     * Whether the Hoard's footprint, and 8 blocks round it, is all deep in the Blight, where its ground is all marsh,
+     * and clear of any sea's shore.
      */
-    private static boolean allRegion(ServerLevel level, Canvas plan, int halfWidth, int depth, int margin, DoublePredicate test) {
+    private static boolean allMarsh(ServerLevel level, Canvas plan) {
+        return allRegion(level, plan, Hoard.HALF_WIDTH, Hoard.DEPTH, 8,
+                (region, sea) -> region < FoldBiomeSource.MARSH_BELOW && sea < FoldBiomeSource.SHORE_BELOW);
+    }
+
+    /**
+     * Whether the region and sea noises ({@link FoldBiomeSource#region}, {@link FoldBiomeSource#sea}) pass {@code test}
+     * all over a fortress's footprint and {@code margin} blocks round it, sampled every 8 blocks.
+     */
+    private static boolean allRegion(ServerLevel level, Canvas plan, int halfWidth, int depth, int margin, BiPredicate<Float, Float> test) {
         var sampler = level.getChunkSource().randomState().sampler();
         for (int x = -halfWidth - margin; x <= halfWidth + margin; x += 8) {
             for (int z = -margin; z <= depth + margin; z += 8) {
                 BlockPos at = plan.pos(x, 0, z);
-                if (!test.test(FoldBiomeSource.region(sampler, at.getX() >> 2, at.getY() >> 2, at.getZ() >> 2))) return false;
+                int qx = at.getX() >> 2, qy = at.getY() >> 2, qz = at.getZ() >> 2;
+                if (!test.test(FoldBiomeSource.region(sampler, qx, qy, qz), FoldBiomeSource.sea(sampler, qx, qy, qz))) return false;
             }
         }
         return true;

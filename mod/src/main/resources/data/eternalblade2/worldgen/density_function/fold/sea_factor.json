@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:clamp",
+  "min": 0.0,
+  "max": 1.0,
+  "input": {
+    "type": "minecraft:mul",
+    "argument1": 6.6667,
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": "eternalblade2:fold/sea",
+      "argument2": -0.2
+    }
+  }
+}

@@ -52,6 +52,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FOLD_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.FOLD_BRICKS);
     public static final DeferredItem<BlockItem> FOLD_TILES = ITEMS.registerSimpleBlockItem(ModBlocks.FOLD_TILES);
     public static final DeferredItem<BlockItem> RELAY = ITEMS.registerSimpleBlockItem(ModBlocks.RELAY);
+    public static final DeferredItem<BlockItem> STILLED_WATER = ITEMS.registerSimpleBlockItem(ModBlocks.STILLED_WATER);
+    public static final DeferredItem<BlockItem> STILLED_FOAM = ITEMS.registerSimpleBlockItem(ModBlocks.STILLED_FOAM);
 
     static {
         for (Relic relic : Relic.values()) {

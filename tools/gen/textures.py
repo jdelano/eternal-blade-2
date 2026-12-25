@@ -1,9 +1,11 @@
 """Draws some of the companion mod's textures: the Fold's ash and ashstone, Ada's relay, the generals (the Stoker and the
-Quartermaster), Entropy's orders to them and the Quartermaster's key.
+Quartermaster), Entropy's orders to them and the Quartermaster's key, and the Static Sea's stilled water and foam
+and its Stillwater effect.
 
 Run from the repo's root: python3 tools/gen/textures.py
 It writes into mod/src/main/resources/assets/eternalblade2/textures/. Change this script, not the PNG files.
 """
+import math
 import os
 import random
 from PIL import Image
@@ -361,6 +363,50 @@ def key():
     save(img, "quartermaster_key", "item")
 
 
+def stilled():
+    """The Static Sea's frozen waves: stilled water, clear blue glass with the streaks of its motion caught in it, and
+    stilled foam, the white of a crest gone solid. Both partly see-through, so the game draws them translucent."""
+    rnd = random.Random(53)
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            streak = 0.5 + 0.5 * math.sin((x * 0.9 + y * 0.35) + math.sin(y * 0.7) * 1.4)
+            base = (70 + int(40 * streak), 128 + int(40 * streak), 168 + int(30 * streak))
+            alpha = 150 + int(50 * streak) + rnd.randint(-8, 8)
+            px[x, y] = tuple(max(0, min(255, c + rnd.randint(-5, 5))) for c in base) + (alpha,)
+    for _ in range(9):
+        x, y = rnd.randrange(16), rnd.randrange(16)
+        px[x, y] = (214, 236, 246, 220)
+    save(img, "stilled_water")
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            bubble = 0.5 + 0.5 * math.sin(x * 1.7 + math.cos(y * 1.3) * 2.0) * math.cos(y * 1.1 + x * 0.4)
+            shade_ = int(214 + 36 * bubble) + rnd.randint(-6, 6)
+            blue = min(255, shade_ + 8)
+            alpha = 255 if bubble > 0.35 else 205
+            px[x, y] = (min(255, shade_ - 6), min(255, shade_), blue, alpha)
+    save(img, "stilled_foam")
+
+
+def stillwater_icon():
+    """The Stillwater effect's icon (18x18): a figure sinking under a flat, still surface, drawn in the sea's blues."""
+    img = Image.new("RGBA", (18, 18), (0, 0, 0, 0))
+    px = img.load()
+    water, deep, surface, body = (63, 106, 128), (30, 52, 66), (180, 214, 230), (226, 232, 236)
+    for x in range(2, 16):
+        for y in range(4, 16):
+            px[x, y] = (water if y < 10 else deep) + (255,)
+        px[x, 3] = surface + (255,)
+    for x, y in ((8, 7), (9, 7), (8, 8), (9, 8), (8, 9), (9, 9), (7, 10), (10, 10), (8, 11), (9, 11), (7, 12), (10, 12)):
+        px[x, y] = body + (255,)
+    for x, y in ((8, 13), (9, 14), (8, 15)):
+        px[x, y] = surface + (255,)
+    save(img, "stillwater", "mob_effect")
+
+
 ash()
 ashstone()
 relay()
@@ -369,3 +415,5 @@ orders()
 orders("quartermaster_orders", (214, 162, 52))
 quartermaster()
 key()
+stilled()
+stillwater_icon()

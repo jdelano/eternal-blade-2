@@ -75,6 +75,8 @@ public final class Ada {
 
     /** {@link ModAttachments#ADA_HINTS}: Ada has told this player their Blade is too empty to hurt a general. */
     public static final int HINT_EMPTY_BLADE = 2;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has warned this player off the Static Sea's water (fold/StaticSea). */
+    public static final int HINT_STILLWATER = 4;
 
     /**
      * Once per player: what Ada says the first time they hit a general built on the Eternal scale with an empty Blade

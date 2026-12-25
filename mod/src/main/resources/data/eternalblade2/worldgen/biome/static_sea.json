@@ -1,0 +1,48 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#9fb6c4",
+    "minecraft:visual/fog_color": "#b4c6cf",
+    "minecraft:visual/water_fog_color": "#1e3442"
+  },
+  "carvers": [],
+  "downfall": 0.4,
+  "effects": {
+    "water_color": "#3f6a80"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "eternalblade2:drowned_tower"
+    ],
+    [],
+    [
+      "eternalblade2:ore_coal_ashstone",
+      "eternalblade2:ore_iron_ashstone",
+      "eternalblade2:ore_copper_ashstone",
+      "eternalblade2:ore_gold_ashstone"
+    ],
+    [],
+    [],
+    [
+      "eternalblade2:still_wave",
+      "eternalblade2:still_swell"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.5
+}
