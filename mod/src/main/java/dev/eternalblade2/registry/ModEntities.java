@@ -6,6 +6,8 @@ import dev.eternalblade2.fold.DrownedSmith;
 import dev.eternalblade2.fold.Gardener;
 import dev.eternalblade2.fold.Beastmaster;
 import dev.eternalblade2.fold.Siegebreaker;
+import dev.eternalblade2.fold.Wayfinder;
+import dev.eternalblade2.fold.WayfinderEcho;
 import dev.eternalblade2.fold.SiegeShell;
 import dev.eternalblade2.fold.SentryBolt;
 import dev.eternalblade2.fold.SeedPod;
@@ -67,6 +69,12 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<SentryBolt>> SENTRY_BOLT = ENTITIES.registerEntityType("sentry_bolt",
             SentryBolt::new, MobCategory.MISC, builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(6).updateInterval(20));
 
+    /** The Waystation's general (fold/Wayfinder) and its echoes (fold/WayfinderEcho). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Wayfinder>> WAYFINDER = ENTITIES.registerEntityType("wayfinder",
+            Wayfinder::new, MobCategory.MONSTER, builder -> builder.sized(1.0F, 3.1F).clientTrackingRange(8));
+    public static final DeferredHolder<EntityType<?>, EntityType<WayfinderEcho>> WAYFINDER_ECHO = ENTITIES.registerEntityType("wayfinder_echo",
+            WayfinderEcho::new, MobCategory.MONSTER, builder -> builder.sized(1.0F, 3.1F).noLootTable().clientTrackingRange(8));
+
     private ModEntities() {}
 
     public static void register(IEventBus modBus) {
@@ -79,6 +87,8 @@ public final class ModEntities {
             event.put(GARDENER.get(), Gardener.createAttributes().build());
             event.put(BEASTMASTER.get(), Beastmaster.createAttributes().build());
             event.put(SIEGEBREAKER.get(), Siegebreaker.createAttributes().build());
+            event.put(WAYFINDER.get(), Wayfinder.createAttributes().build());
+            event.put(WAYFINDER_ECHO.get(), WayfinderEcho.createAttributes().build());
         });
     }
 }

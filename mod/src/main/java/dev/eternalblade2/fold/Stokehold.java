@@ -158,4 +158,9 @@ public final class Stokehold {
     private static BlockState air() {
         return Blocks.AIR.defaultBlockState();
     }
+
+    /** Where Ada's relay stands, in world terms. */
+    public static BlockPos relay(Canvas c) {
+        return c.pos(3, 1, CABLE_ROW);
+    }
 }

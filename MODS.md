@@ -16,7 +16,7 @@ ships, so they're known to work together on 26.1.2.
 | Mystical Agriculture (and Cucumber Library) | The Sealed Garden: its farms under glass and the infusion altar |
 | Hostile Neural Networks (and Placebo) | The Menagerie: its lab of simulation chambers and loot fabricators, and the deep learner the Beastmaster carries |
 | Modular Force Field Systems (MFFS) | The Bastion: its ward room of force field machines, and the ID card the Siegebreaker carries; force fields against the waves |
-| Waystones (and Balm, Shogi) | The Waystation: travel between fortresses |
+| Waystones (and Balm, Shogi) | The Waystation: the network of waystones that rises at every held fortress when the Wayfinder falls, and the warp stone it carries |
 | Storms | The Endless Gale's storms: rain storms and tornado-making supercells pinned over it near players, and the wind resistance the Stormeye Anchor gives |
 
 ## The gear

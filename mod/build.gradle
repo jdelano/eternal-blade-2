@@ -100,6 +100,14 @@ dependencies {
     localRuntime packModJar('placebo.pw.toml')
     // Modular Force Field Systems: the Bastion's force fields (fold/Bastion); placed by name, so only run here.
     localRuntime packModJar('mffs.pw.toml')
+    // Waystones (and Balm and Shogi, its libraries): the Waystation's network (compat/WaystoneNetwork), built against its API.
+    var waystones = packModJar('waystones.pw.toml')
+    compileOnly waystones
+    localRuntime waystones
+    var balm = packModJar('balm.pw.toml')
+    compileOnly balm
+    localRuntime balm
+    localRuntime packModJar('shogi.pw.toml')
     // JEI, with Mezz Config, which it needs to run: only in this mod's test runs, for looking things up.
     localRuntime packModJar('jei.pw.toml')
     localRuntime packModJar('mezzconfig.pw.toml')

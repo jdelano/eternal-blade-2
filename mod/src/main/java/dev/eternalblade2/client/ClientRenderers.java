@@ -29,6 +29,8 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.GARDENER.get(), GardenerRenderer::new);
         event.registerEntityRenderer(ModEntities.BEASTMASTER.get(), BeastmasterRenderer::new);
         event.registerEntityRenderer(ModEntities.SIEGEBREAKER.get(), SiegebreakerRenderer::new);
+        event.registerEntityRenderer(ModEntities.WAYFINDER.get(), WayfinderRenderer::new);
+        event.registerEntityRenderer(ModEntities.WAYFINDER_ECHO.get(), WayfinderRenderer.Echo::new);
         event.registerEntityRenderer(ModEntities.SIEGE_SHELL.get(), context -> new ThrownItemRenderer<>(context, 2.0F, true));
         event.registerEntityRenderer(ModEntities.SENTRY_BOLT.get(), TippableArrowRenderer::new);
         // A seed pod is drawn as the pitcher pod it is, as a thrown item is.
@@ -54,6 +56,7 @@ public final class ClientRenderers {
         event.registerLayerDefinition(GardenerModel.LAYER, GardenerModel::createLayer);
         event.registerLayerDefinition(BeastmasterModel.LAYER, BeastmasterModel::createLayer);
         event.registerLayerDefinition(SiegebreakerModel.LAYER, SiegebreakerModel::createLayer);
+        event.registerLayerDefinition(WayfinderModel.LAYER, WayfinderModel::createLayer);
     }
 
     @SubscribeEvent

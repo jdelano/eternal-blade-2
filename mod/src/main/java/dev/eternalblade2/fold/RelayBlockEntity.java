@@ -5,6 +5,10 @@ import dev.eternalblade2.power.GearPower;
 import dev.eternalblade2.registry.ModBlockEntities;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import dev.eternalblade2.relic.Relic;
+import dev.eternalblade2.relic.Relics;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -33,7 +37,7 @@ import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
  * <p>Lit, it also charges the Eternal gear of everyone within {@link #REACH} blocks from what it holds (DESIGN.md, "The
  * empty start"): the Blade or Paxel in hand first, then the armor, the chestplate's shield no faster than
  * {@link EternalShield#RECHARGE_PER_TICK}, then the rest of the inventory's Eternal gear. It's the one thing that
- * fills the shield.
+ * fills the shield. Anyone wearing the Dynamo Heart is charged so wherever they are.
  */
 public class RelayBlockEntity extends BlockEntity {
     /** What it holds (a draft). */
@@ -69,11 +73,19 @@ public class RelayBlockEntity extends BlockEntity {
         FortressSites.get(server.getServer()).markRelayLit();
     }
 
-    /** Passes what it holds to the Eternal gear of the players near it. */
+    /**
+     * Passes what it holds to the Eternal gear of the players near it, and of everyone wearing the Dynamo Heart, wherever
+     * they are (DESIGN.md, "The nine fortresses": its perk, gear recharging from your grid anywhere; the Waystation keeps
+     * this chunk loaded once the Heart can wake).
+     */
     private void chargeGear(ServerLevel level, BlockPos pos) {
         if (energy.getAmountAsInt() <= 0) return;
         AABB area = new AABB(pos).inflate(REACH);
-        for (Player player : level.getEntitiesOfClass(Player.class, area, Player::isAlive)) {
+        Set<Player> players = new LinkedHashSet<>(level.getEntitiesOfClass(Player.class, area, Player::isAlive));
+        for (Player player : level.getServer().getPlayerList().getPlayers()) {
+            if (player.isAlive() && Relics.isWearing(player, Relic.DYNAMO_HEART)) players.add(player);
+        }
+        for (Player player : players) {
             List<ItemStack> gear = new ArrayList<>();
             gear.add(player.getMainHandItem());
             for (EquipmentSlot slot : List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET)) {

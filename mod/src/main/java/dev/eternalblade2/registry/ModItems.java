@@ -52,6 +52,9 @@ public final class ModItems {
     /** Entropy's orders to the Beastmaster, dropped when it falls: they point to the Bastion. */
     public static final DeferredItem<LoreItem> BEASTMASTER_ORDERS = ITEMS.registerItem("beastmaster_orders", LoreItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+    /** Entropy's orders to the Wayfinder, dropped when it falls: they point to the Signal Spire. */
+    public static final DeferredItem<LoreItem> WAYFINDER_ORDERS = ITEMS.registerItem("wayfinder_orders", LoreItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     /** Entropy's orders to the Siegebreaker, dropped when it falls: they point to the Waystation. */
     public static final DeferredItem<LoreItem> SIEGEBREAKER_ORDERS = ITEMS.registerItem("siegebreaker_orders", LoreItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());

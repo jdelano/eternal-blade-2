@@ -91,6 +91,8 @@ public final class Ada {
     public static final int HINT_SHIELD = 256;
     /** {@link ModAttachments#ADA_HINTS}: Ada has warned this player about the Shattered Heights (fold/Heights). */
     public static final int HINT_HEIGHTS = 512;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has told this player how to tell the Wayfinder from its echoes (fold/Wayfinder). */
+    public static final int HINT_ECHOES = 1024;
 
     /** Once per player: Ada's word the first time a hit glances off the fed Crucible Lord. */
     public static void feedsOnLord(ServerPlayer player) {

@@ -1047,6 +1047,98 @@ def siegebreaker():
     save(img, "siegebreaker", "entity")
 
 
+def wayfinder(echo=False):
+    """The Wayfinder (128x128), on client/WayfinderModel's boxes: a long robe of dusk blue, trimmed in faded gold, a
+    darker cloak down its back, a leather satchel; a deep hood, open in front on a face of shadow with two pale lights
+    for eyes; long sleeves; a staff of banded dark wood with a lantern at its head, its glass alight with a cold flame.
+    An echo (wayfinder_echo) is the same in every way but that its lantern is dark."""
+    rnd = random.Random(109)
+    robe, robe_dark, trim, cloak = (54, 60, 82), (38, 42, 58), (176, 150, 92), (32, 36, 50)
+    shadow, eye, leather, wood, band = (10, 10, 14), (170, 245, 235), (104, 72, 46), (82, 60, 40), (120, 118, 110)
+    glass = (30, 38, 42) if echo else (150, 240, 228)
+    glass_hot = (40, 50, 54) if echo else (230, 255, 250)
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    px = img.load()
+
+    def faces(u, v, w, h, d):
+        return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+                "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+    def box(u, v, w, h, d, paint):
+        for name, (x0, y0, fw, fh) in faces(u, v, w, h, d).items():
+            for x in range(x0, x0 + fw):
+                for y in range(y0, y0 + fh):
+                    c = paint(x - x0, y - y0, fw, fh, name)
+                    px[x, y] = c if len(c) == 4 else c + (255,)
+
+    def j(c, a=0.06):
+        return shade(c, 1 + rnd.uniform(-a, a))[:3]
+
+    def cloth(x, y, w, h, name, base=robe):
+        fold = (x * 5 + y) % 9 == 0
+        return j(robe_dark if fold else base, 0.05)
+
+    def skirt(x, y, w, h, name):
+        if y >= h - 2 and name not in ("top", "bottom"):
+            return trim if (x + y) % 2 else j(robe_dark)
+        if name == "front" and x in (w // 2 - 1, w // 2):
+            return j(trim, 0.08)
+        return cloth(x, y, w, h, name)
+
+    box(0, 0, 12, 14, 8, skirt)
+
+    def torso(x, y, w, h, name):
+        if name == "front":
+            if x in (w // 2 - 1, w // 2):
+                return j(trim, 0.08)
+            if y == 6 and 2 <= x <= w - 3:
+                return j(leather)
+        return cloth(x, y, w, h, name)
+
+    box(44, 0, 10, 12, 6, torso)
+    box(80, 0, 12, 24, 1, lambda x, y, w, h, n: (trim if (x + y) % 2 else j(cloak)) if y >= h - 1 else j(cloak if (x * 3 + y) % 7 else robe_dark, 0.05))
+    box(84, 42, 3, 5, 5, lambda x, y, w, h, n: j(leather if y else band))
+
+    def face(x, y, w, h, name):
+        if name == "front" and y == 4 and x in (2, 5):
+            return eye
+        return j(shadow, 0.1)
+
+    box(0, 24, 8, 8, 8, face)
+
+    def hood(x, y, w, h, name):
+        if name == "front" and 1 <= x <= w - 2 and y >= 2:
+            return (0, 0, 0, 0)
+        if name == "bottom":
+            return (0, 0, 0, 0)
+        if name == "front" and (x in (0, w - 1) or y in (0, 1)):
+            return j(trim, 0.08) if y == 1 or x in (0, w - 1) else j(robe_dark)
+        return cloth(x, y, w, h, name, robe_dark)
+
+    box(32, 24, 8, 8, 8, hood)
+
+    def sleeve(x, y, w, h, name):
+        if y >= h - 2:
+            return trim if (x + y) % 2 else j(robe_dark)
+        if y >= h - 4 and name == "bottom":
+            return j((150, 140, 130))
+        return cloth(x, y, w, h, name)
+
+    box(0, 42, 5, 13, 5, sleeve)
+    box(24, 42, 5, 13, 5, sleeve)
+    box(48, 42, 2, 34, 2, lambda x, y, w, h, n: j(band) if y % 9 == 0 else j(wood, 0.1))
+
+    def lantern(x, y, w, h, name):
+        if name in ("top", "bottom"):
+            return j((40, 40, 44))
+        if x in (0, w - 1) or y in (0, h - 1):
+            return j((44, 44, 48))
+        return glass_hot if (x, y) == (2, 2) else glass
+
+    box(60, 42, 5, 5, 5, lantern)
+    save(img, "wayfinder_echo" if echo else "wayfinder", "entity")
+
+
 ash()
 ashstone()
 relay()
@@ -1076,3 +1168,6 @@ orders("beastmaster_orders", (200, 160, 60))
 sentry()
 siegebreaker()
 orders("siegebreaker_orders", (190, 60, 50))
+wayfinder()
+wayfinder(echo=True)
+orders("wayfinder_orders", (90, 170, 220))

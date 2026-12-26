@@ -7,6 +7,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade2.EternalBlade2;
+import dev.eternalblade2.compat.WaystoneNetwork;
 import dev.eternalblade2.registry.ModAttachments;
 import dev.eternalblade2.registry.ModEntities;
 import dev.eternalblade2.relic.CrownCore;
@@ -36,7 +37,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Where the fortresses are, and building them: so far the Stokehold, the Hoard, the Drowned Foundry, the Crucible, the
- * Sealed Garden, the Menagerie and the Bastion
+ * Sealed Garden, the Menagerie, the Bastion and the Waystation
  * (DESIGN.md, "The nine fortresses").
  *
  * <p>A world's Stokehold is chosen when the world first starts: {@link #STOKEHOLD_DISTANCE} blocks from the world
@@ -62,6 +63,8 @@ public final class FortressSites extends SavedData {
     private static final int BEASTMASTER_SPOILS = 32;
     /** {@link ModAttachments#SPOILS}: the Skyward Gyroscope has woken in this player's Crown for the Siegebreaker. */
     private static final int SIEGEBREAKER_SPOILS = 64;
+    /** {@link ModAttachments#SPOILS}: the Dynamo Heart has woken in this player's Crown for the Wayfinder. */
+    private static final int WAYFINDER_SPOILS = 128;
     /** The Garden's state: planned; built, its glass sealed; the Gardener fallen and its glass clearing; all clear. */
     private static final int GARDEN_PLANNED = 0, GARDEN_SEALED = 1, GARDEN_CLEARING = 2, GARDEN_CLEAR = 3;
     private static final int FOUNDRY_PLANNED = 0, FOUNDRY_FLOODED = 1, FOUNDRY_DRAINED = 2;
@@ -99,6 +102,10 @@ public final class FortressSites extends SavedData {
     private static final float BASTION_LIGHTLESS = 0.33F;
     /** The Lightless's basin is flat: how much the ground under the Bastion may rise and fall, and the least it may be. */
     private static final int BASTION_ROUGHNESS = 8, BASTION_LOWEST = 30;
+    /** How far from the world spawn to look for the Shattered Heights to hang the Waystation in. */
+    private static final int WAYSTATION_SEARCH = 4096;
+    /** The lightless noise all of the Waystation and round it must be below: out over the Heights' void. */
+    private static final float WAYSTATION_LIGHTLESS = -0.3F;
     /** How far the Stokehold's gate is from the world spawn: close enough for its stacks to be seen from it. */
     public static final int STOKEHOLD_DISTANCE = 112;
 
@@ -121,12 +128,18 @@ public final class FortressSites extends SavedData {
             GardenSite.CODEC.optionalFieldOf("garden").forGetter(sites -> Optional.of(sites.garden)),
             MenagerieSite.CODEC.optionalFieldOf("menagerie").forGetter(sites -> Optional.of(sites.menagerie))
     ).apply(instance, FortressSites::new));
-    private static final Codec<FortressSites> CODEC = Codec.mapPair(FIRST, BastionSite.CODEC.optionalFieldOf("bastion"))
+    private static final MapCodec<FortressSites> WITH_BASTION = Codec.mapPair(FIRST, BastionSite.CODEC.optionalFieldOf("bastion"))
             .xmap(pair -> {
                 FortressSites sites = pair.getFirst();
                 sites.bastion = pair.getSecond().orElseGet(BastionSite::new);
                 return sites;
-            }, sites -> Pair.of(sites, Optional.of(sites.bastion))).codec();
+            }, sites -> Pair.of(sites, Optional.of(sites.bastion)));
+    private static final Codec<FortressSites> CODEC = Codec.mapPair(WITH_BASTION, WaystationSite.CODEC.optionalFieldOf("waystation"))
+            .xmap(pair -> {
+                FortressSites sites = pair.getFirst();
+                sites.waystation = pair.getSecond().orElseGet(WaystationSite::new);
+                return sites;
+            }, sites -> Pair.of(sites, Optional.of(sites.waystation))).codec();
     private static final SavedDataType<FortressSites> TYPE =
             new SavedDataType<>(EternalBlade2.id("fortress_sites"), FortressSites::new, CODEC);
 
@@ -152,6 +165,43 @@ public final class FortressSites extends SavedData {
     private GardenSite garden;
     private MenagerieSite menagerie;
     private BastionSite bastion = new BastionSite();
+    private WaystationSite waystation = new WaystationSite();
+
+    /**
+     * The Waystation's record, beside the others: its gate, at the end of its pier at {@link Waystation#DECK_Y}, empty
+     * if the world has no Heights near enough; the way in; built; the Wayfinder fallen; its network placed.
+     */
+    private static final class WaystationSite {
+        static final Codec<WaystationSite> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                BlockPos.CODEC.optionalFieldOf("gate").forGetter(site -> site.gate),
+                Direction.CODEC.optionalFieldOf("back", Direction.NORTH).forGetter(site -> site.back),
+                Codec.BOOL.optionalFieldOf("built", false).forGetter(site -> site.built),
+                Codec.BOOL.optionalFieldOf("wayfinder_defeated", false).forGetter(site -> site.wayfinderDefeated),
+                Codec.BOOL.optionalFieldOf("network", false).forGetter(site -> site.network),
+                Codec.INT.optionalFieldOf("stones", 0).forGetter(site -> site.stones)
+        ).apply(instance, WaystationSite::new));
+
+        Optional<BlockPos> gate;
+        Direction back;
+        boolean built;
+        boolean wayfinderDefeated;
+        boolean network;
+        /** Which fortresses have their waystone, a bit each in {@link #stops}' order. */
+        int stones;
+
+        WaystationSite() {
+            this(Optional.empty(), Direction.NORTH, false, false, false, 0);
+        }
+
+        WaystationSite(Optional<BlockPos> gate, Direction back, boolean built, boolean wayfinderDefeated, boolean network, int stones) {
+            this.gate = gate;
+            this.back = back;
+            this.built = built;
+            this.wayfinderDefeated = wayfinderDefeated;
+            this.network = network;
+            this.stones = stones;
+        }
+    }
 
     /**
      * The Bastion's record, beside the first sixteen fields: its gate, on its plinth once built (before that, at y 64),
@@ -304,6 +354,19 @@ public final class FortressSites extends SavedData {
         return menagerie.gate.map(gate -> new Canvas(level, gate, menagerie.back).pos(0, 0, Menagerie.DEPTH / 2));
     }
 
+    /** The middle of the Waystation's deck; empty if the world has none. */
+    public Optional<BlockPos> waystationCenter(ServerLevel level) {
+        return waystation.gate.map(gate -> new Canvas(level, gate, waystation.back).pos(0, 0, Waystation.CENTER_Z));
+    }
+
+    /** The Wayfinder has fallen: the Waystation's network rises. */
+    public void markWayfinderDefeated(ServerLevel level) {
+        if (waystation.wayfinderDefeated) return;
+        waystation.wayfinderDefeated = true;
+        setDirty();
+        buildNetwork(level);
+    }
+
     /** The middle of the Bastion; empty if the world has none. */
     public Optional<BlockPos> bastionCenter(ServerLevel level) {
         return bastion.gate.map(gate -> new Canvas(level, gate, bastion.back).pos(0, 0, Bastion.DEPTH / 2));
@@ -424,6 +487,7 @@ public final class FortressSites extends SavedData {
         if (sites.garden.gate.isEmpty()) planGarden(level, sites);
         if (sites.menagerie.gate.isEmpty()) planMenagerie(level, sites);
         if (sites.bastion.gate.isEmpty()) planBastion(level, sites);
+        if (sites.waystation.gate.isEmpty()) planWaystation(level, sites);
         if (sites.stokehold.isPresent()) return;
         BlockPos spawn = level.getRespawnData().pos();
         RandomSource random = RandomSource.create(level.getSeed() ^ 0x5701CE401DL);
@@ -631,6 +695,34 @@ public final class FortressSites extends SavedData {
         EternalBlade2.LOGGER.warn("No Lightless within {} blocks of the spawn: this world has no Bastion", BASTION_SEARCH);
     }
 
+    /**
+     * The Waystation's site: the nearest place to the world spawn, out to {@link #WAYSTATION_SEARCH} blocks, where all
+     * of it and 8 blocks round it lie out over the Shattered Heights' void, its pier facing the spawn. It hangs at
+     * {@link Waystation#DECK_Y} whatever is below.
+     */
+    private static void planWaystation(ServerLevel level, FortressSites sites) {
+        BlockPos spawn = level.getRespawnData().pos();
+        for (int distance = 160; distance <= WAYSTATION_SEARCH; distance += 64) {
+            int steps = Math.max(8, (int) (2 * Math.PI * distance / 64));
+            for (int step = 0; step < steps; step++) {
+                double angle = step * Math.PI * 2 / steps;
+                int dx = (int) Math.round(Math.cos(angle) * distance), dz = (int) Math.round(Math.sin(angle) * distance);
+                Direction back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+                BlockPos gate = new BlockPos(spawn.getX() + dx, Waystation.DECK_Y, spawn.getZ() + dz);
+                Canvas plan = new Canvas(level, gate, back);
+                if (!allRegion(level, plan, Waystation.HALF_WIDTH, Waystation.DEPTH, 8, (region, sea, cinder, glow, gale, lightless) -> lightless < WAYSTATION_LIGHTLESS
+                        && sea < FoldBiomeSource.SHORE_BELOW && cinder < FoldBiomeSource.CINDER_EDGE && glow < FoldBiomeSource.GLOW_EDGE
+                        && gale < FoldBiomeSource.GALE_EDGE && region > FoldBiomeSource.BLIGHT_BELOW + 0.05F)) continue;
+                sites.waystation.gate = Optional.of(gate);
+                sites.waystation.back = back;
+                sites.setDirty();
+                EternalBlade2.LOGGER.info("The Waystation will stand at {}, {}, running {} from its gate", gate.getX(), gate.getZ(), back.getName());
+                return;
+            }
+        }
+        EternalBlade2.LOGGER.warn("No Shattered Heights within {} blocks of the spawn: this world has no Waystation", WAYSTATION_SEARCH);
+    }
+
     /** Whether the ground under a fortress, and just in front of its gate, is all high and fairly level, sampled every 8 blocks. */
     private static boolean levelGround(ServerLevel level, Canvas plan, int halfWidth, int depth) {
         return levelGround(level, plan, halfWidth, depth, CRUCIBLE_ROUGHNESS, CRUCIBLE_LOWEST);
@@ -688,6 +780,9 @@ public final class FortressSites extends SavedData {
         sites.wakeBeastmaster(level);
         sites.buildBastion(level);
         sites.wakeSiegebreaker(level);
+        sites.buildWaystation(level);
+        sites.wakeWayfinder(level);
+        if (level.getGameTime() % 200 == 0) sites.extendNetwork(level, false);
         if (sites.built) {
             sites.wakeStoker(level);
             return;
@@ -801,8 +896,19 @@ public final class FortressSites extends SavedData {
             }
         }
         if (sites.bastion.siegebreakerDefeated && (spoils & SIEGEBREAKER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.SKYWARD_GYROSCOPE))) {
-            player.setData(ModAttachments.SPOILS, spoils | SIEGEBREAKER_SPOILS);
+            spoils |= SIEGEBREAKER_SPOILS;
+            player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.siegebreaker.falls"));
+            Optional<BlockPos> station = sites.waystationCenter(player.level());
+            if (station.isPresent()) {
+                Ada.say(player, sites.relayLit ? "ada.eternalblade2.waystation" : "ada.eternalblade2.fragment.waystation", !sites.relayLit,
+                        Ada.direction(player, station));
+            }
+        }
+        if (sites.waystation.wayfinderDefeated && (spoils & WAYFINDER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.DYNAMO_HEART))) {
+            player.setData(ModAttachments.SPOILS, spoils | WAYFINDER_SPOILS);
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.wayfinder.falls"));
+            Ada.say(player, sites.relayLit ? "ada.eternalblade2.dynamo_heart" : "ada.eternalblade2.fragment.dynamo_heart", !sites.relayLit);
         }
     }
 
@@ -1095,6 +1201,126 @@ public final class FortressSites extends SavedData {
         level.playSound(null, at, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.HOSTILE, 4.0F, 0.3F);
         level.playSound(null, at, SoundEvents.PISTON_EXTEND, SoundSource.HOSTILE, 4.0F, 0.4F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.siegebreaker.wakes"));
+    }
+
+    /** Builds the Waystation once every chunk under it is loaded, at its fixed height. */
+    private void buildWaystation(ServerLevel level) {
+        if (waystation.built || waystation.gate.isEmpty()) return;
+        Canvas plan = new Canvas(level, waystation.gate.get(), waystation.back);
+        if (!loaded(level, plan, Waystation.HALF_WIDTH + 3, -3, Waystation.DEPTH + 3)) return;
+        Waystation.build(plan);
+        waystation.built = true;
+        setDirty();
+    }
+
+    /** Brings the Wayfinder out of nowhere the first time a player lands on the Waystation, and again if it's been lost before it was beaten. */
+    private void wakeWayfinder(ServerLevel level) {
+        if (waystation.wayfinderDefeated || !waystation.built || waystation.gate.isEmpty()) return;
+        Canvas c = new Canvas(level, waystation.gate.get(), waystation.back);
+        AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-Waystation.HALF_WIDTH - 1, -3, -1)),
+                Vec3.atLowerCornerOf(c.pos(Waystation.HALF_WIDTH + 1, Waystation.HEIGHT + 3, Waystation.DEPTH + 1)));
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
+        if (inside.isEmpty() || !level.getEntitiesOfClass(Wayfinder.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        Wayfinder wayfinder = ModEntities.WAYFINDER.get().create(level, EntitySpawnReason.EVENT);
+        if (wayfinder == null) return;
+        BlockPos at = c.pos(0, 1, Waystation.CENTER_Z);
+        wayfinder.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
+        wayfinder.setHome(at);
+        wayfinder.setStation(true);
+        level.addFreshEntity(wayfinder);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, at.getX() + 0.5, at.getY() + 1.5, at.getZ() + 0.5, 60, 0.5, 1.0, 0.5, 0.2);
+        level.playSound(null, at, SoundEvents.ILLUSIONER_PREPARE_MIRROR, SoundSource.HOSTILE, 4.0F, 0.5F);
+        for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.wayfinder.wakes"));
+    }
+
+    /** A fortress on the Waystation's network: where it is, whether the player holds it (its general beaten), its stone. */
+    private record Stop(Optional<BlockPos> gate, Direction back, boolean held, String key, WaystoneNetwork.Style style) {}
+
+    /** The fortresses in the network's order, the Waystation itself last. */
+    private List<Stop> stops() {
+        return List.of(
+                new Stop(stokehold, back, built && stokerDefeated, "stokehold", WaystoneNetwork.Style.BLACKSTONE),
+                new Stop(hoard, hoardBack, hoardBuilt && quartermasterDefeated, "hoard", WaystoneNetwork.Style.MOSSY_ANDESITE),
+                new Stop(foundry, foundryBack, foundryState == FOUNDRY_DRAINED, "foundry", WaystoneNetwork.Style.PRISMARINE),
+                new Stop(crucible.gate, crucible.back, crucible.built && crucible.lordDefeated, "crucible", WaystoneNetwork.Style.RED_NETHER_BRICKS),
+                new Stop(garden.gate, garden.back, garden.state != GARDEN_PLANNED && garden.gardenerDefeated, "garden", WaystoneNetwork.Style.ANDESITE),
+                new Stop(menagerie.gate, menagerie.back, menagerie.built && menagerie.beastmasterDefeated, "menagerie", WaystoneNetwork.Style.MUD_BRICKS),
+                new Stop(bastion.gate, bastion.back, bastion.built && bastion.siegebreakerDefeated, "bastion", WaystoneNetwork.Style.DEEPSLATE),
+                new Stop(waystation.gate, waystation.back, waystation.built && waystation.wayfinderDefeated, "waystation", WaystoneNetwork.Style.END_STONE));
+    }
+
+    /**
+     * The Waystation's network, once the Wayfinder has fallen: a waystone, open to everyone, at every fortress the
+     * player holds (at the Waystation, on its hub's dais; elsewhere at the first open spot just inside the gate), named
+     * for it; and Ada's relay kept loaded, so the Dynamo Heart can draw on it from anywhere (fold/RelayBlockEntity).
+     */
+    private void buildNetwork(ServerLevel level) {
+        if (waystation.network) return;
+        waystation.network = true;
+        setDirty();
+        if (stokehold.isPresent() && built) {
+            BlockPos relay = Stokehold.relay(new Canvas(level, stokehold.get(), back));
+            level.setChunkForced(relay.getX() >> 4, relay.getZ() >> 4, true);
+        }
+        if (!WaystoneNetwork.available()) {
+            EternalBlade2.LOGGER.warn("Waystones is missing: the Waystation's network can't rise");
+            return;
+        }
+        int placed = extendNetwork(level, true);
+        EternalBlade2.LOGGER.info("The Waystation's network rose: {} waystones", placed);
+        for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.waystation.network"));
+        }
+    }
+
+    /**
+     * A waystone for every held fortress on the network without one yet: all of them as it rises, and afterwards any
+     * fortress won later, once someone is near enough for its chunks to be loaded ({@code anywhere} false). How many
+     * it placed.
+     */
+    private int extendNetwork(ServerLevel level, boolean anywhere) {
+        if (!waystation.network || !WaystoneNetwork.available()) return 0;
+        List<Stop> list = stops();
+        int placed = 0;
+        for (int i = 0; i < list.size(); i++) {
+            Stop stop = list.get(i);
+            if ((waystation.stones & (1 << i)) != 0 || !stop.held() || stop.gate().isEmpty()) continue;
+            if (!anywhere && !level.hasChunkAt(stop.gate().get())) continue;
+            Canvas c = new Canvas(level, stop.gate().get(), stop.back());
+            boolean hub = "waystation".equals(stop.key());
+            BlockPos spot = hub ? Waystation.hub(c) : waystoneSpot(c);
+            if (spot == null) {
+                if (anywhere) EternalBlade2.LOGGER.warn("No room for a waystone at the {}", stop.key());
+                continue;
+            }
+            if (WaystoneNetwork.place(level, spot, stop.style(), Component.translatable("waystone.eternalblade2." + stop.key()))) {
+                waystation.stones |= 1 << i;
+                setDirty();
+                placed++;
+            }
+        }
+        return placed;
+    }
+
+    /**
+     * The first open spot just inside a fortress's gate for a waystone: solid ground, two blocks of air, and two more
+     * of air to its north, where a traveller arrives (compat/WaystoneNetwork). Null if there's none.
+     */
+    private static BlockPos waystoneSpot(Canvas c) {
+        for (int z = 2; z <= 12; z++) {
+            for (int x : new int[] {3, -3, 4, -4, 2, -2, 5, -5, 6, -6, 1, -1}) {
+                for (int y = 0; y <= 4; y++) {
+                    BlockPos at = c.pos(x, y, z), north = at.north();
+                    if (c.level.getBlockState(at.below()).isFaceSturdy(c.level, at.below(), Direction.UP)
+                            && c.level.getBlockState(at).isAir() && c.level.getBlockState(at.above()).isAir()
+                            && c.level.getBlockState(north).isAir() && c.level.getBlockState(north.above()).isAir()
+                            && c.level.getBlockState(north.below()).isFaceSturdy(c.level, north.below(), Direction.UP)) {
+                        return at;
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     /** Wakes the Quartermaster in its counting room the first time a player walks into the Hoard, and not again once it's fallen. */

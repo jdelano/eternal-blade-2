@@ -77,8 +77,8 @@ Still open:
 - **Dying.** The Eternal gear stays with the player through death: it's taken out of what they drop and given back
   when they respawn, the armor worn again **(to confirm)**. Losing it for good would end the run.
 - **The Relics' perks** came over as the first pack had them. The Purity Censer's is now immunity to the Blight's
-  spores. The Dynamo Heart's (the Uplink) refers to something this pack doesn't have, and gets a new perk with its
-  fortress.
+  spores. The Dynamo Heart's (the Uplink) referred to something this pack doesn't have; its new perk, with the
+  Waystation, is that Ada's relay charges its wearer's gear wherever they are.
 
 ## The Fold, unfolded
 
@@ -409,6 +409,39 @@ tune.
   sentry turns for good and from then on shoots any monster that comes in sight: the Bastion's defences, against the
   waves to come. The Skyward Gyroscope wakes in every player's Crown.
 
+*Built: the Waystation.*
+
+- **Where:** chosen when a world first starts, the nearest place to the spawn where all of it lies out over the
+  Shattered Heights' void, its landing pier facing the spawn; it hangs at y 112 whatever is below, clearing the sky
+  (and any island) it hangs in, built once its chunks load. Nothing reaches it but flight. After the Siegebreaker
+  falls, Ada says which way it is, and that the Gyroscope will hold the player in the air.
+- **What's there:** a round deck of Fold tiles ringed with brick, hung in the sky, a low broken parapet round its rim
+  and nothing beyond it, six way-pillars with soul lanterns on them, iron chains rising from its rim into the sky, and
+  its underside tapering to a point hung with chains and lanterns; a landing pier out to its gate. At the back, the
+  station house: a round tower with a pointed roof, a dais at its hub and a chest of Waystones' scrolls and shards
+  (drafts).
+- **The Wayfinder:** a tall gaunt figure in a travelling cloak, its face lost in its hood but for two pale lights, a
+  staff in its hand with a lantern burning at its head. It steps out of nothing onto the deck the first time a player
+  lands there, and keeps to it. It's on the Eternal scale: a body of 180,000, eighteen charged Blade hits.
+  - **Its staff** at anyone close.
+  - **Its blink:** every six seconds it raises its staff and marks the ground under its target with a ring of light;
+    a moment later it steps through nothing onto the mark and brings the staff down, hurting everyone on it and
+    knocking them away (the Gyroscope's steadiness holds its wearer on the deck). Off the mark is safe. It won't mark
+    the air: over the void it waits.
+  - **Its echoes:** every twenty seconds it splits, it and two echoes stepping out round its target, all alike but
+    that only its lantern burns. An echo is gone at a touch, strikes weakly, and fades after twelve seconds. Ada tells
+    the player the first time.
+  - Below half its body it's stoked: faster, blinking more often with less warning, splitting more often and into
+    three echoes. These numbers are drafts.
+- **When it falls:** it drops Entropy's orders to it, which point to the Herald at the Signal Spire in the Seam, and
+  Waystones' **warp stone** it carried. The Waystation's network rises: a Waystones waystone at every fortress the
+  player holds (each one's general beaten), named for it and open to everyone, so nobody has to find and attune each
+  one first; at the Waystation, on the station house's dais. A fortress won afterwards gets its waystone too. The
+  Dynamo Heart wakes in every player's Crown.
+- **The Dynamo Heart's perk** (its new one, DESIGN.md "The empty start"): Ada's lit relay charges its wearer's
+  Eternal gear wherever they are, as if they stood beside it, from whatever feeds it: the player's grid. The relay's
+  chunk stays loaded from then on.
+
 ### The generals
 
 Mini-bosses, one per fortress, each fought through the fortress's own rooms, with Eternal-scale health (like
@@ -467,7 +500,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
    Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, the Sealed
    Garden and its Gardener, the Endless Gale, the Menagerie and its Beastmaster, the Lightless, the Bastion and its
-   Siegebreaker, and the Shattered Heights are built too: the first steps of step 4.
+   Siegebreaker, the Shattered Heights, and the Waystation and its Wayfinder are built too: the first steps of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early
