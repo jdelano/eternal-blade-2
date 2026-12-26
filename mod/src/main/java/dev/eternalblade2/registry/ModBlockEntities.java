@@ -4,6 +4,7 @@ import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 import dev.eternalblade2.fold.RemakerBlockEntity;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.fold.RelayBlockEntity;
+import dev.eternalblade2.fold.TransmitterBlockEntity;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -17,6 +18,8 @@ public final class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<RelayBlockEntity>> RELAY = BLOCK_ENTITIES.register("relay",
             () -> new BlockEntityType<>(RelayBlockEntity::new, ModBlocks.RELAY.get()));
+    public static final Supplier<BlockEntityType<TransmitterBlockEntity>> TRANSMITTER = BLOCK_ENTITIES.register("transmitter",
+            () -> new BlockEntityType<>(TransmitterBlockEntity::new, ModBlocks.TRANSMITTER.get()));
 
     public static final Supplier<BlockEntityType<RemakerBlockEntity>> REMAKER = BLOCK_ENTITIES.register("remaker",
             () -> new BlockEntityType<>(RemakerBlockEntity::new, ModBlocks.REMAKER.get()));
@@ -30,6 +33,7 @@ public final class ModBlockEntities {
 
     private static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, RELAY.get(), (relay, side) -> relay.energy());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, TRANSMITTER.get(), (transmitter, side) -> transmitter.energy());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, REMAKER.get(), (remaker, side) -> remaker.energy());
         event.registerBlockEntity(Capabilities.Item.BLOCK, REMAKER.get(), WorldlyContainerWrapper::new);
     }

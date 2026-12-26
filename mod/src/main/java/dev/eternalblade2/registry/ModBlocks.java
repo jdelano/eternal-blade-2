@@ -3,6 +3,7 @@ package dev.eternalblade2.registry;
 import dev.eternalblade2.fold.TideVeilBlock;
 import dev.eternalblade2.fold.FeedValveBlock;
 import dev.eternalblade2.fold.SentryBlock;
+import dev.eternalblade2.fold.TransmitterBlock;
 import dev.eternalblade2.fold.GlowShardBlock;
 import dev.eternalblade2.fold.ThornbriarBlock;
 import dev.eternalblade2.fold.RemakerBlock;
@@ -103,6 +104,10 @@ public final class ModBlocks {
     public static final DeferredBlock<RemakerBlock> REMAKER = BLOCKS.registerBlock("remaker", RemakerBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(3.5F)
                     .sound(SoundType.METAL).lightLevel(state -> state.getValue(RemakerBlock.LIT) ? 9 : 0));
+    /** The Signal Spire's transmitter (fold/TransmitterBlock): fed power once the Herald falls, it sends the plans for the way out. */
+    public static final DeferredBlock<TransmitterBlock> TRANSMITTER = BLOCKS.registerBlock("transmitter", TransmitterBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.METAL).lightLevel(state -> state.getValue(TransmitterBlock.LIT) ? 15 : 4));
     /** Ada's relay, in the Stokehold (fold/RelayBlock): fed power, it lets her through clearly. */
     public static final DeferredBlock<RelayBlock> RELAY = BLOCKS.registerBlock("relay", RelayBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F).noLootTable()

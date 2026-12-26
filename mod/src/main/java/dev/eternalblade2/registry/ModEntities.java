@@ -7,6 +7,8 @@ import dev.eternalblade2.fold.Gardener;
 import dev.eternalblade2.fold.Beastmaster;
 import dev.eternalblade2.fold.Siegebreaker;
 import dev.eternalblade2.fold.Wayfinder;
+import dev.eternalblade2.fold.Herald;
+import dev.eternalblade2.fold.Glyph;
 import dev.eternalblade2.fold.WayfinderEcho;
 import dev.eternalblade2.fold.SiegeShell;
 import dev.eternalblade2.fold.SentryBolt;
@@ -69,6 +71,12 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<SentryBolt>> SENTRY_BOLT = ENTITIES.registerEntityType("sentry_bolt",
             SentryBolt::new, MobCategory.MISC, builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(6).updateInterval(20));
 
+    /** The Signal Spire's general (fold/Herald) and its glyphs (fold/Glyph). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Herald>> HERALD = ENTITIES.registerEntityType("herald",
+            Herald::new, MobCategory.MONSTER, builder -> builder.sized(1.2F, 3.4F).fireImmune().clientTrackingRange(8));
+    public static final DeferredHolder<EntityType<?>, EntityType<Glyph>> GLYPH = ENTITIES.registerEntityType("glyph",
+            Glyph::new, MobCategory.MISC, builder -> builder.sized(0.6F, 0.6F).noLootTable().clientTrackingRange(8).updateInterval(2));
+
     /** The Waystation's general (fold/Wayfinder) and its echoes (fold/WayfinderEcho). */
     public static final DeferredHolder<EntityType<?>, EntityType<Wayfinder>> WAYFINDER = ENTITIES.registerEntityType("wayfinder",
             Wayfinder::new, MobCategory.MONSTER, builder -> builder.sized(1.0F, 3.1F).clientTrackingRange(8));
@@ -89,6 +97,7 @@ public final class ModEntities {
             event.put(SIEGEBREAKER.get(), Siegebreaker.createAttributes().build());
             event.put(WAYFINDER.get(), Wayfinder.createAttributes().build());
             event.put(WAYFINDER_ECHO.get(), WayfinderEcho.createAttributes().build());
+            event.put(HERALD.get(), Herald.createAttributes().build());
         });
     }
 }

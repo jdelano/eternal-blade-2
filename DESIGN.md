@@ -451,6 +451,38 @@ tune.
   Eternal gear wherever they are, as if they stood beside it, from whatever feeds it: the player's grid. The relay's
   chunk stays loaded from then on.
 
+*Built: the Signal Spire.*
+
+- **Where:** chosen when a world first starts, the nearest place to the spawn where all of it lies well inside the
+  Seam, its gate facing the spawn; built once its chunks load, on a plinth of seamstone at the middle height of the
+  shards and cracks under it, clearing its own court through them. After the Wayfinder falls, Ada says which way it is.
+- **What's there:** the broadcast hall, a round court of Fold brick open to the Seam's violet sky, its walls set with
+  windows of rift, a ring of rift glowing in its floor, soul lanterns on posts; and the spire, rising from the middle of
+  the hall sixty blocks into the sky, tapering, veined with rift and tipped with it. At its foot, facing the gate,
+  stands the **transmitter**, on a Mekanism cable running under the floor to a stub by the gate, where a Flux Point
+  brings power.
+- **The Herald:** the voice the failsafe went out in. A tall, faceless shape in tattered robes trailing to nothing, a
+  crown of antenna spines, a light burning in its chest where it speaks from. It gathers out of the light over the hall
+  the first time a player walks in, and hovers there, circling the spire, speaking Entropy's words as it wakes, as it's
+  stoked and as it falls. It's on the Eternal scale: a body of 200,000, twenty charged Blade hits.
+  - **Its voice** is a ward: while it speaks, every blow is turned. Ada tells the player the first time.
+  - **Its glyphs:** every two and a half seconds it speaks one at whoever it's after, a rune of light that drifts after
+    them. Struck back at it, as a ghast's fireball can be, a glyph strikes it **dumb**: its voice breaks, it sinks
+    low, and for five seconds every blow lands. Then it finds its voice again, and can't be struck dumb again for
+    three seconds more.
+  - **Its tears:** every ten seconds it marks the floor under its target, and a pillar of rift bursts up there,
+    throwing whoever's on it (never closing round anyone); the pillars close again after eight seconds.
+  - **Its call:** every twenty-five seconds it calls up the Unmade, husks of ash, out of the rifts round the hall's
+    edge, never more than four.
+  - Below half its body it's stoked: two glyphs at a time and sooner, three pillars in a line, a call more often, and
+    struck dumb for less. These numbers are drafts.
+- **When it falls:** it drops Entropy's last order, the failsafe's own words, and the Last Breath Locket wakes in every
+  player's Crown: the Crown is whole. The Spire's waystone rises on the Waystation's network.
+- **The plans for the way out:** once the Herald has fallen, the transmitter fed 500,000 FE (a draft: the last fortress
+  wants a real grid behind it) lights and sends what it held to Ada: Entropy's own design for a gate that unmakes a
+  hole in the Fold's wall, powered by the nine generals' Cores. Every player is given the plans, and Ada starts building
+  her half. The gate itself, and where the Cores come from, are the end still to build.
+
 ### The generals
 
 Mini-bosses, one per fortress, each fought through the fortress's own rooms, with Eternal-scale health (like
@@ -509,8 +541,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
    Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, the Sealed
    Garden and its Gardener, the Endless Gale, the Menagerie and its Beastmaster, the Lightless, the Bastion and its
-   Siegebreaker, the Shattered Heights, the Waystation and its Wayfinder, and the Seam are built too: the first steps
-   of step 4.
+   Siegebreaker, the Shattered Heights, the Waystation and its Wayfinder, the Seam, and the Signal Spire and its Herald
+   are built too: every biome and fortress of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

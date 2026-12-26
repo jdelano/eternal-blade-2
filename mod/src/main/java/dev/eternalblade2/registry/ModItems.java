@@ -77,6 +77,15 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> FOLD_BRICKS = ITEMS.registerSimpleBlockItem(ModBlocks.FOLD_BRICKS);
     public static final DeferredItem<BlockItem> FOLD_TILES = ITEMS.registerSimpleBlockItem(ModBlocks.FOLD_TILES);
     public static final DeferredItem<BlockItem> RELAY = ITEMS.registerSimpleBlockItem(ModBlocks.RELAY);
+    public static final DeferredItem<BlockItem> TRANSMITTER = ITEMS.registerSimpleBlockItem(ModBlocks.TRANSMITTER);
+    /** The Herald's glyph (fold/Glyph): only what it looks like in flight. */
+    public static final DeferredItem<Item> GLYPH = ITEMS.registerSimpleItem("glyph");
+    /** Entropy's last order, carried by the Herald and dropped when it falls: the failsafe's words. */
+    public static final DeferredItem<LoreItem> LAST_ORDER = ITEMS.registerItem("last_order", LoreItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
+    /** The plans for the way out, sent to Ada by the Signal Spire's transmitter and given to every player. */
+    public static final DeferredItem<LoreItem> THE_WAY_OUT = ITEMS.registerItem("the_way_out", LoreItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     public static final DeferredItem<BlockItem> REMAKER = ITEMS.registerSimpleBlockItem(ModBlocks.REMAKER);
     public static final DeferredItem<BlockItem> TIDE_VEIL = ITEMS.registerSimpleBlockItem(ModBlocks.TIDE_VEIL);
     public static final DeferredItem<BlockItem> FEED_VALVE = ITEMS.registerSimpleBlockItem(ModBlocks.FEED_VALVE);

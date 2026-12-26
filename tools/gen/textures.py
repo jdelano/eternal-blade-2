@@ -1185,6 +1185,108 @@ def seam():
         fh.write('{\n  "animation": {\n    "frametime": 6,\n    "interpolate": true\n  }\n}\n')
 
 
+def herald(silent=False):
+    """The Herald (128x128), on client/HeraldModel's boxes: pale ash-white robes, frayed, darker at their folds and
+    tattered edges, faint violet runes down their front; a light burning violet-white in its chest; a smooth grey mask
+    with a slit of the same light across it; dark antenna spines with lit tips; long pale arms; two violet ribbons
+    marked with runes. Struck dumb (herald_silent), its chest, slit and tips are dark."""
+    rnd = random.Random(127)
+    robe, robe_dark, edge, rune = (204, 200, 192), (150, 146, 140), (110, 106, 102), (150, 110, 220)
+    mask, metal, ribbon = (170, 168, 172), (52, 50, 60), (100, 60, 150)
+    light = (60, 56, 64) if silent else (236, 220, 255)
+    glow = (40, 38, 46) if silent else (180, 140, 255)
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    px = img.load()
+
+    def faces(u, v, w, h, d):
+        return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+                "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+    def box(u, v, w, h, d, paint):
+        for name, (x0, y0, fw, fh) in faces(u, v, w, h, d).items():
+            for x in range(x0, x0 + fw):
+                for y in range(y0, y0 + fh):
+                    c = paint(x - x0, y - y0, fw, fh, name)
+                    px[x, y] = c if len(c) == 4 else c + (255,)
+
+    def j(c, a=0.05):
+        return shade(c, 1 + rnd.uniform(-a, a))[:3]
+
+    def cloth(x, y, w, h, name, frayed=False):
+        if frayed and y >= h - 2 and (x * 3 + y) % 4 == 0:
+            return (0, 0, 0, 0)
+        if frayed and y >= h - 2:
+            return j(edge)
+        if name == "front" and x == w // 2 and y % 3 == 1:
+            return j(rune, 0.08)
+        return j(robe_dark if (x * 5 + y * 2) % 9 == 0 else robe)
+
+    box(0, 0, 10, 14, 6, lambda x, y, w, h, n: cloth(x, y, w, h, n))
+    box(34, 0, 4, 4, 1, lambda x, y, w, h, n: glow if x in (0, w - 1) or y in (0, h - 1) else light)
+    box(0, 22, 10, 8, 6, lambda x, y, w, h, n: cloth(x, y, w, h, n))
+    box(34, 22, 7, 8, 4, lambda x, y, w, h, n: cloth(x, y, w, h, n, True))
+    box(58, 22, 3, 6, 2, lambda x, y, w, h, n: cloth(x, y, w, h, n, True))
+
+    def face(x, y, w, h, name):
+        if name == "front" and y == 4 and 1 <= x <= w - 2:
+            return light if 2 <= x <= w - 3 else glow
+        return j(mask if (x + y) % 6 else (150, 148, 154))
+
+    box(0, 40, 8, 8, 8, face)
+    box(34, 40, 1, 7, 1, lambda x, y, w, h, n: (light if y == 0 else j(metal)) if n != "bottom" else j(metal))
+    box(0, 58, 3, 16, 3, lambda x, y, w, h, n: cloth(x, y, w, h, n) if y < 12 else j(mask))
+    box(14, 58, 3, 16, 3, lambda x, y, w, h, n: cloth(x, y, w, h, n) if y < 12 else j(mask))
+    box(28, 58, 4, 3, 4, lambda x, y, w, h, n: j(mask))
+    box(48, 40, 3, 22, 1, lambda x, y, w, h, n: (0, 0, 0, 0) if y >= h - 1 and x == 1 else (j(rune, 0.1) if y % 5 == 2 and x == 1 else j(ribbon)))
+    save(img, "herald_silent" if silent else "herald", "entity")
+
+
+def spire_bits():
+    """The Herald's glyph (an item, only its look in flight): a rune of violet-white light, a ring crossed by strokes;
+    and the Signal Spire's transmitter: a dark metal box, its front a dish of rings round a lens, dark until it's lit,
+    then burning violet-white; conduits up its sides; a grille on top."""
+    rnd = random.Random(131)
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            d = math.hypot(x - 7.5, y - 7.5)
+            stroke = abs(x - y) < 0.8 or abs(x + y - 15) < 0.8 or abs(x - 7.5) < 0.6
+            if 5.2 <= d <= 6.6 or (d < 5.2 and stroke):
+                px[x, y] = (240, 226, 255, 255) if d < 2.2 or 5.6 <= d <= 6.2 else (176, 120, 255, 255)
+    save(img, "glyph", "item")
+    metal, metal_dark = (60, 56, 70), (34, 32, 42)
+    for state in ("unlit", "lit"):
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                d = math.hypot(x - 7.5, y - 7.5)
+                c = metal_dark if x in (0, 15) or y in (0, 15) else metal
+                if 2.5 < d < 6.5 and int(d * 2) % 2 == 0:
+                    c = (84, 80, 96)
+                if d <= 2.5:
+                    c = ((250, 240, 255) if d < 1.2 else (190, 150, 255)) if state == "lit" else (20, 18, 26)
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.05, 0.05))
+        save(img, "transmitter_front_" + state)
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            c = metal_dark if x in (0, 15) or y in (0, 15) else metal
+            if x in (4, 11):
+                c = (110, 80, 160)
+            px[x, y] = shade(c, 1 + rnd.uniform(-0.05, 0.05))
+    save(img, "transmitter_side")
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            c = metal_dark if x in (0, 15) or y in (0, 15) or y % 3 == 0 else metal
+            px[x, y] = shade(c, 1 + rnd.uniform(-0.05, 0.05))
+    save(img, "transmitter_top")
+
+
 ash()
 ashstone()
 relay()
@@ -1218,3 +1320,8 @@ wayfinder()
 wayfinder(echo=True)
 orders("wayfinder_orders", (90, 170, 220))
 seam()
+herald()
+herald(silent=True)
+spire_bits()
+orders("last_order", (120, 60, 200))
+orders("the_way_out", (80, 200, 230))

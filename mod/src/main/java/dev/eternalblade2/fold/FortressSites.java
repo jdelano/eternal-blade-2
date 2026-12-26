@@ -10,6 +10,7 @@ import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.compat.WaystoneNetwork;
 import dev.eternalblade2.registry.ModAttachments;
 import dev.eternalblade2.registry.ModEntities;
+import dev.eternalblade2.registry.ModItems;
 import dev.eternalblade2.relic.CrownCore;
 import dev.eternalblade2.relic.Relic;
 import dev.eternalblade2.story.Ada;
@@ -20,6 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.BlockPos;
@@ -37,7 +39,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Where the fortresses are, and building them: so far the Stokehold, the Hoard, the Drowned Foundry, the Crucible, the
- * Sealed Garden, the Menagerie, the Bastion and the Waystation
+ * Sealed Garden, the Menagerie, the Bastion, the Waystation and the Signal Spire
  * (DESIGN.md, "The nine fortresses").
  *
  * <p>A world's Stokehold is chosen when the world first starts: {@link #STOKEHOLD_DISTANCE} blocks from the world
@@ -65,6 +67,10 @@ public final class FortressSites extends SavedData {
     private static final int SIEGEBREAKER_SPOILS = 64;
     /** {@link ModAttachments#SPOILS}: the Dynamo Heart has woken in this player's Crown for the Wayfinder. */
     private static final int WAYFINDER_SPOILS = 128;
+    /** {@link ModAttachments#SPOILS}: the Last Breath Locket has woken in this player's Crown for the Herald. */
+    private static final int HERALD_SPOILS = 256;
+    /** {@link ModAttachments#SPOILS}: this player has been given the plans for the way out, the transmitter lit. */
+    private static final int PLANS_SPOILS = 512;
     /** The Garden's state: planned; built, its glass sealed; the Gardener fallen and its glass clearing; all clear. */
     private static final int GARDEN_PLANNED = 0, GARDEN_SEALED = 1, GARDEN_CLEARING = 2, GARDEN_CLEAR = 3;
     private static final int FOUNDRY_PLANNED = 0, FOUNDRY_FLOODED = 1, FOUNDRY_DRAINED = 2;
@@ -106,6 +112,10 @@ public final class FortressSites extends SavedData {
     private static final int WAYSTATION_SEARCH = 4096;
     /** The lightless noise all of the Waystation and round it must be below: out over the Heights' void. */
     private static final float WAYSTATION_LIGHTLESS = -0.3F;
+    /** How far from the world spawn to look for the Seam to raise the Signal Spire in. */
+    private static final int SPIRE_SEARCH = 6144;
+    /** The region noise all of the Signal Spire and round it must be above: well inside the Seam. */
+    private static final float SPIRE_REGION = FoldBiomeSource.SEAM_ABOVE + 0.03F;
     /** How far the Stokehold's gate is from the world spawn: close enough for its stacks to be seen from it. */
     public static final int STOKEHOLD_DISTANCE = 112;
 
@@ -134,12 +144,18 @@ public final class FortressSites extends SavedData {
                 sites.bastion = pair.getSecond().orElseGet(BastionSite::new);
                 return sites;
             }, sites -> Pair.of(sites, Optional.of(sites.bastion)));
-    private static final Codec<FortressSites> CODEC = Codec.mapPair(WITH_BASTION, WaystationSite.CODEC.optionalFieldOf("waystation"))
+    private static final MapCodec<FortressSites> WITH_WAYSTATION = Codec.mapPair(WITH_BASTION, WaystationSite.CODEC.optionalFieldOf("waystation"))
             .xmap(pair -> {
                 FortressSites sites = pair.getFirst();
                 sites.waystation = pair.getSecond().orElseGet(WaystationSite::new);
                 return sites;
-            }, sites -> Pair.of(sites, Optional.of(sites.waystation))).codec();
+            }, sites -> Pair.of(sites, Optional.of(sites.waystation)));
+    private static final Codec<FortressSites> CODEC = Codec.mapPair(WITH_WAYSTATION, SpireSite.CODEC.optionalFieldOf("spire"))
+            .xmap(pair -> {
+                FortressSites sites = pair.getFirst();
+                sites.spire = pair.getSecond().orElseGet(SpireSite::new);
+                return sites;
+            }, sites -> Pair.of(sites, Optional.of(sites.spire))).codec();
     private static final SavedDataType<FortressSites> TYPE =
             new SavedDataType<>(EternalBlade2.id("fortress_sites"), FortressSites::new, CODEC);
 
@@ -166,6 +182,39 @@ public final class FortressSites extends SavedData {
     private MenagerieSite menagerie;
     private BastionSite bastion = new BastionSite();
     private WaystationSite waystation = new WaystationSite();
+    private SpireSite spire = new SpireSite();
+
+    /**
+     * The Signal Spire's record, beside the others: its gate, on its plinth once built (before that, at y 64), empty if
+     * the world has no Seam near enough; the way in; built; the Herald fallen; the transmitter lit.
+     */
+    private static final class SpireSite {
+        static final Codec<SpireSite> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                BlockPos.CODEC.optionalFieldOf("gate").forGetter(site -> site.gate),
+                Direction.CODEC.optionalFieldOf("back", Direction.NORTH).forGetter(site -> site.back),
+                Codec.BOOL.optionalFieldOf("built", false).forGetter(site -> site.built),
+                Codec.BOOL.optionalFieldOf("herald_defeated", false).forGetter(site -> site.heraldDefeated),
+                Codec.BOOL.optionalFieldOf("transmitter_lit", false).forGetter(site -> site.transmitterLit)
+        ).apply(instance, SpireSite::new));
+
+        Optional<BlockPos> gate;
+        Direction back;
+        boolean built;
+        boolean heraldDefeated;
+        boolean transmitterLit;
+
+        SpireSite() {
+            this(Optional.empty(), Direction.NORTH, false, false, false);
+        }
+
+        SpireSite(Optional<BlockPos> gate, Direction back, boolean built, boolean heraldDefeated, boolean transmitterLit) {
+            this.gate = gate;
+            this.back = back;
+            this.built = built;
+            this.heraldDefeated = heraldDefeated;
+            this.transmitterLit = transmitterLit;
+        }
+    }
 
     /**
      * The Waystation's record, beside the others: its gate, at the end of its pier at {@link Waystation#DECK_Y}, empty
@@ -354,6 +403,29 @@ public final class FortressSites extends SavedData {
         return menagerie.gate.map(gate -> new Canvas(level, gate, menagerie.back).pos(0, 0, Menagerie.DEPTH / 2));
     }
 
+    /** The middle of the Signal Spire's hall; empty if the world has none. */
+    public Optional<BlockPos> spireCenter(ServerLevel level) {
+        return spire.gate.map(gate -> new Canvas(level, gate, spire.back).pos(0, 0, SignalSpire.CENTER_Z));
+    }
+
+    /** Whether the Herald has fallen: until it has, the transmitter won't light. */
+    public boolean heraldDefeated() {
+        return spire.heraldDefeated;
+    }
+
+    public void markHeraldDefeated() {
+        if (spire.heraldDefeated) return;
+        spire.heraldDefeated = true;
+        setDirty();
+    }
+
+    /** The transmitter is lit: the plans for the way out are sent, and go to every player (onPlayerTick). */
+    public void markTransmitterLit() {
+        if (spire.transmitterLit) return;
+        spire.transmitterLit = true;
+        setDirty();
+    }
+
     /** The middle of the Waystation's deck; empty if the world has none. */
     public Optional<BlockPos> waystationCenter(ServerLevel level) {
         return waystation.gate.map(gate -> new Canvas(level, gate, waystation.back).pos(0, 0, Waystation.CENTER_Z));
@@ -488,6 +560,7 @@ public final class FortressSites extends SavedData {
         if (sites.menagerie.gate.isEmpty()) planMenagerie(level, sites);
         if (sites.bastion.gate.isEmpty()) planBastion(level, sites);
         if (sites.waystation.gate.isEmpty()) planWaystation(level, sites);
+        if (sites.spire.gate.isEmpty()) planSpire(level, sites);
         if (sites.stokehold.isPresent()) return;
         BlockPos spawn = level.getRespawnData().pos();
         RandomSource random = RandomSource.create(level.getSeed() ^ 0x5701CE401DL);
@@ -729,6 +802,33 @@ public final class FortressSites extends SavedData {
         EternalBlade2.LOGGER.warn("No Shattered Heights within {} blocks of the spawn: this world has no Waystation", WAYSTATION_SEARCH);
     }
 
+    /**
+     * The Signal Spire's site: the nearest place to the world spawn, out to {@link #SPIRE_SEARCH} blocks, where all of it
+     * and 6 blocks round it lie well inside the Seam, its gate facing the spawn. The Seam's ground is all shards and
+     * cracks, so it isn't asked to be level: the Spire clears its own court and stands on its own plinth.
+     */
+    private static void planSpire(ServerLevel level, FortressSites sites) {
+        BlockPos spawn = level.getRespawnData().pos();
+        for (int distance = 192; distance <= SPIRE_SEARCH; distance += 64) {
+            int steps = Math.max(8, (int) (2 * Math.PI * distance / 64));
+            for (int step = 0; step < steps; step++) {
+                double angle = step * Math.PI * 2 / steps;
+                int dx = (int) Math.round(Math.cos(angle) * distance), dz = (int) Math.round(Math.sin(angle) * distance);
+                Direction back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+                BlockPos gate = new BlockPos(spawn.getX() + dx, 64, spawn.getZ() + dz);
+                Canvas plan = new Canvas(level, gate, back);
+                if (!allRegion(level, plan, SignalSpire.HALF_WIDTH, SignalSpire.DEPTH, 6, true,
+                        (region, sea, cinder, glow, gale, lightless) -> region > SPIRE_REGION)) continue;
+                sites.spire.gate = Optional.of(gate);
+                sites.spire.back = back;
+                sites.setDirty();
+                EternalBlade2.LOGGER.info("The Signal Spire will stand at {}, {}, running {} from its gate", gate.getX(), gate.getZ(), back.getName());
+                return;
+            }
+        }
+        EternalBlade2.LOGGER.warn("No Seam within {} blocks of the spawn: this world has no Signal Spire", SPIRE_SEARCH);
+    }
+
     /** Whether the ground under a fortress, and just in front of its gate, is all high and fairly level, sampled every 8 blocks. */
     private static boolean levelGround(ServerLevel level, Canvas plan, int halfWidth, int depth) {
         return levelGround(level, plan, halfWidth, depth, CRUCIBLE_ROUGHNESS, CRUCIBLE_LOWEST);
@@ -788,6 +888,8 @@ public final class FortressSites extends SavedData {
         sites.wakeSiegebreaker(level);
         sites.buildWaystation(level);
         sites.wakeWayfinder(level);
+        sites.buildSpire(level);
+        sites.wakeHerald(level);
         if (level.getGameTime() % 200 == 0) sites.extendNetwork(level, false);
         if (sites.built) {
             sites.wakeStoker(level);
@@ -912,9 +1014,28 @@ public final class FortressSites extends SavedData {
             }
         }
         if (sites.waystation.wayfinderDefeated && (spoils & WAYFINDER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.DYNAMO_HEART))) {
-            player.setData(ModAttachments.SPOILS, spoils | WAYFINDER_SPOILS);
+            spoils |= WAYFINDER_SPOILS;
+            player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.wayfinder.falls"));
             Ada.say(player, sites.relayLit ? "ada.eternalblade2.dynamo_heart" : "ada.eternalblade2.fragment.dynamo_heart", !sites.relayLit);
+            Optional<BlockPos> tower = sites.spireCenter(player.level());
+            if (tower.isPresent()) {
+                Ada.say(player, sites.relayLit ? "ada.eternalblade2.spire" : "ada.eternalblade2.fragment.spire", !sites.relayLit,
+                        Ada.direction(player, tower));
+            }
+        }
+        if (sites.spire.heraldDefeated && (spoils & HERALD_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.LAST_BREATH_LOCKET))) {
+            spoils |= HERALD_SPOILS;
+            player.setData(ModAttachments.SPOILS, spoils);
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.herald.falls"));
+            Ada.say(player, sites.relayLit ? "ada.eternalblade2.transmitter" : "ada.eternalblade2.fragment.transmitter", !sites.relayLit);
+        }
+        if (sites.spire.transmitterLit && (spoils & PLANS_SPOILS) == 0) {
+            player.setData(ModAttachments.SPOILS, spoils | PLANS_SPOILS);
+            ItemStack plans = new ItemStack(ModItems.THE_WAY_OUT.get());
+            if (!player.getInventory().add(plans)) player.drop(plans, false);
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.transmitter.plans"));
+            Ada.say(player, "ada.eternalblade2.way_out", false);
         }
     }
 
@@ -1252,7 +1373,8 @@ public final class FortressSites extends SavedData {
                 new Stop(garden.gate, garden.back, garden.state != GARDEN_PLANNED && garden.gardenerDefeated, "garden", WaystoneNetwork.Style.ANDESITE),
                 new Stop(menagerie.gate, menagerie.back, menagerie.built && menagerie.beastmasterDefeated, "menagerie", WaystoneNetwork.Style.MUD_BRICKS),
                 new Stop(bastion.gate, bastion.back, bastion.built && bastion.siegebreakerDefeated, "bastion", WaystoneNetwork.Style.DEEPSLATE),
-                new Stop(waystation.gate, waystation.back, waystation.built && waystation.wayfinderDefeated, "waystation", WaystoneNetwork.Style.END_STONE));
+                new Stop(waystation.gate, waystation.back, waystation.built && waystation.wayfinderDefeated, "waystation", WaystoneNetwork.Style.END_STONE),
+                new Stop(spire.gate, spire.back, spire.built && spire.heraldDefeated, "spire", WaystoneNetwork.Style.BLACKSTONE));
     }
 
     /**
@@ -1327,6 +1449,49 @@ public final class FortressSites extends SavedData {
             }
         }
         return null;
+    }
+
+    /**
+     * Builds the Signal Spire once every chunk under it is loaded, its floor at the middle height of the shards and
+     * cracks under it.
+     */
+    private void buildSpire(ServerLevel level) {
+        if (spire.built || spire.gate.isEmpty()) return;
+        Canvas plan = new Canvas(level, spire.gate.get(), spire.back);
+        if (!loaded(level, plan, SignalSpire.HALF_WIDTH + 2, -SignalSpire.MAX_STEPS - 2, SignalSpire.DEPTH + 1)) return;
+        List<Integer> grounds = new java.util.ArrayList<>();
+        for (int x = -SignalSpire.HALF_WIDTH; x <= SignalSpire.HALF_WIDTH; x += SignalSpire.HALF_WIDTH / 2) {
+            for (int z = 0; z <= SignalSpire.DEPTH; z += SignalSpire.DEPTH / 4) grounds.add(groundAt(level, plan.pos(x, 0, z)));
+        }
+        grounds.sort(null);
+        BlockPos gate = spire.gate.get().atY(grounds.get(grounds.size() / 2));
+        SignalSpire.build(new Canvas(level, gate, spire.back));
+        spire.gate = Optional.of(gate);
+        spire.built = true;
+        setDirty();
+    }
+
+    /** Wakes the Herald over the broadcast hall the first time a player walks in, and again if it's been lost before it was beaten. */
+    private void wakeHerald(ServerLevel level) {
+        if (spire.heraldDefeated || !spire.built || spire.gate.isEmpty()) return;
+        Canvas c = new Canvas(level, spire.gate.get(), spire.back);
+        AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-SignalSpire.HALF_WIDTH - 1, -2, -1)),
+                Vec3.atLowerCornerOf(c.pos(SignalSpire.HALF_WIDTH + 1, SignalSpire.HEIGHT + 3, SignalSpire.DEPTH + 1)));
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
+        if (inside.isEmpty() || !level.getEntitiesOfClass(Herald.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        Herald herald = ModEntities.HERALD.get().create(level, EntitySpawnReason.EVENT);
+        if (herald == null) return;
+        BlockPos home = c.pos(0, 1, SignalSpire.CENTER_Z);
+        BlockPos at = c.pos(0, 6, SignalSpire.CENTER_Z - 7);
+        herald.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
+        herald.setHome(home);
+        herald.setSpire(true);
+        level.addFreshEntity(herald);
+        level.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, at.getX() + 0.5, at.getY() + 1.5, at.getZ() + 0.5, 80, 0.5, 1.0, 0.5, 0.2);
+        level.playSound(null, at, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 4.0F, 0.4F);
+        level.playSound(null, at, SoundEvents.EVOKER_PREPARE_ATTACK, SoundSource.HOSTILE, 4.0F, 0.4F);
+        for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.herald.wakes"));
+        herald.speak(level, "message.eternalblade2.herald.first_words");
     }
 
     /** Wakes the Quartermaster in its counting room the first time a player walks into the Hoard, and not again once it's fallen. */
