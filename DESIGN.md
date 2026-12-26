@@ -94,7 +94,7 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
 | The Endless Gale | A storm that never stops (Storms can drive it) | Stormeye Anchor |
 | The Lightless | Darkness that blinds | Lumen Lens |
 | The Shattered Heights | Floating islands over the void | Skyward Gyroscope (flight) |
-| The Seam (finale) | Where the Fold's wall is tearing, home glimpsed through the cracks | All nine |
+| The Seam (finale) | Where the Fold's wall is tearing, home glimpsed through the cracks | The other eight (the ninth wakes inside) |
 
 *Built so far:*
 
@@ -174,10 +174,19 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
   and the clouds drift down among the islands. A fall there is a fall into the void. The Skyward Gyroscope's flight is
   the answer; the first time a player comes into the Heights without it, Ada warns them. (The Fold has no aquifers, so
   the void would fill with water below the sea level as the land is shaped: a feature drains it first in each chunk.)
+- **The Seam** lies at the far end of the Blight's slow noise, so the two never meet, in big rare patches, and it
+  wins over every biome but the Blight, its ground over theirs. It's where the Fold's wall is tearing: the ground is
+  the wall itself, black glassy **seamstone** veined with faint light, heaved up in long ridges of shards broken into
+  teeth, drifted with ash, and split by narrow cracks two dozen blocks deep. At the bottom of each crack, and in tears
+  hanging in the air, the wall is open: **rifts**, bright windows onto home, blue sky and drifting clouds over green
+  hills, that can't be broken or passed through. The sky is a dark violet. Its danger is the unmaking coming through
+  the tears: it eats at anyone whose Crown isn't whole, harder for each of the eight Relics the first eight generals
+  wake that's still asleep (a draft: 1.5 every two seconds for each, so with none awake it kills in seconds). The
+  ninth, the Last Breath Locket, wakes in the Seam itself. Ada warns them the first time.
 - **Where biomes meet, the earlier one wins:** each over all the biomes after it, in the pack's order: the Blight, the
-  Static Sea, the Cinderfields, the Glow, the Endless Gale, and the Lightless and the Shattered Heights. The ground
-  follows suit, so the Blight, needed second, is never crowded out, and the spawn and the first fortresses keep clear
-  of the later biomes.
+  Seam, the Static Sea, the Cinderfields, the Glow, the Endless Gale, and the Lightless and the Shattered Heights. The
+  ground follows suit, so the Blight, needed second, is never crowded out, and the spawn and the first fortresses keep
+  clear of the later biomes. Every fortress but the Seam's own keeps clear of the Seam.
 - **The Meridian towns' ruins:** houses, tower stumps, colonnades and arches of Meridian stone and brick, half-buried in
   ash. Most are cut through by a clean slant where the unmaking took the rest of them. They gather in towns, a tower
   standing at the middle of each, with lone ruins between.
@@ -500,7 +509,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
    Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, the Sealed
    Garden and its Gardener, the Endless Gale, the Menagerie and its Beastmaster, the Lightless, the Bastion and its
-   Siegebreaker, the Shattered Heights, and the Waystation and its Wayfinder are built too: the first steps of step 4.
+   Siegebreaker, the Shattered Heights, the Waystation and its Wayfinder, and the Seam are built too: the first steps
+   of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

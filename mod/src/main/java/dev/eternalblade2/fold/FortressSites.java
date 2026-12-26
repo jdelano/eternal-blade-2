@@ -540,11 +540,17 @@ public final class FortressSites extends SavedData {
     }
 
     private static boolean allRegion(ServerLevel level, Canvas plan, int halfWidth, int depth, int margin, RegionTest test) {
+        return allRegion(level, plan, halfWidth, depth, margin, false, test);
+    }
+
+    /** As {@link #allRegion}, but every fortress keeps clear of the Seam, unless {@code inSeam} (the Seam's own). */
+    private static boolean allRegion(ServerLevel level, Canvas plan, int halfWidth, int depth, int margin, boolean inSeam, RegionTest test) {
         var sampler = level.getChunkSource().randomState().sampler();
         for (int x = -halfWidth - margin; x <= halfWidth + margin; x += 8) {
             for (int z = -margin; z <= depth + margin; z += 8) {
                 BlockPos at = plan.pos(x, 0, z);
                 int qx = at.getX() >> 2, qy = at.getY() >> 2, qz = at.getZ() >> 2;
+                if (!inSeam && FoldBiomeSource.region(sampler, qx, qy, qz) > FoldBiomeSource.SEAM_EDGE) return false;
                 if (!test.test(FoldBiomeSource.region(sampler, qx, qy, qz), FoldBiomeSource.sea(sampler, qx, qy, qz),
                         FoldBiomeSource.cinder(sampler, qx, qy, qz), FoldBiomeSource.glow(sampler, qx, qy, qz),
                         FoldBiomeSource.gale(sampler, qx, qy, qz), FoldBiomeSource.lightless(sampler, qx, qy, qz))) return false;

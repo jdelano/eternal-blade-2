@@ -64,6 +64,18 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> FUSED_ASH = BLOCKS.registerBlock("fused_ash", Block::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).requiresCorrectToolForDrops().strength(1.2F, 4.0F)
                     .sound(SoundType.GLASS));
+    /** The Seam's ground: the Fold's wall itself, black glassy stone veined with faint light. */
+    public static final DeferredBlock<Block> SEAMSTONE = BLOCKS.registerBlock("seamstone", Block::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(3.0F, 9.0F)
+                    .sound(SoundType.DEEPSLATE));
+    /**
+     * A rift in the Fold's wall, in the Seam (fold/SeamFeature): home glimpsed through it, a bright window onto blue sky
+     * and green hills. It can't be broken or passed through.
+     */
+    public static final DeferredBlock<Block> RIFT = BLOCKS.registerBlock("rift", Block::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.AMETHYST).lightLevel(state -> 15).emissiveRendering((state, level, pos) -> true)
+                    .isValidSpawn((state, level, pos, type) -> false));
     /** The Glow's crystal (fold/GlowFeature): it glows, and light shows through it. */
     public static final DeferredBlock<HalfTransparentBlock> GLOW_CRYSTAL = BLOCKS.registerBlock("glow_crystal", HalfTransparentBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).requiresCorrectToolForDrops().strength(1.5F)

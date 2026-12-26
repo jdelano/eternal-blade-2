@@ -19,6 +19,13 @@ import net.minecraft.world.level.biome.Climate;
 public final class FoldBiomeSource extends BiomeSource {
     public static final float BLIGHT_BELOW = -0.25F;
     /**
+     * The Seam lies above this in the same noise, at its far end from the Blight, so the two never meet; it wins over
+     * every biome but the Blight, and its ground over theirs (worldgen/density_function/fold/seam_factor.json).
+     */
+    public static final float SEAM_ABOVE = 0.52F;
+    /** Above this in the region noise the land has begun to give way to the Seam: every fortress but its own keeps below it. */
+    public static final float SEAM_EDGE = 0.48F;
+    /**
      * Below this the Blight's ground is all marsh; between it and {@link #BLIGHT_BELOW} the Ashen Reach's dunes sink into
      * it (worldgen/density_function/fold/blight.json).
      */
@@ -79,7 +86,8 @@ public final class FoldBiomeSource extends BiomeSource {
             Biome.CODEC.fieldOf("glow").forGetter(source -> source.glow),
             Biome.CODEC.fieldOf("endless_gale").forGetter(source -> source.gale),
             Biome.CODEC.fieldOf("lightless").forGetter(source -> source.lightless),
-            Biome.CODEC.fieldOf("shattered_heights").forGetter(source -> source.heights)
+            Biome.CODEC.fieldOf("shattered_heights").forGetter(source -> source.heights),
+            Biome.CODEC.fieldOf("seam").forGetter(source -> source.seam)
     ).apply(instance, FoldBiomeSource::new));
 
     private final Holder<Biome> ashenReach;
@@ -90,10 +98,11 @@ public final class FoldBiomeSource extends BiomeSource {
     private final Holder<Biome> gale;
     private final Holder<Biome> lightless;
     private final Holder<Biome> heights;
+    private final Holder<Biome> seam;
 
     public FoldBiomeSource(Holder<Biome> ashenReach, Holder<Biome> blight, Holder<Biome> staticSea, Holder<Biome> cinderfields,
                            Holder<Biome> glow, Holder<Biome> gale, Holder<Biome> lightless,
-                           Holder<Biome> heights) {
+                           Holder<Biome> heights, Holder<Biome> seam) {
         this.ashenReach = ashenReach;
         this.blight = blight;
         this.staticSea = staticSea;
@@ -102,6 +111,7 @@ public final class FoldBiomeSource extends BiomeSource {
         this.gale = gale;
         this.lightless = lightless;
         this.heights = heights;
+        this.seam = seam;
     }
 
     @Override
@@ -111,13 +121,14 @@ public final class FoldBiomeSource extends BiomeSource {
 
     @Override
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        return Stream.of(ashenReach, blight, staticSea, cinderfields, glow, gale, lightless, heights);
+        return Stream.of(ashenReach, blight, staticSea, cinderfields, glow, gale, lightless, heights, seam);
     }
 
     @Override
     public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
         Climate.TargetPoint point = sampler.sample(x, y, z);
         if (Climate.unquantizeCoord(point.temperature()) < BLIGHT_BELOW) return blight;
+        if (Climate.unquantizeCoord(point.temperature()) > SEAM_ABOVE) return seam;
         if (Climate.unquantizeCoord(point.humidity()) > SEA_ABOVE) return staticSea;
         if (Climate.unquantizeCoord(point.continentalness()) > CINDER_ABOVE) return cinderfields;
         if (Climate.unquantizeCoord(point.erosion()) > GLOW_ABOVE) return glow;

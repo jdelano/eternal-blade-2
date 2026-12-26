@@ -67,6 +67,8 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> CINDERS = ITEMS.registerSimpleBlockItem(ModBlocks.CINDERS);
     public static final DeferredItem<BlockItem> FUSED_ASH = ITEMS.registerSimpleBlockItem(ModBlocks.FUSED_ASH);
     public static final DeferredItem<BlockItem> GLOW_CRYSTAL = ITEMS.registerSimpleBlockItem(ModBlocks.GLOW_CRYSTAL);
+    public static final DeferredItem<BlockItem> SEAMSTONE = ITEMS.registerSimpleBlockItem(ModBlocks.SEAMSTONE);
+    public static final DeferredItem<BlockItem> RIFT = ITEMS.registerSimpleBlockItem(ModBlocks.RIFT);
     public static final DeferredItem<BlockItem> GLOW_SHARD = ITEMS.registerSimpleBlockItem(ModBlocks.GLOW_SHARD);
     public static final DeferredItem<BlockItem> THORNBRIAR = ITEMS.registerSimpleBlockItem(ModBlocks.THORNBRIAR);
     public static final DeferredItem<BlockItem> MERIDIAN_STONE = ITEMS.registerSimpleBlockItem(ModBlocks.MERIDIAN_STONE);

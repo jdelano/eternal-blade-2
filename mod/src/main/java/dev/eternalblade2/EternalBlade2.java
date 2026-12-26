@@ -5,6 +5,7 @@ import dev.eternalblade2.fold.Glow;
 import dev.eternalblade2.fold.Gale;
 import dev.eternalblade2.fold.Lightless;
 import dev.eternalblade2.fold.Heights;
+import dev.eternalblade2.fold.Seam;
 import dev.eternalblade2.registry.ModMenus;
 import com.mojang.logging.LogUtils;
 import dev.eternalblade2.armor.ArmorStats;
@@ -84,6 +85,7 @@ public final class EternalBlade2 {
         Gale.register(NeoForge.EVENT_BUS);
         Lightless.register(NeoForge.EVENT_BUS);
         Heights.register(NeoForge.EVENT_BUS);
+        Seam.register(NeoForge.EVENT_BUS);
         FortressSites.register(NeoForge.EVENT_BUS);
         EnergyProbe.register(NeoForge.EVENT_BUS);
         Ada.register(NeoForge.EVENT_BUS);

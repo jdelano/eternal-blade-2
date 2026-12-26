@@ -1139,6 +1139,52 @@ def wayfinder(echo=False):
     save(img, "wayfinder_echo" if echo else "wayfinder", "entity")
 
 
+def seam():
+    """The Seam's blocks: seamstone, the Fold's wall, near-black glassy stone with a violet cast, flecked, crossed by
+    a few hair-fine seams of pale light; and the rift (animated, 16 frames), a crack in that wall with home glimpsed
+    through it: blue sky paling to the horizon, white clouds drifting across, a sun, green hills below."""
+    rnd = random.Random(113)
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            c = (30, 22, 38) if rnd.random() > 0.12 else (46, 36, 58)
+            px[x, y] = shade(c, 1 + rnd.uniform(-0.08, 0.08))
+    x, y = rnd.randint(0, 15), 0
+    while y < 16:
+        px[x % 16, y] = (186, 164, 230)
+        if rnd.random() < 0.3 and y + 1 < 16:
+            px[x % 16, y + 1] = (120, 100, 170)
+        x += rnd.choice((-1, 0, 1))
+        y += 1
+    for _ in range(5):
+        px[rnd.randint(0, 15), rnd.randint(0, 15)] = (90, 76, 120)
+    save(img, "seamstone")
+    frames = 16
+    sheet = Image.new("RGBA", (16, 16 * frames))
+    clouds = [(rnd.randint(0, 15), rnd.randint(1, 6), rnd.randint(3, 6)) for _ in range(4)]
+    hills = [9 + int(round(2 * math.sin(x / 16 * 2 * math.pi) + 1.2 * math.sin(x / 16 * 6 * math.pi + 1))) for x in range(16)]
+    for f in range(frames):
+        px = sheet.load()
+        for x in range(16):
+            for y in range(16):
+                t = y / 15
+                c = (int(96 + 120 * t), int(160 + 70 * t), 255)
+                if math.hypot(x - 12, y - 3) < 1.8:
+                    c = (255, 250, 210)
+                for cx, cy, cw in clouds:
+                    dx = (x - cx - f) % 16
+                    if dx < cw and abs(y - cy) <= (1 if dx in (0, cw - 1) else 1.5):
+                        c = (250, 252, 255) if y <= cy else (226, 232, 244)
+                if y >= hills[x]:
+                    depth = y - hills[x]
+                    c = (110, 186, 80) if depth == 0 else (78, 150, 56) if depth < 3 else (60, 122, 44)
+                px[x, y + 16 * f] = c + (255,)
+    save(sheet, "rift")
+    with open(os.path.join(TEXTURES, "block", "rift.png.mcmeta"), "w") as fh:
+        fh.write('{\n  "animation": {\n    "frametime": 6,\n    "interpolate": true\n  }\n}\n')
+
+
 ash()
 ashstone()
 relay()
@@ -1171,3 +1217,4 @@ orders("siegebreaker_orders", (190, 60, 50))
 wayfinder()
 wayfinder(echo=True)
 orders("wayfinder_orders", (90, 170, 220))
+seam()

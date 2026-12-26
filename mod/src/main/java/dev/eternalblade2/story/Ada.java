@@ -93,6 +93,8 @@ public final class Ada {
     public static final int HINT_HEIGHTS = 512;
     /** {@link ModAttachments#ADA_HINTS}: Ada has told this player how to tell the Wayfinder from its echoes (fold/Wayfinder). */
     public static final int HINT_ECHOES = 1024;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has warned this player about the Seam's unmaking (fold/Seam). */
+    public static final int HINT_SEAM = 2048;
 
     /** Once per player: Ada's word the first time a hit glances off the fed Crucible Lord. */
     public static void feedsOnLord(ServerPlayer player) {

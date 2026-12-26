@@ -5,6 +5,7 @@ import dev.eternalblade2.fold.GlowFeature;
 import dev.eternalblade2.fold.GaleFeature;
 import dev.eternalblade2.fold.LightlessFeature;
 import dev.eternalblade2.fold.HeightsFeature;
+import dev.eternalblade2.fold.SeamFeature;
 import dev.eternalblade2.fold.DrownedTowerFeature;
 import dev.eternalblade2.fold.StillWaveFeature;
 import dev.eternalblade2.EternalBlade2;
@@ -60,6 +61,9 @@ public final class ModFeatures {
             FEATURES.register("heights_void", () -> new HeightsFeature(HeightsFeature.Kind.VOID));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> HEIGHTS_HANGING =
             FEATURES.register("heights_hanging", () -> new HeightsFeature(HeightsFeature.Kind.HANGING));
+    /** The Seam's tears (fold/SeamFeature). */
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> SEAM_TEARS =
+            FEATURES.register("seam_tears", SeamFeature::new);
 
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, EternalBlade2.MODID);
