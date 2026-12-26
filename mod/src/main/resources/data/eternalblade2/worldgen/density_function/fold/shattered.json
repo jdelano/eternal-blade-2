@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:add",
+  "argument1": "eternalblade2:fold/terrain",
+  "argument2": {
+    "type": "minecraft:mul",
+    "argument1": "eternalblade2:fold/heights_factor",
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": "eternalblade2:fold/islands",
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": -1.0,
+        "argument2": "eternalblade2:fold/terrain"
+      }
+    }
+  }
+}

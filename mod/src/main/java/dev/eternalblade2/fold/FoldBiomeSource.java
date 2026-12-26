@@ -27,7 +27,7 @@ public final class FoldBiomeSource extends BiomeSource {
      * The Static Sea lies above this in the sea noise, which takes the router's vegetation slot; it starts where the
      * ground has begun to fall (worldgen/density_function/fold/sea_factor.json, from 0.2 to 0.35). Where biomes meet,
      * the earlier one in the pack wins: the Blight over the Static Sea, which wins over the Cinderfields, which win
-     * over the Glow, which wins over the Endless Gale, which wins over the Lightless, and the terrain follows suit (worldgen/density_function/fold/blight_presence.json).
+     * over the Glow, which wins over the Endless Gale, which wins over the Lightless and the Shattered Heights (the two ends of one noise), and the terrain follows suit (worldgen/density_function/fold/blight_presence.json).
      */
     public static final float SEA_ABOVE = 0.25F;
     /** Below this in the sea noise the ground hasn't begun to fall toward a sea. */
@@ -63,6 +63,14 @@ public final class FoldBiomeSource extends BiomeSource {
     public static final float LIGHTLESS_ABOVE = 0.3F;
     /** Below this in the lightless noise the land hasn't begun to sink toward the Lightless. */
     public static final float LIGHTLESS_EDGE = 0.25F;
+    /**
+     * The Shattered Heights lie below this in the same noise, at its other end from the Lightless, so the two never
+     * meet; the land breaks up into the sky a little inside it (worldgen/density_function/fold/heights_factor.json).
+     * Every biome before it wins over it.
+     */
+    public static final float HEIGHTS_BELOW = -0.27F;
+    /** Above this in the lightless noise the land hasn't begun to break up toward the Heights. */
+    public static final float HEIGHTS_EDGE = -0.22F;
     public static final MapCodec<FoldBiomeSource> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Biome.CODEC.fieldOf("ashen_reach").forGetter(source -> source.ashenReach),
             Biome.CODEC.fieldOf("blight").forGetter(source -> source.blight),
@@ -70,7 +78,8 @@ public final class FoldBiomeSource extends BiomeSource {
             Biome.CODEC.fieldOf("cinderfields").forGetter(source -> source.cinderfields),
             Biome.CODEC.fieldOf("glow").forGetter(source -> source.glow),
             Biome.CODEC.fieldOf("endless_gale").forGetter(source -> source.gale),
-            Biome.CODEC.fieldOf("lightless").forGetter(source -> source.lightless)
+            Biome.CODEC.fieldOf("lightless").forGetter(source -> source.lightless),
+            Biome.CODEC.fieldOf("shattered_heights").forGetter(source -> source.heights)
     ).apply(instance, FoldBiomeSource::new));
 
     private final Holder<Biome> ashenReach;
@@ -80,9 +89,11 @@ public final class FoldBiomeSource extends BiomeSource {
     private final Holder<Biome> glow;
     private final Holder<Biome> gale;
     private final Holder<Biome> lightless;
+    private final Holder<Biome> heights;
 
     public FoldBiomeSource(Holder<Biome> ashenReach, Holder<Biome> blight, Holder<Biome> staticSea, Holder<Biome> cinderfields,
-                           Holder<Biome> glow, Holder<Biome> gale, Holder<Biome> lightless) {
+                           Holder<Biome> glow, Holder<Biome> gale, Holder<Biome> lightless,
+                           Holder<Biome> heights) {
         this.ashenReach = ashenReach;
         this.blight = blight;
         this.staticSea = staticSea;
@@ -90,6 +101,7 @@ public final class FoldBiomeSource extends BiomeSource {
         this.glow = glow;
         this.gale = gale;
         this.lightless = lightless;
+        this.heights = heights;
     }
 
     @Override
@@ -99,7 +111,7 @@ public final class FoldBiomeSource extends BiomeSource {
 
     @Override
     protected Stream<Holder<Biome>> collectPossibleBiomes() {
-        return Stream.of(ashenReach, blight, staticSea, cinderfields, glow, gale, lightless);
+        return Stream.of(ashenReach, blight, staticSea, cinderfields, glow, gale, lightless, heights);
     }
 
     @Override
@@ -111,6 +123,7 @@ public final class FoldBiomeSource extends BiomeSource {
         if (Climate.unquantizeCoord(point.erosion()) > GLOW_ABOVE) return glow;
         if (Climate.unquantizeCoord(point.weirdness()) > GALE_ABOVE) return gale;
         if (Climate.unquantizeCoord(point.depth()) > LIGHTLESS_ABOVE) return lightless;
+        if (Climate.unquantizeCoord(point.depth()) < HEIGHTS_BELOW) return heights;
         return ashenReach;
     }
 

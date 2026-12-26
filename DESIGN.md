@@ -165,9 +165,19 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
   only what a torch or a lamp lights can be seen. Its danger is the dark: without the Lumen Lens, Blindness is kept on
   a player there, so they see a few blocks at most, can't sprint, and the pits drop away unseen. The Lens blocks
   Blindness and gives night vision, which is what lets anyone see the basin at all. Ada warns them off the first time.
+- **The Shattered Heights** lie at the other end of the Lightless's noise (the six slow noises a world can have are all
+  in use), so the two never meet: where the land sinks into the dark at one end, it breaks up into the sky at the other.
+  A few blocks inside the Heights the ground breaks off at a ragged, sheer cliff, and beyond it there's nothing, down
+  to the bottom of the world, but islands floating in the sky round y 80 to 170: stone, soil and grass, with oaks,
+  birches and flowers on their tops and hanging roots and glow-berried vines under them. They're pieces of the world
+  before the unmaking, flung loose rather than finished, which is why they're still green. The sky is high and pale
+  and the clouds drift down among the islands. A fall there is a fall into the void. The Skyward Gyroscope's flight is
+  the answer; the first time a player comes into the Heights without it, Ada warns them. (The Fold has no aquifers, so
+  the void would fill with water below the sea level as the land is shaped: a feature drains it first in each chunk.)
 - **Where biomes meet, the earlier one wins:** each over all the biomes after it, in the pack's order: the Blight, the
-  Static Sea, the Cinderfields, the Glow, the Endless Gale, the Lightless. The ground follows suit, so the Blight,
-  needed second, is never crowded out, and the spawn and the first fortresses keep clear of the later biomes.
+  Static Sea, the Cinderfields, the Glow, the Endless Gale, and the Lightless and the Shattered Heights. The ground
+  follows suit, so the Blight, needed second, is never crowded out, and the spawn and the first fortresses keep clear
+  of the later biomes.
 - **The Meridian towns' ruins:** houses, tower stumps, colonnades and arches of Meridian stone and brick, half-buried in
   ash. Most are cut through by a clean slant where the unmaking took the rest of them. They gather in towns, a tower
   standing at the middle of each, with lone ruins between.
@@ -456,8 +466,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
    Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, the Sealed
-   Garden and its Gardener, the Endless Gale, the Menagerie and its Beastmaster, the Lightless, and the Bastion and its
-   Siegebreaker are built too: the first steps of step 4.
+   Garden and its Gardener, the Endless Gale, the Menagerie and its Beastmaster, the Lightless, the Bastion and its
+   Siegebreaker, and the Shattered Heights are built too: the first steps of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

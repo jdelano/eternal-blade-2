@@ -1,0 +1,60 @@
+{
+  "attributes": {
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "block_search_extent": 8,
+        "offset": 2.0,
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000
+      }
+    },
+    "minecraft:visual/sky_color": "#8cb6ff",
+    "minecraft:visual/fog_color": "#c8dcff",
+    "minecraft:visual/cloud_height": 118.0
+  },
+  "carvers": [],
+  "downfall": 0.6,
+  "effects": {
+    "water_color": "#3f76e4",
+    "grass_color": "#79c05a",
+    "foliage_color": "#59ae30"
+  },
+  "features": [
+    [
+      "eternalblade2:heights_void"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_emerald"
+    ],
+    [],
+    [],
+    [
+      "eternalblade2:heights_oak",
+      "eternalblade2:heights_birch",
+      "eternalblade2:heights_grass",
+      "eternalblade2:heights_flowers",
+      "eternalblade2:heights_hanging"
+    ],
+    []
+  ],
+  "has_precipitation": true,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.7
+}

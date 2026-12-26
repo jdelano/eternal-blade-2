@@ -4,6 +4,7 @@ import dev.eternalblade2.fold.CinderFeature;
 import dev.eternalblade2.fold.GlowFeature;
 import dev.eternalblade2.fold.GaleFeature;
 import dev.eternalblade2.fold.LightlessFeature;
+import dev.eternalblade2.fold.HeightsFeature;
 import dev.eternalblade2.fold.DrownedTowerFeature;
 import dev.eternalblade2.fold.StillWaveFeature;
 import dev.eternalblade2.EternalBlade2;
@@ -54,6 +55,11 @@ public final class ModFeatures {
             FEATURES.register("lightless_spires", () -> new LightlessFeature(LightlessFeature.Kind.SPIRES));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> LIGHTLESS_SENSORS =
             FEATURES.register("lightless_sensors", () -> new LightlessFeature(LightlessFeature.Kind.SENSORS));
+    /** The Shattered Heights' drained void and hanging roots and vines (fold/HeightsFeature). */
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> HEIGHTS_VOID =
+            FEATURES.register("heights_void", () -> new HeightsFeature(HeightsFeature.Kind.VOID));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> HEIGHTS_HANGING =
+            FEATURES.register("heights_hanging", () -> new HeightsFeature(HeightsFeature.Kind.HANGING));
 
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, EternalBlade2.MODID);

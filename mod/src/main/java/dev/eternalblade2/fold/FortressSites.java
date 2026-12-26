@@ -448,12 +448,13 @@ public final class FortressSites extends SavedData {
 
     /**
      * Whether the Stokehold's footprint, and 12 blocks round it, is all Ashen Reach: a little way off the Blight's edge,
-     * and clear of any sea's shore, the Cinderfields, the Glow, the Endless Gale and the Lightless.
+     * and clear of any sea's shore, the Cinderfields, the Glow, the Endless Gale, the Lightless and the Shattered Heights.
      */
     private static boolean allAshenReach(ServerLevel level, Canvas plan) {
         return allRegion(level, plan, Stokehold.HALF_WIDTH, Stokehold.DEPTH, 12, (region, sea, cinder, glow, gale, lightless) ->
                 region >= FoldBiomeSource.BLIGHT_BELOW + 0.03F && sea < FoldBiomeSource.SHORE_BELOW && cinder < FoldBiomeSource.CINDER_EDGE
-                        && glow < FoldBiomeSource.GLOW_EDGE && gale < FoldBiomeSource.GALE_EDGE && lightless < FoldBiomeSource.LIGHTLESS_EDGE);
+                        && glow < FoldBiomeSource.GLOW_EDGE && gale < FoldBiomeSource.GALE_EDGE && lightless < FoldBiomeSource.LIGHTLESS_EDGE
+                        && lightless > FoldBiomeSource.HEIGHTS_EDGE);
     }
 
     /**
