@@ -158,9 +158,16 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
     Anchor's wearer, and its rain doesn't blind them.
 
   Ada warns them off the first time. The numbers are drafts.
+- **The Lightless** lies in patches on a sixth slow noise of its own, sunk into a basin a few blocks under the Ashen
+  Reach: deepslate patched with sculk and cobbled deepslate, thin spires of polished deepslate, sculk sensors that
+  click at whoever passes, and sinkholes a dozen or two blocks deep with sculk at the bottom. No light comes from the
+  sky there, day or night (the biome gives none), the sky and the clouds are black and the fog black and close, so
+  only what a torch or a lamp lights can be seen. Its danger is the dark: without the Lumen Lens, Blindness is kept on
+  a player there, so they see a few blocks at most, can't sprint, and the pits drop away unseen. The Lens blocks
+  Blindness and gives night vision, which is what lets anyone see the basin at all. Ada warns them off the first time.
 - **Where biomes meet, the earlier one wins:** each over all the biomes after it, in the pack's order: the Blight, the
-  Static Sea, the Cinderfields, the Glow, the Endless Gale. The ground follows suit, so the Blight, needed second, is
-  never crowded out, and the spawn and the first fortresses keep clear of the later biomes.
+  Static Sea, the Cinderfields, the Glow, the Endless Gale, the Lightless. The ground follows suit, so the Blight,
+  needed second, is never crowded out, and the spawn and the first fortresses keep clear of the later biomes.
 - **The Meridian towns' ruins:** houses, tower stumps, colonnades and arches of Meridian stone and brick, half-buried in
   ash. Most are cut through by a clean slant where the unmaking took the rest of them. They gather in towns, a tower
   standing at the middle of each, with lone ruins between.
@@ -410,8 +417,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
    Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, the Sealed
-   Garden and its Gardener, the Endless Gale, and the Menagerie and its Beastmaster are built too: the first steps of
-   step 4.
+   Garden and its Gardener, the Endless Gale, the Menagerie and its Beastmaster, and the Lightless are built too: the
+   first steps of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

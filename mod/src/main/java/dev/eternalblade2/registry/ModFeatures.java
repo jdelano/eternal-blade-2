@@ -3,6 +3,7 @@ package dev.eternalblade2.registry;
 import dev.eternalblade2.fold.CinderFeature;
 import dev.eternalblade2.fold.GlowFeature;
 import dev.eternalblade2.fold.GaleFeature;
+import dev.eternalblade2.fold.LightlessFeature;
 import dev.eternalblade2.fold.DrownedTowerFeature;
 import dev.eternalblade2.fold.StillWaveFeature;
 import dev.eternalblade2.EternalBlade2;
@@ -46,6 +47,13 @@ public final class ModFeatures {
             FEATURES.register("gale_tors", () -> new GaleFeature(GaleFeature.Kind.TORS));
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> GALE_SNAGS =
             FEATURES.register("gale_snags", () -> new GaleFeature(GaleFeature.Kind.SNAGS));
+    /** The Lightless's pits, spires and sculk sensors (fold/LightlessFeature). */
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> LIGHTLESS_PITS =
+            FEATURES.register("lightless_pits", () -> new LightlessFeature(LightlessFeature.Kind.PITS));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> LIGHTLESS_SPIRES =
+            FEATURES.register("lightless_spires", () -> new LightlessFeature(LightlessFeature.Kind.SPIRES));
+    public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> LIGHTLESS_SENSORS =
+            FEATURES.register("lightless_sensors", () -> new LightlessFeature(LightlessFeature.Kind.SENSORS));
 
     public static final DeferredRegister<MapCodec<? extends BiomeSource>> BIOME_SOURCES =
             DeferredRegister.create(Registries.BIOME_SOURCE, EternalBlade2.MODID);
