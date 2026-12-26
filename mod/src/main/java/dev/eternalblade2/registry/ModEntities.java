@@ -4,6 +4,7 @@ import dev.eternalblade2.fold.Slag;
 import dev.eternalblade2.fold.CrucibleLord;
 import dev.eternalblade2.fold.DrownedSmith;
 import dev.eternalblade2.fold.Gardener;
+import dev.eternalblade2.fold.Beastmaster;
 import dev.eternalblade2.fold.SeedPod;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.entity.ArcBlade;
@@ -51,6 +52,10 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<SeedPod>> SEED_POD = ENTITIES.registerEntityType("seed_pod",
             SeedPod::new, MobCategory.MISC, builder -> builder.sized(0.4F, 0.4F).noLootTable().clientTrackingRange(6).updateInterval(5));
 
+    /** The Menagerie's general (fold/Beastmaster). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Beastmaster>> BEASTMASTER = ENTITIES.registerEntityType("beastmaster",
+            Beastmaster::new, MobCategory.MONSTER, builder -> builder.sized(1.8F, 3.2F).clientTrackingRange(6));
+
     private ModEntities() {}
 
     public static void register(IEventBus modBus) {
@@ -61,6 +66,7 @@ public final class ModEntities {
             event.put(DROWNED_SMITH.get(), DrownedSmith.createAttributes().build());
             event.put(CRUCIBLE_LORD.get(), CrucibleLord.createAttributes().build());
             event.put(GARDENER.get(), Gardener.createAttributes().build());
+            event.put(BEASTMASTER.get(), Beastmaster.createAttributes().build());
         });
     }
 }

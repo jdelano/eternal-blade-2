@@ -26,6 +26,7 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.DROWNED_SMITH.get(), DrownedSmithRenderer::new);
         event.registerEntityRenderer(ModEntities.CRUCIBLE_LORD.get(), CrucibleLordRenderer::new);
         event.registerEntityRenderer(ModEntities.GARDENER.get(), GardenerRenderer::new);
+        event.registerEntityRenderer(ModEntities.BEASTMASTER.get(), BeastmasterRenderer::new);
         // A seed pod is drawn as the pitcher pod it is, as a thrown item is.
         event.registerEntityRenderer(ModEntities.SEED_POD.get(), context -> new ThrownItemRenderer<>(context, 1.4F, false));
         // Slag is drawn as a small block of magma, as a thrown item is.
@@ -47,6 +48,7 @@ public final class ClientRenderers {
         event.registerLayerDefinition(DrownedSmithModel.LAYER, DrownedSmithModel::createLayer);
         event.registerLayerDefinition(CrucibleLordModel.LAYER, CrucibleLordModel::createLayer);
         event.registerLayerDefinition(GardenerModel.LAYER, GardenerModel::createLayer);
+        event.registerLayerDefinition(BeastmasterModel.LAYER, BeastmasterModel::createLayer);
     }
 
     @SubscribeEvent

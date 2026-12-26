@@ -11,10 +11,11 @@ from Entropy's generals, one system at a time, and finds a way home.
 It's early: this repo holds the design, the pack's mod list and the companion mod's first pieces: the starting kit
 (the Eternal Armor, Blade and Paxel, drained, with the Crown's Relics asleep) and the Fold, which takes the
 overworld's place, with its first six biomes, the Ashen Reach, the Blight, the Static Sea, the Cinderfields, the Glow
-and the Endless Gale, and its first five fortresses: the Stokehold, with Ada's relay and the Stoker; the Hoard, with
+and the Endless Gale, and its first six fortresses: the Stokehold, with Ada's relay and the Stoker; the Hoard, with
 its stocked storage network and the Quartermaster; the Drowned Foundry under the sea, with its ore works, the Remaker
 and the Drowned Smith; the Crucible in the Cinderfields, with its smelting line, its autocrafting and the Crucible
-Lord; and the Sealed Garden in the Glow, with its farms under glass and the Gardener.
+Lord; the Sealed Garden in the Glow, with its farms under glass and the Gardener; and the Menagerie in the Gale, with
+its Hostile Neural Networks lab, its pens and the Beastmaster.
 
 ## How this repo works
 

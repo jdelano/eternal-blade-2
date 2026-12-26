@@ -327,6 +327,32 @@ tune.
   front, each row's beds sprouting a second later: inferium mostly, with coal, iron, copper, nature, water, dirt,
   stone and wood (drafts). The garden is the player's to tend.
 
+*Built: the Menagerie.*
+
+- **Where:** chosen when a world first starts, the nearest place to the spawn where all of it lies inside the Endless
+  Gale, on ground not too rough, its gate facing the spawn; built once its chunks load. Its site test is a little looser
+  than the other fortresses', since the Gale, last in the biomes' order, is crowded into smaller patches. After the
+  Gardener falls, Ada says which way it is, and that with the Stormeye Anchor the storm can't throw the player about.
+- **What's there:** a beast-house of Fold brick, buttressed. The lab has Hostile Neural Networks' machines, four
+  simulation chambers down one wall and four loot fabricators down the other, each on a Mekanism cable under the floor
+  running to a stub by the door, where a Flux Point brings power; and a chest of blank data models and prediction
+  matrices (drafts). The pens hall behind has five pens down each side behind fences, each with a gate onto the hall, a
+  hay bale and a trough, waiting for the Fold's animals; an open floor of trampled earth down the middle with pillars of
+  Fold stone; and the Beastmaster's dais at the back.
+- **The Beastmaster:** a huge hunched keeper in furs and leather, a wolf's skull for a helm with horns curling from
+  it, a long whip in its fist. It steps down from its dais the first time a player walks into the Menagerie and keeps to
+  it. It's on the Eternal scale: a body of 140,000, fourteen charged Blade hits. It lashes its whip at anyone close.
+  Every 25 seconds it cracks it and throws open the pen nearest whoever it's after, letting out its beasts: a pack of
+  three Gale hounds (tougher wolves, set on that player), or every third time a ravager, never more than six about at
+  once. And every 15 seconds, at anyone more than five blocks off, it **charges**: it stamps with its head down for a
+  moment, then thunders straight at where they were, trampling whoever's in its way. If the charge ends in a wall, a
+  pillar or a fence, it's dazed for three and a half seconds and fights no one: the time to hit it. A charge that hits
+  nothing just runs out. Below half its body it's stoked: faster, a ravager every other time, charging every ten
+  seconds and dazed for less. These numbers are drafts.
+- **When it falls:** it drops Entropy's orders to it, which point to the Siegebreaker in the Lightless, and Hostile
+  Neural Networks' **deep learner** it carried, which trains the data models the lab's chambers run on. The Lumen Lens
+  wakes in every player's Crown.
+
 ### The generals
 
 Mini-bosses, one per fortress, each fought through the fortress's own rooms, with Eternal-scale health (like
@@ -384,7 +410,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
    Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, the Sealed
-   Garden and its Gardener, and the Endless Gale are built too: the first steps of step 4.
+   Garden and its Gardener, the Endless Gale, and the Menagerie and its Beastmaster are built too: the first steps of
+   step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

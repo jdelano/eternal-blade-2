@@ -94,6 +94,10 @@ dependencies {
     localRuntime packModJar('cucumber.pw.toml')
     // Storms: the Endless Gale's storms (fold/Gale), driven by its commands, so only run here.
     localRuntime packModJar('storms.pw.toml')
+    // Hostile Neural Networks (and Placebo, which it needs): the Menagerie's machines (fold/Menagerie); placed by name,
+    // so only run here.
+    localRuntime packModJar('hostile-neural-networks.pw.toml')
+    localRuntime packModJar('placebo.pw.toml')
     // JEI, with Mezz Config, which it needs to run: only in this mod's test runs, for looking things up.
     localRuntime packModJar('jei.pw.toml')
     localRuntime packModJar('mezzconfig.pw.toml')

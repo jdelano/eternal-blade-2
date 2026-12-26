@@ -832,6 +832,82 @@ def gardener():
     save(img, "thornbriar")
 
 
+def beastmaster():
+    """The Beastmaster (128x128), on client/BeastmasterModel's boxes: a leather jerkin, stitched and studded, under a
+    mantle of shaggy grey-brown fur; a wolf's skull for a helm, bone-white and cracked, dark eye sockets with a glint of
+    amber, curling horns of dark horn; thick arms bound in leather; fur leggings; a whip of plaited dark leather."""
+    rnd = random.Random(97)
+    leather, leather_dark, stitch, stud = (110, 74, 48), (72, 46, 30), (170, 140, 96), (150, 150, 156)
+    fur, fur_dark, fur_light = (112, 100, 86), (70, 62, 54), (150, 138, 120)
+    bone, bone_dark, horn, horn_dark, amber = (226, 218, 196), (170, 160, 136), (66, 56, 48), (40, 34, 30), (236, 168, 60)
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    px = img.load()
+
+    def faces(u, v, w, h, d):
+        return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+                "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+    def box(u, v, w, h, d, paint):
+        for name, (x0, y0, fw, fh) in faces(u, v, w, h, d).items():
+            for x in range(x0, x0 + fw):
+                for y in range(y0, y0 + fh):
+                    px[x, y] = paint(x - x0, y - y0, fw, fh, name) + (255,)
+
+    def j(c, a=0.07):
+        return shade(c, 1 + rnd.uniform(-a, a))[:3]
+
+    def jerkin(x, y, w, h, name):
+        if name == "front" and x in (w // 2 - 1, w // 2) and y % 3 == 1:
+            return stud
+        if x in (0, w - 1) or y == h - 1:
+            return stitch if (x + y) % 2 else leather_dark
+        if y in (h // 2, h // 2 + 1):
+            return j(leather_dark)
+        return j(leather)
+
+    def shag(x, y, w, h, name):
+        r = rnd.random()
+        streak = (x * 3 + y * 2) % 5 == 0
+        return j(fur_light if r < 0.15 else fur_dark if streak or r < 0.35 else fur, 0.1)
+
+    box(0, 0, 18, 18, 12, jerkin)
+    box(0, 100, 22, 8, 14, shag)
+    def skull(x, y, w, h, name):
+        if name == "front":
+            if y in (3, 4) and x in (2, 3, 6, 7):
+                return amber if (x in (3, 6) and y == 3) else (20, 16, 14)
+            if (x + 2 * y) % 7 == 0 and y > 1:
+                return bone_dark
+        return j(bone if (x + y) % 5 else bone_dark, 0.05)
+    box(0, 30, 10, 9, 10, skull)
+    def snout(x, y, w, h, name):
+        if name == "front" and y >= h - 2 and x % 2 == 0:
+            return (245, 240, 228)
+        if name == "front" and y == 1 and x in (1, 4):
+            return (20, 16, 14)
+        return j(bone, 0.05)
+    box(40, 30, 6, 5, 5, snout)
+    box(64, 30, 6, 2, 2, lambda x, y, w, h, n: j(horn if x % 2 else horn_dark))
+    box(80, 30, 2, 5, 2, lambda x, y, w, h, n: j(horn if y % 2 else horn_dark))
+    def arm(x, y, w, h, name):
+        if y < 6:
+            return shag(x, y, w, h, name)
+        if (y - 6) % 4 == 0:
+            return stitch
+        return j(leather_dark if (x + y) % 3 == 0 else leather)
+    box(0, 50, 6, 18, 6, arm)
+    box(24, 50, 6, 18, 6, arm)
+    box(48, 50, 2, 2, 6, lambda x, y, w, h, n: j(leather_dark))
+    box(64, 50, 1, 12, 1, lambda x, y, w, h, n: (60, 40, 28) if y % 2 else (40, 26, 18))
+    def leg(x, y, w, h, name):
+        if y >= h - 3:
+            return j(leather_dark)
+        return shag(x, y, w, h, name)
+    box(0, 76, 7, 16, 7, leg)
+    box(28, 76, 7, 16, 7, leg)
+    save(img, "beastmaster", "entity")
+
+
 ash()
 ashstone()
 relay()
@@ -856,3 +932,5 @@ glow()
 glow_sickness_icon()
 gardener()
 orders("gardener_orders", (120, 200, 120))
+beastmaster()
+orders("beastmaster_orders", (200, 160, 60))

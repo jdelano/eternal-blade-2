@@ -33,8 +33,8 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Where the fortresses are, and building them: so far the Stokehold, the Hoard, the Drowned Foundry, the Crucible and
- * the Sealed Garden
+ * Where the fortresses are, and building them: so far the Stokehold, the Hoard, the Drowned Foundry, the Crucible, the
+ * Sealed Garden and the Menagerie
  * (DESIGN.md, "The nine fortresses").
  *
  * <p>A world's Stokehold is chosen when the world first starts: {@link #STOKEHOLD_DISTANCE} blocks from the world
@@ -56,6 +56,8 @@ public final class FortressSites extends SavedData {
     private static final int LORD_SPOILS = 8;
     /** {@link ModAttachments#SPOILS}: the Stormeye Anchor has woken in this player's Crown for the Gardener. */
     private static final int GARDENER_SPOILS = 16;
+    /** {@link ModAttachments#SPOILS}: the Lumen Lens has woken in this player's Crown for the Beastmaster. */
+    private static final int BEASTMASTER_SPOILS = 32;
     /** The Garden's state: planned; built, its glass sealed; the Gardener fallen and its glass clearing; all clear. */
     private static final int GARDEN_PLANNED = 0, GARDEN_SEALED = 1, GARDEN_CLEARING = 2, GARDEN_CLEAR = 3;
     private static final int FOUNDRY_PLANNED = 0, FOUNDRY_FLOODED = 1, FOUNDRY_DRAINED = 2;
@@ -75,6 +77,15 @@ public final class FortressSites extends SavedData {
     private static final int GARDEN_SEARCH = 4096;
     /** The glow noise all of the Garden and round it must be above: well inside the Glow. */
     private static final float GARDEN_GLOW = 0.36F;
+    /** How far from the world spawn to look for the Endless Gale to set the Menagerie in. */
+    private static final int MENAGERIE_SEARCH = 4096;
+    /**
+     * The gale noise all of the Menagerie and round it must be above: inside the Gale (a little looser than the other
+     * fortresses' tests, as the Gale, last in the biomes' order, is crowded into smaller patches).
+     */
+    private static final float MENAGERIE_GALE = 0.33F;
+    /** The Gale's moor is rugged: how much the ground under the Menagerie may rise and fall, and the least it may be. */
+    private static final int MENAGERIE_ROUGHNESS = 16, MENAGERIE_LOWEST = 60;
     /** How far the Stokehold's gate is from the world spawn: close enough for its stacks to be seen from it. */
     public static final int STOKEHOLD_DISTANCE = 112;
 
@@ -93,7 +104,8 @@ public final class FortressSites extends SavedData {
             Codec.INT.optionalFieldOf("foundry_state", 0).forGetter(sites -> sites.foundryState),
             Codec.BOOL.optionalFieldOf("smith_defeated", false).forGetter(sites -> sites.smithDefeated),
             CrucibleSite.CODEC.optionalFieldOf("crucible").forGetter(sites -> Optional.of(sites.crucible)),
-            GardenSite.CODEC.optionalFieldOf("garden").forGetter(sites -> Optional.of(sites.garden))
+            GardenSite.CODEC.optionalFieldOf("garden").forGetter(sites -> Optional.of(sites.garden)),
+            MenagerieSite.CODEC.optionalFieldOf("menagerie").forGetter(sites -> Optional.of(sites.menagerie))
     ).apply(instance, FortressSites::new));
     private static final SavedDataType<FortressSites> TYPE =
             new SavedDataType<>(EternalBlade2.id("fortress_sites"), FortressSites::new, CODEC);
@@ -118,6 +130,37 @@ public final class FortressSites extends SavedData {
     private boolean smithDefeated;
     private CrucibleSite crucible;
     private GardenSite garden;
+    private MenagerieSite menagerie;
+
+    /**
+     * The Menagerie's record, kept apart as the Crucible's is (and the record's sixteen fields are now all used: a
+     * later fortress joins one of these): its gate, on its plinth once built (before that, at y 64), empty if the world
+     * has no Gale near enough; the way in; built; the Beastmaster fallen.
+     */
+    private static final class MenagerieSite {
+        static final Codec<MenagerieSite> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                BlockPos.CODEC.optionalFieldOf("gate").forGetter(site -> site.gate),
+                Direction.CODEC.optionalFieldOf("back", Direction.NORTH).forGetter(site -> site.back),
+                Codec.BOOL.optionalFieldOf("built", false).forGetter(site -> site.built),
+                Codec.BOOL.optionalFieldOf("beastmaster_defeated", false).forGetter(site -> site.beastmasterDefeated)
+        ).apply(instance, MenagerieSite::new));
+
+        Optional<BlockPos> gate;
+        Direction back;
+        boolean built;
+        boolean beastmasterDefeated;
+
+        MenagerieSite() {
+            this(Optional.empty(), Direction.NORTH, false, false);
+        }
+
+        MenagerieSite(Optional<BlockPos> gate, Direction back, boolean built, boolean beastmasterDefeated) {
+            this.gate = gate;
+            this.back = back;
+            this.built = built;
+            this.beastmasterDefeated = beastmasterDefeated;
+        }
+    }
 
     /**
      * The Sealed Garden's record, kept apart as the Crucible's is: its gate, on its plinth once built (before that, at
@@ -181,13 +224,13 @@ public final class FortressSites extends SavedData {
 
     private FortressSites() {
         this(Optional.empty(), Direction.NORTH, false, false, false, Optional.empty(), Direction.NORTH, false, false,
-                Optional.empty(), Direction.NORTH, 0, false, Optional.empty(), Optional.empty());
+                Optional.empty(), Direction.NORTH, 0, false, Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     private FortressSites(Optional<BlockPos> stokehold, Direction back, boolean built, boolean relayLit, boolean stokerDefeated,
                           Optional<BlockPos> hoard, Direction hoardBack, boolean hoardBuilt, boolean quartermasterDefeated,
                           Optional<BlockPos> foundry, Direction foundryBack, int foundryState, boolean smithDefeated,
-                          Optional<CrucibleSite> crucible, Optional<GardenSite> garden) {
+                          Optional<CrucibleSite> crucible, Optional<GardenSite> garden, Optional<MenagerieSite> menagerie) {
         this.stokehold = stokehold;
         this.back = back;
         this.built = built;
@@ -203,6 +246,18 @@ public final class FortressSites extends SavedData {
         this.smithDefeated = smithDefeated;
         this.crucible = crucible.orElseGet(CrucibleSite::new);
         this.garden = garden.orElseGet(GardenSite::new);
+        this.menagerie = menagerie.orElseGet(MenagerieSite::new);
+    }
+
+    /** The middle of the Menagerie; empty if the world has none. */
+    public Optional<BlockPos> menagerieCenter(ServerLevel level) {
+        return menagerie.gate.map(gate -> new Canvas(level, gate, menagerie.back).pos(0, 0, Menagerie.DEPTH / 2));
+    }
+
+    public void markBeastmasterDefeated() {
+        if (menagerie.beastmasterDefeated) return;
+        menagerie.beastmasterDefeated = true;
+        setDirty();
     }
 
     /** The middle of the Sealed Garden; empty if the world has none. */
@@ -306,6 +361,7 @@ public final class FortressSites extends SavedData {
         if (sites.foundry.isEmpty()) planFoundry(level, sites);
         if (sites.crucible.gate.isEmpty()) planCrucible(level, sites);
         if (sites.garden.gate.isEmpty()) planGarden(level, sites);
+        if (sites.menagerie.gate.isEmpty()) planMenagerie(level, sites);
         if (sites.stokehold.isPresent()) return;
         BlockPos spawn = level.getRespawnData().pos();
         RandomSource random = RandomSource.create(level.getSeed() ^ 0x5701CE401DL);
@@ -456,15 +512,48 @@ public final class FortressSites extends SavedData {
         EternalBlade2.LOGGER.warn("No Glow within {} blocks of the spawn: this world has no Sealed Garden", GARDEN_SEARCH);
     }
 
+    /**
+     * The Menagerie's site: the nearest place to the world spawn, out to {@link #MENAGERIE_SEARCH} blocks, where all of
+     * it and 8 blocks round it lie inside the Endless Gale, on ground not too rough, its gate facing the spawn.
+     */
+    private static void planMenagerie(ServerLevel level, FortressSites sites) {
+        BlockPos spawn = level.getRespawnData().pos();
+        for (int distance = 160; distance <= MENAGERIE_SEARCH; distance += 64) {
+            int steps = Math.max(8, (int) (2 * Math.PI * distance / 64));
+            for (int step = 0; step < steps; step++) {
+                double angle = step * Math.PI * 2 / steps;
+                int dx = (int) Math.round(Math.cos(angle) * distance), dz = (int) Math.round(Math.sin(angle) * distance);
+                Direction back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+                BlockPos gate = new BlockPos(spawn.getX() + dx, 64, spawn.getZ() + dz);
+                Canvas plan = new Canvas(level, gate, back);
+                if (!allRegion(level, plan, Menagerie.HALF_WIDTH, Menagerie.DEPTH, 8, (region, sea, cinder, glow, gale) -> gale > MENAGERIE_GALE
+                        && sea < FoldBiomeSource.SHORE_BELOW && cinder < FoldBiomeSource.CINDER_EDGE && glow < FoldBiomeSource.GLOW_EDGE
+                        && region > FoldBiomeSource.BLIGHT_BELOW + 0.05F)) continue;
+                if (!levelGround(level, plan, Menagerie.HALF_WIDTH, Menagerie.DEPTH, MENAGERIE_ROUGHNESS, MENAGERIE_LOWEST)) continue;
+                sites.menagerie.gate = Optional.of(gate);
+                sites.menagerie.back = back;
+                sites.setDirty();
+                EternalBlade2.LOGGER.info("The Menagerie will stand at {}, {}, running {} from its gate", gate.getX(), gate.getZ(), back.getName());
+                return;
+            }
+        }
+        EternalBlade2.LOGGER.warn("No Endless Gale within {} blocks of the spawn: this world has no Menagerie", MENAGERIE_SEARCH);
+    }
+
     /** Whether the ground under a fortress, and just in front of its gate, is all high and fairly level, sampled every 8 blocks. */
     private static boolean levelGround(ServerLevel level, Canvas plan, int halfWidth, int depth) {
+        return levelGround(level, plan, halfWidth, depth, CRUCIBLE_ROUGHNESS, CRUCIBLE_LOWEST);
+    }
+
+    /** {@link #levelGround(ServerLevel, Canvas, int, int)} with its own limits: the most the ground may rise and fall, and the least it may be. */
+    private static boolean levelGround(ServerLevel level, Canvas plan, int halfWidth, int depth, int roughness, int lowest) {
         int low = Integer.MAX_VALUE, high = Integer.MIN_VALUE;
         for (int x = -halfWidth; x <= halfWidth; x += 8) {
             for (int z = -8; z <= depth; z += 8) {
                 int ground = groundAt(level, plan.pos(x, 0, z));
                 low = Math.min(low, ground);
                 high = Math.max(high, ground);
-                if (low < CRUCIBLE_LOWEST || high - low > CRUCIBLE_ROUGHNESS) return false;
+                if (low < lowest || high - low > roughness) return false;
             }
         }
         return true;
@@ -504,6 +593,8 @@ public final class FortressSites extends SavedData {
         sites.buildGarden(level);
         sites.wakeGardener(level);
         sites.clearGarden(level);
+        sites.buildMenagerie(level);
+        sites.wakeBeastmaster(level);
         if (sites.built) {
             sites.wakeStoker(level);
             return;
@@ -597,8 +688,18 @@ public final class FortressSites extends SavedData {
             }
         }
         if (sites.garden.gardenerDefeated && (spoils & GARDENER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.STORMEYE_ANCHOR))) {
-            player.setData(ModAttachments.SPOILS, spoils | GARDENER_SPOILS);
+            spoils |= GARDENER_SPOILS;
+            player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.gardener.falls"));
+            Optional<BlockPos> menagerie = sites.menagerieCenter(player.level());
+            if (menagerie.isPresent()) {
+                Ada.say(player, sites.relayLit ? "ada.eternalblade2.menagerie" : "ada.eternalblade2.fragment.menagerie", !sites.relayLit,
+                        Ada.direction(player, menagerie));
+            }
+        }
+        if (sites.menagerie.beastmasterDefeated && (spoils & BEASTMASTER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.LUMEN_LENS))) {
+            player.setData(ModAttachments.SPOILS, spoils | BEASTMASTER_SPOILS);
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.beastmaster.falls"));
         }
     }
 
@@ -805,6 +906,51 @@ public final class FortressSites extends SavedData {
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, gardenBox(c))) {
             player.sendSystemMessage(Component.translatable("message.eternalblade2.garden.clear"));
         }
+    }
+
+    /** Builds the Menagerie once every chunk under it is loaded, its floor just above the highest of the ground under it. */
+    private void buildMenagerie(ServerLevel level) {
+        if (menagerie.built || menagerie.gate.isEmpty()) return;
+        Canvas plan = new Canvas(level, menagerie.gate.get(), menagerie.back);
+        if (!loaded(level, plan, Menagerie.HALF_WIDTH + 2, -Menagerie.MAX_STEPS - 2, Menagerie.DEPTH + 1)) return;
+        int floor = Integer.MIN_VALUE;
+        for (int x = -Menagerie.HALF_WIDTH; x <= Menagerie.HALF_WIDTH; x += Menagerie.HALF_WIDTH / 2) {
+            for (int z = 0; z <= Menagerie.DEPTH; z += Menagerie.DEPTH / 4) floor = Math.max(floor, groundAt(level, plan.pos(x, 0, z)));
+        }
+        BlockPos gate = menagerie.gate.get().atY(floor);
+        Menagerie.build(new Canvas(level, gate, menagerie.back));
+        menagerie.gate = Optional.of(gate);
+        menagerie.built = true;
+        setDirty();
+    }
+
+    /**
+     * Brings the Beastmaster down off its dais the first time a player walks into the Menagerie, and again if it's been
+     * lost before it was beaten; the pens are shut as it wakes.
+     */
+    private void wakeBeastmaster(ServerLevel level) {
+        if (menagerie.beastmasterDefeated || !menagerie.built || menagerie.gate.isEmpty()) return;
+        Canvas c = new Canvas(level, menagerie.gate.get(), menagerie.back);
+        AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-Menagerie.HALF_WIDTH - 1, -2, -1)),
+                Vec3.atLowerCornerOf(c.pos(Menagerie.HALF_WIDTH + 1, Menagerie.HEIGHT + 3, Menagerie.DEPTH + 1)));
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
+        if (inside.isEmpty() || !level.getEntitiesOfClass(Beastmaster.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        Beastmaster beastmaster = ModEntities.BEASTMASTER.get().create(level, EntitySpawnReason.EVENT);
+        if (beastmaster == null) return;
+        BlockPos at = c.pos(0, 2, Menagerie.BEASTMASTER_SPAWN);
+        beastmaster.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
+        beastmaster.setHome(at);
+        List<Menagerie.Pen> pens = Menagerie.pens(c);
+        for (Menagerie.Pen pen : pens) {
+            BlockState gate = level.getBlockState(pen.gate());
+            if (gate.getBlock() instanceof net.minecraft.world.level.block.FenceGateBlock) {
+                level.setBlock(pen.gate(), gate.setValue(net.minecraft.world.level.block.FenceGateBlock.OPEN, false), Block.UPDATE_ALL);
+            }
+        }
+        beastmaster.setPens(pens);
+        level.addFreshEntity(beastmaster);
+        level.playSound(null, at, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 4.0F, 0.5F);
+        for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.beastmaster.wakes"));
     }
 
     /** Wakes the Quartermaster in its counting room the first time a player walks into the Hoard, and not again once it's fallen. */
