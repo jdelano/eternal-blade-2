@@ -48,7 +48,9 @@ from inside, and when the walls go, everything in the Fold spills out.
 ### The end
 
 The nine generals' Cores power a gate that unmakes a hole in the Fold's wall: Entropy's own power, turned to get the
-player out, while whatever is left of Entropy tries to stop them. Stepping out to Ada mirrors the first pack's ending.
+player out, while whatever is left of Entropy tries to stop them. The player builds it from the plans the Signal Spire
+sends, out of what every fortress's system makes, and holds it open against the Remnant while it charges ([The way
+out](#the-way-out)). Stepping out to Ada mirrors the first pack's ending, and then the player is home ([Home](#home)).
 The player stays in the Fold until then.
 
 ## The empty start
@@ -195,7 +197,7 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
 
 Each fortress was one of Entropy's installations, so it holds a working system when the player takes it back: the pack
 is about using the tools, not climbing through mods. Each has a general to beat, a system to restore and a Relic to
-wake.
+wake, at its vault, with its general's Core ([The Cores and the vaults](#the-cores-and-the-vaults)).
 
 | # | Fortress (biome) | General | What you restore | Relic that wakes |
 |---|---|---|---|---|
@@ -485,14 +487,212 @@ tune.
 
 ### The generals
 
-Mini-bosses, one per fortress, each fought through the fortress's own rooms, with Eternal-scale health (like
-Entropy's constructs, built to take several Blade hits) and phases that use the fortress: power conduits to cut, rooms
-to flood, defences to turn.
+Mini-bosses, one per fortress, each fought through its fortress's own rooms, with Eternal-scale health (built to take
+several Blade hits) and phases that use the fortress. Beyond its own moves, each general's fight is built round a
+**trial**: a mechanic, like a raid encounter's, that has to be worked out and worked through to win, and different in
+every fortress. The early fights teach the pieces one at a time, and the last stand at the gate asks for all of them
+at once.
+
+**The pieces**, shared by the trials (the companion mod builds each once):
+
+- **Wards:** plates of Fold stone in an arena's floor that light while a player stands on one. A fight with wards has
+  a **clock**, a bar under the general's: it runs down while a ward that needs holding stands empty, and winds back
+  up, twice as fast, while they're all held.
+- **Wipes:** when a fight's clock runs out, or every player in its arena is down, the general wins. The unmaking takes
+  everyone still in the arena (the Locket can't save them), and the general goes back to where it woke, its body whole
+  and its trial reset, until someone walks in again. A wipe is a loss, not a punishment: players come back with
+  everything they carried, nothing left on the arena floor **(to confirm)**.
+- **Charges:** sparks of the Fold's making, dropped by the foes a trial names. A player carries at most five. They
+  can't be dropped or put away anywhere but in their **bank**; each one carried slows its carrier a little and makes
+  them glow, so the general goes after them; and one held thirty seconds without being banked burns out, hurting its
+  carrier. Dying loses them. Banked, they fill the trial's bar, and a full hand of five banked at once counts as six:
+  worth the risk of carrying it.
+- **Hiders:** foes that keep cover between themselves and the nearest player, ducking behind the arena's pillars,
+  racks and statues, and step out only to throw. They have to be flanked, which pulls a player away from everything
+  else.
+- **Wanderers:** harmless creatures that mustn't be killed until they're in the right place. Each trial says where,
+  what killing one there does, and what killing one anywhere else costs.
+- **Burdens:** a heavy thing carried in both hands. Its carrier can't use the Blade or anything else while they hold
+  it, and walks slowly. It does one thing while it's carried; set down, it goes on doing it for a while, then goes
+  back to where it came from.
+- **Mending:** a general left unhurt for a while mends, a little of its body a second, until it's struck again. Any
+  blow stops it, even an empty Blade's.
+
+**One player or four.** Every trial is built for one player to beat alone, doing each part in turn. Each more player
+in the arena (counted when the general wakes and whenever someone comes or goes) adds half again to its body, up to
+four times (as the first pack's Entropy), and makes the trial ask for more at once: another ward to hold, more charges
+a bank, another hider or wanderer. Its clocks stay the same. So a team splits between them the same work one player
+does alone: holding, hunting, carrying, striking. The numbers below are for one player, and drafts.
+
+**The trials.** Each keeps the general's moves (above) and adds:
+
+1. **The Stoker: the vents.** The furnace core heats while the Stoker lives, and its heat is the clock. Four vent
+   grates in its floor are wards: one held vents the heat. The Stoker hates the grates and goes for whoever is on one,
+   so the fight is stepping off the grate to strike and getting back before the heat runs out (forty seconds of it).
+   The first trial, so it's the only thing new. Teams hold one grate more for each extra player.
+2. **The Quartermaster: the books.** Its count keeps it whole: while its books balance, no blow lands (Ada says so the
+   first time). Its **clerks**, little strongboxes on legs with quills behind their lids (hiders), work among the
+   vault hall's barrel racks; each one killed drops a **tally** (a charge). Three tallies banked in a ledger stand in
+   the counting room throw its books out: it stands dazed over its torn ledger for six seconds, when every blow lands.
+   Then its books balance again. Two clerks are about at a time; teams get one more each, and need two more tallies a
+   bank.
+3. **The Drowned Smith: the rivets.** Its slam drives rivets of glowing iron into the floor round it, marks that set
+   after six seconds. A rivet someone stands in as it sets (taking a little heat) shatters, and a shard of cold iron
+   flies into the Smith; one nobody stood in sets into a **magma vent**, dragging the water down and scalding anyone
+   near, until the Smith falls. Three shards, and its plating cracks: eight seconds when every blow lands. It drives
+   one rivet a slam for each player.
+4. **The Crucible Lord: the order.** Its valves still feed it, but now they have to be shut in order: when it stokes
+   them, their channels light one after another, and the valves must be shut in that order within sixteen seconds. A
+   wrong valve, or the time running out, floods the floor with slag and opens them all again. Teams get three seconds
+   less for each extra player, so they spread out, one by each valve, and call the order.
+5. **The Gardener: the light.** In the dark of its glasshouse it roots and mends, and quickly. The **sun lamp** on the
+   infusion altar is a burden: its light keeps the Gardener from mending, softens its bark (blows land only in the
+   light) and withers any thornbriar it touches. Carried, it dims over twenty seconds; set back on the altar, it fills
+   again. Alone, a player carries the lamp to the Gardener, sets it down (it shines there for ten seconds) and strikes
+   in its light; in a team one carries while the others strike.
+6. **The Beastmaster: the brands.** Each time it throws a pen open, a **branded stag** (a wanderer: Gale stock,
+   harmless and skittish, the Beastmaster's brand burning on its flank) bolts out with the hounds. While a branded
+   stag lives, the Beastmaster can't be dazed. Driven into an open pen, a stag has its gate swing shut behind it:
+   killed there, its brand breaks clean, the bond snaps and the Beastmaster reels, dazed for five seconds. Killed out
+   in the hall, its brand bursts into another hound and the Beastmaster is stoked for ten seconds. One stag a pen for
+   each player.
+7. **The Siegebreaker: the barrage.** Every forty seconds it plants its feet, turns its mortar to the sky and calls
+   down a barrage over the whole courtyard: three seconds' warning, then shells everywhere. Anyone with a breastwork
+   or a wall between them and the Siegebreaker is safe; anyone in the open is hurt badly and thrown. A turned sentry
+   the barrage catches goes back to Entropy. The sentries still rock it as before.
+8. **The Wayfinder: the stops.** Each of the deck's six way-pillars has a ward before it, marked with a rune. Every
+   thirty seconds it calls a **stop**: its lantern shows a rune, and in ten seconds the deck lurches. If nobody is on
+   that pillar's ward, the lurch throws everyone not on a ward and hurts them badly (the Gyroscope keeps them on the
+   deck); if someone is, the Wayfinder is caught in its own lurch and stands lost for five seconds. Its echoes still
+   come, and an echo's lantern shows a false rune. It calls one stop for each player, all at once.
+9. **The Herald: the broadcast.** While it speaks, the failsafe goes out, and the broadcast is its clock: a bar that
+   fills while it speaks. Struck dumb by a returned glyph, it stops, and the bar falls back a little. Full, the
+   broadcast unmakes the hall: a wipe. So its glyphs are the way to survive it, not only the way to hurt it. Teams
+   fill it faster.
+
+### The Cores and the vaults
+
+Each general carries a piece of Entropy, its **Core**: the Stoker's Core, the Quartermaster's Core and so on, each its
+own item. When a general falls, every player who fought it gets its Core, straight into their inventory, so nobody
+picks up anyone else's. The Relics no longer wake when a general falls, as built so far: each wakes at its fortress's
+**vault**.
+
+- **The vault:** a sealed room of Fold brick in each fortress, its door a Core lock that can't be broken. A player who
+  holds the fortress general's Core opens it: the lock takes the Core in, reads it, wakes the fortress's Relic in that
+  player's Crown and gives the Core back. It opens for each player once, the first time they bring their Core. In the
+  Hoard, the strongbox becomes its vault.
+- **What's inside:** the fortress's spoils, a set for each player who opens it, so the fall carries the story and the
+  vault the reward: the things the generals drop now (the program disk, the deep learner, the ID card, the warp stone,
+  the strongbox's stock) and upgrades for the fortress's system (drafts). The orders still drop where the general
+  falls.
+- **A player who missed a fight** (who joined later, or was elsewhere) has no Core. Bringing none to a fallen
+  general's vault wakes an **echo** of it, the whole fight again, which drops a Core only for those who lack one **(to
+  confirm)**: the first pack's *Pieces of Entropy*, in small.
+- The Cores are the gate's power too ([The way out](#the-way-out)). A Core set in the gate is spent.
 
 ### Waves
 
 The failsafe keeps sending waves at fortresses the player has retaken, like raids. That's what makes the Bastion matter,
 and it gives the late game a reason to automate defence.
+
+## The way out
+
+### The gate
+
+The plans the Signal Spire's transmitter sends are a book of the gate's parts and how they go together, and Ada builds
+her half on the other side.
+
+- **Where:** in the Signal Spire's broadcast hall. Nine **pylons** stand on sockets round the ring of rift in its
+  floor, and the **arch**, the gate itself, rises over the transmitter at the spire's foot.
+- **The pylons:** each built from what its fortress's system makes, so the gate is the last use of everything the
+  player took back (drafts):
+  1. The Stokehold's: Mekanism Generators' turbine casings and electromagnetic coils.
+  2. The Hoard's: Iron Vault's top storage chips.
+  3. The Foundry's: Mekanism's ultimate control circuits and the Remaker's rarest remakes.
+  4. The Crucible's: a **gate lattice**, a recipe hundreds of steps deep that only autocrafting and the smelting line
+     make in reasonable time.
+  5. The Garden's: Mystical Agriculture's highest essence.
+  6. The Menagerie's: predictions from Hostile Neural Networks' top-tier data models.
+  7. The Bastion's: MFFS focus matrices.
+  8. The Waystation's: Waystones' warp stones and a warp plate.
+  9. The Spire's: Entropy's last order, the Herald's, set in seamstone.
+- **The Cores:** a pylon on its socket takes its general's Core and lights. The gate burns a Core set in it.
+- **The battery:** the arch's battery wants 100,000,000 FE before the gate can open (a draft: the late game's whole
+  grid), from a Flux Point or anything else.
+- **Opening it:** with all nine pylons lit and the battery full, a player uses the plans on the arch. The gate starts
+  to open, Ada's half meeting it from the other side, and as the Cores burn, what's left of Entropy comes to stop it.
+
+### The last stand
+
+- **The Remnant:** whatever is left of Entropy, dragged together out of the Seam by its Cores burning: a towering
+  patchwork of its generals' broken pieces, the Stoker's furnace for a heart, the Smith's helm, the Siegebreaker's
+  shield on one arm, the Wayfinder's lantern in the other hand, the Herald's crown of spines. It can't leave the hall,
+  and it fights with all its generals' moves, a few at a time.
+- **The hall changes:** shards of seamstone burst up through its floor round the edge (cover), and four **wards**
+  light in front of the arch, where Ada's light comes through the opening gate.
+- **The clock:** the Seam closes in on the hall. A ward held keeps the gate open; with them all empty, the clock runs
+  down (thirty seconds). When it runs out the gate slams shut: a wipe. The Cores aren't lost, and the gate keeps the
+  stages it has filled.
+- **The bearers:** Unmade rise out of the rifts carrying sparks of the Fold's making, and hide behind the shards
+  (hiders), throwing unmaking at whoever holds a ward. Each one killed drops its **charges**.
+- **The battery** at the arch banks them, and the gate opens in three stages, ten charges each. As each stage fills,
+  the gate flares: the Remnant is caught in its light and held fast, and for fifteen seconds every blow lands. Its
+  body is in thirds, one a stage, and no window takes it past the end of its third.
+- **Mending:** between windows, the Remnant mends what it lost of its current third, unless a ward is held: the gate's
+  light keeps its wounds open.
+- **Alone, it's a loop:** hold the ward while the clock winds back, step off to flank a bearer behind a shard, take
+  its charges, bank them at the arch beside the ward, and get back on before the clock runs out, with the Remnant
+  after you the whole time. **With a team:** another ward held for each player, three more charges a stage, another
+  bearer a wave, and half again to its body, as every trial.
+- **The end of it:** after the third window the gate opens wide. Its light takes the Remnant, and with it the last of
+  the Cores: Entropy's end, for good. Ada stands in the gate.
+
+### Stepping out
+
+Walking through the gate after Ada plays the ending: the first pack's ending screen and credits, ported, with new
+cards (the way out, Ada, home), and then the player is home. Their spawn is at home from then on, and the gate stands
+open both ways: the Fold, its fortresses and its farms are still there to go back to **(to confirm)**.
+
+## Home
+
+Ada's side of the wall is home: the place the player built over all those trips into the Fold to break Entropy for its
+Cores, kept for them while they were gone. It should feel like coming back to the base a player would have after the
+whole first pack: huge, finished, everything running.
+
+- **Where:** a dimension of its own, the real world: an ordinary overworld (Minecraft's own generation), with the
+  estate, **Eternal Hall** **(to confirm)**, at its centre.
+- **The estate:** on the scale of a woodland mansion, but laid out to be learned at a glance: a great house round a
+  courtyard, symmetrical, three floors and a cellar, each wing given to one system, and a great glasshouse behind.
+  Built in code, as the fortresses are, so it's the same in every world and can be put back.
+  - **The great hall:** the entrance, two floors high, with the gate room off it (the way back into the Fold) and a
+    gallery of trophies: the nine generals' broken pieces, the Crown's Relics on their stands, the first pack's
+    trophies.
+  - **The power hall:** Mekanism's Creative Energy Cubes, the real power, behind a showpiece of Mekanism Generators
+    fully built (a formed Industrial Turbine and a Fusion Reactor), and a Flux Network carrying it everywhere.
+  - **The server room:** a full Iron Vault network: drives of creative storage disks (room without end), a Creative
+    Power Cell, terminals, and autocrafting, a wall of autocrafters with patterns for everything the house uses. Iron
+    Vault has no creative disk yet, so one is added to it **(to confirm: Iron Vault is jdelano/ironvault)**.
+  - **The ore works:** Mekanism's processing at its full five-times chain in ultimate factories, and the Remaker, all
+    fed from and back into the network.
+  - **The factory floor:** Super Factory Manager running it all, its managers and programs moving goods between the
+    network and the machines.
+  - **The glasshouse:** a vast greenhouse behind the house, glass between brick ribs, its beds planted with every
+    Mystical Agriculture seed (and Mystical Agradditions' top tier), each in a planter that grows and harvests by
+    itself (AgriTech: Evolved's), all of it piped into the network: every resource, growing. The infusion altar and
+    its crystals in a potting room.
+  - **The lab:** Hostile Neural Networks' simulation chambers and loot fabricators for every data model, at the top
+    tier.
+  - **The wards:** an MFFS force field over the house and grounds, with interdiction against monsters, run from a ward
+    room in a tower.
+  - **The travel hall:** Waystones, a waystone to every fortress back in the Fold.
+  - **The observatory:** a weather station on the roof, watching the skies (Storms).
+  - **The armory:** the Eternal gear's racks, chargers, the MekaSuit's modules and a Modification Station.
+  - **The stables and pens:** the Fold's eternal animals, brought home.
+  - **Ada's study:** and Ada, home at last, at her desk (her model from the first pack). She has something to say
+    about each room the first time the player walks into it.
+  - **The library, the kitchen and dining hall, the map room, and bedrooms** for four.
+- **New mods** it brings: AgriTech: Evolved and Mystical Agradditions, both in the first pack, so known to work on
+  26.1.2 **(to confirm)**.
 
 ## Living in the Fold
 
@@ -544,6 +744,11 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    Siegebreaker, the Shattered Heights, the Waystation and its Wayfinder, the Seam, and the Signal Spire and its Herald
    are built too: every biome and fortress of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
+5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
+   the scaling), then each general's trial, in fortress order.
+6. **The Cores and the vaults.**
+7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
+8. **Home:** the dimension and Eternal Hall, room by room, and Ada.
 
 ### To check early
 
