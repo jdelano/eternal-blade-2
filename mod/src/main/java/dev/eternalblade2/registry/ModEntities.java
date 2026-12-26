@@ -5,6 +5,9 @@ import dev.eternalblade2.fold.CrucibleLord;
 import dev.eternalblade2.fold.DrownedSmith;
 import dev.eternalblade2.fold.Gardener;
 import dev.eternalblade2.fold.Beastmaster;
+import dev.eternalblade2.fold.Siegebreaker;
+import dev.eternalblade2.fold.SiegeShell;
+import dev.eternalblade2.fold.SentryBolt;
 import dev.eternalblade2.fold.SeedPod;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.entity.ArcBlade;
@@ -56,6 +59,14 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<Beastmaster>> BEASTMASTER = ENTITIES.registerEntityType("beastmaster",
             Beastmaster::new, MobCategory.MONSTER, builder -> builder.sized(1.8F, 3.2F).clientTrackingRange(6));
 
+    /** The Bastion's general (fold/Siegebreaker), its mortar's shells (fold/SiegeShell), and the sentries' bolts (fold/SentryBolt). */
+    public static final DeferredHolder<EntityType<?>, EntityType<Siegebreaker>> SIEGEBREAKER = ENTITIES.registerEntityType("siegebreaker",
+            Siegebreaker::new, MobCategory.MONSTER, builder -> builder.sized(2.0F, 3.6F).clientTrackingRange(6));
+    public static final DeferredHolder<EntityType<?>, EntityType<SiegeShell>> SIEGE_SHELL = ENTITIES.registerEntityType("siege_shell",
+            SiegeShell::new, MobCategory.MISC, builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(8).updateInterval(2));
+    public static final DeferredHolder<EntityType<?>, EntityType<SentryBolt>> SENTRY_BOLT = ENTITIES.registerEntityType("sentry_bolt",
+            SentryBolt::new, MobCategory.MISC, builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(6).updateInterval(20));
+
     private ModEntities() {}
 
     public static void register(IEventBus modBus) {
@@ -67,6 +78,7 @@ public final class ModEntities {
             event.put(CRUCIBLE_LORD.get(), CrucibleLord.createAttributes().build());
             event.put(GARDENER.get(), Gardener.createAttributes().build());
             event.put(BEASTMASTER.get(), Beastmaster.createAttributes().build());
+            event.put(SIEGEBREAKER.get(), Siegebreaker.createAttributes().build());
         });
     }
 }

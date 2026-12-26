@@ -87,6 +87,8 @@ public final class Ada {
     public static final int HINT_GALE = 64;
     /** {@link ModAttachments#ADA_HINTS}: Ada has warned this player about the Lightless (fold/Lightless). */
     public static final int HINT_LIGHTLESS = 128;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has told this player how to get past the Siegebreaker's shield (fold/Siegebreaker). */
+    public static final int HINT_SHIELD = 256;
 
     /** Once per player: Ada's word the first time a hit glances off the fed Crucible Lord. */
     public static void feedsOnLord(ServerPlayer player) {

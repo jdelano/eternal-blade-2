@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,turned=true": {
+      "model": "eternalblade2:block/sentry_turned"
+    },
+    "facing=north,turned=false": {
+      "model": "eternalblade2:block/sentry_entropy"
+    },
+    "facing=east,turned=true": {
+      "model": "eternalblade2:block/sentry_turned",
+      "y": 90
+    },
+    "facing=east,turned=false": {
+      "model": "eternalblade2:block/sentry_entropy",
+      "y": 90
+    },
+    "facing=south,turned=true": {
+      "model": "eternalblade2:block/sentry_turned",
+      "y": 180
+    },
+    "facing=south,turned=false": {
+      "model": "eternalblade2:block/sentry_entropy",
+      "y": 180
+    },
+    "facing=west,turned=true": {
+      "model": "eternalblade2:block/sentry_turned",
+      "y": 270
+    },
+    "facing=west,turned=false": {
+      "model": "eternalblade2:block/sentry_entropy",
+      "y": 270
+    }
+  }
+}

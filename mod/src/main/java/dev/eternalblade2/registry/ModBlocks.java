@@ -2,6 +2,7 @@ package dev.eternalblade2.registry;
 
 import dev.eternalblade2.fold.TideVeilBlock;
 import dev.eternalblade2.fold.FeedValveBlock;
+import dev.eternalblade2.fold.SentryBlock;
 import dev.eternalblade2.fold.GlowShardBlock;
 import dev.eternalblade2.fold.ThornbriarBlock;
 import dev.eternalblade2.fold.RemakerBlock;
@@ -82,6 +83,10 @@ public final class ModBlocks {
     public static final DeferredBlock<FeedValveBlock> FEED_VALVE = BLOCKS.registerBlock("feed_valve", FeedValveBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
                     .sound(SoundType.METAL).lightLevel(state -> state.getValue(FeedValveBlock.OPEN) ? 12 : 2));
+    /** The Bastion's sentries (fold/SentryBlock): bolt-throwers on its walls, Entropy's or turned. They can't be broken. */
+    public static final DeferredBlock<SentryBlock> SENTRY = BLOCKS.registerBlock("sentry", SentryBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.METAL).lightLevel(state -> 7));
     /** The Drowned Foundry's Remaker (fold/RemakerBlock): ash and power in, materials out. */
     public static final DeferredBlock<RemakerBlock> REMAKER = BLOCKS.registerBlock("remaker", RemakerBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).requiresCorrectToolForDrops().strength(3.5F)

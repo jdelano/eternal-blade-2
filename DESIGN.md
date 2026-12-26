@@ -360,6 +360,45 @@ tune.
   Neural Networks' **deep learner** it carried, which trains the data models the lab's chambers run on. The Lumen Lens
   wakes in every player's Crown.
 
+*Built: the Bastion.*
+
+- **Where:** chosen when a world first starts, the nearest place to the spawn where all of it lies inside the
+  Lightless, on level ground, its gate facing the spawn; built once its chunks load. Like the Menagerie's, its site test
+  is looser than the earlier fortresses', since the Lightless, last of the biomes so far, is crowded into small patches.
+  After the Beastmaster falls, Ada says which way it is, and that the Lens will let the player see there.
+- **What's there:** a walled keep of Fold brick, seen from far off in the dark by the soul lanterns on its corner towers
+  and the soul braziers over its barred gate. Its curtain wall has a walk along the top behind merlons, a passage
+  through each tower joining the walks, and a flight of steps up to each side walk. Eight **sentries** stand on the
+  walks' inner edge looking into the courtyard: a paved yard lit by soul lanterns on posts, with low breastworks of Fold
+  stone to duck behind. At the back, the keep holds the ward room: Modular Force Field Systems' machines (a coercion
+  deriver on a Mekanism cable running under the floor to a stub by the door, where a Flux Point brings power, a
+  fortron capacitor, a force field projector, an interdiction matrix and a biometric identifier). The deriver and the
+  capacitor are left running, so the fortron flows as soon as power comes; a chest holds the frequency cards, a
+  projector mode, scale modules and an anti-hostile module Entropy pulled out of them (drafts), for the player to set
+  up the field they want.
+- **The sentries:** bolt-throwers, Entropy's while the Siegebreaker lives. They wake with it and loose a bolt every
+  couple of seconds at whoever they can see in front of them; anyone behind one is safe from it. A player can **turn**
+  one by hand: it then shoots at the Siegebreaker instead.
+- **The Siegebreaker:** a walking siege engine, a hulk of riveted iron plate with a tower shield on its left arm, a
+  ram-headed hammer in its right, a mortar on its back and a shut helm with a slit glowing red. It wakes in the
+  courtyard the first time a player walks in, every sentry going back to Entropy as it does, and keeps to it. It's on
+  the Eternal scale: a body of 160,000, sixteen charged Blade hits.
+  - **Its shield** turns every blow from in front of it. It turns to face whoever it's after, but slowly, so a quick
+    player can get round to its sides and back, where the blows land.
+  - **Its hammer** swings at anyone close.
+  - **Its mortar:** every seven or eight seconds it plants its feet, raises the mortar over its shoulder and lobs a
+    shell to come down where its target stands, a ring of fire marking the spot while it flies. The shell bursts there,
+    hurting and throwing back everyone near; it breaks no blocks. Once a sentry has been turned, every other shell goes
+    at the nearest turned sentry instead and knocks it back into Entropy's hand.
+  - **A turned sentry's bolt** rocks it back and drops its shield for four seconds, when every blow lands. Then it
+    steadies itself and can't be rocked again for five seconds more.
+  - Below half its body it's stoked: it walks and turns faster, fires sooner and two shells at once, and is rocked
+    for less. These numbers are drafts.
+- **When it falls:** it drops Entropy's orders to it, which point to the Wayfinder in the Waystation on the Shattered
+  Heights, and Modular Force Field Systems' **ID card** it carried, for the ward room's biometric identifier. Every
+  sentry turns for good and from then on shoots any monster that comes in sight: the Bastion's defences, against the
+  waves to come. The Skyward Gyroscope wakes in every player's Crown.
+
 ### The generals
 
 Mini-bosses, one per fortress, each fought through the fortress's own rooms, with Eternal-scale health (like
@@ -417,8 +456,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
    Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
    Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, the Sealed
-   Garden and its Gardener, the Endless Gale, the Menagerie and its Beastmaster, and the Lightless are built too: the
-   first steps of step 4.
+   Garden and its Gardener, the Endless Gale, the Menagerie and its Beastmaster, the Lightless, and the Bastion and its
+   Siegebreaker are built too: the first steps of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 
 ### To check early

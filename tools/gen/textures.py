@@ -908,6 +908,145 @@ def beastmaster():
     save(img, "beastmaster", "entity")
 
 
+def sentry():
+    """The Bastion's sentries (16x16, fold/SentryBlock): a box of dark riveted iron; its front a plate with the
+    bolt-thrower's slit across it and an eye over it, red while it's Entropy's and blue once turned; its top the
+    thrower's limbs and string."""
+    rnd = random.Random(103)
+    iron, iron_dark, rivet = (70, 72, 80), (40, 42, 48), (130, 132, 140)
+
+    def plate(px, edge=True):
+        for x in range(16):
+            for y in range(16):
+                rim = edge and (x in (0, 15) or y in (0, 15))
+                c = iron_dark if rim else iron
+                if not rim and (x, y) in ((2, 2), (13, 2), (2, 13), (13, 13)):
+                    c = rivet
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.07, 0.07))
+
+    for state, eye, glow in (("entropy", (220, 40, 30), (255, 140, 90)), ("turned", (40, 120, 230), (150, 220, 255))):
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        plate(px)
+        for x in range(3, 13):
+            for y in (9, 10):
+                px[x, y] = shade((14, 12, 14), 1 + rnd.uniform(-0.05, 0.05))
+        for x in range(2, 14):
+            px[x, 8] = shade(iron_dark, 1.0)
+            px[x, 11] = shade(iron_dark, 1.0)
+        for x in range(6, 10):
+            for y in range(4, 7):
+                px[x, y] = glow if (x in (7, 8) and y == 5) else eye
+        save(img, "sentry_front_" + state)
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    plate(px)
+    for y in range(4, 12, 3):
+        for x in range(1, 15):
+            if (x + y) % 5:
+                px[x, y] = shade(iron_dark, 1 + rnd.uniform(-0.05, 0.05))
+    save(img, "sentry_side")
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    plate(px)
+    wood, string = (96, 70, 46), (200, 196, 180)
+    for x in range(1, 15):
+        bend = int(round(abs(x - 7.5) ** 2 / 14))
+        px[x, 4 + bend] = shade(wood, 1 + rnd.uniform(-0.08, 0.08))
+        px[x, 5 + bend] = shade(wood, 0.8)
+    for x in range(2, 14):
+        px[x, 9] = string
+    for y in range(4, 15):
+        px[7, y] = shade(wood, 0.9)
+        px[8, y] = shade(wood, 1.0)
+    save(img, "sentry_top")
+
+
+def siegebreaker():
+    """The Siegebreaker (128x128), on client/SiegebreakerModel's boxes: riveted iron plate, darkened and streaked with
+    rust, its seams picked out; Entropy's sigil in dull red on its chest and shield; a shut helm, its visor slit glowing
+    red; banded legs; a mortar tube of blackened iron; the hammer's haft of iron-shod oak and its ram head."""
+    rnd = random.Random(107)
+    iron, iron_dark, iron_light, rust, rivet = (86, 88, 96), (50, 52, 58), (120, 122, 130), (118, 72, 44), (150, 152, 160)
+    sigil, glow, glow_hot, oak = (150, 40, 36), (230, 50, 30), (255, 170, 110), (92, 66, 42)
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    px = img.load()
+
+    def faces(u, v, w, h, d):
+        return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+                "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+    def box(u, v, w, h, d, paint):
+        for name, (x0, y0, fw, fh) in faces(u, v, w, h, d).items():
+            for x in range(x0, x0 + fw):
+                for y in range(y0, y0 + fh):
+                    px[x, y] = paint(x - x0, y - y0, fw, fh, name) + (255,)
+
+    def j(c, a=0.07):
+        return shade(c, 1 + rnd.uniform(-a, a))[:3]
+
+    def plate(x, y, w, h, name, rows=6):
+        if x in (0, w - 1) or y in (0, h - 1):
+            return j(iron_dark)
+        if y % rows == 0:
+            return rivet if x % 3 == 1 else j(iron_dark)
+        r = rnd.random()
+        if r < 0.06:
+            return j(rust, 0.12)
+        streak = (x * 7 + y * 3) % 11 == 0 and y % rows > rows // 2
+        return j(rust if streak else iron if r > 0.2 else iron_light, 0.08)
+
+    def ring_sigil(x, y, w, h, cx, cy, r):
+        d = math.hypot(x - cx, y - cy)
+        return (r - 1.0 <= d <= r) or (abs((x - cx) - (y - cy)) < 0.8 and d < r)
+
+    def torso(x, y, w, h, name):
+        if name == "front" and ring_sigil(x, y, w, h, w / 2 - 0.5, h / 2 - 1, 4.5):
+            return j(sigil, 0.06)
+        return plate(x, y, w, h, name, 5)
+
+    box(0, 0, 22, 20, 14, torso)
+
+    def helm(x, y, w, h, name):
+        if name == "front" and y in (4, 5) and 1 <= x <= w - 2:
+            return glow_hot if (y == 4 and x in (3, 6)) else glow
+        if name == "front" and x in (w // 2 - 1, w // 2) and y > 5:
+            return j(iron_dark)
+        if name == "top" and x in (w // 2 - 1, w // 2):
+            return j(sigil, 0.05)
+        return plate(x, y, w, h, name, 4)
+
+    box(76, 0, 10, 11, 10, helm)
+    box(0, 36, 8, 20, 8, lambda x, y, w, h, n: j(iron_dark) if y % 5 == 4 else plate(x, y, w, h, n, 5))
+    box(32, 36, 8, 18, 8, lambda x, y, w, h, n: j(iron_dark) if y % 5 == 4 else plate(x, y, w, h, n, 5))
+
+    def shield(x, y, w, h, name):
+        if name == "front":
+            if x in (0, 1, w - 2, w - 1) or y in (0, 1, h - 2, h - 1):
+                return rivet if (x + y) % 4 == 0 else j(iron_dark)
+            if ring_sigil(x, y, w, h, w / 2 - 0.5, h / 2 - 2, 7.5):
+                return j(sigil, 0.06)
+            if y % 8 == 0:
+                return j(iron_dark)
+            return j(iron if rnd.random() > 0.08 else rust, 0.08)
+        return j(iron_dark)
+
+    box(64, 36, 26, 32, 2, shield)
+    box(0, 72, 8, 14, 8, lambda x, y, w, h, n: j(iron_dark) if y in (5, 6) else plate(x, y, w, h, n, 4))
+    box(32, 72, 8, 14, 8, lambda x, y, w, h, n: j(iron_dark) if y in (5, 6) else plate(x, y, w, h, n, 4))
+    box(0, 96, 2, 2, 16, lambda x, y, w, h, n: j(iron_dark) if x % 5 == 0 else j(oak, 0.1))
+    box(40, 96, 8, 8, 8, lambda x, y, w, h, n: (j(iron_light) if n == "front" and (x + y) % 3 == 0 else plate(x, y, w, h, n, 3)))
+
+    def tube(x, y, w, h, name):
+        if name == "top":
+            return (16, 14, 14) if 1 <= x <= w - 2 and 1 <= y <= h - 2 else j(iron_dark)
+        return j(iron_dark if y % 4 else rivet, 0.06)
+
+    box(76, 72, 6, 12, 6, tube)
+    box(76, 96, 10, 5, 10, lambda x, y, w, h, n: plate(x, y, w, h, n, 3))
+    save(img, "siegebreaker", "entity")
+
+
 ash()
 ashstone()
 relay()
@@ -934,3 +1073,6 @@ gardener()
 orders("gardener_orders", (120, 200, 120))
 beastmaster()
 orders("beastmaster_orders", (200, 160, 60))
+sentry()
+siegebreaker()
+orders("siegebreaker_orders", (190, 60, 50))

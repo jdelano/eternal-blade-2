@@ -2,7 +2,9 @@ package dev.eternalblade2.fold;
 
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Block;
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.registry.ModAttachments;
@@ -34,7 +36,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
  * Where the fortresses are, and building them: so far the Stokehold, the Hoard, the Drowned Foundry, the Crucible, the
- * Sealed Garden and the Menagerie
+ * Sealed Garden, the Menagerie and the Bastion
  * (DESIGN.md, "The nine fortresses").
  *
  * <p>A world's Stokehold is chosen when the world first starts: {@link #STOKEHOLD_DISTANCE} blocks from the world
@@ -58,6 +60,8 @@ public final class FortressSites extends SavedData {
     private static final int GARDENER_SPOILS = 16;
     /** {@link ModAttachments#SPOILS}: the Lumen Lens has woken in this player's Crown for the Beastmaster. */
     private static final int BEASTMASTER_SPOILS = 32;
+    /** {@link ModAttachments#SPOILS}: the Skyward Gyroscope has woken in this player's Crown for the Siegebreaker. */
+    private static final int SIEGEBREAKER_SPOILS = 64;
     /** The Garden's state: planned; built, its glass sealed; the Gardener fallen and its glass clearing; all clear. */
     private static final int GARDEN_PLANNED = 0, GARDEN_SEALED = 1, GARDEN_CLEARING = 2, GARDEN_CLEAR = 3;
     private static final int FOUNDRY_PLANNED = 0, FOUNDRY_FLOODED = 1, FOUNDRY_DRAINED = 2;
@@ -86,10 +90,20 @@ public final class FortressSites extends SavedData {
     private static final float MENAGERIE_GALE = 0.33F;
     /** The Gale's moor is rugged: how much the ground under the Menagerie may rise and fall, and the least it may be. */
     private static final int MENAGERIE_ROUGHNESS = 16, MENAGERIE_LOWEST = 60;
+    /** How far from the world spawn to look for the Lightless to set the Bastion in. */
+    private static final int BASTION_SEARCH = 4096;
+    /**
+     * The lightless noise all of the Bastion and round it must be above: inside the Lightless (looser, like the
+     * Menagerie's, as the Lightless, last in the biomes' order, is crowded into small patches).
+     */
+    private static final float BASTION_LIGHTLESS = 0.33F;
+    /** The Lightless's basin is flat: how much the ground under the Bastion may rise and fall, and the least it may be. */
+    private static final int BASTION_ROUGHNESS = 8, BASTION_LOWEST = 30;
     /** How far the Stokehold's gate is from the world spawn: close enough for its stacks to be seen from it. */
     public static final int STOKEHOLD_DISTANCE = 112;
 
-    private static final Codec<FortressSites> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+    /** The record's first sixteen fields (a record codec takes no more); later fortresses' sit beside them in {@link #CODEC}. */
+    private static final MapCodec<FortressSites> FIRST = RecordCodecBuilder.mapCodec(instance -> instance.group(
             BlockPos.CODEC.optionalFieldOf("stokehold").forGetter(sites -> sites.stokehold),
             Direction.CODEC.optionalFieldOf("stokehold_back", Direction.NORTH).forGetter(sites -> sites.back),
             Codec.BOOL.optionalFieldOf("stokehold_built", false).forGetter(sites -> sites.built),
@@ -107,6 +121,12 @@ public final class FortressSites extends SavedData {
             GardenSite.CODEC.optionalFieldOf("garden").forGetter(sites -> Optional.of(sites.garden)),
             MenagerieSite.CODEC.optionalFieldOf("menagerie").forGetter(sites -> Optional.of(sites.menagerie))
     ).apply(instance, FortressSites::new));
+    private static final Codec<FortressSites> CODEC = Codec.mapPair(FIRST, BastionSite.CODEC.optionalFieldOf("bastion"))
+            .xmap(pair -> {
+                FortressSites sites = pair.getFirst();
+                sites.bastion = pair.getSecond().orElseGet(BastionSite::new);
+                return sites;
+            }, sites -> Pair.of(sites, Optional.of(sites.bastion))).codec();
     private static final SavedDataType<FortressSites> TYPE =
             new SavedDataType<>(EternalBlade2.id("fortress_sites"), FortressSites::new, CODEC);
 
@@ -131,6 +151,36 @@ public final class FortressSites extends SavedData {
     private CrucibleSite crucible;
     private GardenSite garden;
     private MenagerieSite menagerie;
+    private BastionSite bastion = new BastionSite();
+
+    /**
+     * The Bastion's record, beside the first sixteen fields: its gate, on its plinth once built (before that, at y 64),
+     * empty if the world has no Lightless near enough; the way in; built; the Siegebreaker fallen.
+     */
+    private static final class BastionSite {
+        static final Codec<BastionSite> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                BlockPos.CODEC.optionalFieldOf("gate").forGetter(site -> site.gate),
+                Direction.CODEC.optionalFieldOf("back", Direction.NORTH).forGetter(site -> site.back),
+                Codec.BOOL.optionalFieldOf("built", false).forGetter(site -> site.built),
+                Codec.BOOL.optionalFieldOf("siegebreaker_defeated", false).forGetter(site -> site.siegebreakerDefeated)
+        ).apply(instance, BastionSite::new));
+
+        Optional<BlockPos> gate;
+        Direction back;
+        boolean built;
+        boolean siegebreakerDefeated;
+
+        BastionSite() {
+            this(Optional.empty(), Direction.NORTH, false, false);
+        }
+
+        BastionSite(Optional<BlockPos> gate, Direction back, boolean built, boolean siegebreakerDefeated) {
+            this.gate = gate;
+            this.back = back;
+            this.built = built;
+            this.siegebreakerDefeated = siegebreakerDefeated;
+        }
+    }
 
     /**
      * The Menagerie's record, kept apart as the Crucible's is (and the record's sixteen fields are now all used: a
@@ -254,6 +304,17 @@ public final class FortressSites extends SavedData {
         return menagerie.gate.map(gate -> new Canvas(level, gate, menagerie.back).pos(0, 0, Menagerie.DEPTH / 2));
     }
 
+    /** The middle of the Bastion; empty if the world has none. */
+    public Optional<BlockPos> bastionCenter(ServerLevel level) {
+        return bastion.gate.map(gate -> new Canvas(level, gate, bastion.back).pos(0, 0, Bastion.DEPTH / 2));
+    }
+
+    public void markSiegebreakerDefeated() {
+        if (bastion.siegebreakerDefeated) return;
+        bastion.siegebreakerDefeated = true;
+        setDirty();
+    }
+
     public void markBeastmasterDefeated() {
         if (menagerie.beastmasterDefeated) return;
         menagerie.beastmasterDefeated = true;
@@ -362,6 +423,7 @@ public final class FortressSites extends SavedData {
         if (sites.crucible.gate.isEmpty()) planCrucible(level, sites);
         if (sites.garden.gate.isEmpty()) planGarden(level, sites);
         if (sites.menagerie.gate.isEmpty()) planMenagerie(level, sites);
+        if (sites.bastion.gate.isEmpty()) planBastion(level, sites);
         if (sites.stokehold.isPresent()) return;
         BlockPos spawn = level.getRespawnData().pos();
         RandomSource random = RandomSource.create(level.getSeed() ^ 0x5701CE401DL);
@@ -540,6 +602,34 @@ public final class FortressSites extends SavedData {
         EternalBlade2.LOGGER.warn("No Endless Gale within {} blocks of the spawn: this world has no Menagerie", MENAGERIE_SEARCH);
     }
 
+    /**
+     * The Bastion's site: the nearest place to the world spawn, out to {@link #BASTION_SEARCH} blocks, where all of it
+     * and 8 blocks round it lie inside the Lightless, on level ground, its gate facing the spawn.
+     */
+    private static void planBastion(ServerLevel level, FortressSites sites) {
+        BlockPos spawn = level.getRespawnData().pos();
+        for (int distance = 160; distance <= BASTION_SEARCH; distance += 64) {
+            int steps = Math.max(8, (int) (2 * Math.PI * distance / 64));
+            for (int step = 0; step < steps; step++) {
+                double angle = step * Math.PI * 2 / steps;
+                int dx = (int) Math.round(Math.cos(angle) * distance), dz = (int) Math.round(Math.sin(angle) * distance);
+                Direction back = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
+                BlockPos gate = new BlockPos(spawn.getX() + dx, 64, spawn.getZ() + dz);
+                Canvas plan = new Canvas(level, gate, back);
+                if (!allRegion(level, plan, Bastion.HALF_WIDTH, Bastion.DEPTH, 8, (region, sea, cinder, glow, gale, lightless) -> lightless > BASTION_LIGHTLESS
+                        && sea < FoldBiomeSource.SHORE_BELOW && cinder < FoldBiomeSource.CINDER_EDGE && glow < FoldBiomeSource.GLOW_EDGE
+                        && gale < FoldBiomeSource.GALE_EDGE && region > FoldBiomeSource.BLIGHT_BELOW + 0.05F)) continue;
+                if (!levelGround(level, plan, Bastion.HALF_WIDTH, Bastion.DEPTH, BASTION_ROUGHNESS, BASTION_LOWEST)) continue;
+                sites.bastion.gate = Optional.of(gate);
+                sites.bastion.back = back;
+                sites.setDirty();
+                EternalBlade2.LOGGER.info("The Bastion will stand at {}, {}, running {} from its gate", gate.getX(), gate.getZ(), back.getName());
+                return;
+            }
+        }
+        EternalBlade2.LOGGER.warn("No Lightless within {} blocks of the spawn: this world has no Bastion", BASTION_SEARCH);
+    }
+
     /** Whether the ground under a fortress, and just in front of its gate, is all high and fairly level, sampled every 8 blocks. */
     private static boolean levelGround(ServerLevel level, Canvas plan, int halfWidth, int depth) {
         return levelGround(level, plan, halfWidth, depth, CRUCIBLE_ROUGHNESS, CRUCIBLE_LOWEST);
@@ -595,6 +685,8 @@ public final class FortressSites extends SavedData {
         sites.clearGarden(level);
         sites.buildMenagerie(level);
         sites.wakeBeastmaster(level);
+        sites.buildBastion(level);
+        sites.wakeSiegebreaker(level);
         if (sites.built) {
             sites.wakeStoker(level);
             return;
@@ -698,8 +790,18 @@ public final class FortressSites extends SavedData {
             }
         }
         if (sites.menagerie.beastmasterDefeated && (spoils & BEASTMASTER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.LUMEN_LENS))) {
-            player.setData(ModAttachments.SPOILS, spoils | BEASTMASTER_SPOILS);
+            spoils |= BEASTMASTER_SPOILS;
+            player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.beastmaster.falls"));
+            Optional<BlockPos> bastion = sites.bastionCenter(player.level());
+            if (bastion.isPresent()) {
+                Ada.say(player, sites.relayLit ? "ada.eternalblade2.bastion" : "ada.eternalblade2.fragment.bastion", !sites.relayLit,
+                        Ada.direction(player, bastion));
+            }
+        }
+        if (sites.bastion.siegebreakerDefeated && (spoils & SIEGEBREAKER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.SKYWARD_GYROSCOPE))) {
+            player.setData(ModAttachments.SPOILS, spoils | SIEGEBREAKER_SPOILS);
+            player.sendSystemMessage(Component.translatable("message.eternalblade2.siegebreaker.falls"));
         }
     }
 
@@ -951,6 +1053,47 @@ public final class FortressSites extends SavedData {
         level.addFreshEntity(beastmaster);
         level.playSound(null, at, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 4.0F, 0.5F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.beastmaster.wakes"));
+    }
+
+    /** Builds the Bastion once every chunk under it is loaded, its floor just above the highest of the ground under it. */
+    private void buildBastion(ServerLevel level) {
+        if (bastion.built || bastion.gate.isEmpty()) return;
+        Canvas plan = new Canvas(level, bastion.gate.get(), bastion.back);
+        if (!loaded(level, plan, Bastion.HALF_WIDTH + 2, -Bastion.MAX_STEPS - 2, Bastion.DEPTH + 1)) return;
+        int floor = Integer.MIN_VALUE;
+        for (int x = -Bastion.HALF_WIDTH; x <= Bastion.HALF_WIDTH; x += Bastion.HALF_WIDTH / 2) {
+            for (int z = 0; z <= Bastion.DEPTH; z += Bastion.DEPTH / 4) floor = Math.max(floor, groundAt(level, plan.pos(x, 0, z)));
+        }
+        BlockPos gate = bastion.gate.get().atY(floor);
+        Bastion.build(new Canvas(level, gate, bastion.back));
+        bastion.gate = Optional.of(gate);
+        bastion.built = true;
+        setDirty();
+    }
+
+    /**
+     * Wakes the Siegebreaker in the Bastion's courtyard the first time a player walks in, and again if it's been lost
+     * before it was beaten; every sentry goes back to Entropy as it wakes.
+     */
+    private void wakeSiegebreaker(ServerLevel level) {
+        if (bastion.siegebreakerDefeated || !bastion.built || bastion.gate.isEmpty()) return;
+        Canvas c = new Canvas(level, bastion.gate.get(), bastion.back);
+        AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-Bastion.HALF_WIDTH - 1, -2, -1)),
+                Vec3.atLowerCornerOf(c.pos(Bastion.HALF_WIDTH + 1, Bastion.HEIGHT + 3, Bastion.DEPTH + 1)));
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
+        if (inside.isEmpty() || !level.getEntitiesOfClass(Siegebreaker.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        Siegebreaker breaker = ModEntities.SIEGEBREAKER.get().create(level, EntitySpawnReason.EVENT);
+        if (breaker == null) return;
+        BlockPos at = c.pos(0, 1, Bastion.SIEGEBREAKER_SPAWN);
+        breaker.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
+        breaker.setHome(at);
+        List<BlockPos> sentries = Bastion.sentries(c);
+        for (BlockPos pos : sentries) SentryBlock.setTurned(level, pos, false);
+        breaker.setSentries(sentries);
+        level.addFreshEntity(breaker);
+        level.playSound(null, at, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.HOSTILE, 4.0F, 0.3F);
+        level.playSound(null, at, SoundEvents.PISTON_EXTEND, SoundSource.HOSTILE, 4.0F, 0.4F);
+        for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.siegebreaker.wakes"));
     }
 
     /** Wakes the Quartermaster in its counting room the first time a player walks into the Hoard, and not again once it's fallen. */
