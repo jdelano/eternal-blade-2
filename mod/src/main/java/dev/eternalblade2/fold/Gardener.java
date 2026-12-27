@@ -1,5 +1,12 @@
 package dev.eternalblade2.fold;
 
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.AABB;
+import dev.eternalblade2.story.Ada;
+import dev.eternalblade2.trial.SetBurden;
+import dev.eternalblade2.trial.Burdens;
+import dev.eternalblade2.trial.Trial;
 import dev.eternalblade2.registry.ModItems;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
@@ -118,11 +125,60 @@ public class Gardener extends EternalGeneral {
         return burrow() != NONE;
     }
 
-    /** Under the ground nothing reaches it. */
+    // --- Its trial: the light
+
+    /** How long unhurt before it mends, how much of its body a second, and how far the sun lamp withers its briars. */
+    public static final int MEND_DELAY = 60;
+    public static final float MEND_RATE = 0.025F;
+    private static final int WITHER_REACH = 3;
+
+    @Override
+    protected Trial openTrial(ServerLevel level, AABB arena) {
+        setMending(MEND_DELAY, MEND_RATE, true);
+        return Trial.start(level, arena, this);
+    }
+
+    /** Whether the sun lamp's light reaches it, carried or set down. */
+    public boolean inTheLight() {
+        return Burdens.lightNear(level(), position());
+    }
+
+    /** Under the ground nothing reaches it; in the dark of its glasshouse, its bark turns every blow. */
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
         if (burrow() == UNDER && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        if (hasTrial() && !inTheLight() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            struck();
+            level.playSound(null, blockPosition(), SoundEvents.WOOD_HIT, SoundSource.HOSTILE, 2.0F, 0.6F);
+            level.sendParticles(ParticleTypes.SPORE_BLOSSOM_AIR, getX(), getY(0.6), getZ(), 8, 0.5, 0.6, 0.5, 0.02);
+            if (source.getEntity() instanceof ServerPlayer player) {
+                player.sendOverlayMessage(Component.translatable("message.eternalblade2.gardener.dark"));
+                Ada.light(player);
+            }
+            return false;
+        }
         return super.hurtServer(level, source, damage);
+    }
+
+    /** The lamp's light on it, softening its bark; its briars withering wherever the lamp goes. */
+    private void lightTick(ServerLevel level) {
+        Trial trial = trial();
+        if (trial == null || tickCount % 10 != 0) return;
+        if (inTheLight()) {
+            level.sendParticles(ParticleTypes.WAX_OFF, getX(), getY(0.6), getZ(), 6, 0.5, 0.8, 0.5, 0.05);
+        }
+        List<Vec3> lamps = new java.util.ArrayList<>();
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, trial.arena(), Burdens::carrying)) lamps.add(player.position());
+        for (SetBurden set : level.getEntitiesOfClass(SetBurden.class, trial.arena())) lamps.add(set.position());
+        for (Vec3 lamp : lamps) {
+            BlockPos center = BlockPos.containing(lamp);
+            for (BlockPos at : BlockPos.betweenClosed(center.offset(-WITHER_REACH, -1, -WITHER_REACH), center.offset(WITHER_REACH, 2, WITHER_REACH))) {
+                if (level.getBlockState(at).getBlock() instanceof ThornbriarBlock) {
+                    level.destroyBlock(at, false);
+                    level.sendParticles(ParticleTypes.SMOKE, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.01);
+                }
+            }
+        }
     }
 
     @Override
@@ -133,6 +189,7 @@ public class Gardener extends EternalGeneral {
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        lightTick(level);
         if (stoked() && getAttributeBaseValue(Attributes.MOVEMENT_SPEED) < STOKED_SPEED) {
             getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(STOKED_SPEED);
             level.playSound(null, blockPosition(), SoundEvents.CREAKING_ACTIVATE, SoundSource.HOSTILE, 2.0F, 0.6F);

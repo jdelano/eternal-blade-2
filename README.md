@@ -21,7 +21,7 @@ Waystation hung over the Heights' void, with the Wayfinder and the Waystones net
 and the Signal Spire in the Seam, with the Herald and the transmitter that sends Ada the plans for the way out. The
 trials the generals' fights are built round have their shared pieces (wards and their clock, charges and the bank,
 hiders, wanderers, burdens, mending) and a sandbox to try them in, and the Stoker's vents, the Quartermaster's books,
-the Drowned Smith's rivets and the Crucible Lord's called order are the first trials.
+the Drowned Smith's rivets, the Crucible Lord's called order and the Gardener's sun lamp are the first trials.
 
 ## How this repo works
 

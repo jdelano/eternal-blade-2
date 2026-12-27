@@ -375,6 +375,12 @@ tune.
   throwing anyone still there. Coming up it's stuck fast in the ground for three and a half seconds and fights no
   one: the time to hit it. Below half its body it's stoked: faster, three pods to a throw, wider briars, burrowing
   every eleven seconds and stuck for less. These numbers are drafts.
+- **Its trial, the light** ([The generals](#the-generals)): in the dark of its glasshouse its bark turns every blow
+  and, left unhurt three seconds, it mends, 2.5% of its body a second; Ada's first word says what to do. The sun lamp
+  stands on its pedestal beside the infusion altar in the potting room. Within six blocks of the lamp, carried or set
+  down, the Gardener can't mend, every blow lands (light flakes off its bark to show it), and its thornbriar withers.
+  Carried, the lamp dims over twenty seconds; set down, it shines ten; then it goes home to its pedestal and fills
+  again. A Garden built before this gets its pedestal when the Gardener next wakes. These numbers are drafts.
 - **When it falls:** it drops Entropy's orders to it, which point to the Beastmaster in the Gale; the Stormeye Anchor
   wakes in every player's Crown; and the glasshouse's tinted glass clears to green glass, a row a second from the
   front, each row's beds sprouting a second later: inferium mostly, with coal, iron, copper, nature, water, dirt,
@@ -640,6 +646,8 @@ game:
   when it falls or wins.
 - **The Crucible Lord's order:** the feed valves' called faces (numerals I to IV, a new state of the valve), the order
   called and watched, the window's bar (trials can now show bars of a general's own), the flood and the new call.
+- **The Gardener's light:** the sun lamp's pedestal in the Sealed Garden's potting room, the Gardener's mending in the
+  dark, its bark turning blows outside the lamp's light, and its briars withering in it.
 
 Still to try with a team: the scaling has only been seen with one player.
 ### The Cores and the vaults
@@ -817,7 +825,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    are built too: every biome and fortress of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
-   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the trials of the Stoker, the Quartermaster, the Drowned Smith and the Crucible Lord.*
+   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the trials of the Stoker, the Quartermaster, the Drowned Smith, the Crucible Lord and the Gardener.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
 8. **Home:** the dimension and Eternal Hall, room by room, and Ada.

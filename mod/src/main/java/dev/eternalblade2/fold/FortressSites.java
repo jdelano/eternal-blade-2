@@ -1213,13 +1213,23 @@ public final class FortressSites extends SavedData {
         if (garden.gardenerDefeated || garden.state == GARDEN_PLANNED || garden.gate.isEmpty()) return;
         Canvas c = new Canvas(level, garden.gate.get(), garden.back);
         AABB box = gardenBox(c);
-        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
-        if (inside.isEmpty() || !level.getEntitiesOfClass(Gardener.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
+        // One woken before it had its trial is given it.
+        List<Gardener> awake = level.getEntitiesOfClass(Gardener.class, box.inflate(EternalGeneral.LEASH + 8));
+        for (Gardener old : awake) {
+            if (!old.hasTrial()) {
+                Garden.placeLamp(c);
+                old.setTrialArena(Garden.arena(c));
+            }
+        }
+        if (inside.isEmpty() || !awake.isEmpty()) return;
         Gardener gardener = ModEntities.GARDENER.get().create(level, EntitySpawnReason.EVENT);
         if (gardener == null) return;
         BlockPos at = c.pos(0, 1, Garden.GARDENER_SPAWN - 4);
         gardener.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         gardener.setHome(at);
+        Garden.placeLamp(c);
+        gardener.setTrialArena(Garden.arena(c));
         level.addFreshEntity(gardener);
         level.playSound(null, at, SoundEvents.CREAKING_ACTIVATE, SoundSource.HOSTILE, 4.0F, 0.5F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.gardener.wakes"));

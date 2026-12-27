@@ -373,5 +373,8 @@
   "trial.eternalblade2.feeds_left": "The feeds: %1$s of %2$s shut in order, %3$ss",
   "message.eternalblade2.crucible_lord.calling": "The feeds call their order: watch the valves light",
   "message.eternalblade2.crucible_lord.wrong": "Wrong valve! The feeds flood",
-  "message.eternalblade2.crucible_lord.too_slow": "Too slow! The feeds flood"
+  "message.eternalblade2.crucible_lord.too_slow": "Too slow! The feeds flood",
+  "message.eternalblade2.gardener.dark": "In the dark its bark turns the blow",
+  "ada.eternalblade2.fragment.light": "...the dark... it heals in it... the lamp... by the altar... bring the light...",
+  "ada.eternalblade2.light": "In the dark it roots and mends, and nothing lands. Take the sun lamp from its stand by the altar: in its light its bark goes soft and it can't heal. Set it down by it and strike."
 }

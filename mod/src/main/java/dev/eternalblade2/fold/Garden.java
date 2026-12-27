@@ -1,5 +1,6 @@
 package dev.eternalblade2.fold;
 
+import net.minecraft.core.BlockPos;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.registry.ModBlocks;
 import java.util.Map;
@@ -132,6 +133,7 @@ public final class Garden {
         } else {
             EternalBlade2.LOGGER.warn("Mystical Agriculture is missing: the Sealed Garden was built without its altar and crops");
         }
+        placeLamp(c);
         c.set(8, 1, 3, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, c.left));
         if (c.level.getBlockEntity(c.pos(8, 1, 3)) instanceof ChestBlockEntity chest) stock(chest, STORES);
         // Potted plants and composters along the right wall.
@@ -303,5 +305,25 @@ public final class Garden {
     private static void lantern(Canvas c, int x, int z, Block lantern, int y) {
         for (int chain = HEIGHT; chain > y; chain--) c.set(x, chain, z, Blocks.IRON_CHAIN.defaultBlockState());
         c.set(x, y, z, lantern.defaultBlockState().setValue(LanternBlock.HANGING, true));
+    }
+
+    /** The sun lamp's pedestal, beside the infusion altar, in world terms: the burden of the Gardener's trial. */
+    public static BlockPos lampPedestal(Canvas c) {
+        return c.pos(-8, 1, POTTING_BACK - 1);
+    }
+
+    /** Sets the sun lamp on its pedestal (again, in a Garden built before it had one). */
+    public static void placeLamp(Canvas c) {
+        BlockPos at = lampPedestal(c);
+        if (!c.level.getBlockState(at).is(dev.eternalblade2.registry.ModBlocks.PEDESTAL.get())) {
+            c.level.setBlock(at, dev.eternalblade2.registry.ModBlocks.PEDESTAL.get().defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_ALL);
+        }
+    }
+
+    /** The Garden inside its walls, potting room to arbour: the Gardener's trial's arena, in world terms. */
+    public static net.minecraft.world.phys.AABB arena(Canvas c) {
+        BlockPos a = c.pos(-HALF_WIDTH, 0, 0), b = c.pos(HALF_WIDTH, HEIGHT + 2, DEPTH);
+        return new net.minecraft.world.phys.AABB(Math.min(a.getX(), b.getX()), a.getY(), Math.min(a.getZ(), b.getZ()),
+                Math.max(a.getX(), b.getX()) + 1, b.getY() + 1, Math.max(a.getZ(), b.getZ()) + 1);
     }
 }
