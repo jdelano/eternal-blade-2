@@ -1342,8 +1342,13 @@ public final class FortressSites extends SavedData {
         Canvas c = new Canvas(level, bastion.gate.get(), bastion.back);
         AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-Bastion.HALF_WIDTH - 1, -2, -1)),
                 Vec3.atLowerCornerOf(c.pos(Bastion.HALF_WIDTH + 1, Bastion.HEIGHT + 3, Bastion.DEPTH + 1)));
-        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
-        if (inside.isEmpty() || !level.getEntitiesOfClass(Siegebreaker.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
+        // One woken before it had its trial is given it.
+        List<Siegebreaker> awake = level.getEntitiesOfClass(Siegebreaker.class, box.inflate(EternalGeneral.LEASH + 8));
+        for (Siegebreaker old : awake) {
+            if (!old.hasTrial()) old.setTrialArena(Bastion.arena(c));
+        }
+        if (inside.isEmpty() || !awake.isEmpty()) return;
         Siegebreaker breaker = ModEntities.SIEGEBREAKER.get().create(level, EntitySpawnReason.EVENT);
         if (breaker == null) return;
         BlockPos at = c.pos(0, 1, Bastion.SIEGEBREAKER_SPAWN);
@@ -1352,6 +1357,7 @@ public final class FortressSites extends SavedData {
         List<BlockPos> sentries = Bastion.sentries(c);
         for (BlockPos pos : sentries) SentryBlock.setTurned(level, pos, false);
         breaker.setSentries(sentries);
+        breaker.setTrialArena(Bastion.arena(c));
         level.addFreshEntity(breaker);
         level.playSound(null, at, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.HOSTILE, 4.0F, 0.3F);
         level.playSound(null, at, SoundEvents.PISTON_EXTEND, SoundSource.HOSTILE, 4.0F, 0.4F);

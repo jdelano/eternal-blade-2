@@ -453,6 +453,14 @@ tune.
     steadies itself and can't be rocked again for five seconds more.
   - Below half its body it's stoked: it walks and turns faster, fires sooner and two shells at once, and is rocked
     for less. These numbers are drafts.
+- **Its trial, the barrage** ([The generals](#the-generals)): a bar counts down forty seconds (thirty stoked) to each
+  barrage. Then it plants its feet and turns its mortar to the sky. A horn sounds, Ada's first word says what to do,
+  and for three seconds each player is told whether they're in cover or in the open. Then shells come down over the
+  whole Bastion. Anyone with something solid between them and the Siegebreaker (a breastwork, a lamp post, a wall) is
+  safe. Anyone in the open takes 14 damage through armor and is thrown. Every player there wears the Eternal Armor,
+  which turns most of an ordinary hit, so this is the one blow it doesn't soften **(to confirm)**. Every turned sentry
+  the barrage can see goes back to Entropy; from the walks that's all of them, so sentries are turned again after each
+  barrage. Planted for a barrage, it can't be rocked. These numbers are drafts.
 - **When it falls:** it drops Entropy's orders to it, which point to the Wayfinder in the Waystation on the Shattered
   Heights, and Modular Force Field Systems' **ID card** it carried, for the ward room's biometric identifier. Every
   sentry turns for good and from then on shoots any monster that comes in sight: the Bastion's defences, against the
@@ -657,6 +665,9 @@ game:
   dark, its bark turning blows outside the lamp's light, and its briars withering in it.
 - **The Beastmaster's brands:** the branded stags let out with its beasts, pen gates swinging shut behind them, its
   reeling when one dies in a pen and raging when one dies in the hall, and its hide turning blows unless it's dazed.
+- **The Siegebreaker's barrage:** the countdown bar, the warning with each player told whether they're covered, cover
+  judged by sight of the Siegebreaker, the hit through armor (its own damage type), and turned sentries in sight going
+  back to Entropy.
 
 Still to try with a team: the scaling has only been seen with one player.
 ### The Cores and the vaults
@@ -834,7 +845,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    are built too: every biome and fortress of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
-   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the trials of the Stoker, the Quartermaster, the Drowned Smith, the Crucible Lord, the Gardener and the Beastmaster.*
+   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the trials of the Stoker, the Quartermaster, the Drowned Smith, the Crucible Lord, the Gardener, the Beastmaster and the Siegebreaker.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
 8. **Home:** the dimension and Eternal Hall, room by room, and Ada.

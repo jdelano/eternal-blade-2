@@ -302,4 +302,11 @@ public final class Bastion {
         for (int y = KEEP_TOP - 1; y > 8; y--) c.set(x, y, z, Blocks.IRON_CHAIN.defaultBlockState());
         c.set(x, 8, z, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
     }
+
+    /** The Bastion inside its walls, courtyard, walks and keep: the Siegebreaker's trial's arena, in world terms. */
+    public static net.minecraft.world.phys.AABB arena(Canvas c) {
+        BlockPos a = c.pos(-HALF_WIDTH, 0, 0), b = c.pos(HALF_WIDTH, HEIGHT + 1, DEPTH);
+        return new net.minecraft.world.phys.AABB(Math.min(a.getX(), b.getX()), a.getY(), Math.min(a.getZ(), b.getZ()),
+                Math.max(a.getX(), b.getX()) + 1, b.getY() + 1, Math.max(a.getZ(), b.getZ()) + 1);
+    }
 }

@@ -95,7 +95,7 @@ public class SiegebreakerModel extends EntityModel<SiegebreakerRenderState> {
         leftArm.zRot = 0.0F;
         mortar.xRot = -0.7F;
         switch (state.state) {
-            case Siegebreaker.BRACING -> {
+            case Siegebreaker.BRACING, Siegebreaker.BARRAGE -> {
                 // Feet planted wide, leaning in, the mortar upright.
                 rightLeg.zRot = 0.18F;
                 leftLeg.zRot = -0.18F;

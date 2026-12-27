@@ -1,5 +1,14 @@
 package dev.eternalblade2.fold;
 
+import dev.eternalblade2.EternalBlade2;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.ChatFormatting;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.AABB;
+import dev.eternalblade2.trial.Trial;
 import dev.eternalblade2.registry.ModAttachments;
 import dev.eternalblade2.registry.ModItems;
 import dev.eternalblade2.story.Ada;
@@ -63,6 +72,12 @@ import net.minecraft.world.phys.Vec3;
  * </ul>
  * Below half its body it's stoked: it walks and turns faster, fires sooner and twice, and is staggered for less.
  *
+ * <p>Its trial is the barrage (DESIGN.md, "The trials"): every {@link #BARRAGE_GAP} ticks it plants its feet, turns its
+ * mortar to the sky and, after {@link #BARRAGE_WARNING} ticks' warning, brings shells down over the whole courtyard.
+ * Anyone with something solid between them and it is safe; anyone in the open is hurt badly, through armor
+ * ({@link #BARRAGE_TYPE}), and thrown, and a turned
+ * sentry the barrage catches goes back to Entropy. A bar counts down to the next. Planted, it can't be rocked.
+ *
  * <p>When it falls it drops Entropy's orders to it and Modular Force Field Systems' ID card it carried, every sentry
  * on the walls turns for good, and the Skyward Gyroscope wakes in every player's Crown ({@link FortressSites}).
  */
@@ -74,7 +89,14 @@ public class Siegebreaker extends EternalGeneral {
     private static final int STAGGER = 80, STAGGER_STOKED = 60, STEADY = 100;
     private static final int MORTAR_GAP = 150, MORTAR_GAP_STOKED = 110, BRACE = 20;
     private static final double STOKED_SPEED = 0.27;
-    public static final int GUARDING = 0, STAGGERED = 1, BRACING = 2;
+    public static final int GUARDING = 0, STAGGERED = 1, BRACING = 2, BARRAGE = 3;
+    /** The barrage (its trial): how often, stoked, how long its warning, and how hard it hits whoever's in the open. */
+    public static final int BARRAGE_GAP = 800, BARRAGE_GAP_STOKED = 600, BARRAGE_WARNING = 60;
+    /** Through armor: every player at the Bastion wears the Eternal Armor, which turns most of an ordinary hit. */
+    public static final float BARRAGE_DAMAGE = 14.0F;
+    public static final ResourceKey<DamageType> BARRAGE_TYPE = ResourceKey.create(Registries.DAMAGE_TYPE, EternalBlade2.id("barrage"));
+    private int nextBarrage = BARRAGE_GAP;
+    private net.minecraft.server.level.@org.jspecify.annotations.Nullable ServerBossEvent barrageBar;
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(Siegebreaker.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Float> GUARD_YAW = SynchedEntityData.defineId(Siegebreaker.class, EntityDataSerializers.FLOAT);
 
@@ -122,6 +144,105 @@ public class Siegebreaker extends EternalGeneral {
         sentries.addAll(list);
     }
 
+    // --- Its trial: the barrage
+
+    @Override
+    protected Trial openTrial(ServerLevel level, AABB arena) {
+        Trial trial = Trial.start(level, arena, this);
+        barrageBar = trial.bar(Component.translatable("trial.eternalblade2.barrage", (nextBarrage + 19) / 20), BossEvent.BossBarColor.YELLOW);
+        return trial;
+    }
+
+    private int barrageGap() {
+        return stoked() ? BARRAGE_GAP_STOKED : BARRAGE_GAP;
+    }
+
+    /** Whether something solid stands between it and {@code at}: cover from the barrage. */
+    private boolean covered(ServerLevel level, Vec3 at) {
+        return level.clip(new ClipContext(getEyePosition(), at, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this)).getType() != HitResult.Type.MISS;
+    }
+
+    /** The countdown to the barrage; true while it's planted for one. */
+    private boolean barrageTick(ServerLevel level) {
+        Trial trial = trial();
+        if (trial == null || barrageBar == null) return false;
+        if (state() == BARRAGE) {
+            getNavigation().stop();
+            barrageBar.setProgress(1.0F);
+            barrageBar.setName(Component.translatable("trial.eternalblade2.barrage_now"));
+            float yaw = guardYaw() * Mth.DEG_TO_RAD;
+            Vec3 muzzle = position().add(Math.cos(yaw) * -0.9 + Math.sin(yaw) * 0.6, getBbHeight() + 0.6, Math.sin(yaw) * -0.9 - Math.cos(yaw) * 0.6);
+            if (phase % 6 == 0) {
+                level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.5F, 1.8F);
+                level.sendParticles(ParticleTypes.LARGE_SMOKE, muzzle.x, muzzle.y, muzzle.z, 6, 0.1, 0.4, 0.1, 0.08);
+                level.sendParticles(ParticleTypes.FLAME, muzzle.x, muzzle.y + 0.5, muzzle.z, 10, 0.05, 1.5, 0.05, 0.3);
+            }
+            if (phase % 10 == 0) {
+                for (ServerPlayer player : trial.inside()) {
+                    boolean safe = covered(level, player.getEyePosition());
+                    player.sendOverlayMessage(Component.translatable(safe ? "message.eternalblade2.siegebreaker.cover" : "message.eternalblade2.siegebreaker.open",
+                            (phase + 19) / 20).withStyle(safe ? ChatFormatting.GREEN : ChatFormatting.RED));
+                }
+            }
+            if (--phase > 0) return true;
+            barrage(level, trial);
+            entityData.set(STATE, GUARDING);
+            nextBarrage = barrageGap();
+            nextMortar = Math.max(nextMortar, 60);
+            return true;
+        }
+        if (trial.inside().isEmpty()) return false;
+        if (nextBarrage > 0) nextBarrage--;
+        barrageBar.setProgress(1.0F - nextBarrage / (float) barrageGap());
+        if (tickCount % 10 == 0) barrageBar.setName(Component.translatable("trial.eternalblade2.barrage", (nextBarrage + 19) / 20));
+        if (nextBarrage > 0 || state() != GUARDING) return false;
+        // Planted, the mortar to the sky.
+        entityData.set(STATE, BARRAGE);
+        phase = BARRAGE_WARNING;
+        getNavigation().stop();
+        level.playSound(null, blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 6.0F, 0.6F);
+        level.playSound(null, blockPosition(), SoundEvents.PISTON_EXTEND, SoundSource.HOSTILE, 3.0F, 0.4F);
+        for (ServerPlayer player : trial.inside()) Ada.barrage(player);
+        return true;
+    }
+
+    /** The shells come down: everyone in the open hurt and thrown, every turned sentry in the open back to Entropy. */
+    private void barrage(ServerLevel level, Trial trial) {
+        AABB yard = trial.arena();
+        for (int i = 0; i < 48; i++) {
+            double x = yard.minX + random.nextDouble() * yard.getXsize(), z = yard.minZ + random.nextDouble() * yard.getZsize();
+            level.sendParticles(i % 3 == 0 ? ParticleTypes.EXPLOSION_EMITTER : ParticleTypes.EXPLOSION, x, yard.minY + 1.2, z, 1, 0.0, 0.0, 0.0, 0.0);
+            if (i % 6 == 0) level.playSound(null, BlockPos.containing(x, yard.minY + 1, z), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 3.0F, 0.7F + random.nextFloat() * 0.3F);
+        }
+        for (ServerPlayer player : trial.inside()) {
+            if (covered(level, player.getEyePosition())) continue;
+            level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, player.getX(), player.getY() + 0.5, player.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
+            // The barrage always lands in full, whatever hit them a moment before.
+            player.invulnerableTime = 0;
+            if (player.hurtServer(level, damageSources().source(BARRAGE_TYPE, this), BARRAGE_DAMAGE)) {
+                Vec3 away = player.position().subtract(position()).multiply(1.0, 0.0, 1.0);
+                away = away.lengthSqr() < 1.0E-4 ? new Vec3(random.nextGaussian(), 0.0, random.nextGaussian()).normalize() : away.normalize();
+                player.push(away.x * 1.4, 0.9, away.z * 1.4);
+                player.hurtMarked = true;
+            }
+        }
+        for (BlockPos pos : sentries) {
+            BlockState state = level.getBlockState(pos);
+            if (!(state.getBlock() instanceof SentryBlock) || !state.getValue(SentryBlock.TURNED)) continue;
+            Vec3 center = Vec3.atCenterOf(pos);
+            Vec3 out = center.add(getEyePosition().subtract(center).normalize().scale(0.8));
+            if (covered(level, out)) continue;
+            level.sendParticles(ParticleTypes.EXPLOSION, center.x, center.y + 0.6, center.z, 1, 0.0, 0.0, 0.0, 0.0);
+            SentryBlock.setTurned(level, pos, false);
+        }
+    }
+
+    @Override
+    public void onWipe(ServerLevel level, Trial trial) {
+        for (BlockPos pos : sentries) SentryBlock.setTurned(level, pos, false);
+        super.onWipe(level, trial);
+    }
+
     /** {@link #GUARDING}, {@link #STAGGERED} or {@link #BRACING}. */
     public int state() {
         return entityData.get(STATE);
@@ -162,6 +283,7 @@ public class Siegebreaker extends EternalGeneral {
             entityData.set(GUARD_YAW, Mth.approachDegrees(guardYaw(), want, stoked() ? TURN_STOKED : TURN));
         }
         if (steady > 0) steady--;
+        if (barrageTick(level)) return;
         switch (state()) {
             case STAGGERED -> {
                 getNavigation().stop();
@@ -222,7 +344,8 @@ public class Siegebreaker extends EternalGeneral {
     public void boltHit(SentryBolt bolt) {
         if (!(level() instanceof ServerLevel level)) return;
         level.playSound(null, blockPosition(), SoundEvents.SHIELD_BLOCK.value(), SoundSource.HOSTILE, 2.0F, 0.7F);
-        if (state() == STAGGERED || steady > 0) {
+        // Planted for the barrage, it can't be rocked.
+        if (state() == STAGGERED || state() == BARRAGE || steady > 0) {
             level.sendParticles(ParticleTypes.ELECTRIC_SPARK, bolt.getX(), bolt.getY(), bolt.getZ(), 6, 0.2, 0.2, 0.2, 0.1);
             return;
         }

@@ -383,5 +383,13 @@
   "message.eternalblade2.beastmaster.reels": "The bond snaps! It reels: strike now",
   "message.eternalblade2.beastmaster.rages": "The brand bursts into a hound! It rages",
   "ada.eternalblade2.fragment.brands": "...the stags... the brands... into the pens... kill them there...",
-  "ada.eternalblade2.brands": "Its hide turns everything unless it's reeling, and its branded stags keep it steady. Drive a stag into an open pen and kill it there, and it reels. Kill one out in the hall and the brand bursts into a hound."
+  "ada.eternalblade2.brands": "Its hide turns everything unless it's reeling, and its branded stags keep it steady. Drive a stag into an open pen and kill it there, and it reels. Kill one out in the hall and the brand bursts into a hound.",
+  "trial.eternalblade2.barrage": "Barrage in %s s",
+  "trial.eternalblade2.barrage_now": "Barrage!",
+  "message.eternalblade2.siegebreaker.open": "Barrage in %s: you're in the open, get behind cover!",
+  "message.eternalblade2.siegebreaker.cover": "Barrage in %s: you're in cover",
+  "ada.eternalblade2.fragment.barrage": "...the mortar... the whole yard... get behind something... out of its sight...",
+  "ada.eternalblade2.barrage": "It's turning its mortar on the whole courtyard. Get something solid between you and it, a breastwork or a wall, before the shells come down. Anything you've turned that it can see goes back to Entropy.",
+  "death.attack.eternalblade2.barrage": "%1$s was caught in the open by a barrage",
+  "death.attack.eternalblade2.barrage.player": "%1$s was caught in the open by %2$s's barrage"
 }
