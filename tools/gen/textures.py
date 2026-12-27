@@ -684,6 +684,24 @@ def feed_valve():
                 if 2.6 <= d <= 3.6 or (d < 2.6 and spoke):
                     px[x, y] = shade(wheel, 1 + rnd.uniform(-0.08, 0.08))
         save(img, "feed_valve_" + state)
+        if state == "open":
+            # Called (the Crucible Lord's trial): a numeral, I to IV, blazing over the wheel.
+            numerals = {1: [7], 2: [6, 9], 3: [5, 7, 9], 4: [5, 6, 8, 10]}
+            for n, columns in numerals.items():
+                called = img.copy()
+                cpx = called.load()
+                for x in range(3, 13):
+                    for y in range(1, 9):
+                        cpx[x, y] = shade((90, 40, 20), 1 + rnd.uniform(-0.05, 0.05))
+                for x in columns:
+                    for y in range(2, 8):
+                        if n == 4 and x in (8, 10):
+                            # The V: two strokes meeting at the foot.
+                            vx = 8 + (y - 2) // 3 if x == 8 else 10 - (y - 2) // 3
+                            cpx[vx, y] = shade((255, 240, 170), 1.0)
+                        else:
+                            cpx[x, y] = shade((255, 240, 170), 1.0)
+                save(called, "feed_valve_call_%d" % n)
 
 
 def menu_art():

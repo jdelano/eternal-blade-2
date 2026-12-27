@@ -1157,8 +1157,13 @@ public final class FortressSites extends SavedData {
         if (crucible.lordDefeated || !crucible.built || crucible.gate.isEmpty()) return;
         Canvas c = new Canvas(level, crucible.gate.get(), crucible.back);
         AABB box = crucibleBox(c);
-        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
-        if (inside.isEmpty() || !level.getEntitiesOfClass(CrucibleLord.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
+        // One woken before it had its trial is given it.
+        List<CrucibleLord> awake = level.getEntitiesOfClass(CrucibleLord.class, box.inflate(EternalGeneral.LEASH + 8));
+        for (CrucibleLord old : awake) {
+            if (!old.hasTrial()) old.setTrialArena(Crucible.arena(c));
+        }
+        if (inside.isEmpty() || !awake.isEmpty()) return;
         CrucibleLord lord = ModEntities.CRUCIBLE_LORD.get().create(level, EntitySpawnReason.EVENT);
         if (lord == null) return;
         BlockPos at = c.pos(0, 1, Crucible.LORD_SPAWN);
@@ -1174,6 +1179,7 @@ public final class FortressSites extends SavedData {
             }
         }
         lord.setValves(valves);
+        lord.setTrialArena(Crucible.arena(c));
         level.addFreshEntity(lord);
         level.playSound(null, at, SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 4.0F, 0.3F);
         level.playSound(null, at, SoundEvents.LAVA_POP, SoundSource.HOSTILE, 4.0F, 0.5F);

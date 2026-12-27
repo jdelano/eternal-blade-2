@@ -341,6 +341,13 @@ tune.
   doesn't help there: the pour and the slag are weight as much as heat. Below half its body it's stoked: faster, three
   globs to a cast, pouring more often with two waves, and the feeds stay shut only eight seconds. These numbers are
   drafts.
+- **Its trial, the order** ([The generals](#the-generals)): its valves have to be shut in the order it calls. Each
+  time its feeds open, their faces light one after another, a numeral from I to IV blazing on each with a bell and
+  flames running down its channel to the crucible, a second and a quarter apart; then a bar runs down from sixteen
+  seconds (three less for each more player, never under seven). A wrong valve, or the bar running out, floods the
+  floor with a ring of molten metal and it stokes the feeds open again, calling a new order. Shut in order, its crust
+  cracks for twelve seconds as before (eight when stoked). With nobody in the Crucible its call waits. Ada's first
+  word says to watch the order. These numbers are drafts.
 - **When it falls:** it drops Entropy's orders to it, which point to the Gardener in the Glow, and the line's
   **program disk**, labelled for this Crucible's chests and furnaces: put in the manager, it shares the ore out among
   the furnaces, keeps them in fuel and takes the metal to the store. The Leadheart Filter wakes in every player's
@@ -631,6 +638,8 @@ game:
   from dull red to white-hot, keeping the water it's driven into), shattered by whoever stands in it as it sets or
   turned into a magma vent; the Smith's shards, its cracked plating (flame and lava off it) and its vents, taken away
   when it falls or wins.
+- **The Crucible Lord's order:** the feed valves' called faces (numerals I to IV, a new state of the valve), the order
+  called and watched, the window's bar (trials can now show bars of a general's own), the flood and the new call.
 
 Still to try with a team: the scaling has only been seen with one player.
 ### The Cores and the vaults
@@ -808,7 +817,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    are built too: every biome and fortress of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
-   the scaling), then each general's trial, in fortress order. *Started: the pieces, the Stoker's vents, the Quartermaster's books and the Drowned Smith's rivets.*
+   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the trials of the Stoker, the Quartermaster, the Drowned Smith and the Crucible Lord.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
 8. **Home:** the dimension and Eternal Hall, room by room, and Ada.

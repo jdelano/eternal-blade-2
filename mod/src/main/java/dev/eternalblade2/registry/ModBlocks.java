@@ -95,7 +95,7 @@ public final class ModBlocks {
     /** The Crucible's feed valves (fold/FeedValveBlock): open, they feed the Crucible Lord. Like the Fold's stone, they can't be broken. */
     public static final DeferredBlock<FeedValveBlock> FEED_VALVE = BLOCKS.registerBlock("feed_valve", FeedValveBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
-                    .sound(SoundType.METAL).lightLevel(state -> state.getValue(FeedValveBlock.OPEN) ? 12 : 2));
+                    .sound(SoundType.METAL).lightLevel(state -> state.getValue(FeedValveBlock.CALL) > 0 ? 15 : state.getValue(FeedValveBlock.OPEN) ? 12 : 2));
     /** The Bastion's sentries (fold/SentryBlock): bolt-throwers on its walls, Entropy's or turned. They can't be broken. */
     public static final DeferredBlock<SentryBlock> SENTRY = BLOCKS.registerBlock("sentry", SentryBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()

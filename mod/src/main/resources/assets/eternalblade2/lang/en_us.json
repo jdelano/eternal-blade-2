@@ -5,7 +5,7 @@
   "ada.eternalblade2.dynamo_heart": "The Heart ties you to my relay. Wherever you go now, it charges your gear from whatever you feed it.",
   "ada.eternalblade2.echoes": "Only one of them carries a lit lantern. The others are echoes: a touch and they're gone.",
   "ada.eternalblade2.empty_blade": "Your Blade's empty: it won't even dent that. Every full hit takes power, so charge it at the relay first.",
-  "ada.eternalblade2.feeds": "It's drinking from the feeds! Shut the valves in the walls and its crust will crack. Then hit it, before it opens them again.",
+  "ada.eternalblade2.feeds": "It's fed: nothing lands while a valve's open. Watch them light when it stokes them, one after another, and shut them in that order before the time runs out. Get it wrong and it floods the floor.",
   "ada.eternalblade2.foundry": "The Quartermaster's orders name a Smith working ore in a foundry under the Static Sea, %s of you. Its chimney stands up out of the water. That sea would drown you without the Astrolabe; with it you can breathe down there.",
   "ada.eternalblade2.fragment.1": "...can you hear... ...the failsafe... it took everything... everything but the Eternium...",
   "ada.eternalblade2.fragment.2": "...the stacks... %s of you... the Stokehold... get the power on... I can't hold the signal...",
@@ -17,7 +17,7 @@
   "ada.eternalblade2.fragment.dynamo_heart": "...the Heart... the relay... wherever you go...",
   "ada.eternalblade2.fragment.echoes": "...the lantern... only one is lit...",
   "ada.eternalblade2.fragment.empty_blade": "...the Blade... empty... charge it... the relay...",
-  "ada.eternalblade2.fragment.feeds": "...the feeds... shut the valves... in the walls...",
+  "ada.eternalblade2.fragment.feeds": "...the feeds... shut the valves... in the order they light...",
   "ada.eternalblade2.fragment.foundry": "...a foundry... under the sea... %s... the Astrolabe... you'll breathe...",
   "ada.eternalblade2.fragment.gale": "...the wind... it'll throw you... lightning... the Anchor...",
   "ada.eternalblade2.fragment.garden": "...a garden... under glass... the Glow... %s... the Filter...",
@@ -368,5 +368,10 @@
   "message.eternalblade2.smith.plating_holds": "Its plating holds: the blow glances off",
   "message.eternalblade2.smith.cracked": "Its plating cracks! Strike now",
   "ada.eternalblade2.fragment.rivets": "...its plating... nothing lands... the rivets... stand in them... before they set...",
-  "ada.eternalblade2.rivets": "Its plating's whole: nothing lands. When it slams the floor it drives rivets in round it. Stand in each one before it sets and the cold iron flies back into it. Three, and its plating cracks."
+  "ada.eternalblade2.rivets": "Its plating's whole: nothing lands. When it slams the floor it drives rivets in round it. Stand in each one before it sets and the cold iron flies back into it. Three, and its plating cracks.",
+  "trial.eternalblade2.feeds": "The feeds",
+  "trial.eternalblade2.feeds_left": "The feeds: %1$s of %2$s shut in order, %3$ss",
+  "message.eternalblade2.crucible_lord.calling": "The feeds call their order: watch the valves light",
+  "message.eternalblade2.crucible_lord.wrong": "Wrong valve! The feeds flood",
+  "message.eternalblade2.crucible_lord.too_slow": "Too slow! The feeds flood"
 }

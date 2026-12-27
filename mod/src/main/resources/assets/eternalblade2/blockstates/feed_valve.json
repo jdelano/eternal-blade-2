@@ -1,32 +1,152 @@
 {
   "variants": {
-    "facing=north,open=true": {
+    "call=0,facing=north,open=true": {
       "model": "eternalblade2:block/feed_valve_open"
     },
-    "facing=north,open=false": {
+    "call=1,facing=north,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_1"
+    },
+    "call=2,facing=north,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_2"
+    },
+    "call=3,facing=north,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_3"
+    },
+    "call=4,facing=north,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_4"
+    },
+    "call=0,facing=north,open=false": {
       "model": "eternalblade2:block/feed_valve_closed"
     },
-    "facing=east,open=true": {
+    "call=1,facing=north,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed"
+    },
+    "call=2,facing=north,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed"
+    },
+    "call=3,facing=north,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed"
+    },
+    "call=4,facing=north,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed"
+    },
+    "call=0,facing=east,open=true": {
       "model": "eternalblade2:block/feed_valve_open",
       "y": 90
     },
-    "facing=east,open=false": {
+    "call=1,facing=east,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_1",
+      "y": 90
+    },
+    "call=2,facing=east,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_2",
+      "y": 90
+    },
+    "call=3,facing=east,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_3",
+      "y": 90
+    },
+    "call=4,facing=east,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_4",
+      "y": 90
+    },
+    "call=0,facing=east,open=false": {
       "model": "eternalblade2:block/feed_valve_closed",
       "y": 90
     },
-    "facing=south,open=true": {
+    "call=1,facing=east,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 90
+    },
+    "call=2,facing=east,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 90
+    },
+    "call=3,facing=east,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 90
+    },
+    "call=4,facing=east,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 90
+    },
+    "call=0,facing=south,open=true": {
       "model": "eternalblade2:block/feed_valve_open",
       "y": 180
     },
-    "facing=south,open=false": {
+    "call=1,facing=south,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_1",
+      "y": 180
+    },
+    "call=2,facing=south,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_2",
+      "y": 180
+    },
+    "call=3,facing=south,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_3",
+      "y": 180
+    },
+    "call=4,facing=south,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_4",
+      "y": 180
+    },
+    "call=0,facing=south,open=false": {
       "model": "eternalblade2:block/feed_valve_closed",
       "y": 180
     },
-    "facing=west,open=true": {
+    "call=1,facing=south,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 180
+    },
+    "call=2,facing=south,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 180
+    },
+    "call=3,facing=south,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 180
+    },
+    "call=4,facing=south,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 180
+    },
+    "call=0,facing=west,open=true": {
       "model": "eternalblade2:block/feed_valve_open",
       "y": 270
     },
-    "facing=west,open=false": {
+    "call=1,facing=west,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_1",
+      "y": 270
+    },
+    "call=2,facing=west,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_2",
+      "y": 270
+    },
+    "call=3,facing=west,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_3",
+      "y": 270
+    },
+    "call=4,facing=west,open=true": {
+      "model": "eternalblade2:block/feed_valve_call_4",
+      "y": 270
+    },
+    "call=0,facing=west,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 270
+    },
+    "call=1,facing=west,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 270
+    },
+    "call=2,facing=west,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 270
+    },
+    "call=3,facing=west,open=false": {
+      "model": "eternalblade2:block/feed_valve_closed",
+      "y": 270
+    },
+    "call=4,facing=west,open=false": {
       "model": "eternalblade2:block/feed_valve_closed",
       "y": 270
     }

@@ -84,6 +84,8 @@ public final class Trial {
     private int bankBase, bankPerPlayer, banked, shownTarget = -1;
 
     private List<AABB> marks = List.of();
+    /** Bars of the host's own, shown to everyone in the arena with the rest. */
+    private final List<ServerBossEvent> bars = new ArrayList<>();
 
     private Trial(ServerLevel level, AABB arena, Host host) {
         this.level = level;
@@ -123,6 +125,14 @@ public final class Trial {
         for (ServerPlayer player : watching) bankBar.addPlayer(player);
         for (BlockPos pos : this.banks) setLit(pos, BankBlock.LIT, true);
         return this;
+    }
+
+    /** A bar of the host's own (a timer, say), shown with the trial's; the host sets its progress, name and whether it shows. */
+    public ServerBossEvent bar(Component name, BossEvent.BossBarColor color) {
+        ServerBossEvent bar = new ServerBossEvent(UUID.randomUUID(), name, color, BossEvent.BossBarOverlay.PROGRESS);
+        bars.add(bar);
+        for (ServerPlayer player : watching) bar.addPlayer(player);
+        return bar;
     }
 
     /** Where the trial's wanderers have to be killed. */
@@ -191,6 +201,7 @@ public final class Trial {
             if (watching.add(player)) {
                 if (clockBar != null) clockBar.addPlayer(player);
                 if (bankBar != null) bankBar.addPlayer(player);
+                for (ServerBossEvent bar : bars) bar.addPlayer(player);
             }
         }
         if (inside.size() != players) {
@@ -205,6 +216,7 @@ public final class Trial {
         watching.remove(player);
         if (clockBar != null) clockBar.removePlayer(player);
         if (bankBar != null) bankBar.removePlayer(player);
+        for (ServerBossEvent bar : bars) bar.removePlayer(player);
     }
 
     private void tickClock() {

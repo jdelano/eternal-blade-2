@@ -1,5 +1,7 @@
 package dev.eternalblade2.fold;
 
+import net.minecraft.world.phys.AABB;
+import dev.eternalblade2.trial.Trial;
 import dev.eternalblade2.registry.ModBlocks;
 import dev.eternalblade2.registry.ModItems;
 import dev.eternalblade2.story.Ada;
@@ -58,6 +60,12 @@ import net.minecraft.world.phys.Vec3;
  * blows are weight and heat together, and the Core doesn't stop them. Below half its body it's stoked: faster, three
  * globs to a cast, pouring more often and two rings to a pour, and the feeds open sooner.
  *
+ * <p>Its trial is the order (DESIGN.md, "The trials"): its valves have to be shut in the order it calls. Each time its
+ * feeds open, their faces light one after another ({@link FeedValveBlock#CALL}), a numeral on each and flames running
+ * down its channel, {@link #CALL_STEP} ticks apart; then a bar runs down from {@link #WINDOW} ticks (three seconds less
+ * for each more player). A wrong valve, or the bar running out, floods the floor with molten metal (a ring of its pour)
+ * and it stokes the feeds open again, calling a new order. Shut in order, its crust cracks as before.
+ *
  * <p>When it falls it drops Entropy's orders to it and the Crucible's program disk, and the Leadheart Filter wakes in
  * every player's Crown ({@link FortressSites}).
  */
@@ -78,8 +86,15 @@ public class CrucibleLord extends EternalGeneral {
     private static final EntityDataAccessor<Boolean> FED = SynchedEntityData.defineId(CrucibleLord.class, EntityDataSerializers.BOOLEAN);
     /** Tipping its crucible, or stoking its feeds: it stands, arms raised. */
     private static final EntityDataAccessor<Boolean> STANDING = SynchedEntityData.defineId(CrucibleLord.class, EntityDataSerializers.BOOLEAN);
+    /** Ticks between the valves lighting as it calls its order; ticks to shut them all, with one player; the least, with more. */
+    public static final int CALL_STEP = 25, WINDOW = 320, WINDOW_PER_PLAYER = 60, WINDOW_LEAST = 140;
 
     private final List<BlockPos> valves = new ArrayList<>();
+    /** The order it called (indexes into its valves), how many have been shut right, the call's show and the time left. */
+    private int @org.jspecify.annotations.Nullable [] order;
+    private int next, calling, window;
+    private boolean[] wasOpen = new boolean[0];
+    private net.minecraft.server.level.@org.jspecify.annotations.Nullable ServerBossEvent feedsBar;
     private int nextCast = 60, nextPour = 200, tip, stoke, exposed;
     /** The rings running out from it: how far each has got (negative: not started yet), and whom each has caught. */
     private final List<double[]> rings = new ArrayList<>();
@@ -160,6 +175,125 @@ public class CrucibleLord extends EternalGeneral {
         return super.hurtServer(level, source, damage);
     }
 
+    // --- Its trial: the order
+
+    @Override
+    protected Trial openTrial(ServerLevel level, AABB arena) {
+        Trial trial = Trial.start(level, arena, this);
+        feedsBar = trial.bar(Component.translatable("trial.eternalblade2.feeds"), BossEvent.BossBarColor.RED);
+        feedsBar.setVisible(false);
+        order = null;
+        return trial;
+    }
+
+    private boolean open(ServerLevel level, int i) {
+        BlockState state = level.getBlockState(valves.get(i));
+        return state.is(ModBlocks.FEED_VALVE.get()) && state.getValue(FeedValveBlock.OPEN);
+    }
+
+    private void setCall(ServerLevel level, int i, int call) {
+        BlockPos pos = valves.get(i);
+        BlockState state = level.getBlockState(pos);
+        if (state.is(ModBlocks.FEED_VALVE.get()) && state.getValue(FeedValveBlock.CALL) != call) {
+            level.setBlock(pos, state.setValue(FeedValveBlock.CALL, call), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /** A new order, called as its feeds open: every valve open, then lit one after another. */
+    private void startCall(ServerLevel level) {
+        List<Integer> shuffled = new ArrayList<>();
+        for (int i = 0; i < valves.size(); i++) shuffled.add(i);
+        java.util.Collections.shuffle(shuffled, new java.util.Random(getRandom().nextLong()));
+        order = shuffled.stream().mapToInt(Integer::intValue).toArray();
+        next = 0;
+        calling = CALL_STEP * valves.size() + 10;
+        window = 0;
+        wasOpen = new boolean[valves.size()];
+        for (int i = 0; i < valves.size(); i++) {
+            BlockState state = level.getBlockState(valves.get(i));
+            if (state.is(ModBlocks.FEED_VALVE.get()) && !state.getValue(FeedValveBlock.OPEN)) {
+                level.setBlock(valves.get(i), state.setValue(FeedValveBlock.OPEN, true), Block.UPDATE_ALL);
+            }
+            wasOpen[i] = true;
+        }
+        tellNear(level, "message.eternalblade2.crucible_lord.calling");
+    }
+
+    /** One tick of its call: the show, then shutting the valves against the time. */
+    private void orderTick(ServerLevel level) {
+        Trial trial = trial();
+        if (trial == null || valves.isEmpty() || feedsBar == null) return;
+        // With nobody taking part, its call waits where it is.
+        if (trial.inside().isEmpty()) return;
+        if (order == null) {
+            if (stoke == 0 && isFed()) startCall(level);
+            return;
+        }
+        if (calling > 0) {
+            int step = (CALL_STEP * valves.size() + 10 - calling) / CALL_STEP;
+            if ((CALL_STEP * valves.size() + 10 - calling) % CALL_STEP == 0 && step < order.length) {
+                int valve = order[step];
+                for (int i = 0; i < valves.size(); i++) setCall(level, i, i == valve ? step + 1 : 0);
+                BlockPos pos = valves.get(valve);
+                level.playSound(null, pos, SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.BLOCKS, 3.0F, 0.6F + 0.25F * step);
+                level.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1.0F, 1.2F);
+                Vec3 from = Vec3.atCenterOf(pos), to = home() != null ? Vec3.atBottomCenterOf(home()) : position();
+                for (int k = 0; k <= 24; k++) {
+                    Vec3 at = from.lerp(to, k / 24.0);
+                    level.sendParticles(ParticleTypes.FLAME, at.x, Math.min(at.y, to.y + 0.3), at.z, 3, 0.15, 0.1, 0.15, 0.01);
+                }
+            }
+            if (--calling == 0) {
+                for (int i = 0; i < valves.size(); i++) setCall(level, i, 0);
+                window = Math.max(WINDOW_LEAST, WINDOW - WINDOW_PER_PLAYER * trial.extra());
+                feedsBar.setVisible(true);
+            }
+        } else if (window > 0) {
+            int total = Math.max(WINDOW_LEAST, WINDOW - WINDOW_PER_PLAYER * trial.extra());
+            feedsBar.setProgress(Math.max(0.0F, window / (float) total));
+            feedsBar.setName(Component.translatable("trial.eternalblade2.feeds_left", next, valves.size(), (window + 19) / 20));
+            if (--window == 0 && next < valves.size()) flood(level, "message.eternalblade2.crucible_lord.too_slow");
+        }
+        if (order == null) return;
+        // Which valves were shut, and whether in the order called.
+        for (int i = 0; i < valves.size(); i++) {
+            boolean now = open(level, i);
+            if (wasOpen[i] && !now) {
+                if (next < order.length && order[next] == i) {
+                    next++;
+                    level.playSound(null, valves.get(i), SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 2.0F, 0.8F + 0.2F * next);
+                    if (next == order.length) {
+                        order = null;
+                        feedsBar.setVisible(false);
+                    }
+                } else {
+                    flood(level, "message.eternalblade2.crucible_lord.wrong");
+                    return;
+                }
+            }
+            if (order != null) wasOpen[i] = now;
+        }
+    }
+
+    /** A wrong valve, or too slow: the floor floods with molten metal, and it stokes the feeds open again. */
+    private void flood(ServerLevel level, String why) {
+        tellNear(level, why);
+        ringFloor = home() != null ? home().getY() : getY();
+        rings.add(new double[] {0.5});
+        caught.add(new HashSet<>());
+        level.playSound(null, blockPosition(), SoundEvents.BUCKET_EMPTY_LAVA, SoundSource.HOSTILE, 4.0F, 0.5F);
+        level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.5F, 0.6F);
+        order = null;
+        window = 0;
+        if (feedsBar != null) feedsBar.setVisible(false);
+        for (int i = 0; i < valves.size(); i++) setCall(level, i, 0);
+        if (stoke == 0) {
+            stoke = STOKE_TIME;
+            entityData.set(STANDING, true);
+            getNavigation().stop();
+        }
+    }
+
     /** Whether any valve is open, a valve gone (as by an operator) counting as shut. */
     private boolean anyOpen(ServerLevel level) {
         for (BlockPos pos : valves) {
@@ -210,6 +344,7 @@ public class CrucibleLord extends EternalGeneral {
         exposed = 0;
         entityData.set(STANDING, tip > 0);
         tellNear(level, "message.eternalblade2.crucible_lord.fed");
+        if (trial() != null) startCall(level);
     }
 
     private void tellNear(ServerLevel level, String key) {
@@ -229,6 +364,7 @@ public class CrucibleLord extends EternalGeneral {
         }
         feedTick(level);
         if (stoke > 0) stokeTick(level);
+        orderTick(level);
         ringTick(level);
         if (tip > 0) {
             tipTick(level);
