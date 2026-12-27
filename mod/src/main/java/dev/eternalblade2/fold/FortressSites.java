@@ -1075,14 +1075,20 @@ public final class FortressSites extends SavedData {
     private void wakeSmith(ServerLevel level) {
         if (smithDefeated || foundryState == FOUNDRY_PLANNED || foundry.isEmpty()) return;
         AABB box = foundryBox(level);
-        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
-        if (inside.isEmpty() || !level.getEntitiesOfClass(DrownedSmith.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
+        Canvas c = new Canvas(level, foundry.get(), foundryBack);
+        // One woken before it had its trial is given it.
+        List<DrownedSmith> awake = level.getEntitiesOfClass(DrownedSmith.class, box.inflate(EternalGeneral.LEASH + 8));
+        for (DrownedSmith old : awake) {
+            if (!old.hasTrial()) old.setTrialArena(Foundry.arena(c));
+        }
+        if (inside.isEmpty() || !awake.isEmpty()) return;
         DrownedSmith smith = ModEntities.DROWNED_SMITH.get().create(level, EntitySpawnReason.EVENT);
         if (smith == null) return;
-        Canvas c = new Canvas(level, foundry.get(), foundryBack);
         BlockPos at = c.pos(0, 1, Foundry.SMITH_SPAWN);
         smith.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         smith.setHome(at);
+        smith.setTrialArena(Foundry.arena(c));
         level.addFreshEntity(smith);
         level.playSound(null, at, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 4.0F, 0.4F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.smith.wakes"));

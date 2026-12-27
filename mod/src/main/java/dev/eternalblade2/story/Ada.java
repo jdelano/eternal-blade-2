@@ -101,6 +101,17 @@ public final class Ada {
     public static final int HINT_VENTS = 8192;
     /** {@link ModAttachments#ADA_HINTS}: Ada has told this player about the Quartermaster's books (fold/Quartermaster's trial). */
     public static final int HINT_BOOKS = 16384;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has told this player about the Drowned Smith's rivets (fold/DrownedSmith's trial). */
+    public static final int HINT_RIVETS = 32768;
+
+    /** Once per player: Ada's word the first time a blow glances off the Drowned Smith's plating. */
+    public static void rivets(ServerPlayer player) {
+        int hints = player.getData(ModAttachments.ADA_HINTS);
+        if ((hints & HINT_RIVETS) != 0) return;
+        player.setData(ModAttachments.ADA_HINTS, hints | HINT_RIVETS);
+        boolean clear = FortressSites.get(player.level().getServer()).relayLit();
+        say(player, clear ? "ada.eternalblade2.rivets" : "ada.eternalblade2.fragment.rivets", !clear);
+    }
 
     /** Once per player: Ada's word the first time a blow glances off the Quartermaster while its books balance. */
     public static void books(ServerPlayer player) {

@@ -1556,6 +1556,38 @@ def clerk():
     save(img, "ledger_side")
 
 
+def rivets():
+    """The Drowned Smith's rivets, in four stages as they heat: a plate of dark iron round a stud, the seam between
+    them and the stud's head glowing from dull red through orange to white-hot."""
+    rnd = random.Random(91)
+    heat = [(150, 40, 20), (220, 90, 20), (255, 170, 50), (255, 245, 200)]
+    for stage, glow in enumerate(heat):
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                d = math.hypot(x - 7.5, y - 7.5)
+                c = (52, 50, 56)
+                if d > 7.0:
+                    c = (36, 34, 38)
+                elif 3.4 < d < 4.6:
+                    c = glow
+                elif 5.6 < d < 6.2 and stage >= 2:
+                    c = shade(glow, 0.6)[:3]
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.06, 0.06))
+        save(img, "rivet_%d" % stage)
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                d = math.hypot(x - 7.5, y - 7.5)
+                c = shade(glow, 0.85 + 0.15 * (1 - min(1.0, d / 8)))[:3] if stage >= 1 else (90, 80, 80)
+                if stage == 0 and d < 3:
+                    c = glow
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.05, 0.05))
+        save(img, "rivet_stud_%d" % stage)
+
+
 ash()
 ashstone()
 relay()
@@ -1598,3 +1630,4 @@ trial_pieces()
 bearer()
 stray()
 clerk()
+rivets()

@@ -125,6 +125,11 @@ public final class ModBlocks {
     public static final DeferredBlock<dev.eternalblade2.trial.BankBlock> LEDGER = BLOCKS.registerBlock("ledger", dev.eternalblade2.trial.BankBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(-1.0F, 3600000.0F).noLootTable()
                     .sound(SoundType.WOOD).lightLevel(state -> state.getValue(dev.eternalblade2.trial.BankBlock.LIT) ? 10 : 0));
+    /** The Drowned Smith's rivets (fold/RivetBlock), driven into the floor by its slam; they can't be broken. */
+    public static final DeferredBlock<dev.eternalblade2.fold.RivetBlock> RIVET = BLOCKS.registerBlock("rivet", dev.eternalblade2.fold.RivetBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion()
+                    .sound(SoundType.METAL).lightLevel(state -> 4 + 3 * state.getValue(dev.eternalblade2.fold.RivetBlock.STAGE))
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));
     public static final DeferredBlock<dev.eternalblade2.trial.PedestalBlock> PEDESTAL = BLOCKS.registerBlock("pedestal", dev.eternalblade2.trial.PedestalBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
                     .sound(SoundType.DEEPSLATE).lightLevel(state -> state.getValue(dev.eternalblade2.trial.PedestalBlock.FULL) ? 15 : 2));

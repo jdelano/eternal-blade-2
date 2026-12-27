@@ -305,6 +305,13 @@ tune.
   a second, which swimming with the Astrolabe can beat), then it slams the floor, a shockwave hurting and throwing back anyone close. It doesn't fight back while it works the bellows, so
   that's the time to hit it, if you can keep out of the slam. Below half its body it's stoked: faster, three globs to a
   throw, the bellows more often, the shockwave wider. These numbers are drafts.
+- **Its trial, the rivets** ([The generals](#the-generals)): its plating keeps it whole, every blow glancing off and
+  the Blade's charge unspent, and the first time Ada says what to do. Its slam drives a rivet of glowing iron into the
+  floor four to eight blocks from it for each player, which heats over six seconds, glowing brighter, and sets. A
+  rivet someone stands in as it sets shatters, burning them a little, and a shard of cold iron flies into the Smith;
+  three shards crack its plating for eight seconds, when every blow lands, though it fights on. A rivet nobody stood
+  in sets into a magma vent, dragging the water down and scalding anyone by it, until the Smith falls or wins. The
+  bellows are a current to fight, no longer a time to hit it. These numbers are drafts.
 - **When it falls:** it drops Entropy's orders to it, which point to the Crucible Lord in the Cinderfields; the Ember
   Core wakes in every player's Crown; and the Foundry's pumps wake: it drains a layer a second, from the roof down,
   and the tide veil keeps it dry after, a workshop under the sea.
@@ -620,6 +627,10 @@ game:
   bank (put in over the old lecterns when it next wakes, in a Hoard built before them); its daze, slumped over its
   torn ledger; and generals now run their trials in general: given their fortress as an arena, each opens its own
   trial over it, scales its body to the players in it, and goes back where it came from on a wipe.
+- **The Drowned Smith's rivets:** the rivet, a new block (a plate of dark iron round a stud, heating in four steps
+  from dull red to white-hot, keeping the water it's driven into), shattered by whoever stands in it as it sets or
+  turned into a magma vent; the Smith's shards, its cracked plating (flame and lava off it) and its vents, taken away
+  when it falls or wins.
 
 Still to try with a team: the scaling has only been seen with one player.
 ### The Cores and the vaults
@@ -797,7 +808,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    are built too: every biome and fortress of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
-   the scaling), then each general's trial, in fortress order. *Started: the pieces, the Stoker's vents and the Quartermaster's books.*
+   the scaling), then each general's trial, in fortress order. *Started: the pieces, the Stoker's vents, the Quartermaster's books and the Drowned Smith's rivets.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
 8. **Home:** the dimension and Eternal Hall, room by room, and Ada.

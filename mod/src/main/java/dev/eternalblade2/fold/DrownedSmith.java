@@ -1,5 +1,15 @@
 package dev.eternalblade2.fold;
 
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.phys.AABB;
+import dev.eternalblade2.registry.ModBlocks;
+import dev.eternalblade2.story.Ada;
+import dev.eternalblade2.trial.Trial;
 import dev.eternalblade2.registry.ModItems;
 import java.util.EnumSet;
 import java.util.List;
@@ -44,6 +54,13 @@ import net.minecraft.world.phys.Vec3;
  * fight back while it works the bellows, which is the time to hit it, if you can keep out of the slam. Below half its
  * body it's stoked: faster, flinging three globs at once, working the bellows more often, its shockwave wider.
  *
+ * <p>Its trial is the rivets (DESIGN.md, "The trials"): its plating keeps it whole, every blow glancing off (Ada says
+ * so the first time). Its slam drives a {@link RivetBlock} into the floor round it for each player, which sets
+ * {@link RivetBlock#STAGES} times {@link RivetBlock#STEP} ticks later. A rivet someone stands in as it sets shatters and
+ * a shard of cold iron flies into it ({@link #shard}); {@link #SHARDS} shards crack its plating for {@link #CRACK_TIME}
+ * ticks, when every blow lands. A rivet nobody stood in sets into a magma vent ({@link #vent}), dragging the water down
+ * and scalding anyone near it, until it falls. The bellows are no longer the time to hit it.
+ *
  * <p>When it falls it drops Entropy's orders to it, the Foundry drains, and the Ember Core wakes in every player's Crown
  * ({@link FortressSites}).
  */
@@ -61,8 +78,16 @@ public class DrownedSmith extends EternalGeneral {
     public static final byte THROW_EVENT = 62;
     public static final int THROW_TIME = 10;
     private static final EntityDataAccessor<Boolean> BELLOWS = SynchedEntityData.defineId(DrownedSmith.class, EntityDataSerializers.BOOLEAN);
+    /** Shards to crack its plating, and how long it stays cracked. */
+    public static final int SHARDS = 3, CRACK_TIME = 160;
+    /** How far from it its rivets land, and how hard a vent scalds whoever is by it. */
+    private static final double RIVET_NEAR = 4.0, RIVET_FAR = 8.0;
+    private static final float SCALD = 2.0F;
 
     private int nextSlag = 60, nextBellows = 240, bellows;
+    private int shards, cracked;
+    /** The vents its unheld rivets set into, taken away when it falls or wins. */
+    private final List<BlockPos> vents = new java.util.ArrayList<>();
     /** Client side: ticks left of its throwing swing. */
     private int throwTicks;
 
@@ -109,6 +134,124 @@ public class DrownedSmith extends EternalGeneral {
         return bellows > 0;
     }
 
+    public boolean isCracked() {
+        return cracked > 0;
+    }
+
+    // --- Its trial: the rivets
+
+    @Override
+    protected Trial openTrial(ServerLevel level, AABB arena) {
+        return Trial.start(level, arena, this);
+    }
+
+    /** While its plating is whole, every blow glances off (and the Blade's charge isn't spent). */
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+        if (hasTrial() && cracked <= 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            struck();
+            level.playSound(null, blockPosition(), SoundEvents.ANVIL_PLACE, SoundSource.HOSTILE, 1.2F, 1.6F);
+            level.sendParticles(ParticleTypes.CRIT, getX(), getY(0.6), getZ(), 10, 0.6, 0.6, 0.6, 0.2);
+            if (source.getEntity() instanceof ServerPlayer player) {
+                player.sendOverlayMessage(Component.translatable("message.eternalblade2.smith.plating_holds"));
+                Ada.rivets(player);
+            }
+            return false;
+        }
+        return super.hurtServer(level, source, damage);
+    }
+
+    /** Its slam drives a rivet into the floor round it for each player in its trial. */
+    private void driveRivets(ServerLevel level) {
+        Trial trial = trial();
+        if (trial == null) return;
+        int count = trial.players();
+        BlockState rivet = ModBlocks.RIVET.get().defaultBlockState();
+        for (int i = 0, tries = 0; i < count && tries < 40; tries++) {
+            double angle = getRandom().nextDouble() * Math.PI * 2, r = RIVET_NEAR + getRandom().nextDouble() * (RIVET_FAR - RIVET_NEAR);
+            BlockPos at = BlockPos.containing(getX() + Math.cos(angle) * r, getY() + 0.5, getZ() + Math.sin(angle) * r);
+            BlockState here = level.getBlockState(at);
+            boolean water = here.is(Blocks.WATER) && here.getFluidState().isSource();
+            if (!(water || here.isAir()) || !level.getBlockState(at.below()).isFaceSturdy(level, at.below(), net.minecraft.core.Direction.UP)) continue;
+            if (!trial.contains(Vec3.atCenterOf(at))) continue;
+            level.setBlock(at, rivet.setValue(RivetBlock.WATERLOGGED, water), Block.UPDATE_ALL);
+            level.sendParticles(ParticleTypes.LAVA, at.getX() + 0.5, at.getY() + 0.2, at.getZ() + 0.5, 6, 0.2, 0.1, 0.2, 0.0);
+            i++;
+        }
+        level.playSound(null, blockPosition(), SoundEvents.ANVIL_USE, SoundSource.HOSTILE, 2.0F, 0.6F);
+    }
+
+    /** A rivet was shattered: a shard of cold iron flies into it, and enough of them crack its plating. */
+    public void shard(ServerLevel level, BlockPos from) {
+        Vec3 a = Vec3.atCenterOf(from), b = position().add(0.0, getBbHeight() * 0.6, 0.0);
+        for (int i = 0; i <= 10; i++) {
+            Vec3 at = a.lerp(b, i / 10.0);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 2, 0.05, 0.05, 0.05, 0.0);
+        }
+        level.playSound(null, blockPosition(), SoundEvents.IRON_GOLEM_HURT, SoundSource.HOSTILE, 2.0F, 1.2F);
+        if (cracked > 0) return;
+        if (++shards < SHARDS) return;
+        shards = 0;
+        cracked = CRACK_TIME;
+        level.playSound(null, blockPosition(), SoundEvents.ANVIL_BREAK, SoundSource.HOSTILE, 3.0F, 0.5F);
+        level.playSound(null, blockPosition(), SoundEvents.IRON_GOLEM_DAMAGE, SoundSource.HOSTILE, 3.0F, 0.5F);
+        Trial trial = trial();
+        if (trial != null) {
+            for (ServerPlayer player : trial.inside()) player.sendOverlayMessage(Component.translatable("message.eternalblade2.smith.cracked"));
+        }
+    }
+
+    /** A rivet nobody stood in sets into a magma vent, which drags the water down. */
+    public void vent(ServerLevel level, BlockPos at) {
+        level.setBlock(at, Blocks.MAGMA_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
+        level.sendParticles(ParticleTypes.LAVA, at.getX() + 0.5, at.getY() + 1.0, at.getZ() + 0.5, 12, 0.3, 0.2, 0.3, 0.0);
+        level.playSound(null, at, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 1.5F, 0.6F);
+        vents.add(at.immutable());
+    }
+
+    /** Its vents and any rivets still hot go, back to the water they were driven into. */
+    private void clearRivets(ServerLevel level) {
+        for (BlockPos at : vents) {
+            if (level.isLoaded(at) && level.getBlockState(at).is(Blocks.MAGMA_BLOCK)) {
+                level.setBlock(at, level.getFluidState(at.above()).isEmpty() ? Blocks.AIR.defaultBlockState() : Blocks.WATER.defaultBlockState(), Block.UPDATE_ALL);
+            }
+        }
+        vents.clear();
+        Trial trial = trial();
+        if (trial == null) return;
+        AABB box = trial.arena();
+        for (BlockPos at : BlockPos.betweenClosed(BlockPos.containing(getX() - 12, getY() - 2, getZ() - 12), BlockPos.containing(getX() + 12, getY() + 3, getZ() + 12))) {
+            BlockState state = level.getBlockState(at);
+            if (state.is(ModBlocks.RIVET.get()) && box.contains(Vec3.atCenterOf(at))) level.setBlock(at, RivetBlock.after(state), Block.UPDATE_ALL);
+        }
+    }
+
+    /** Its cracked plating, and its vents scalding whoever is by them. */
+    private void trialTick(ServerLevel level) {
+        if (cracked > 0) {
+            cracked--;
+            if (cracked % 5 == 0) {
+                level.sendParticles(ParticleTypes.LAVA, getX(), getY(0.6), getZ(), 2, 0.5, 0.6, 0.5, 0.0);
+                level.sendParticles(ParticleTypes.FLAME, getX(), getY(0.6), getZ(), 6, 0.6, 0.8, 0.6, 0.02);
+            }
+            if (cracked == 0) level.playSound(null, blockPosition(), SoundEvents.ANVIL_USE, SoundSource.HOSTILE, 2.0F, 1.2F);
+        }
+        if (tickCount % 20 == 0 && !vents.isEmpty()) {
+            for (BlockPos at : vents) {
+                for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, new AABB(at).inflate(1.0, 2.0, 1.0),
+                        p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {
+                    player.hurtServer(level, level.damageSources().hotFloor(), SCALD);
+                }
+            }
+        }
+    }
+
+    @Override
+    public void onWipe(ServerLevel level, Trial trial) {
+        clearRivets(level);
+        super.onWipe(level, trial);
+    }
+
     @Override
     public boolean canBreatheUnderwater() {
         return true;
@@ -122,6 +265,7 @@ public class DrownedSmith extends EternalGeneral {
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        trialTick(level);
         if (stoked() && getAttributeBaseValue(Attributes.MOVEMENT_SPEED) < STOKED_SPEED) {
             getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(STOKED_SPEED);
             level.playSound(null, blockPosition(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.HOSTILE, 2.0F, 0.6F);
@@ -176,6 +320,7 @@ public class DrownedSmith extends EternalGeneral {
         }
         level.sendParticles(ParticleTypes.BUBBLE_POP, getX(), getY() + 0.5, getZ(), 80, reach / 2, 0.5, reach / 2, 0.2);
         level.playSound(null, blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 3.0F, 0.5F);
+        driveRivets(level);
         entityData.set(BELLOWS, false);
         nextBellows = stoked() ? BELLOWS_GAP_STOKED : BELLOWS_GAP;
         nextSlag = 30;
@@ -226,6 +371,7 @@ public class DrownedSmith extends EternalGeneral {
         super.die(source);
         if (!(level() instanceof ServerLevel level)) return;
         FortressSites.get(level.getServer()).markSmithDefeated();
+        clearRivets(level);
         level.sendParticles(ParticleTypes.BUBBLE_POP, getX(), getY(1.0), getZ(), 120, 1.0, 1.0, 1.0, 0.2);
         level.playSound(null, blockPosition(), SoundEvents.IRON_GOLEM_DEATH, SoundSource.HOSTILE, 4.0F, 0.4F);
         spawnAtLocation(level, new ItemStack(ModItems.SMITH_ORDERS.get()));
@@ -249,6 +395,19 @@ public class DrownedSmith extends EternalGeneral {
     @Override
     public float getVoicePitch() {
         return 0.5F;
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.store("vents", BlockPos.CODEC.listOf(), List.copyOf(vents));
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        vents.clear();
+        vents.addAll(input.read("vents", BlockPos.CODEC.listOf()).orElse(List.of()));
     }
 
     /** While it works the bellows it stands still and fights no one. */

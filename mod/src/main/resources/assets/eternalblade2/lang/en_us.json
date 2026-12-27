@@ -363,5 +363,10 @@
   "message.eternalblade2.quartermaster.balanced": "Its books balance: the blow glances off",
   "message.eternalblade2.quartermaster.books_out": "Its books are out! Strike now",
   "ada.eternalblade2.fragment.books": "...its count... keeps it whole... the clerks... tallies... the ledger...",
-  "ada.eternalblade2.books": "While its books balance, nothing lands. Its clerks are hiding in the racks out in the vault hall: kill them, take their tallies to a ledger stand, and throw its books out. Then hit it."
+  "ada.eternalblade2.books": "While its books balance, nothing lands. Its clerks are hiding in the racks out in the vault hall: kill them, take their tallies to a ledger stand, and throw its books out. Then hit it.",
+  "block.eternalblade2.rivet": "Rivet",
+  "message.eternalblade2.smith.plating_holds": "Its plating holds: the blow glances off",
+  "message.eternalblade2.smith.cracked": "Its plating cracks! Strike now",
+  "ada.eternalblade2.fragment.rivets": "...its plating... nothing lands... the rivets... stand in them... before they set...",
+  "ada.eternalblade2.rivets": "Its plating's whole: nothing lands. When it slams the floor it drives rivets in round it. Stand in each one before it sets and the cold iron flies back into it. Three, and its plating cracks."
 }
