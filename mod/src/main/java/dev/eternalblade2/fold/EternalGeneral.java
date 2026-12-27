@@ -36,6 +36,9 @@ import org.jspecify.annotations.Nullable;
  *   <li>Its body scales with the players fighting it ({@link #scaleBody}, DESIGN.md "One player or four"), keeping the
  *       share that's left.</li>
  *   <li>It goes after anyone carrying a trial's charges ({@link dev.eternalblade2.trial.Charges}).</li>
+ *   <li>Its trial (DESIGN.md, "The trials"): given its fortress as an arena ({@link #setTrialArena}), it runs the trial
+ *       its kind opens ({@link #openTrial}) over it, scaling its body to the players in it; a wipe sends it back where
+ *       it came from, gone until someone walks in again.</li>
  *   <li>It keeps to its fortress: it gives up on anyone more than {@link #LEASH} blocks from where it woke, and with no
  *       one to fight walks back there.</li>
  *   <li>A boss bar, seen by whoever can see it; it never despawns.</li>
@@ -43,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  *
  * <p>Below half its body it's "stoked" ({@link #stoked}), which each general takes its own way.
  */
-public abstract class EternalGeneral extends Monster {
+public abstract class EternalGeneral extends Monster implements dev.eternalblade2.trial.Trial.Host {
     /** The most any hit but the charged Blade's does. */
     public static final float OTHER_HIT = 20.0F;
     /** How far from where it woke it will follow anyone. */
@@ -61,6 +64,9 @@ public abstract class EternalGeneral extends Monster {
     private boolean mendStoppedByLight;
     private long lastStruck;
     private boolean mending;
+    /** The fortress its trial runs over, kept; and the trial running now, made again after a reload. */
+    private net.minecraft.world.phys.@Nullable AABB trialArena;
+    private dev.eternalblade2.trial.@Nullable Trial trial;
 
     protected EternalGeneral(EntityType<? extends EternalGeneral> type, Level level, float maxBody, BossEvent.BossBarColor color) {
         super(type, level);
@@ -120,6 +126,42 @@ public abstract class EternalGeneral extends Monster {
         return mending;
     }
 
+    /** Gives it its trial's arena: its fortress, or the part of it the trial runs over. */
+    public void setTrialArena(net.minecraft.world.phys.AABB arena) {
+        this.trialArena = arena;
+    }
+
+    public boolean hasTrial() {
+        return trialArena != null;
+    }
+
+    /** The trial running now, if any. */
+    public dev.eternalblade2.trial.@Nullable Trial trial() {
+        return trial != null && !trial.ended() ? trial : null;
+    }
+
+    /** Starts its kind's trial over {@code arena}: each general adds its own pieces. */
+    protected dev.eternalblade2.trial.@Nullable Trial openTrial(ServerLevel level, net.minecraft.world.phys.AABB arena) {
+        return null;
+    }
+
+    @Override
+    public boolean alive() {
+        return isAlive() && !isRemoved();
+    }
+
+    /** Its trial was lost: it goes back where it came from, to come out whole for whoever walks in next. */
+    @Override
+    public void onWipe(ServerLevel level, dev.eternalblade2.trial.Trial trial) {
+        discard();
+    }
+
+    /** Half again its body for each more player in its trial, up to four times. */
+    @Override
+    public void onPlayers(ServerLevel level, dev.eternalblade2.trial.Trial trial, int players) {
+        scaleBody(dev.eternalblade2.trial.Trial.bodyScale(players));
+    }
+
     /** Below half its body. */
     public boolean stoked() {
         return body < maxBody / 2;
@@ -173,6 +215,10 @@ public abstract class EternalGeneral extends Monster {
         output.putInt("mend_delay", mendDelay);
         output.putFloat("mend_rate", mendRate);
         output.putBoolean("mend_light", mendStoppedByLight);
+        if (trialArena != null) {
+            output.store("trial_from", net.minecraft.world.phys.Vec3.CODEC, new net.minecraft.world.phys.Vec3(trialArena.minX, trialArena.minY, trialArena.minZ));
+            output.store("trial_to", net.minecraft.world.phys.Vec3.CODEC, new net.minecraft.world.phys.Vec3(trialArena.maxX, trialArena.maxY, trialArena.maxZ));
+        }
         if (home != null) output.store("home", BlockPos.CODEC, home);
     }
 
@@ -185,6 +231,9 @@ public abstract class EternalGeneral extends Monster {
         mendDelay = input.getIntOr("mend_delay", 0);
         mendRate = input.getFloatOr("mend_rate", 0.0F);
         mendStoppedByLight = input.getBooleanOr("mend_light", false);
+        var from = input.read("trial_from", net.minecraft.world.phys.Vec3.CODEC);
+        var to = input.read("trial_to", net.minecraft.world.phys.Vec3.CODEC);
+        trialArena = from.isPresent() && to.isPresent() ? new net.minecraft.world.phys.AABB(from.get(), to.get()) : null;
         setBody(input.getFloatOr("body", maxBody));
     }
 
@@ -215,6 +264,7 @@ public abstract class EternalGeneral extends Monster {
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         bossEvent.setProgress(body / maxBody);
+        if (trialArena != null && (trial == null || trial.ended())) trial = openTrial(level, trialArena);
         if (tickCount % 20 == 0) {
             LivingEntity current = getTarget();
             if (!(current instanceof net.minecraft.world.entity.player.Player held) || dev.eternalblade2.trial.Charges.count(held) == 0) {

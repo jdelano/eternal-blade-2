@@ -17,22 +17,32 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** A bolt of unmaking, thrown by the hiders of the trials ({@link Bearer}): it flies straight and hurts what it hits. */
+/**
+ * A bolt thrown by the hiders of the trials: the bearers' unmaking ({@link Bearer}), the Quartermaster's clerks' quills
+ * ({@link dev.eternalblade2.fold.Clerk}). It flies straight and hurts what it hits; it never hits a hider or a general.
+ */
 public class UnmakingBolt extends Fireball {
     public static final float DAMAGE = 4.0F;
     private static final double SPEED = 0.7;
     private static final int LIFE = 100;
+    private float damage = DAMAGE;
 
     public UnmakingBolt(EntityType<? extends UnmakingBolt> type, Level level) {
         super(type, level);
     }
 
     public static UnmakingBolt thrown(ServerLevel level, LivingEntity owner, LivingEntity target) {
+        return thrown(level, owner, target, new ItemStack(ModItems.CHARGE.get()), DAMAGE);
+    }
+
+    /** A bolt that looks like {@code look} and does {@code damage}. */
+    public static UnmakingBolt thrown(ServerLevel level, LivingEntity owner, LivingEntity target, ItemStack look, float damage) {
         UnmakingBolt bolt = new UnmakingBolt(ModEntities.UNMAKING_BOLT.get(), level);
         bolt.setOwner(owner);
+        bolt.damage = damage;
         Vec3 at = owner.getEyePosition().add(owner.getLookAngle().scale(0.6));
         bolt.setPos(at);
-        bolt.setItem(new ItemStack(ModItems.CHARGE.get()));
+        bolt.setItem(look);
         Vec3 to = target.getEyePosition().subtract(at);
         bolt.setDeltaMovement(to.lengthSqr() < 1.0E-4 ? Vec3.ZERO : to.normalize().scale(SPEED));
         bolt.accelerationPower = 0.0;
@@ -57,13 +67,13 @@ public class UnmakingBolt extends Fireball {
 
     @Override
     protected boolean canHitEntity(Entity entity) {
-        return !(entity instanceof Bearer) && super.canHitEntity(entity);
+        return !(entity instanceof Bearer) && !(entity instanceof dev.eternalblade2.fold.EternalGeneral) && super.canHitEntity(entity);
     }
 
     @Override
     protected void onHitEntity(EntityHitResult hit) {
         if (level() instanceof ServerLevel level && hit.getEntity() instanceof LivingEntity target) {
-            target.hurtServer(level, damageSources().indirectMagic(this, getOwner()), DAMAGE);
+            target.hurtServer(level, damageSources().indirectMagic(this, getOwner()), damage);
         }
     }
 

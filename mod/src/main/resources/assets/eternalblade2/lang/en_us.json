@@ -355,5 +355,13 @@
   "hud.eternalblade2.charges_full": "Full hand",
   "ada.eternalblade2.fragment.vents": "...the heat... it's building... stand on the grates... vent it...",
   "ada.eternalblade2.vents": "The furnace core is heating up. Stand on a vent grate to vent it, and get back to one before the heat takes you.",
-  "death.attack.eternalblade2.wipe.player": "%1$s was unmade with the trial, fighting %2$s"
+  "death.attack.eternalblade2.wipe.player": "%1$s was unmade with the trial, fighting %2$s",
+  "block.eternalblade2.ledger": "Ledger Stand",
+  "item.eternalblade2.quill": "Quill",
+  "entity.eternalblade2.clerk": "Clerk",
+  "trial.eternalblade2.ledger": "Tallies in the ledger",
+  "message.eternalblade2.quartermaster.balanced": "Its books balance: the blow glances off",
+  "message.eternalblade2.quartermaster.books_out": "Its books are out! Strike now",
+  "ada.eternalblade2.fragment.books": "...its count... keeps it whole... the clerks... tallies... the ledger...",
+  "ada.eternalblade2.books": "While its books balance, nothing lands. Its clerks are hiding in the racks out in the vault hall: kill them, take their tallies to a ledger stand, and throw its books out. Then hit it."
 }

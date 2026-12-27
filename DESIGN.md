@@ -266,6 +266,14 @@ tune.
   Below half its body it's stocked up: faster, three crates to a throw, counting more often, two crates at a time.
   When it falls it drops Entropy's orders to it, which point to the Drowned Smith under the Static Sea, and its key;
   the Tidewalker's Astrolabe wakes in every player's Crown. These numbers are drafts.
+- **Its trial, the books** ([The generals](#the-generals)): while its books balance, every blow glances off it and the
+  Blade's charge isn't spent, and the first time Ada says what to do. Its clerks, little strongboxes on legs with
+  quills behind their lids, come out two at a time (one more for each more player) in the aisles between the vault
+  hall's racks and hide among them, flicking quills; each one killed drops a tally, a charge, and another comes out
+  five seconds after. Three tallies (two more for each more player) banked in either of the two ledger stands on the
+  counting room's dais throw its books out: it stands slumped over its torn ledger for six seconds, when every blow
+  lands. Its count is crates to dodge, no longer a time to hit it. Its clerks go when it falls or wins. These numbers
+  are drafts.
 - **The strongbox:** locked to the Quartermaster's key, and it can't be broken open. Inside (drafts): a crafting
   terminal and two more storage disks for the network, and a Flux Plug, two Flux Points and Flux dust, to carry power
   further.
@@ -608,6 +616,10 @@ game:
   Stokehold built before them), the heat's forty seconds, the Stoker going for whoever holds a grate, and Ada's broken
   word about the grates the first time. A wipe sends it back into its furnace, to come out whole for whoever walks in
   next.
+- **The Quartermaster's books:** its clerks, a new kind of hider, and the Hoard's two ledger stands, a new kind of
+  bank (put in over the old lecterns when it next wakes, in a Hoard built before them); its daze, slumped over its
+  torn ledger; and generals now run their trials in general: given their fortress as an arena, each opens its own
+  trial over it, scales its body to the players in it, and goes back where it came from on a wipe.
 
 Still to try with a team: the scaling has only been seen with one player.
 ### The Cores and the vaults
@@ -785,7 +797,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    are built too: every biome and fortress of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
-   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the Stoker's vents.*
+   the scaling), then each general's trial, in fortress order. *Started: the pieces, the Stoker's vents and the Quartermaster's books.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
 8. **Home:** the dimension and Eternal Hall, room by room, and Ada.

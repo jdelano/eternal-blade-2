@@ -27,6 +27,7 @@ public class QuartermasterRenderer extends MobRenderer<Quartermaster, Quartermas
         state.attackTime = quartermaster.getAttackAnim(partialTicks);
         state.throwAnim = quartermaster.getThrowAnim(partialTicks);
         state.counting = quartermaster.isCounting();
+        state.dazed = quartermaster.isDazed();
     }
 
     @Override

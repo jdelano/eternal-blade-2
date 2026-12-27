@@ -49,6 +49,10 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<Slag>> SLAG = ENTITIES.registerEntityType("slag",
             Slag::new, MobCategory.MISC, builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(6).updateInterval(5));
 
+    /** The Quartermaster's clerks (fold/Clerk), the hiders of its trial. */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.fold.Clerk>> CLERK = ENTITIES.registerEntityType("clerk",
+            dev.eternalblade2.fold.Clerk::new, MobCategory.MONSTER, builder -> builder.sized(0.7F, 0.95F).clientTrackingRange(8));
+
     /** The Crucible's general (fold/CrucibleLord); it casts the Smith's slag. */
     public static final DeferredHolder<EntityType<?>, EntityType<CrucibleLord>> CRUCIBLE_LORD = ENTITIES.registerEntityType("crucible_lord",
             CrucibleLord::new, MobCategory.MONSTER, builder -> builder.sized(1.9F, 3.6F).fireImmune().clientTrackingRange(6));
@@ -115,6 +119,7 @@ public final class ModEntities {
             event.put(HERALD.get(), Herald.createAttributes().build());
             event.put(BEARER.get(), dev.eternalblade2.trial.Bearer.createAttributes().build());
             event.put(STRAY.get(), dev.eternalblade2.trial.Stray.createAttributes().build());
+            event.put(CLERK.get(), dev.eternalblade2.fold.Clerk.createAttributes().build());
         });
     }
 }

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "eternalblade2:block/ledger"
+    },
+    "lit=true": {
+      "model": "eternalblade2:block/ledger_lit"
+    }
+  }
+}

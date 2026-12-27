@@ -1500,14 +1500,24 @@ public final class FortressSites extends SavedData {
         Canvas c = new Canvas(level, hoard.get(), hoardBack);
         AABB fortress = new AABB(Vec3.atLowerCornerOf(c.pos(-Hoard.HALF_WIDTH - 1, -2, -1)),
                 Vec3.atLowerCornerOf(c.pos(Hoard.HALF_WIDTH + 1, 18, Hoard.DEPTH + 1)));
-        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, fortress, player -> !player.isSpectator());
-        // It may have followed someone out, up to its leash: look that far round the Hoard for it.
-        if (inside.isEmpty() || !level.getEntitiesOfClass(Quartermaster.class, fortress.inflate(Quartermaster.LEASH + 8)).isEmpty()) return;
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, fortress, player -> !player.isSpectator() && player.isAlive());
+        // It may have followed someone out, up to its leash: look that far round the Hoard for it. One woken before it
+        // had its trial is given it.
+        List<Quartermaster> awake = level.getEntitiesOfClass(Quartermaster.class, fortress.inflate(Quartermaster.LEASH + 8));
+        for (Quartermaster old : awake) {
+            if (!old.hasTrial()) {
+                Hoard.placeLedgers(c);
+                old.setTrialSite(Hoard.arena(c), Hoard.ledgers(c), Hoard.clerkSpots(c));
+            }
+        }
+        if (inside.isEmpty() || !awake.isEmpty()) return;
         Quartermaster quartermaster = ModEntities.QUARTERMASTER.get().create(level, EntitySpawnReason.EVENT);
         if (quartermaster == null) return;
         BlockPos at = c.pos(0, 1, Hoard.QUARTERMASTER_SPAWN);
         quartermaster.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         quartermaster.setHome(at);
+        Hoard.placeLedgers(c);
+        quartermaster.setTrialSite(Hoard.arena(c), Hoard.ledgers(c), Hoard.clerkSpots(c));
         level.addFreshEntity(quartermaster);
         level.playSound(null, at, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.HOSTILE, 4.0F, 0.4F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.quartermaster.wakes"));

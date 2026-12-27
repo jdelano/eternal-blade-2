@@ -1477,6 +1477,85 @@ def stray():
     save(img, "stray", "entity")
 
 
+def clerk():
+    """One of the Quartermaster's clerks: a little strongbox of dark wood banded with iron, a brass lock plate, two violet
+    eyes glinting under its lid, a white quill behind it, short iron legs. Laid out as ClerkModel's boxes, 64 by 32."""
+    rnd = random.Random(90)
+    img = Image.new("RGBA", (64, 32))
+    px = img.load()
+    wood, iron, brass = (104, 70, 42), (62, 62, 68), (200, 160, 60)
+
+    def body(face, x, y, w, h):
+        c = wood
+        if x in (0, w - 1) or (face in ("front", "back", "left", "right") and y == h // 2):
+            c = iron
+        if face == "front" and y == 1 and x in (2, 3, w - 4, w - 3):
+            c = (220, 160, 255) if x in (3, w - 4) else (120, 60, 200)
+        return shade(c, 1 + rnd.uniform(-0.08, 0.08))
+
+    def plate(face, x, y, w, h):
+        return shade(brass if not (face == "front" and y == 1) else (40, 30, 20), 1 + rnd.uniform(-0.05, 0.05))
+
+    def lid(face, x, y, w, h):
+        c = iron if x in (0, w - 1) or (face != "top" and face != "bottom" and y == 0) else wood
+        return shade(c, 1 + rnd.uniform(-0.08, 0.08))
+
+    def quill(face, x, y, w, h):
+        if y >= h - 2:
+            return shade((40, 34, 30), 1.0)
+        return shade((236, 232, 224) if (x + y) % 3 else (200, 196, 190), 1 + rnd.uniform(-0.04, 0.04))
+
+    def leg(face, x, y, w, h):
+        return shade(iron, 1 + rnd.uniform(-0.1, 0.1))
+
+    box(px, 0, 0, 10, 8, 8, body)
+    box(px, 36, 0, 2, 3, 1, plate)
+    box(px, 0, 16, 10, 3, 8, lid)
+    box(px, 36, 16, 1, 9, 3, quill)
+    box(px, 46, 0, 2, 4, 2, leg)
+    box(px, 46, 6, 2, 4, 2, leg)
+    save(img, "clerk", "entity")
+
+    # The quill in flight.
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for i in range(2, 14):
+        for w in range(-2, 3):
+            x, y = i + (w if w < 0 else 0), 15 - i + (w if w > 0 else 0)
+            if 0 <= x < 16 and 0 <= y < 16 and abs(w) <= (2 if i < 11 else 1):
+                px[x, y] = shade((236, 232, 224) if w else (180, 176, 170), 1 + rnd.uniform(-0.04, 0.04))
+    for i in range(0, 3):
+        px[i, 15 - i] = shade((40, 34, 30), 1.0)
+    save(img, "quill", "item")
+
+    # The Hoard's ledger stands: an open ledger on a desk of dark wood, its pages ruled; lit, the ruling glows gold.
+    for lit in (False, True):
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                c = (70, 46, 28)
+                if 2 <= x <= 13 and 3 <= y <= 12:
+                    c = (120, 30, 30) if x in (2, 13) or y in (3, 12) else (232, 222, 196)
+                    if x in (7, 8) and 3 < y < 12:
+                        c = (150, 130, 100)
+                    elif 3 < y < 12 and y % 2 == 0 and x not in (2, 13):
+                        c = (240, 190, 70) if lit else (150, 140, 120)
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.05, 0.05))
+        save(img, "ledger_top" + ("_lit" if lit else ""))
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            c = (70, 46, 28)
+            if y in (0, 15) or x in (0, 15):
+                c = (180, 140, 60)
+            elif y % 4 == 0:
+                c = (56, 36, 22)
+            px[x, y] = shade(c, 1 + rnd.uniform(-0.06, 0.06))
+    save(img, "ledger_side")
+
+
 ash()
 ashstone()
 relay()
@@ -1518,3 +1597,4 @@ orders("the_way_out", (80, 200, 230))
 trial_pieces()
 bearer()
 stray()
+clerk()

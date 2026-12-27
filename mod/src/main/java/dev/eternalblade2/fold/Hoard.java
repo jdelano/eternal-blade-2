@@ -15,7 +15,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.LockCode;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
@@ -40,7 +39,7 @@ import net.neoforged.fml.ModList;
  *       full of salvage ({@link HoardStores}), a terminal and a power cell, cabled together under the floor. It's dead
  *       until it has power.</li>
  *   <li>The counting room behind, the Quartermaster's ({@link Quartermaster}) and its arena, with its strongbox, locked to
- *       the key it drops.</li>
+ *       the key it drops, and its two ledger stands, the banks of its trial.</li>
  * </ul>
  *
  * <p>Walls of Fold brick, which can't be broken; the network, racks and chest are the player's.
@@ -218,10 +217,38 @@ public final class Hoard {
         c.fill(-6, 1, dais, 6, 1, DEPTH - 1, bricks);
         c.fill(-5, 1, dais, 5, 1, DEPTH - 2, tiles);
         c.fill(-2, 1, dais - 1, 2, 1, dais - 1, bricks);
-        for (int x : new int[] {-3, 3}) {
-            c.set(x, 2, dais + 1, Blocks.LECTERN.defaultBlockState().setValue(LecternBlock.FACING, c.front));
-        }
+        placeLedgers(c);
         strongbox(c, 0, 2, DEPTH - 2);
+    }
+
+    /** The counting room's two ledger stands, on the dais, in world terms: the Quartermaster's trial's banks. */
+    public static List<BlockPos> ledgers(Canvas c) {
+        return List.of(c.pos(-3, 2, DEPTH - 4), c.pos(3, 2, DEPTH - 4));
+    }
+
+    /** Sets the ledger stands (again, in a Hoard built before they were the trial's, over the lecterns there were). */
+    public static void placeLedgers(Canvas c) {
+        for (BlockPos pos : ledgers(c)) {
+            if (!c.level.getBlockState(pos).is(ModBlocks.LEDGER.get())) {
+                c.level.setBlock(pos, ModBlocks.LEDGER.get().defaultBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            }
+        }
+    }
+
+    /** Where the Quartermaster's clerks come out to work: the aisles between the vault hall's racks, in world terms. */
+    public static List<BlockPos> clerkSpots(Canvas c) {
+        List<BlockPos> spots = new java.util.ArrayList<>();
+        for (int x : new int[] {-11, -6, 6, 11}) {
+            for (int z : new int[] {12, 21}) spots.add(c.pos(x, 1, z));
+        }
+        return spots;
+    }
+
+    /** The Hoard inside its walls, office to counting room: the Quartermaster's trial's arena, in world terms. */
+    public static net.minecraft.world.phys.AABB arena(Canvas c) {
+        BlockPos a = c.pos(-HALF_WIDTH, 0, 0), b = c.pos(HALF_WIDTH, HEIGHT + 2, DEPTH);
+        return new net.minecraft.world.phys.AABB(Math.min(a.getX(), b.getX()), a.getY(), Math.min(a.getZ(), b.getZ()),
+                Math.max(a.getX(), b.getX()) + 1, b.getY() + 1, Math.max(a.getZ(), b.getZ()) + 1);
     }
 
     /** The strongbox: a chest of the Hoard's best stock, which only the Quartermaster's key opens. */

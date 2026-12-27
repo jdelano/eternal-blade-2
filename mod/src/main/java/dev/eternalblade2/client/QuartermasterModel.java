@@ -100,6 +100,17 @@ public class QuartermasterModel extends EntityModel<QuartermasterRenderState> {
             head.xRot = 0.4F;
             rightArm.xRot = -0.25F + Mth.sin(state.ageInTicks * 0.6F) * 0.18F;
         }
+        if (state.dazed) {
+            // Its books out: slumped and swaying, head hung, the torn ledger dangling, the key dragging.
+            body.xRot = 0.3F;
+            body.zRot = Mth.sin(state.ageInTicks * 0.12F) * 0.12F;
+            head.xRot = 0.8F;
+            head.zRot = Mth.sin(state.ageInTicks * 0.2F) * 0.2F;
+            leftArm.xRot = 0.35F;
+            leftArm.zRot = -0.3F;
+            rightArm.xRot = 0.2F;
+            rightArm.zRot = 0.25F;
+        }
         if (state.throwAnim > 0.0F) {
             // Back over its shoulder to the pack, then forward and down.
             float through = 1.0F - state.throwAnim;

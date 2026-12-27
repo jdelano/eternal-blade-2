@@ -91,6 +91,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> WARD = ITEMS.registerSimpleBlockItem(ModBlocks.WARD);
     public static final DeferredItem<BlockItem> BANK = ITEMS.registerSimpleBlockItem(ModBlocks.BANK);
     public static final DeferredItem<BlockItem> PEDESTAL = ITEMS.registerSimpleBlockItem(ModBlocks.PEDESTAL);
+    public static final DeferredItem<BlockItem> LEDGER = ITEMS.registerSimpleBlockItem(ModBlocks.LEDGER);
+    /** A clerk's quill (fold/Clerk): only what one looks like in flight. */
+    public static final DeferredItem<Item> QUILL = ITEMS.registerSimpleItem("quill");
     public static final DeferredItem<Item> CHARGE = ITEMS.registerSimpleItem("charge");
     public static final DeferredItem<dev.eternalblade2.trial.BurdenItem> SUN_LAMP = ITEMS.registerItem("sun_lamp",
             dev.eternalblade2.trial.BurdenItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());

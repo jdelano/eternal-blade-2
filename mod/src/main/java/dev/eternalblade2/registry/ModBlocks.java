@@ -121,6 +121,10 @@ public final class ModBlocks {
     public static final DeferredBlock<dev.eternalblade2.trial.BankBlock> BANK = BLOCKS.registerBlock("bank", dev.eternalblade2.trial.BankBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(-1.0F, 3600000.0F).noLootTable()
                     .sound(SoundType.DEEPSLATE).lightLevel(state -> state.getValue(dev.eternalblade2.trial.BankBlock.LIT) ? 13 : 3));
+    /** The Hoard's ledger stands: banks too, taking the tallies its clerks drop (fold/Quartermaster's trial). */
+    public static final DeferredBlock<dev.eternalblade2.trial.BankBlock> LEDGER = BLOCKS.registerBlock("ledger", dev.eternalblade2.trial.BankBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.WOOD).lightLevel(state -> state.getValue(dev.eternalblade2.trial.BankBlock.LIT) ? 10 : 0));
     public static final DeferredBlock<dev.eternalblade2.trial.PedestalBlock> PEDESTAL = BLOCKS.registerBlock("pedestal", dev.eternalblade2.trial.PedestalBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
                     .sound(SoundType.DEEPSLATE).lightLevel(state -> state.getValue(dev.eternalblade2.trial.PedestalBlock.FULL) ? 15 : 2));

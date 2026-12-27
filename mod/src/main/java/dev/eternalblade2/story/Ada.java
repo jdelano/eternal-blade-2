@@ -99,6 +99,17 @@ public final class Ada {
     public static final int HINT_VOICE = 4096;
     /** {@link ModAttachments#ADA_HINTS}: Ada has told this player about the Stokehold's vents (fold/Stoker's trial). */
     public static final int HINT_VENTS = 8192;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has told this player about the Quartermaster's books (fold/Quartermaster's trial). */
+    public static final int HINT_BOOKS = 16384;
+
+    /** Once per player: Ada's word the first time a blow glances off the Quartermaster while its books balance. */
+    public static void books(ServerPlayer player) {
+        int hints = player.getData(ModAttachments.ADA_HINTS);
+        if ((hints & HINT_BOOKS) != 0) return;
+        player.setData(ModAttachments.ADA_HINTS, hints | HINT_BOOKS);
+        boolean clear = FortressSites.get(player.level().getServer()).relayLit();
+        say(player, clear ? "ada.eternalblade2.books" : "ada.eternalblade2.fragment.books", !clear);
+    }
 
     /** Once per player: Ada's word, broken or clear, the first time they're in the Stoker's trial. */
     public static void vents(ServerPlayer player) {

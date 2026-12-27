@@ -1,5 +1,11 @@
 package dev.eternalblade2.fold;
 
+import net.minecraft.world.item.Items;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.phys.AABB;
+import dev.eternalblade2.registry.ModEntities;
+import dev.eternalblade2.trial.Trial;
 import dev.eternalblade2.item.EternalBladeItem;
 import dev.eternalblade2.registry.ModItems;
 import dev.eternalblade2.story.Ada;
@@ -63,6 +69,13 @@ import org.jspecify.annotations.Nullable;
  * Below half its body it's <b>stocked up</b>: faster, throwing three crates at once, counting more often, and dropping
  * two crates at a time.
  *
+ * <p>Its trial is the books (DESIGN.md, "The trials"): while its books balance, every blow glances off it and the Blade's
+ * charge isn't spent (Ada says so the first time). Its {@link Clerk}s, {@link #CLERKS} at a time (one more for each
+ * more player), work among the vault hall's barrel racks, hiding from whoever comes; each one killed drops a tally (a
+ * charge). Three tallies banked in a ledger stand in the counting room (two more for each more player) throw its books
+ * out: it stands dazed over its torn ledger for {@link #DAZE_TIME} ticks, when every blow lands. Its count is no longer
+ * a time to hit it, only crates to dodge.
+ *
  * <p>When it falls it drops Entropy's orders to it and its key, which opens the strongbox in its counting room, and the
  * Tidewalker's Astrolabe wakes in every player's Crown ({@link FortressSites}).
  */
@@ -77,8 +90,15 @@ public class Quartermaster extends EternalGeneral {
     public static final int THROW_TIME = 12;
     private static final EntityDataAccessor<Boolean> COUNTING = SynchedEntityData.defineId(Quartermaster.class, EntityDataSerializers.BOOLEAN);
     private static final DustParticleOptions MARK = new DustParticleOptions(0xE8B840, 1.4F);
+    private static final EntityDataAccessor<Boolean> DAZED = SynchedEntityData.defineId(Quartermaster.class, EntityDataSerializers.BOOLEAN);
+    /** Clerks at work at once with one player; how long after one falls the next comes out; how long it stays dazed. */
+    public static final int CLERKS = 2, CLERK_GAP = 100, DAZE_TIME = 120;
+    /** Tallies to throw its books out with one player, and how many more for each more. */
+    public static final int TALLIES = 3, TALLIES_PER_PLAYER = 2;
 
     private int nextToss = 60, nextCount = 300, count;
+    private int dazed, nextClerk;
+    private List<BlockPos> ledgers = List.of(), clerkSpots = List.of();
     /** Client side: ticks left of its throwing swing. */
     private int throwTicks;
 
@@ -102,12 +122,14 @@ public class Quartermaster extends EternalGeneral {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(COUNTING, false);
+        builder.define(DAZED, false);
     }
 
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new CountGoal());
+        goalSelector.addGoal(1, new DazedGoal());
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0, true));
         goalSelector.addGoal(6, new HomeGoal());
         goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 16.0F));
@@ -126,7 +148,111 @@ public class Quartermaster extends EternalGeneral {
 
     @Override
     protected boolean busy() {
-        return count > 0;
+        return count > 0 || dazed > 0;
+    }
+
+    public boolean isDazed() {
+        return entityData.get(DAZED);
+    }
+
+    // --- Its trial: the books
+
+    /** Its trial: the Hoard, the ledger stands that take tallies, and where its clerks come out to work. */
+    public void setTrialSite(AABB arena, List<BlockPos> ledgers, List<BlockPos> clerkSpots) {
+        setTrialArena(arena);
+        this.ledgers = List.copyOf(ledgers);
+        this.clerkSpots = List.copyOf(clerkSpots);
+    }
+
+    @Override
+    protected Trial openTrial(ServerLevel level, AABB arena) {
+        return Trial.start(level, arena, this).bank(Component.translatable("trial.eternalblade2.ledger"), ledgers, TALLIES, TALLIES_PER_PLAYER);
+    }
+
+    /** While its books balance, every blow glances off (and the Blade's charge isn't spent). */
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+        if (hasTrial() && dazed <= 0 && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            struck();
+            level.playSound(null, blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 1.5F, 0.6F);
+            level.playSound(null, blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 0.6F, 1.6F);
+            level.sendParticles(ParticleTypes.ENCHANTED_HIT, getX(), getY(0.6), getZ(), 10, 0.6, 0.6, 0.6, 0.1);
+            if (source.getEntity() instanceof ServerPlayer player) {
+                player.sendOverlayMessage(Component.translatable("message.eternalblade2.quartermaster.balanced"));
+                Ada.books(player);
+            }
+            return false;
+        }
+        return super.hurtServer(level, source, damage);
+    }
+
+    /** The ledger stands took enough tallies: its books are out, and it stands dazed over its torn ledger. */
+    @Override
+    public void onBankFilled(ServerLevel level, Trial trial, ServerPlayer by) {
+        dazed = DAZE_TIME;
+        count = 0;
+        entityData.set(COUNTING, false);
+        entityData.set(DAZED, true);
+        getNavigation().stop();
+        level.playSound(null, blockPosition(), SoundEvents.BOOK_PUT, SoundSource.HOSTILE, 3.0F, 0.5F);
+        level.playSound(null, blockPosition(), SoundEvents.IRON_GOLEM_DAMAGE, SoundSource.HOSTILE, 3.0F, 0.6F);
+        tear(level, 40);
+        for (ServerPlayer player : trial.inside()) {
+            player.sendOverlayMessage(Component.translatable("message.eternalblade2.quartermaster.books_out"));
+        }
+    }
+
+    /** Torn pages flying off its ledger. */
+    private void tear(ServerLevel level, int pages) {
+        level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, Items.PAPER), getX(), getY(0.7), getZ(),
+                pages, 0.6, 0.5, 0.6, 0.12);
+    }
+
+    private void dazedTick(ServerLevel level) {
+        dazed--;
+        if (dazed % 10 == 0) tear(level, 3);
+        if (dazed <= 0) {
+            entityData.set(DAZED, false);
+            nextCount = Math.max(nextCount, 80);
+            nextToss = 30;
+            level.playSound(null, blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.HOSTILE, 3.0F, 0.8F);
+        }
+    }
+
+    /** Keeps its clerks at work while anyone is in the Hoard: as many as the players ask for, one at a time. */
+    private void tendClerks(ServerLevel level) {
+        Trial trial = trial();
+        if (trial == null || clerkSpots.isEmpty() || trial.inside().isEmpty()) return;
+        int working = level.getEntitiesOfClass(Clerk.class, trial.arena(), Clerk::isAlive).size();
+        if (working >= CLERKS + trial.extra()) {
+            nextClerk = CLERK_GAP;
+            return;
+        }
+        if (--nextClerk > 0) return;
+        nextClerk = CLERK_GAP;
+        BlockPos at = clerkSpots.get(getRandom().nextInt(clerkSpots.size()));
+        Clerk clerk = ModEntities.CLERK.get().create(level, EntitySpawnReason.MOB_SUMMONED);
+        if (clerk == null) return;
+        clerk.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, getRandom().nextFloat() * 360.0F, 0.0F);
+        level.addFreshEntity(clerk);
+        level.sendParticles(ParticleTypes.POOF, clerk.getX(), clerk.getY(0.5), clerk.getZ(), 8, 0.2, 0.2, 0.2, 0.02);
+        level.playSound(null, at, SoundEvents.CHEST_OPEN, SoundSource.HOSTILE, 1.0F, 1.6F);
+    }
+
+    /** Its clerks go with it. */
+    private void dismissClerks(ServerLevel level) {
+        Trial trial = trial();
+        AABB around = trial != null ? trial.arena() : getBoundingBox().inflate(LEASH);
+        for (Clerk clerk : level.getEntitiesOfClass(Clerk.class, around)) {
+            level.sendParticles(ParticleTypes.POOF, clerk.getX(), clerk.getY(0.5), clerk.getZ(), 8, 0.2, 0.2, 0.2, 0.02);
+            clerk.discard();
+        }
+    }
+
+    @Override
+    public void onWipe(ServerLevel level, Trial trial) {
+        dismissClerks(level);
+        super.onWipe(level, trial);
     }
 
     // --- How it fights
@@ -134,6 +260,11 @@ public class Quartermaster extends EternalGeneral {
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        tendClerks(level);
+        if (dazed > 0) {
+            dazedTick(level);
+            return;
+        }
         if (stocked() && getAttributeBaseValue(Attributes.MOVEMENT_SPEED) < STOCKED_SPEED) {
             getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(STOCKED_SPEED);
             level.playSound(null, blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0F, 0.7F);
@@ -244,6 +375,7 @@ public class Quartermaster extends EternalGeneral {
         super.die(source);
         if (!(level() instanceof ServerLevel level)) return;
         FortressSites.get(level.getServer()).markQuartermasterDefeated();
+        dismissClerks(level);
         BlockState barrel = Blocks.BARREL.defaultBlockState();
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, barrel), getX(), getY(1.0), getZ(), 120, 0.8, 0.8, 0.8, 0.2);
         level.playSound(null, blockPosition(), SoundEvents.IRON_GOLEM_DEATH, SoundSource.HOSTILE, 4.0F, 0.5F);
@@ -269,6 +401,43 @@ public class Quartermaster extends EternalGeneral {
     @Override
     public float getVoicePitch() {
         return 0.6F;
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.store("ledgers", BlockPos.CODEC.listOf(), ledgers);
+        output.store("clerk_spots", BlockPos.CODEC.listOf(), clerkSpots);
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        ledgers = input.read("ledgers", BlockPos.CODEC.listOf()).orElse(List.of());
+        clerkSpots = input.read("clerk_spots", BlockPos.CODEC.listOf()).orElse(List.of());
+    }
+
+    /** Dazed, it stands slumped over its torn ledger and fights no one. */
+    private final class DazedGoal extends Goal {
+        DazedGoal() {
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK, Flag.JUMP));
+        }
+
+        @Override
+        public boolean canUse() {
+            return dazed > 0;
+        }
+
+        @Override
+        public void start() {
+            getNavigation().stop();
+        }
+
+        @Override
+        public void tick() {
+            getNavigation().stop();
+            setDeltaMovement(getDeltaMovement().multiply(0.0, 1.0, 0.0));
+        }
     }
 
     /** While it counts it stands still, ledger open, and fights no one. */

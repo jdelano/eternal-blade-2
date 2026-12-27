@@ -8,4 +8,6 @@ public class QuartermasterRenderState extends LivingEntityRenderState {
     /** From 1 as a throw starts down to 0. */
     public float throwAnim;
     public boolean counting;
+    /** Its books thrown out by its trial. */
+    public boolean dazed;
 }

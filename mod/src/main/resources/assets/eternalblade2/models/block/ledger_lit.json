@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "eternalblade2:block/ledger_top_lit",
+    "bottom": "eternalblade2:block/ledger_side",
+    "side": "eternalblade2:block/ledger_side"
+  }
+}
