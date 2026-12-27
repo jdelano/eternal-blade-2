@@ -11,10 +11,20 @@ import net.minecraft.resources.Identifier;
 
 /** The trials' wanderer ({@link Stray}): a pale, ash-coated grazer with a brand glowing on its flank. */
 public class StrayRenderer extends MobRenderer<Stray, LivingEntityRenderState, CowModel> {
-    private static final Identifier TEXTURE = EternalBlade2.id("textures/entity/stray.png");
+    private final Identifier texture;
 
     public StrayRenderer(EntityRendererProvider.Context context) {
+        this(context, "stray");
+    }
+
+    /** The Beastmaster's branded stags are drawn the same way, darker, their brands burning. */
+    public static StrayRenderer stag(EntityRendererProvider.Context context) {
+        return new StrayRenderer(context, "branded_stag");
+    }
+
+    private StrayRenderer(EntityRendererProvider.Context context, String name) {
         super(context, new CowModel(context.bakeLayer(ModelLayers.COW)), 0.6F);
+        this.texture = EternalBlade2.id("textures/entity/" + name + ".png");
     }
 
     @Override
@@ -24,6 +34,6 @@ public class StrayRenderer extends MobRenderer<Stray, LivingEntityRenderState, C
 
     @Override
     public Identifier getTextureLocation(LivingEntityRenderState state) {
-        return TEXTURE;
+        return texture;
     }
 }

@@ -1291,8 +1291,13 @@ public final class FortressSites extends SavedData {
         Canvas c = new Canvas(level, menagerie.gate.get(), menagerie.back);
         AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-Menagerie.HALF_WIDTH - 1, -2, -1)),
                 Vec3.atLowerCornerOf(c.pos(Menagerie.HALF_WIDTH + 1, Menagerie.HEIGHT + 3, Menagerie.DEPTH + 1)));
-        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
-        if (inside.isEmpty() || !level.getEntitiesOfClass(Beastmaster.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
+        // One woken before it had its trial is given it.
+        List<Beastmaster> awake = level.getEntitiesOfClass(Beastmaster.class, box.inflate(EternalGeneral.LEASH + 8));
+        for (Beastmaster old : awake) {
+            if (!old.hasTrial()) old.setTrialArena(Menagerie.arena(c));
+        }
+        if (inside.isEmpty() || !awake.isEmpty()) return;
         Beastmaster beastmaster = ModEntities.BEASTMASTER.get().create(level, EntitySpawnReason.EVENT);
         if (beastmaster == null) return;
         BlockPos at = c.pos(0, 2, Menagerie.BEASTMASTER_SPAWN);
@@ -1306,6 +1311,7 @@ public final class FortressSites extends SavedData {
             }
         }
         beastmaster.setPens(pens);
+        beastmaster.setTrialArena(Menagerie.arena(c));
         level.addFreshEntity(beastmaster);
         level.playSound(null, at, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 4.0F, 0.5F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.beastmaster.wakes"));

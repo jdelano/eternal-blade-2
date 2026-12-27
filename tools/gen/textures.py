@@ -1606,6 +1606,47 @@ def rivets():
         save(img, "rivet_stud_%d" % stage)
 
 
+def branded_stag():
+    """The Beastmaster's branded stags: Gale stock, a dark storm-grey coat paling at the belly, horns of pale bone, and
+    the Beastmaster's brand burning on each flank, a ring of fire round a bar. The cow's layout."""
+    rnd = random.Random(92)
+    img = Image.new("RGBA", (64, 64))
+    px = img.load()
+    coat, pale = (92, 88, 96), (150, 144, 140)
+
+    def fur(face, x, y, w, h):
+        c = coat if face != "bottom" else pale
+        return shade(c, 1 + rnd.uniform(-0.1, 0.1))
+
+    def head(face, x, y, w, h):
+        c = coat
+        if face == "front" and y == 2 and x in (1, 6):
+            c = (230, 150, 40)
+        return shade(c, 1 + rnd.uniform(-0.08, 0.08))
+
+    def body(face, x, y, w, h):
+        c = pale if face == "bottom" else coat
+        if face in ("left", "right"):
+            ring = math.hypot(x - 6.5, y - 8.5)
+            if 1.6 < ring < 2.8 or (abs(x - 6.5) < 0.6 and abs(y - 8.5) < 2.6):
+                c = (255, 140, 40) if ring < 2.3 else (220, 70, 20)
+        return shade(c, 1 + rnd.uniform(-0.08, 0.08))
+
+    def horn(face, x, y, w, h):
+        return shade((226, 218, 196), 1 + rnd.uniform(-0.06, 0.06))
+
+    def muzzle(face, x, y, w, h):
+        return shade((60, 54, 56), 1 + rnd.uniform(-0.05, 0.05))
+
+    box(px, 0, 0, 8, 8, 6, head)
+    box(px, 1, 33, 6, 3, 1, muzzle)
+    box(px, 22, 0, 1, 3, 1, horn)
+    box(px, 18, 4, 12, 18, 10, body)
+    box(px, 52, 0, 4, 6, 1, fur)
+    box(px, 0, 16, 4, 12, 4, fur)
+    save(img, "branded_stag", "entity")
+
+
 ash()
 ashstone()
 relay()
@@ -1649,3 +1690,4 @@ bearer()
 stray()
 clerk()
 rivets()
+branded_stag()

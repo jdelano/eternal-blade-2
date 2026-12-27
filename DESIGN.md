@@ -408,6 +408,13 @@ tune.
   pillar or a fence, it's dazed for three and a half seconds and fights no one: the time to hit it. A charge that hits
   nothing just runs out. Below half its body it's stoked: faster, a ravager every other time, charging every ten
   seconds and dazed for less. These numbers are drafts.
+- **Its trial, the brands** ([The generals](#the-generals)): its hide turns every blow except while it's dazed, and
+  Ada's first word says what to do. This is narrower than the plan, which let blows land any time **(to confirm)**.
+  Each time it throws a pen open, a branded stag for each player bolts out with its beasts (never more than two for
+  each player about). The stags are harmless and skittish, so they're herded. While any stag lives, a charge into a
+  wall doesn't daze it: it shakes the wall off. A stag driven into a pen has the gate swing shut behind it. Killed in
+  a pen, its brand breaks clean and the Beastmaster reels, dazed for five seconds. Killed out in the hall, its brand
+  bursts into another hound and the Beastmaster rages, fighting stoked for ten seconds. These numbers are drafts.
 - **When it falls:** it drops Entropy's orders to it, which point to the Siegebreaker in the Lightless, and Hostile
   Neural Networks' **deep learner** it carried, which trains the data models the lab's chambers run on. The Lumen Lens
   wakes in every player's Crown.
@@ -648,6 +655,8 @@ game:
   called and watched, the window's bar (trials can now show bars of a general's own), the flood and the new call.
 - **The Gardener's light:** the sun lamp's pedestal in the Sealed Garden's potting room, the Gardener's mending in the
   dark, its bark turning blows outside the lamp's light, and its briars withering in it.
+- **The Beastmaster's brands:** the branded stags let out with its beasts, pen gates swinging shut behind them, its
+  reeling when one dies in a pen and raging when one dies in the hall, and its hide turning blows unless it's dazed.
 
 Still to try with a team: the scaling has only been seen with one player.
 ### The Cores and the vaults
@@ -825,7 +834,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    are built too: every biome and fortress of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
-   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the trials of the Stoker, the Quartermaster, the Drowned Smith, the Crucible Lord and the Gardener.*
+   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the trials of the Stoker, the Quartermaster, the Drowned Smith, the Crucible Lord, the Gardener and the Beastmaster.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
 8. **Home:** the dimension and Eternal Hall, room by room, and Ada.

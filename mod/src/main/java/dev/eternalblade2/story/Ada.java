@@ -105,6 +105,17 @@ public final class Ada {
     public static final int HINT_RIVETS = 32768;
     /** {@link ModAttachments#ADA_HINTS}: Ada has told this player about the Gardener and the light (fold/Gardener's trial). */
     public static final int HINT_LIGHT = 65536;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has told this player about the Beastmaster's brands (fold/Beastmaster's trial). */
+    public static final int HINT_BRANDS = 131072;
+
+    /** Once per player: Ada's word the first time a blow glances off the Beastmaster's hide. */
+    public static void brands(ServerPlayer player) {
+        int hints = player.getData(ModAttachments.ADA_HINTS);
+        if ((hints & HINT_BRANDS) != 0) return;
+        player.setData(ModAttachments.ADA_HINTS, hints | HINT_BRANDS);
+        boolean clear = FortressSites.get(player.level().getServer()).relayLit();
+        say(player, clear ? "ada.eternalblade2.brands" : "ada.eternalblade2.fragment.brands", !clear);
+    }
 
     /** Once per player: Ada's word the first time a blow glances off the Gardener in the dark. */
     public static void light(ServerPlayer player) {

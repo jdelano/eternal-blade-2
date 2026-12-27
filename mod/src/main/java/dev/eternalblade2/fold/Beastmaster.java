@@ -1,5 +1,9 @@
 package dev.eternalblade2.fold;
 
+import net.minecraft.world.phys.AABB;
+import dev.eternalblade2.registry.ModEntities;
+import dev.eternalblade2.story.Ada;
+import dev.eternalblade2.trial.Trial;
 import dev.eternalblade2.registry.ModItems;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -61,6 +65,13 @@ import net.minecraft.world.phys.Vec3;
  * misses everything just runs out. Below half its body it's stoked: faster, letting a ravager out more often, charging
  * more often and dazed for less.
  *
+ * <p>Its trial is the brands (DESIGN.md, "The trials"): its hide turns every blow but while it's dazed (**to confirm**:
+ * the design had its blows land any time). Each time it throws a pen open, a {@link BrandedStag} for each player bolts
+ * out with its beasts, and while any lives its charges into a wall don't daze it. A stag driven into a pen has the gate
+ * swing shut behind it; killed in a pen, its brand breaks clean and the Beastmaster reels, dazed for {@link #PEN_DAZE}
+ * ticks. Killed out in the hall, its brand bursts into another hound and the Beastmaster rages, stoked for
+ * {@link #RAGE} ticks.
+ *
  * <p>When it falls it drops Entropy's orders to it and Hostile Neural Networks' deep learner it carried, and the
  * Lumen Lens wakes in every player's Crown ({@link FortressSites}).
  */
@@ -78,6 +89,9 @@ public class Beastmaster extends EternalGeneral {
     public static final int CRACK_TIME = 12;
     public static final int NONE = 0, WINDING = 1, CHARGING = 2, DAZED = 3;
     private static final EntityDataAccessor<Integer> CHARGE = SynchedEntityData.defineId(Beastmaster.class, EntityDataSerializers.INT);
+    /** How long a stag killed in a pen dazes it, and how long one killed in the hall has it rage. */
+    public static final int PEN_DAZE = 100, RAGE = 200;
+    private int rage;
 
     private final List<Menagerie.Pen> pens = new ArrayList<>();
     private int nextRelease = 160, nextCharge = 140, phase, releases;
@@ -126,6 +140,99 @@ public class Beastmaster extends EternalGeneral {
         pens.addAll(list);
     }
 
+    // --- Its trial: the brands
+
+    @Override
+    protected Trial openTrial(ServerLevel level, AABB arena) {
+        List<AABB> marks = new ArrayList<>();
+        for (Menagerie.Pen pen : pens) marks.add(penBox(pen));
+        return Trial.start(level, arena, this).marks(marks);
+    }
+
+    private static AABB penBox(Menagerie.Pen pen) {
+        return new AABB(pen.inside()).inflate(3.0, 0.0, 3.0).expandTowards(0.0, 2.0, 0.0);
+    }
+
+    /** The pen {@code at} is in, if any. */
+    public Menagerie.@org.jspecify.annotations.Nullable Pen penAt(Vec3 at) {
+        for (Menagerie.Pen pen : pens) {
+            if (penBox(pen).contains(at)) return pen;
+        }
+        return null;
+    }
+
+    private boolean brandsLive(ServerLevel level) {
+        Trial trial = trial();
+        return trial != null && !level.getEntitiesOfClass(BrandedStag.class, trial.arena(), BrandedStag::isAlive).isEmpty();
+    }
+
+    /** Raging, it fights as it does below half its body. */
+    @Override
+    public boolean stoked() {
+        return super.stoked() || rage > 0;
+    }
+
+    /** Its hide turns every blow but while it's dazed. */
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+        if (hasTrial() && charge() != DAZED && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            struck();
+            level.playSound(null, blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.HOSTILE, 2.0F, 0.5F);
+            level.sendParticles(ParticleTypes.CRIT, getX(), getY(0.6), getZ(), 6, 0.6, 0.6, 0.6, 0.1);
+            if (source.getEntity() instanceof ServerPlayer player) {
+                player.sendOverlayMessage(Component.translatable("message.eternalblade2.beastmaster.hide"));
+                Ada.brands(player);
+            }
+            return false;
+        }
+        return super.hurtServer(level, source, damage);
+    }
+
+    /** A branded stag died: in a pen it reels; out in the hall, the brand bursts into a hound and it rages. */
+    @Override
+    public void onWandererKilled(ServerLevel level, Trial trial, net.minecraft.world.entity.Entity wanderer, boolean onMark) {
+        if (onMark) {
+            entityData.set(CHARGE, DAZED);
+            phase = PEN_DAZE;
+            setDeltaMovement(Vec3.ZERO);
+            getNavigation().stop();
+            level.playSound(null, blockPosition(), SoundEvents.RAVAGER_STUNNED, SoundSource.HOSTILE, 3.0F, 0.6F);
+            level.sendParticles(ParticleTypes.CRIT, getX(), getY(1.05), getZ(), 30, 0.6, 0.3, 0.6, 0.3);
+            for (ServerPlayer player : trial.inside()) player.sendOverlayMessage(Component.translatable("message.eternalblade2.beastmaster.reels"));
+        } else {
+            rage = RAGE;
+            Mob hound = hound(level);
+            if (hound != null) {
+                hound.snapTo(wanderer.getX(), wanderer.getY(), wanderer.getZ(), wanderer.getYRot(), 0.0F);
+                hound.addTag(BEAST);
+                hound.setPersistenceRequired();
+                ServerPlayer near = level.getNearestPlayer(wanderer.getX(), wanderer.getY(), wanderer.getZ(), 32.0,
+                        entity -> entity instanceof ServerPlayer p && !p.isSpectator() && !p.isCreative()) instanceof ServerPlayer p ? p : null;
+                if (near != null) hound.setTarget(near);
+                level.addFreshEntity(hound);
+            }
+            level.sendParticles(ParticleTypes.FLAME, wanderer.getX(), wanderer.getY(0.5), wanderer.getZ(), 30, 0.4, 0.4, 0.4, 0.05);
+            level.playSound(null, wanderer.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0F, 0.9F);
+            for (ServerPlayer player : trial.inside()) player.sendOverlayMessage(Component.translatable("message.eternalblade2.beastmaster.rages"));
+        }
+    }
+
+    /** Its beasts and stags go with it. */
+    private void dismissBeasts(ServerLevel level) {
+        Trial trial = trial();
+        AABB around = trial != null ? trial.arena() : getBoundingBox().inflate(LEASH);
+        for (Mob mob : level.getEntitiesOfClass(Mob.class, around, mob -> mob.entityTags().contains(BEAST) || mob instanceof BrandedStag)) {
+            level.sendParticles(ParticleTypes.POOF, mob.getX(), mob.getY(0.5), mob.getZ(), 8, 0.3, 0.3, 0.3, 0.02);
+            mob.discard();
+        }
+    }
+
+    @Override
+    public void onWipe(ServerLevel level, Trial trial) {
+        dismissBeasts(level);
+        super.onWipe(level, trial);
+    }
+
     /** {@link #NONE}, {@link #WINDING}, {@link #CHARGING} or {@link #DAZED}. */
     public int charge() {
         return entityData.get(CHARGE);
@@ -139,6 +246,11 @@ public class Beastmaster extends EternalGeneral {
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        if (rage > 0) {
+            rage--;
+            if (rage % 10 == 0) level.sendParticles(ParticleTypes.ANGRY_VILLAGER, getX(), getY(1.0), getZ(), 2, 0.5, 0.3, 0.5, 0.0);
+            if (rage == 0 && !super.stoked()) getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.26);
+        }
         if (stoked() && getAttributeBaseValue(Attributes.MOVEMENT_SPEED) < STOKED_SPEED) {
             getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(STOKED_SPEED);
             level.playSound(null, blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 3.0F, 0.6F);
@@ -196,6 +308,14 @@ public class Beastmaster extends EternalGeneral {
                     }
                 }
                 if (phase % 3 == 0) level.playSound(null, blockPosition(), SoundEvents.RAVAGER_STEP, SoundSource.HOSTILE, 2.0F, 0.5F);
+                if (horizontalCollision && phase < CHARGE_TIME - 2 && brandsLive(level)) {
+                    // A brand still burning holds it steady: the charge just stops.
+                    setDeltaMovement(Vec3.ZERO);
+                    level.playSound(null, blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 2.0F, 0.8F);
+                    tellNear(level, "message.eternalblade2.beastmaster.steady");
+                    done();
+                    return;
+                }
                 if (horizontalCollision && phase < CHARGE_TIME - 2) {
                     // Into a wall, a pillar or a fence: dazed.
                     entityData.set(CHARGE, DAZED);
@@ -260,6 +380,24 @@ public class Beastmaster extends EternalGeneral {
             level.addFreshEntity(beast);
         }
         level.playSound(null, pen.inside(), ravager ? SoundEvents.RAVAGER_ROAR : SoundEvents.RAVAGER_AMBIENT, SoundSource.HOSTILE, 2.5F, 0.8F);
+        // Its branded stags, one for each player, bolt out with them: never more than two for each player about.
+        Trial trial = trial();
+        if (trial != null) {
+            int stags = level.getEntitiesOfClass(BrandedStag.class, trial.arena(), BrandedStag::isAlive).size();
+            for (int i = 0; i < Math.min(trial.players(), 2 * trial.players() - stags); i++) {
+                BrandedStag stag = ModEntities.BRANDED_STAG.get().create(level, EntitySpawnReason.MOB_SUMMONED);
+                if (stag == null) continue;
+                stag.snapTo(pen.inside().getX() + 0.5, pen.inside().getY(), pen.inside().getZ() + 0.5 + (i - 0.5) * 0.8, getRandom().nextFloat() * 360.0F, 0.0F);
+                stag.setPersistenceRequired();
+                level.addFreshEntity(stag);
+            }
+        }
+    }
+
+    private void tellNear(ServerLevel level, String key) {
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(LEASH), p -> !p.isSpectator())) {
+            player.sendOverlayMessage(Component.translatable(key));
+        }
     }
 
     private static Mob hound(ServerLevel level) {
@@ -302,6 +440,7 @@ public class Beastmaster extends EternalGeneral {
         super.die(source);
         if (!(level() instanceof ServerLevel level)) return;
         level.playSound(null, blockPosition(), SoundEvents.RAVAGER_DEATH, SoundSource.HOSTILE, 4.0F, 0.5F);
+        if (hasTrial()) dismissBeasts(level);
         // Only the Menagerie's own Beastmaster, woken with its pens, wins the Menagerie: not one summoned elsewhere.
         if (pens.isEmpty()) return;
         FortressSites.get(level.getServer()).markBeastmasterDefeated();

@@ -42,6 +42,7 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.BEARER.get(), BearerRenderer::new);
         event.registerEntityRenderer(ModEntities.STRAY.get(), StrayRenderer::new);
         event.registerEntityRenderer(ModEntities.CLERK.get(), ClerkRenderer::new);
+        event.registerEntityRenderer(ModEntities.BRANDED_STAG.get(), StrayRenderer::stag);
         // A seed pod is drawn as the pitcher pod it is, as a thrown item is.
         event.registerEntityRenderer(ModEntities.SEED_POD.get(), context -> new ThrownItemRenderer<>(context, 1.4F, false));
         // Slag is drawn as a small block of magma, as a thrown item is.
