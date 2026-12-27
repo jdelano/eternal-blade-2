@@ -18,7 +18,9 @@ Cinderfields, with its smelting line, its autocrafting and the Crucible Lord; th
 farms under glass and the Gardener; the Menagerie in the Gale, with its Hostile Neural Networks lab, its pens and the
 Beastmaster; the Bastion in the Lightless, with its force field machines, its wall sentries and the Siegebreaker; the
 Waystation hung over the Heights' void, with the Wayfinder and the Waystones network it opens between the fortresses;
-and the Signal Spire in the Seam, with the Herald and the transmitter that sends Ada the plans for the way out.
+and the Signal Spire in the Seam, with the Herald and the transmitter that sends Ada the plans for the way out. The
+trials the generals' fights are built round have their shared pieces (wards and their clock, charges and the bank,
+hiders, wanderers, burdens, mending) and a sandbox to try them in, and the Stoker's vents are the first trial.
 
 ## How this repo works
 

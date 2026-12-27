@@ -89,6 +89,7 @@ public final class EternalBlade2 {
         FortressSites.register(NeoForge.EVENT_BUS);
         EnergyProbe.register(NeoForge.EVENT_BUS);
         Ada.register(NeoForge.EVENT_BUS);
+        dev.eternalblade2.trial.Trials.register(NeoForge.EVENT_BUS);
     }
 
     public static Identifier id(String path) {

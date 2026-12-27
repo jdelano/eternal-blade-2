@@ -30,8 +30,12 @@ import org.jspecify.annotations.Nullable;
  * <ul>
  *   <li>A <b>body</b> of tens of thousands of points, so only the charged Blade, 10,000 a hit, really harms one; any
  *       other hit does at most {@link #OTHER_HIT}, and the first empty-Blade hit brings Ada's word to charge it.
- *       Vanilla stops max health at 1,024, so its health shows the share of its body that's left. Nothing heals it, so
- *       the power spent on it stays spent.</li>
+ *       Vanilla stops max health at 1,024, so its health shows the share of its body that's left. Nothing heals it
+ *       unless its trial says it mends ({@link #setMending}): then, left unhurt for a while, it mends a little of its
+ *       body a second, until any blow (even an empty Blade's) stops it.</li>
+ *   <li>Its body scales with the players fighting it ({@link #scaleBody}, DESIGN.md "One player or four"), keeping the
+ *       share that's left.</li>
+ *   <li>It goes after anyone carrying a trial's charges ({@link dev.eternalblade2.trial.Charges}).</li>
  *   <li>It keeps to its fortress: it gives up on anyone more than {@link #LEASH} blocks from where it woke, and with no
  *       one to fight walks back there.</li>
  *   <li>A boss bar, seen by whoever can see it; it never despawns.</li>
@@ -45,15 +49,25 @@ public abstract class EternalGeneral extends Monster {
     /** How far from where it woke it will follow anyone. */
     public static final double LEASH = 32.0;
 
-    private final float maxBody;
+    private final float baseBody;
+    private final BossEvent.BossBarColor color;
     private final ServerBossEvent bossEvent;
+    private float maxBody, scale = 1.0F;
     private float body;
     private @Nullable BlockPos home;
+    /** Mending: after this many ticks unhurt (0: never), this share of its body a second; the sun lamp's light may stop it. */
+    private int mendDelay;
+    private float mendRate;
+    private boolean mendStoppedByLight;
+    private long lastStruck;
+    private boolean mending;
 
     protected EternalGeneral(EntityType<? extends EternalGeneral> type, Level level, float maxBody, BossEvent.BossBarColor color) {
         super(type, level);
+        this.baseBody = maxBody;
         this.maxBody = maxBody;
         this.body = maxBody;
+        this.color = color;
         this.bossEvent = new ServerBossEvent(UUID.randomUUID(), Component.translatable(type.getDescriptionId()), color,
                 BossEvent.BossBarOverlay.NOTCHED_10);
         setPersistenceRequired();
@@ -76,6 +90,36 @@ public abstract class EternalGeneral extends Monster {
         return maxBody;
     }
 
+    /** Its body for this many times one player's ({@link dev.eternalblade2.trial.Trial#bodyScale}), keeping the share left. */
+    public void scaleBody(float scale) {
+        if (scale <= 0.0F || scale == this.scale) return;
+        float share = body / maxBody;
+        this.scale = scale;
+        maxBody = baseBody * scale;
+        setBody(share * maxBody);
+    }
+
+    /** Mending, as its trial has it: after {@code delay} ticks unhurt, {@code rate} of its body a second. */
+    public void setMending(int delay, float rate, boolean stoppedByLight) {
+        this.mendDelay = delay;
+        this.mendRate = rate;
+        this.mendStoppedByLight = stoppedByLight;
+    }
+
+    /** A blow landed, or was turned: either way, mending stops and starts counting again. */
+    public void struck() {
+        lastStruck = level().getGameTime();
+    }
+
+    /** Whether it can mend now: each general's trial may add its own conditions. */
+    protected boolean canMend() {
+        return !mendStoppedByLight || !dev.eternalblade2.trial.Burdens.lightNear(level(), position());
+    }
+
+    public boolean isMending() {
+        return mending;
+    }
+
     /** Below half its body. */
     public boolean stoked() {
         return body < maxBody / 2;
@@ -90,6 +134,7 @@ public abstract class EternalGeneral extends Monster {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+        if (source.getEntity() instanceof net.minecraft.world.entity.player.Player) struck();
         if (!source.is(EternalBladeItem.DAMAGE_TYPE) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             damage = Math.min(damage, OTHER_HIT);
             if (source.getEntity() instanceof ServerPlayer player && player.getMainHandItem().getItem() instanceof EternalBladeItem) {
@@ -111,7 +156,7 @@ public abstract class EternalGeneral extends Monster {
         gameEvent(GameEvent.ENTITY_DAMAGE);
     }
 
-    private void setBody(float value) {
+    protected void setBody(float value) {
         body = Mth.clamp(value, 0.0F, maxBody);
         super.setHealth(body <= 0.0F ? 0.0F : Math.max(0.01F, getMaxHealth() * body / maxBody));
     }
@@ -124,6 +169,10 @@ public abstract class EternalGeneral extends Monster {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putFloat("body", body);
+        output.putFloat("body_scale", scale);
+        output.putInt("mend_delay", mendDelay);
+        output.putFloat("mend_rate", mendRate);
+        output.putBoolean("mend_light", mendStoppedByLight);
         if (home != null) output.store("home", BlockPos.CODEC, home);
     }
 
@@ -131,16 +180,52 @@ public abstract class EternalGeneral extends Monster {
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         home = input.read("home", BlockPos.CODEC).orElse(null);
+        scale = input.getFloatOr("body_scale", 1.0F);
+        maxBody = baseBody * scale;
+        mendDelay = input.getIntOr("mend_delay", 0);
+        mendRate = input.getFloatOr("mend_rate", 0.0F);
+        mendStoppedByLight = input.getBooleanOr("mend_light", false);
         setBody(input.getFloatOr("body", maxBody));
     }
 
     // --- Keeping to its fortress
 
-    /** Its boss bar, and giving up on a target that has gone too far from its fortress. */
+    /** Mending, which goes on whether or not it's thinking (so even a general frozen for a test mends). */
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (!(level() instanceof ServerLevel level)) return;
+        boolean now = mendDelay > 0 && isAlive() && body < maxBody && level.getGameTime() - lastStruck > mendDelay && canMend();
+        if (now != mending) {
+            mending = now;
+            bossEvent.setColor(now ? BossEvent.BossBarColor.GREEN : color);
+            bossEvent.setName(now ? Component.translatable("trial.eternalblade2.mending", getType().getDescription())
+                    : getType().getDescription());
+        }
+        if (mending && tickCount % 20 == 0) {
+            setBody(body + maxBody * mendRate);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER, getX(), getY(0.6), getZ(), 8,
+                    getBbWidth() * 0.5, getBbHeight() * 0.3, getBbWidth() * 0.5, 0.0);
+        }
+        bossEvent.setProgress(body / maxBody);
+    }
+
+    /** Its boss bar, giving up on a target that has gone too far from its fortress, and going after charge carriers. */
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         bossEvent.setProgress(body / maxBody);
+        if (tickCount % 20 == 0) {
+            LivingEntity current = getTarget();
+            if (!(current instanceof net.minecraft.world.entity.player.Player held) || dev.eternalblade2.trial.Charges.count(held) == 0) {
+                ServerPlayer carrier = null;
+                for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(24.0),
+                        p -> p.isAlive() && !p.isSpectator() && !p.isCreative() && dev.eternalblade2.trial.Charges.count(p) > 0)) {
+                    if (carrier == null || distanceToSqr(player) < distanceToSqr(carrier)) carrier = player;
+                }
+                if (carrier != null) setTarget(carrier);
+            }
+        }
         LivingEntity target = getTarget();
         if (target != null && home != null && target.distanceToSqr(home.getX() + 0.5, home.getY(), home.getZ() + 0.5) > LEASH * LEASH) {
             setTarget(null);

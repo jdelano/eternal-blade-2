@@ -1287,6 +1287,196 @@ def spire_bits():
     save(img, "transmitter_top")
 
 
+def box(px, u, v, w, h, d, fill):
+    """Paints a model box's six faces, laid out as Minecraft unwraps a box from (u, v): fill(face, x, y, width, height)."""
+    faces = {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+             "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+    for face, (x0, y0, fw, fh) in faces.items():
+        for fx in range(fw):
+            for fy in range(fh):
+                px[x0 + fx, y0 + fy] = fill(face, fx, fy, fw, fh)
+
+
+def trial_pieces():
+    """The trials' pieces: wards (a plate of Fold stone carved with a ring, gold when held) and the Stokehold's vent
+    grates (embers under iron bars, steam-pale when held), the bank (a font of Fold stone round a violet well), the sun
+    lamp's pedestal, a charge (a violet-gold spark) and the sun lamp, and the charge on the screen."""
+    rnd = random.Random(80)
+    stone, stone_dark = (44, 40, 52), (28, 25, 34)
+    for lit in (False, True):
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                d = math.hypot(x - 7.5, y - 7.5)
+                c = stone_dark if x in (0, 15) or y in (0, 15) else stone
+                if 4.6 < d < 6.4:
+                    c = (255, 214, 110) if lit else (92, 78, 120)
+                elif d < 1.8:
+                    c = (255, 244, 200) if lit else (70, 60, 92)
+                elif lit and d < 4.6:
+                    c = (150, 120, 70)
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.06, 0.06))
+        save(img, "ward_plate" + ("_lit" if lit else ""))
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                if x in (0, 15) or y in (0, 15):
+                    c = (58, 56, 60)
+                elif x % 3 == 0:
+                    c = (84, 82, 88)
+                else:
+                    c = (200, 210, 220) if lit else ((230, 110, 30) if rnd.random() < 0.6 else (150, 50, 20))
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.08, 0.08))
+        save(img, "ward_vent" + ("_lit" if lit else ""))
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                d = math.hypot(x - 7.5, y - 7.5)
+                c = stone_dark if x in (0, 15) or y in (0, 15) or d > 7.2 else stone
+                if d < 5.0:
+                    c = (60, 30, 90) if not lit else ((200, 140, 255) if d < 2.5 else (130, 70, 200))
+                elif d < 6.0:
+                    c = (110, 100, 130)
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.06, 0.06))
+        save(img, "bank_top" + ("_lit" if lit else ""))
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                d = math.hypot(x - 7.5, y - 7.5)
+                c = stone_dark if x in (0, 15) or y in (0, 15) else stone
+                if 3.0 < d < 4.4:
+                    c = (110, 100, 130)
+                if lit and d < 3.0:
+                    c = (255, 236, 150) if d < 1.8 else (240, 190, 80)
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.06, 0.06))
+        save(img, "pedestal_top" + ("_full" if lit else "_empty"))
+    for name, band in (("ward_side", (92, 78, 120)), ("bank_side", (110, 70, 160)), ("pedestal_side", (200, 160, 80))):
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                c = stone_dark if y in (0, 15) or (y % 5 == 0 and name != "ward_side") else stone
+                if y in (6, 7) and name != "ward_side":
+                    c = band
+                if name == "ward_side" and y >= 14:
+                    c = band
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.06, 0.06))
+        save(img, name)
+    # A charge: a four-pointed spark, violet round a gold heart.
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            dx, dy = abs(x - 7.5), abs(y - 7.5)
+            star = dx * dy < 2.2 and dx + dy < 7.5
+            if math.hypot(dx, dy) < 2.2:
+                px[x, y] = shade((255, 236, 160), 1.0)
+            elif star:
+                px[x, y] = shade((200, 140, 255) if dx + dy < 5 else (140, 80, 220), 1.0)
+    save(img, "charge", "item")
+    save(img.resize((9, 9), Image.LANCZOS), "charge", "gui/sprites/hud")
+    # The sun lamp: an iron lantern with a sun burning in it.
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            if 4 <= x <= 11 and 4 <= y <= 14:
+                edge = x in (4, 11) or y in (4, 14) or y == 9
+                d = math.hypot(x - 7.5, y - 9)
+                c = (70, 66, 74) if edge else ((255, 250, 200) if d < 1.6 else (255, 200, 70) if d < 3.2 else (230, 150, 40))
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.05, 0.05))
+            elif 6 <= x <= 9 and 1 <= y <= 3:
+                if x in (6, 9) or y == 1:
+                    px[x, y] = shade((70, 66, 74), 1.0)
+    save(img, "sun_lamp", "item")
+
+
+def bearer():
+    """A bearer, one of the Unmade: grey ash for skin, rags of darker ash, hollow violet eyes, and a spark burning in its
+    chest. The zombie's layout, its limbs mirrored."""
+    rnd = random.Random(81)
+    img = Image.new("RGBA", (64, 64))
+    px = img.load()
+    skin, rag = (118, 112, 116), (62, 56, 66)
+
+    def head(face, x, y, w, h):
+        c = skin
+        if face == "front" and y in (3, 4) and x in (1, 2, 5, 6):
+            c = (190, 120, 255) if x in (2, 5) else (40, 20, 60)
+        elif face == "front" and y == 6 and 2 <= x <= 5:
+            c = (60, 52, 60)
+        return shade(c, 1 + rnd.uniform(-0.1, 0.1) - (0.15 if rnd.random() < 0.08 else 0))
+
+    def body(face, x, y, w, h):
+        c = rag if y > 2 else skin
+        if face == "front" and math.hypot(x - 3.5, y - 4.5) < 1.6:
+            c = (255, 230, 150)
+        elif face == "front" and math.hypot(x - 3.5, y - 4.5) < 2.6:
+            c = (170, 110, 240)
+        elif rnd.random() < 0.06:
+            c = (40, 36, 44)
+        return shade(c, 1 + rnd.uniform(-0.1, 0.1))
+
+    def limb(face, x, y, w, h):
+        c = skin if y < 8 else rag
+        return shade(c, 1 + rnd.uniform(-0.12, 0.12))
+
+    def legs(face, x, y, w, h):
+        c = rag if y < 9 else (50, 46, 52)
+        return shade(c, 1 + rnd.uniform(-0.1, 0.1))
+
+    box(px, 0, 0, 8, 8, 8, head)
+    box(px, 16, 16, 8, 12, 4, body)
+    box(px, 40, 16, 4, 12, 4, limb)
+    box(px, 0, 16, 4, 12, 4, legs)
+    save(img, "bearer", "entity")
+
+
+def stray():
+    """The trials' wanderer: a pale grazer under a coat of ash, its horns charred, a brand glowing violet on each flank.
+    The cow's layout."""
+    rnd = random.Random(82)
+    img = Image.new("RGBA", (64, 64))
+    px = img.load()
+    coat, pale = (168, 160, 152), (198, 192, 186)
+
+    def fur(face, x, y, w, h):
+        c = coat if rnd.random() < 0.7 else pale
+        return shade(c, 1 + rnd.uniform(-0.08, 0.08))
+
+    def head(face, x, y, w, h):
+        c = coat
+        if face == "front" and y == 2 and x in (1, 6):
+            c = (30, 28, 30)
+        return shade(c, 1 + rnd.uniform(-0.08, 0.08))
+
+    def body(face, x, y, w, h):
+        c = coat if rnd.random() < 0.7 else pale
+        if face in ("left", "right") and 5 <= x <= 8 and 6 <= y <= 11:
+            ring = math.hypot(x - 6.5, y - 8.5)
+            if 1.0 < ring < 2.4:
+                c = (180, 110, 255)
+        return shade(c, 1 + rnd.uniform(-0.08, 0.08))
+
+    def horn(face, x, y, w, h):
+        return shade((40, 36, 34), 1 + rnd.uniform(-0.1, 0.1))
+
+    def muzzle(face, x, y, w, h):
+        return shade((120, 110, 106), 1 + rnd.uniform(-0.05, 0.05))
+
+    box(px, 0, 0, 8, 8, 6, head)
+    box(px, 1, 33, 6, 3, 1, muzzle)
+    box(px, 22, 0, 1, 3, 1, horn)
+    box(px, 18, 4, 12, 18, 10, body)
+    box(px, 52, 0, 4, 6, 1, fur)
+    box(px, 0, 16, 4, 12, 4, fur)
+    save(img, "stray", "entity")
+
+
 ash()
 ashstone()
 relay()
@@ -1325,3 +1515,6 @@ herald(silent=True)
 spire_bits()
 orders("last_order", (120, 60, 200))
 orders("the_way_out", (80, 200, 230))
+trial_pieces()
+bearer()
+stray()

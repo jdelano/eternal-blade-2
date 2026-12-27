@@ -1522,12 +1522,15 @@ public final class FortressSites extends SavedData {
         Canvas c = new Canvas(level, stokehold.get(), back);
         AABB fortress = new AABB(Vec3.atLowerCornerOf(c.pos(-Stokehold.HALF_WIDTH - 1, -2, -1)),
                 Vec3.atLowerCornerOf(c.pos(Stokehold.HALF_WIDTH + 1, 24, Stokehold.DEPTH + 1)));
-        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, fortress, player -> !player.isSpectator());
+        // Living players only: one lying dead in the core after a wipe doesn't bring it straight back out.
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, fortress, player -> !player.isSpectator() && player.isAlive());
         if (inside.isEmpty() || !level.getEntitiesOfClass(Stoker.class, fortress).isEmpty()) return;
         Stoker stoker = ModEntities.STOKER.get().create(level, EntitySpawnReason.EVENT);
         if (stoker == null) return;
         BlockPos at = c.pos(0, 1, Stokehold.STOKER_SPAWN);
         stoker.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
+        Stokehold.placeVents(c);
+        stoker.setTrial(Stokehold.core(c), Stokehold.vents(c));
         level.addFreshEntity(stoker);
         level.playSound(null, at, SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 4.0F, 0.4F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.stoker.wakes"));

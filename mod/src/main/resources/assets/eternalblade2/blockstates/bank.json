@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "eternalblade2:block/bank"
+    },
+    "lit=true": {
+      "model": "eternalblade2:block/bank_lit"
+    }
+  }
+}

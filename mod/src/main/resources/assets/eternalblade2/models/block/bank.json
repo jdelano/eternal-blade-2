@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "eternalblade2:block/bank_top",
+    "bottom": "eternalblade2:block/fold_stone",
+    "side": "eternalblade2:block/bank_side"
+  }
+}

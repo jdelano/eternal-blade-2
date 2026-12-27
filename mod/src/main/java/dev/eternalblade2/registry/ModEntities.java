@@ -83,6 +83,21 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<WayfinderEcho>> WAYFINDER_ECHO = ENTITIES.registerEntityType("wayfinder_echo",
             WayfinderEcho::new, MobCategory.MONSTER, builder -> builder.sized(1.0F, 3.1F).noLootTable().clientTrackingRange(8));
 
+    /** The trials' pieces (trial/): charges on the ground, the bearers that drop them and their bolts, the stray, and a set-down burden. */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.trial.ChargeMote>> CHARGE_MOTE = ENTITIES.registerEntityType("charge_mote",
+            dev.eternalblade2.trial.ChargeMote::new, MobCategory.MISC, builder -> builder.sized(0.4F, 0.4F).noSave().noLootTable()
+                    .clientTrackingRange(8).updateInterval(2));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.trial.Bearer>> BEARER = ENTITIES.registerEntityType("bearer",
+            dev.eternalblade2.trial.Bearer::new, MobCategory.MONSTER, builder -> builder.sized(0.6F, 1.95F).clientTrackingRange(8));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.trial.UnmakingBolt>> UNMAKING_BOLT = ENTITIES.registerEntityType("unmaking_bolt",
+            dev.eternalblade2.trial.UnmakingBolt::new, MobCategory.MISC, builder -> builder.sized(0.4F, 0.4F).noLootTable()
+                    .clientTrackingRange(6).updateInterval(2));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.trial.Stray>> STRAY = ENTITIES.registerEntityType("stray",
+            dev.eternalblade2.trial.Stray::new, MobCategory.CREATURE, builder -> builder.sized(0.9F, 1.4F).clientTrackingRange(8));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.trial.SetBurden>> SET_BURDEN = ENTITIES.registerEntityType("set_burden",
+            dev.eternalblade2.trial.SetBurden::new, MobCategory.MISC, builder -> builder.sized(0.6F, 0.8F).noLootTable()
+                    .clientTrackingRange(8).updateInterval(4));
+
     private ModEntities() {}
 
     public static void register(IEventBus modBus) {
@@ -98,6 +113,8 @@ public final class ModEntities {
             event.put(WAYFINDER.get(), Wayfinder.createAttributes().build());
             event.put(WAYFINDER_ECHO.get(), WayfinderEcho.createAttributes().build());
             event.put(HERALD.get(), Herald.createAttributes().build());
+            event.put(BEARER.get(), dev.eternalblade2.trial.Bearer.createAttributes().build());
+            event.put(STRAY.get(), dev.eternalblade2.trial.Stray.createAttributes().build());
         });
     }
 }

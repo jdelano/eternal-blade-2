@@ -97,6 +97,17 @@ public final class Ada {
     public static final int HINT_SEAM = 2048;
     /** {@link ModAttachments#ADA_HINTS}: Ada has told this player how to break the Herald's voice (fold/Herald). */
     public static final int HINT_VOICE = 4096;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has told this player about the Stokehold's vents (fold/Stoker's trial). */
+    public static final int HINT_VENTS = 8192;
+
+    /** Once per player: Ada's word, broken or clear, the first time they're in the Stoker's trial. */
+    public static void vents(ServerPlayer player) {
+        int hints = player.getData(ModAttachments.ADA_HINTS);
+        if ((hints & HINT_VENTS) != 0) return;
+        player.setData(ModAttachments.ADA_HINTS, hints | HINT_VENTS);
+        boolean clear = FortressSites.get(player.level().getServer()).relayLit();
+        say(player, clear ? "ada.eternalblade2.vents" : "ada.eternalblade2.fragment.vents", !clear);
+    }
 
     /** Once per player: Ada's word the first time a hit glances off the fed Crucible Lord. */
     public static void feedsOnLord(ServerPlayer player) {

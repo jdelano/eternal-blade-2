@@ -32,6 +32,13 @@ import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.phys.Vec3;
+import dev.eternalblade2.story.Ada;
+import dev.eternalblade2.trial.Trial;
+import java.util.List;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.AABB;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The Stoker, the Stokehold's general (DESIGN.md, "The generals"): a furnace of a construct that keeps the generators
@@ -44,14 +51,25 @@ import net.minecraft.world.phys.Vec3;
  * volley of fireballs every few seconds. Below half health it stokes itself: it moves faster, its volleys grow, and
  * every {@link #ERUPT_GAP} ticks it bursts into a ring of fire. Fire and lava don't hurt it.
  *
+ * <p>Its trial is the vents (DESIGN.md, "The trials"): the furnace core heats while it lives, and the heat is the
+ * trial's clock ({@link Trial}). Four vent grates in the core's floor are its wards: one held (one more for each more
+ * player) vents the heat; with none held the heat builds, {@link #HEAT} seconds of it, and then it unmakes everyone in
+ * the core. It hates the grates, and goes for whoever stands on one. Its health scales with the players in the core.
+ *
  * <p>When it falls it drops Entropy's orders to it, which point to the next fortress, and the Purity Censer wakes in
  * every player's Crown, wherever they are ({@link FortressSites}).
  */
-public class Stoker extends Monster {
+public class Stoker extends Monster implements Trial.Host {
     public static final float HEALTH = 240.0F;
     /** Ticks between volleys, then between volleys and between bursts of fire once it's below half health. */
     private static final int VOLLEY_GAP = 140, VOLLEY_GAP_STOKED = 90, ERUPT_GAP = 180;
     private static final double STOKED_SPEED = 0.32;
+    /** Seconds of heat while too few vents are held. */
+    public static final int HEAT = 40;
+    private static final net.minecraft.resources.Identifier SCALED = dev.eternalblade2.EternalBlade2.id("trial_scale");
+    private @Nullable AABB arena;
+    private List<BlockPos> vents = List.of();
+    private @Nullable Trial trial;
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(UUID.randomUUID(), Component.translatable("entity.eternalblade2.stoker"),
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
@@ -88,10 +106,58 @@ public class Stoker extends Monster {
         return getHealth() < getMaxHealth() / 2;
     }
 
+    /** Its trial: the furnace core, and the vent grates in its floor. */
+    public void setTrial(AABB arena, List<BlockPos> vents) {
+        this.arena = arena;
+        this.vents = List.copyOf(vents);
+    }
+
+    private void tickTrial(ServerLevel level) {
+        if (arena == null || vents.isEmpty()) return;
+        if (trial == null || trial.ended()) {
+            trial = Trial.start(level, arena, this).clock(Component.translatable("trial.eternalblade2.heat"), BossEvent.BossBarColor.RED,
+                    vents, 1, HEAT);
+        }
+        if (tickCount % 10 == 0) {
+            for (ServerPlayer player : trial.inside()) {
+                Ada.vents(player);
+                if (trial.onWard(player) && getTarget() != player) setTarget(player);
+            }
+        }
+    }
+
+    @Override
+    public boolean alive() {
+        return isAlive() && !isRemoved();
+    }
+
+    /** The heat took the core: it goes back into its furnace, to come out whole for whoever comes next. */
+    @Override
+    public void onWipe(ServerLevel level, Trial trial) {
+        level.playSound(null, blockPosition(), SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 4.0F, 0.3F);
+        discard();
+    }
+
+    /** Half again its health for each more player in the core, up to four times, keeping the share left. */
+    @Override
+    public void onPlayers(ServerLevel level, Trial trial, int players) {
+        var health = getAttribute(Attributes.MAX_HEALTH);
+        if (health == null) return;
+        float share = getHealth() / getMaxHealth();
+        health.removeModifier(SCALED);
+        float scale = Trial.bodyScale(players);
+        if (scale > 1.0F) {
+            health.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(SCALED, scale - 1.0F,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        }
+        setHealth(share * getMaxHealth());
+    }
+
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
         bossEvent.setProgress(getHealth() / getMaxHealth());
+        tickTrial(level);
         if (stoked() && getAttributeBaseValue(Attributes.MOVEMENT_SPEED) < STOKED_SPEED) {
             getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(STOKED_SPEED);
             level.playSound(null, blockPosition(), SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 3.0F, 0.5F);
@@ -176,6 +242,25 @@ public class Stoker extends Monster {
         FortressSites.get(level.getServer()).markStokerDefeated();
         level.playSound(null, blockPosition(), SoundEvents.BLAZE_DEATH, SoundSource.HOSTILE, 4.0F, 0.5F);
         spawnAtLocation(level, new ItemStack(ModItems.STOKER_ORDERS.get()));
+    }
+
+    @Override
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.store("vents", BlockPos.CODEC.listOf(), vents);
+        if (arena != null) {
+            output.store("arena_from", BlockPos.CODEC, BlockPos.containing(arena.minX, arena.minY, arena.minZ));
+            output.store("arena_to", BlockPos.CODEC, BlockPos.containing(arena.maxX, arena.maxY, arena.maxZ));
+        }
+    }
+
+    @Override
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        vents = input.read("vents", BlockPos.CODEC.listOf()).orElse(List.of());
+        var from = input.read("arena_from", BlockPos.CODEC);
+        var to = input.read("arena_to", BlockPos.CODEC);
+        arena = from.isPresent() && to.isPresent() ? new AABB(Vec3.atLowerCornerOf(from.get()), Vec3.atLowerCornerOf(to.get())) : null;
     }
 
     @Override

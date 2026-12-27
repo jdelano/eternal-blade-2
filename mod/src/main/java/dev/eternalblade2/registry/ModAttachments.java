@@ -44,5 +44,15 @@ public final class ModAttachments {
     public static final Supplier<AttachmentType<Integer>> ADA_HINTS = ATTACHMENTS.register("ada_hints",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("hints")).copyOnDeath().build());
 
+    /** The charges a player carries in a trial (trial/Charges): when each was picked up. Lost on death; their game is told. */
+    public static final Supplier<AttachmentType<List<Long>>> CHARGES = ATTACHMENTS.register("charges",
+            () -> AttachmentType.<List<Long>>builder(() -> List.of())
+                    .sync((holder, to) -> holder == to, ByteBufCodecs.VAR_LONG.apply(ByteBufCodecs.list())).build());
+
+    /** What a player had when they died in a trial, given back when they respawn (trial/TrialKeep). */
+    public static final Supplier<AttachmentType<dev.eternalblade2.trial.TrialKeep.Kept>> TRIAL_KEPT = ATTACHMENTS.register("trial_kept",
+            () -> AttachmentType.builder(() -> dev.eternalblade2.trial.TrialKeep.Kept.NONE)
+                    .serialize(dev.eternalblade2.trial.TrialKeep.Kept.CODEC.fieldOf("kept")).copyOnDeath().build());
+
     private ModAttachments() {}
 }

@@ -234,6 +234,9 @@ tune.
   it speeds up, throws bigger volleys and bursts into rings of fire. Its fire is the danger, since fire goes through
   armor. When it falls it drops Entropy's orders to it, which point to the Quartermaster's Hoard in the Blight, and
   the Purity Censer wakes in every player's Crown. These numbers are drafts.
+- **Its trial, the vents** ([The generals](#the-generals)): the furnace core heats while it lives, forty seconds of
+  heat whenever no vent grate is held; four grates are set in the core's floor, and it goes for whoever stands on one.
+  When the heat runs out, everyone in the core is unmade, and the Stoker goes back into its furnace.
 
 *Built: the Hoard.*
 
@@ -570,6 +573,43 @@ does alone: holding, hunting, carrying, striking. The numbers below are for one 
    broadcast unmakes the hall: a wipe. So its glyphs are the way to survive it, not only the way to hurt it. Teams
    fill it faster.
 
+*Built: the pieces, and the Stoker's trial.* The companion mod's `trial/` package holds the pieces, each tried in
+game:
+
+- **Wards** are a block, a plate of Fold stone two pixels thick (or, in the Stokehold, a vent grate set into the
+  floor), lit while held; a trial lights them and runs the **clock** as a bar of its own, named with how many are held
+  of how many it needs and the seconds left, ringing a bell each second of the last ten.
+- **Wipes** kill everyone taking part with damage of their own that nothing stops, the Locket included. Anyone who
+  dies in a trial's arena, by a wipe or not, comes back with their whole inventory, slot for slot, and their levels.
+  Players in creative or spectating see the bars but take no part.
+- **Charges** are a count a player carries, not items: picked up by walking into one where a foe fell, shown as five
+  sparks over the hotbar with a bar to the next burn-out, 6% slower and glowing for each, burning out for 4 damage
+  each after thirty seconds, lost on death. A general goes after the nearest carrier. The **bank** is a font of Fold
+  stone that takes them all at a touch, whatever is in hand.
+- **Hiders** are a goal any foe can have: the **bearer**, one of the Unmade, is the first, keeping a pillar between
+  itself and the nearest player, stepping out every four seconds to throw a bolt of unmaking, and dropping two
+  charges.
+- **Wanderers:** the **stray**, a pale grazer with a glowing brand, shies away from any player within six blocks, so
+  it's herded; killed, it tells its trial whether it died on a mark.
+- **Burdens:** the **sun lamp** on its **pedestal**. Taken up, it stays the item in hand whatever slot is chosen, its
+  carrier walks 35% slower and can't strike, break, use or open anything, and its light runs down over twenty seconds;
+  dropped or used, it's set down, lighting where it lies for ten seconds; either way it goes home to its pedestal, as
+  it does if its carrier dies or leaves. Its light reaches six blocks.
+- **Mending** is part of every Eternal-scale general, off until a trial turns it on: after so long unhurt, so much of
+  its body a second, its bar turning green, stopped by any blow (a turned one too) and, if the trial says so, by the
+  sun lamp's light.
+- **Scaling:** a general's body follows the players in its trial (half again each, up to four times), keeping the
+  share that's left; the Stoker's health does the same.
+- **The sandbox,** for operators: `/eternalblade2 trial sandbox` builds a walled yard round the player with two wards
+  and a bank (a 30-second clock, six charges to fill it), pillars, two bearers, a stray and its pen, the lamp on its
+  pedestal, and a frozen Quartermaster that mends (after five seconds unhurt, 2% a second) except in the lamp's light.
+  `/eternalblade2 trial end` stops it; `/eternalblade2 trial charges <n>` gives charges.
+- **The Stoker's vents:** the four grates in the furnace core's floor (put in when the Stoker next wakes, in a
+  Stokehold built before them), the heat's forty seconds, the Stoker going for whoever holds a grate, and Ada's broken
+  word about the grates the first time. A wipe sends it back into its furnace, to come out whole for whoever walks in
+  next.
+
+Still to try with a team: the scaling has only been seen with one player.
 ### The Cores and the vaults
 
 Each general carries a piece of Entropy, its **Core**: the Stoker's Core, the Quartermaster's Core and so on, each its
@@ -745,7 +785,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    are built too: every biome and fortress of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
-   the scaling), then each general's trial, in fortress order.
+   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the Stoker's vents.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
 8. **Home:** the dimension and Eternal Hall, room by room, and Ada.

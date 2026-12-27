@@ -23,7 +23,8 @@ import java.util.List;
  *   <li>The boiler hall: five Heat Generators down each side, cold, cabled to Ada's relay at the far end, and two
  *       bunkers of coal by the door. Three smokestacks rise from its roof, tall enough to see from the world
  *       spawn.</li>
- *   <li>The furnace core behind it, where the Stoker keeps its great furnace.</li>
+ *   <li>The furnace core behind it, where the Stoker keeps its great furnace, with four vent grates in its floor: the
+ *       wards of the Stoker's trial ({@link Stoker}).</li>
  * </ul>
  *
  * <p>Its walls are Fold brick, which can't be broken. The generators, cables and chests are Mekanism's and
@@ -42,6 +43,9 @@ public final class Stokehold {
     private static final int STACK_TOP = 46;
     /** Where the Stoker comes out: in the core, just past the door from the hall. */
     public static final int STOKER_SPAWN = HALL_BACK + 3;
+    /** The vent grates: this far either side of the middle, in these rows. */
+    private static final int VENT_X = 6;
+    private static final int[] VENT_ROWS = {HALL_BACK + 3, DEPTH - 4};
 
     private Stokehold() {}
 
@@ -87,6 +91,7 @@ public final class Stokehold {
         c.room(-CORE_HALF, 0, HALL_BACK, CORE_HALF, CORE_HEIGHT, DEPTH, bricks, tiles, bricks);
         c.fill(-1, 1, HALL_BACK, 1, 4, HALL_BACK, air());
         greatFurnace(c);
+        placeVents(c);
 
         // Generators down both sides, facing the walls, with cable between them and the walls and across the back to
         // the relay. The two runs meet under the floor, so both sides feed it.
@@ -157,6 +162,31 @@ public final class Stokehold {
 
     private static BlockState air() {
         return Blocks.AIR.defaultBlockState();
+    }
+
+    /** The furnace core's four vent grates, in world terms: the wards of the Stoker's trial. */
+    public static List<BlockPos> vents(Canvas c) {
+        List<BlockPos> vents = new ArrayList<>();
+        for (int x = -VENT_X; x <= VENT_X; x += 2 * VENT_X) {
+            for (int z : VENT_ROWS) vents.add(c.pos(x, 0, z));
+        }
+        return vents;
+    }
+
+    /** Sets the vent grates in the core's floor (again, in a Stokehold built before it had them). */
+    public static void placeVents(Canvas c) {
+        BlockState vent = ModBlocks.WARD.get().defaultBlockState().setValue(dev.eternalblade2.trial.WardBlock.KIND,
+                dev.eternalblade2.trial.WardBlock.Kind.VENT);
+        for (BlockPos pos : vents(c)) {
+            if (!c.level.getBlockState(pos).is(ModBlocks.WARD.get())) c.level.setBlock(pos, vent, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /** The furnace core, the Stoker's arena, in world terms. */
+    public static net.minecraft.world.phys.AABB core(Canvas c) {
+        BlockPos a = c.pos(-CORE_HALF, 0, HALL_BACK + 1), b = c.pos(CORE_HALF, CORE_HEIGHT, DEPTH);
+        return new net.minecraft.world.phys.AABB(Math.min(a.getX(), b.getX()), a.getY(), Math.min(a.getZ(), b.getZ()),
+                Math.max(a.getX(), b.getX()) + 1, b.getY() + 1, Math.max(a.getZ(), b.getZ()) + 1);
     }
 
     /** Where Ada's relay stands, in world terms. */

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "kind=plate,lit=false": {
+      "model": "eternalblade2:block/ward_plate"
+    },
+    "kind=plate,lit=true": {
+      "model": "eternalblade2:block/ward_plate_lit"
+    },
+    "kind=vent,lit=false": {
+      "model": "eternalblade2:block/ward_vent"
+    },
+    "kind=vent,lit=true": {
+      "model": "eternalblade2:block/ward_vent_lit"
+    }
+  }
+}

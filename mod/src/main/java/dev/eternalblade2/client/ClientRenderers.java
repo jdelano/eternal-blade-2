@@ -35,6 +35,12 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.GLYPH.get(), context -> new ThrownItemRenderer<>(context, 1.8F, true));
         event.registerEntityRenderer(ModEntities.SIEGE_SHELL.get(), context -> new ThrownItemRenderer<>(context, 2.0F, true));
         event.registerEntityRenderer(ModEntities.SENTRY_BOLT.get(), TippableArrowRenderer::new);
+        // The trials' pieces: charges, bolts and a set-down lamp drawn as their items, glowing; the bearer and the stray.
+        event.registerEntityRenderer(ModEntities.CHARGE_MOTE.get(), context -> new ThrownItemRenderer<>(context, 1.0F, true));
+        event.registerEntityRenderer(ModEntities.UNMAKING_BOLT.get(), context -> new ThrownItemRenderer<>(context, 0.8F, true));
+        event.registerEntityRenderer(ModEntities.SET_BURDEN.get(), context -> new ThrownItemRenderer<>(context, 1.6F, true));
+        event.registerEntityRenderer(ModEntities.BEARER.get(), BearerRenderer::new);
+        event.registerEntityRenderer(ModEntities.STRAY.get(), StrayRenderer::new);
         // A seed pod is drawn as the pitcher pod it is, as a thrown item is.
         event.registerEntityRenderer(ModEntities.SEED_POD.get(), context -> new ThrownItemRenderer<>(context, 1.4F, false));
         // Slag is drawn as a small block of magma, as a thrown item is.

@@ -113,6 +113,18 @@ public final class ModBlocks {
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F).noLootTable()
                     .sound(SoundType.METAL).lightLevel(state -> state.getValue(RelayBlock.LIT) ? 10 : 0));
 
+    /** The trials' pieces (trial/): wards and vent grates, the bank, and the sun lamp's pedestal. Like the Fold's stone, they can't be broken. */
+    public static final DeferredBlock<dev.eternalblade2.trial.WardBlock> WARD = BLOCKS.registerBlock("ward", dev.eternalblade2.trial.WardBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.DEEPSLATE).lightLevel(state -> state.getValue(dev.eternalblade2.trial.WardBlock.LIT) ? 12 : 4)
+                    .isValidSpawn((state, level, pos, type) -> false));
+    public static final DeferredBlock<dev.eternalblade2.trial.BankBlock> BANK = BLOCKS.registerBlock("bank", dev.eternalblade2.trial.BankBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.DEEPSLATE).lightLevel(state -> state.getValue(dev.eternalblade2.trial.BankBlock.LIT) ? 13 : 3));
+    public static final DeferredBlock<dev.eternalblade2.trial.PedestalBlock> PEDESTAL = BLOCKS.registerBlock("pedestal", dev.eternalblade2.trial.PedestalBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.DEEPSLATE).lightLevel(state -> state.getValue(dev.eternalblade2.trial.PedestalBlock.FULL) ? 15 : 2));
+
     private ModBlocks() {}
 
     private static BlockBehaviour.Properties fold(MapColor color) {

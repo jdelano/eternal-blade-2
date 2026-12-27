@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "full=false": {
+      "model": "eternalblade2:block/pedestal_empty"
+    },
+    "full=true": {
+      "model": "eternalblade2:block/pedestal_full"
+    }
+  }
+}

@@ -87,6 +87,13 @@ public final class ModItems {
     public static final DeferredItem<LoreItem> THE_WAY_OUT = ITEMS.registerItem("the_way_out", LoreItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
     public static final DeferredItem<BlockItem> REMAKER = ITEMS.registerSimpleBlockItem(ModBlocks.REMAKER);
+    /** The trials' pieces (trial/): blocks to build arenas with, a charge (only what one looks like) and the sun lamp. */
+    public static final DeferredItem<BlockItem> WARD = ITEMS.registerSimpleBlockItem(ModBlocks.WARD);
+    public static final DeferredItem<BlockItem> BANK = ITEMS.registerSimpleBlockItem(ModBlocks.BANK);
+    public static final DeferredItem<BlockItem> PEDESTAL = ITEMS.registerSimpleBlockItem(ModBlocks.PEDESTAL);
+    public static final DeferredItem<Item> CHARGE = ITEMS.registerSimpleItem("charge");
+    public static final DeferredItem<dev.eternalblade2.trial.BurdenItem> SUN_LAMP = ITEMS.registerItem("sun_lamp",
+            dev.eternalblade2.trial.BurdenItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
     public static final DeferredItem<BlockItem> TIDE_VEIL = ITEMS.registerSimpleBlockItem(ModBlocks.TIDE_VEIL);
     public static final DeferredItem<BlockItem> FEED_VALVE = ITEMS.registerSimpleBlockItem(ModBlocks.FEED_VALVE);
     public static final DeferredItem<BlockItem> SENTRY = ITEMS.registerSimpleBlockItem(ModBlocks.SENTRY);
