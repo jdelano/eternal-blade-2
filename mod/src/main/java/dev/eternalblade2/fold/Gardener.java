@@ -322,6 +322,7 @@ public class Gardener extends EternalGeneral {
         // Only the Garden's own Gardener, woken from its arbour, wins the Garden: not one summoned elsewhere.
         if (home() == null) return;
         FortressSites.get(level.getServer()).markGardenerDefeated();
+        giveCores(level, dev.eternalblade2.vault.General.GARDENER, source);
         spawnAtLocation(level, new ItemStack(ModItems.GARDENER_ORDERS.get()));
     }
 

@@ -444,9 +444,8 @@ public class Beastmaster extends EternalGeneral {
         // Only the Menagerie's own Beastmaster, woken with its pens, wins the Menagerie: not one summoned elsewhere.
         if (pens.isEmpty()) return;
         FortressSites.get(level.getServer()).markBeastmasterDefeated();
+        giveCores(level, dev.eternalblade2.vault.General.BEASTMASTER, source);
         spawnAtLocation(level, new ItemStack(ModItems.BEASTMASTER_ORDERS.get()));
-        BuiltInRegistries.ITEM.getOptional(Identifier.parse("hostilenetworks:deep_learner"))
-                .ifPresent(learner -> spawnAtLocation(level, new ItemStack(learner)));
     }
 
     @Override

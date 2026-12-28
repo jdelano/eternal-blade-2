@@ -23,6 +23,8 @@ trials the generals' fights are built round have their shared pieces (wards and 
 hiders, wanderers, burdens, mending) and a sandbox to try them in, and every general has its trial: the Stoker's
 vents, the Quartermaster's books, the Drowned Smith's rivets, the Crucible Lord's called order, the Gardener's sun
 lamp, the Beastmaster's branded stags, the Siegebreaker's barrage, the Wayfinder's stops and the Herald's broadcast.
+Each general's Core goes to everyone who fought it, and opens its fortress's vault, which wakes the fortress's Relic
+and holds its spoils.
 
 ## How this repo works
 

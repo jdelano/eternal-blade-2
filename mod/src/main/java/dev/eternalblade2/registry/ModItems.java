@@ -61,6 +61,15 @@ public final class ModItems {
     /** The Quartermaster's key, dropped when it falls: the strongbox in its counting room opens only to it (fold/Hoard). */
     public static final DeferredItem<LoreItem> QUARTERMASTER_KEY = ITEMS.registerItem("quartermaster_key", LoreItem::new,
             () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
+    /** Each general's Core (vault/General): given to every player who fought it, the key to its fortress's vault. */
+    public static final java.util.Map<dev.eternalblade2.vault.General, DeferredItem<LoreItem>> CORES = new java.util.EnumMap<>(dev.eternalblade2.vault.General.class);
+
+    static {
+        for (dev.eternalblade2.vault.General general : dev.eternalblade2.vault.General.values()) {
+            CORES.put(general, ITEMS.registerItem(general.id() + "_core", LoreItem::new,
+                    () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+        }
+    }
     /** The Fold's blocks (registry/ModBlocks). */
     public static final DeferredItem<BlockItem> ASH = ITEMS.registerSimpleBlockItem(ModBlocks.ASH);
     public static final DeferredItem<BlockItem> ASHSTONE = ITEMS.registerSimpleBlockItem(ModBlocks.ASHSTONE);

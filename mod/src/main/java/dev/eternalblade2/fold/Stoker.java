@@ -70,6 +70,8 @@ public class Stoker extends Monster implements Trial.Host {
     private @Nullable AABB arena;
     private List<BlockPos> vents = List.of();
     private @Nullable Trial trial;
+    /** Every player who took part in its trial, and so gets its Core when it falls (vault/Vaults). */
+    private final java.util.Set<java.util.UUID> fought = new java.util.HashSet<>();
 
     private final ServerBossEvent bossEvent = new ServerBossEvent(UUID.randomUUID(), Component.translatable("entity.eternalblade2.stoker"),
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
@@ -156,6 +158,7 @@ public class Stoker extends Monster implements Trial.Host {
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        if (trial != null && !trial.ended() && tickCount % 20 == 0) for (ServerPlayer player : trial.inside()) fought.add(player.getUUID());
         bossEvent.setProgress(getHealth() / getMaxHealth());
         tickTrial(level);
         if (stoked() && getAttributeBaseValue(Attributes.MOVEMENT_SPEED) < STOKED_SPEED) {
@@ -240,6 +243,9 @@ public class Stoker extends Monster implements Trial.Host {
         super.die(source);
         if (!(level() instanceof ServerLevel level)) return;
         FortressSites.get(level.getServer()).markStokerDefeated();
+        if (source.getEntity() instanceof ServerPlayer player) fought.add(player.getUUID());
+        if (trial != null) for (ServerPlayer player : trial.inside()) fought.add(player.getUUID());
+        dev.eternalblade2.vault.Vaults.giveCores(level, dev.eternalblade2.vault.General.STOKER, fought);
         level.playSound(null, blockPosition(), SoundEvents.BLAZE_DEATH, SoundSource.HOSTILE, 4.0F, 0.5F);
         spawnAtLocation(level, new ItemStack(ModItems.STOKER_ORDERS.get()));
     }
@@ -247,6 +253,7 @@ public class Stoker extends Monster implements Trial.Host {
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
+        output.store("fought", net.minecraft.core.UUIDUtil.CODEC.listOf(), java.util.List.copyOf(fought));
         output.store("vents", BlockPos.CODEC.listOf(), vents);
         if (arena != null) {
             output.store("arena_from", BlockPos.CODEC, BlockPos.containing(arena.minX, arena.minY, arena.minZ));
@@ -257,6 +264,8 @@ public class Stoker extends Monster implements Trial.Host {
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
+        fought.clear();
+        input.read("fought", net.minecraft.core.UUIDUtil.CODEC.listOf()).ifPresent(fought::addAll);
         vents = input.read("vents", BlockPos.CODEC.listOf()).orElse(List.of());
         var from = input.read("arena_from", BlockPos.CODEC);
         var to = input.read("arena_to", BlockPos.CODEC);

@@ -371,6 +371,7 @@ public class DrownedSmith extends EternalGeneral {
         super.die(source);
         if (!(level() instanceof ServerLevel level)) return;
         FortressSites.get(level.getServer()).markSmithDefeated();
+        giveCores(level, dev.eternalblade2.vault.General.SMITH, source);
         clearRivets(level);
         level.sendParticles(ParticleTypes.BUBBLE_POP, getX(), getY(1.0), getZ(), 120, 1.0, 1.0, 1.0, 0.2);
         level.playSound(null, blockPosition(), SoundEvents.IRON_GOLEM_DEATH, SoundSource.HOSTILE, 4.0F, 0.4F);

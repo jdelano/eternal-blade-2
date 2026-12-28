@@ -399,6 +399,69 @@ public final class FortressSites extends SavedData {
         this.menagerie = menagerie.orElseGet(MenagerieSite::new);
     }
 
+    /** Whether {@code general} has fallen. */
+    public boolean defeated(dev.eternalblade2.vault.General general) {
+        return switch (general) {
+            case STOKER -> stokerDefeated;
+            case QUARTERMASTER -> quartermasterDefeated;
+            case SMITH -> smithDefeated;
+            case CRUCIBLE_LORD -> crucible.lordDefeated;
+            case GARDENER -> garden.gardenerDefeated;
+            case BEASTMASTER -> menagerie.beastmasterDefeated;
+            case SIEGEBREAKER -> bastion.siegebreakerDefeated;
+            case WAYFINDER -> waystation.wayfinderDefeated;
+            case HERALD -> spire.heraldDefeated;
+        };
+    }
+
+    /** {@code general}'s fortress, laid out from its gate, once built; its half width and depth. */
+    private @org.jspecify.annotations.Nullable Canvas vaultCanvas(ServerLevel level, dev.eternalblade2.vault.General general) {
+        Optional<BlockPos> gate;
+        Direction facing;
+        boolean ready;
+        switch (general) {
+            case STOKER -> { gate = stokehold; facing = back; ready = built; }
+            case QUARTERMASTER -> { gate = hoard; facing = hoardBack; ready = hoardBuilt; }
+            case SMITH -> { gate = foundry; facing = foundryBack; ready = foundryState != FOUNDRY_PLANNED; }
+            case CRUCIBLE_LORD -> { gate = crucible.gate; facing = crucible.back; ready = crucible.built; }
+            case GARDENER -> { gate = garden.gate; facing = garden.back; ready = garden.state != GARDEN_PLANNED; }
+            case BEASTMASTER -> { gate = menagerie.gate; facing = menagerie.back; ready = menagerie.built; }
+            case SIEGEBREAKER -> { gate = bastion.gate; facing = bastion.back; ready = bastion.built; }
+            case WAYFINDER -> { gate = waystation.gate; facing = waystation.back; ready = waystation.built; }
+            default -> { gate = spire.gate; facing = spire.back; ready = spire.built; }
+        }
+        return ready && gate.isPresent() ? new Canvas(level, gate.get(), facing) : null;
+    }
+
+    private static int[] vaultSize(dev.eternalblade2.vault.General general) {
+        return switch (general) {
+            case STOKER -> new int[] {Stokehold.HALF_WIDTH, Stokehold.DEPTH};
+            case QUARTERMASTER -> new int[] {Hoard.HALF_WIDTH, Hoard.DEPTH};
+            case SMITH -> new int[] {Foundry.HALF_WIDTH, Foundry.DEPTH};
+            case CRUCIBLE_LORD -> new int[] {Crucible.HALF_WIDTH, Crucible.DEPTH};
+            case GARDENER -> new int[] {Garden.HALF_WIDTH, Garden.DEPTH};
+            case BEASTMASTER -> new int[] {Menagerie.HALF_WIDTH, Menagerie.DEPTH};
+            case SIEGEBREAKER -> new int[] {Bastion.HALF_WIDTH, Bastion.DEPTH};
+            case WAYFINDER -> new int[] {Waystation.HALF_WIDTH, Waystation.DEPTH};
+            case HERALD -> new int[] {SignalSpire.HALF_WIDTH, SignalSpire.DEPTH};
+        };
+    }
+
+    /** Builds each fortress's vault the first time a player is in it with its chunks loaded (vault/Vaults). */
+    private void buildVaults(ServerLevel level) {
+        dev.eternalblade2.vault.Vaults.Sites built = dev.eternalblade2.vault.Vaults.Sites.get(level.getServer());
+        for (dev.eternalblade2.vault.General general : dev.eternalblade2.vault.General.values()) {
+            if (built.has(general)) continue;
+            Canvas c = vaultCanvas(level, general);
+            if (c == null) continue;
+            int[] size = vaultSize(general);
+            AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-size[0] - 1, -2, -1)), Vec3.atLowerCornerOf(c.pos(size[0] + 1, 24, size[1] + 1)));
+            if (level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator()).isEmpty() || !entitiesLoaded(level, box)) continue;
+            BlockPos strongbox = general == dev.eternalblade2.vault.General.QUARTERMASTER ? Hoard.strongbox(c) : null;
+            dev.eternalblade2.vault.Vaults.ensure(level, general, c, size[0], size[1], strongbox);
+        }
+    }
+
     /** The middle of the Menagerie; empty if the world has none. */
     public Optional<BlockPos> menagerieCenter(ServerLevel level) {
         return menagerie.gate.map(gate -> new Canvas(level, gate, menagerie.back).pos(0, 0, Menagerie.DEPTH / 2));
@@ -891,6 +954,7 @@ public final class FortressSites extends SavedData {
         sites.wakeWayfinder(level);
         sites.buildSpire(level);
         sites.wakeHerald(level);
+        if (level.getGameTime() % 40 == 0) sites.buildVaults(level);
         if (level.getGameTime() % 200 == 0) sites.extendNetwork(level, false);
         if (sites.built) {
             sites.wakeStoker(level);
@@ -941,20 +1005,20 @@ public final class FortressSites extends SavedData {
     }
 
     /**
-     * Once the Stoker has fallen, wakes the Purity Censer in each player's Crown, wherever they are and whenever they
-     * next play, once a player (an operator can put it back to sleep).
+     * Once a general has fallen, tells each player, wherever they are and whenever they next play, once a player, and
+     * has Ada point the way on. Its Relic wakes at its fortress's vault, for its Core (vault/Vaults).
      */
     private static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.level().getGameTime() % 20 != 0) return;
         FortressSites sites = get(player.level().getServer());
         int spoils = player.getData(ModAttachments.SPOILS);
-        if (sites.stokerDefeated && (spoils & STOKER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.PURITY_CENSER))) {
+        if (sites.stokerDefeated && (spoils & STOKER_SPOILS) == 0) {
             spoils |= STOKER_SPOILS;
             player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.stoker.falls"));
             if (!sites.relayLit) Ada.stokerFallen(player);
         }
-        if (sites.quartermasterDefeated && (spoils & QUARTERMASTER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.TIDEWALKERS_ASTROLABE))) {
+        if (sites.quartermasterDefeated && (spoils & QUARTERMASTER_SPOILS) == 0) {
             spoils |= QUARTERMASTER_SPOILS;
             player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.quartermaster.falls"));
@@ -964,7 +1028,7 @@ public final class FortressSites extends SavedData {
                         Ada.direction(player, foundry));
             }
         }
-        if (sites.smithDefeated && (spoils & SMITH_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.EMBER_CORE))) {
+        if (sites.smithDefeated && (spoils & SMITH_SPOILS) == 0) {
             spoils |= SMITH_SPOILS;
             player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.smith.falls"));
@@ -974,7 +1038,7 @@ public final class FortressSites extends SavedData {
                         Ada.direction(player, crucible));
             }
         }
-        if (sites.crucible.lordDefeated && (spoils & LORD_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.LEADHEART_FILTER))) {
+        if (sites.crucible.lordDefeated && (spoils & LORD_SPOILS) == 0) {
             spoils |= LORD_SPOILS;
             player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.crucible_lord.falls"));
@@ -984,7 +1048,7 @@ public final class FortressSites extends SavedData {
                         Ada.direction(player, garden));
             }
         }
-        if (sites.garden.gardenerDefeated && (spoils & GARDENER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.STORMEYE_ANCHOR))) {
+        if (sites.garden.gardenerDefeated && (spoils & GARDENER_SPOILS) == 0) {
             spoils |= GARDENER_SPOILS;
             player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.gardener.falls"));
@@ -994,7 +1058,7 @@ public final class FortressSites extends SavedData {
                         Ada.direction(player, menagerie));
             }
         }
-        if (sites.menagerie.beastmasterDefeated && (spoils & BEASTMASTER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.LUMEN_LENS))) {
+        if (sites.menagerie.beastmasterDefeated && (spoils & BEASTMASTER_SPOILS) == 0) {
             spoils |= BEASTMASTER_SPOILS;
             player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.beastmaster.falls"));
@@ -1004,7 +1068,7 @@ public final class FortressSites extends SavedData {
                         Ada.direction(player, bastion));
             }
         }
-        if (sites.bastion.siegebreakerDefeated && (spoils & SIEGEBREAKER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.SKYWARD_GYROSCOPE))) {
+        if (sites.bastion.siegebreakerDefeated && (spoils & SIEGEBREAKER_SPOILS) == 0) {
             spoils |= SIEGEBREAKER_SPOILS;
             player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.siegebreaker.falls"));
@@ -1014,7 +1078,7 @@ public final class FortressSites extends SavedData {
                         Ada.direction(player, station));
             }
         }
-        if (sites.waystation.wayfinderDefeated && (spoils & WAYFINDER_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.DYNAMO_HEART))) {
+        if (sites.waystation.wayfinderDefeated && (spoils & WAYFINDER_SPOILS) == 0) {
             spoils |= WAYFINDER_SPOILS;
             player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.wayfinder.falls"));
@@ -1025,7 +1089,7 @@ public final class FortressSites extends SavedData {
                         Ada.direction(player, tower));
             }
         }
-        if (sites.spire.heraldDefeated && (spoils & HERALD_SPOILS) == 0 && CrownCore.wake(player, List.of(Relic.LAST_BREATH_LOCKET))) {
+        if (sites.spire.heraldDefeated && (spoils & HERALD_SPOILS) == 0) {
             spoils |= HERALD_SPOILS;
             player.setData(ModAttachments.SPOILS, spoils);
             player.sendSystemMessage(Component.translatable("message.eternalblade2.herald.falls"));

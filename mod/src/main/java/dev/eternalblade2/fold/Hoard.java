@@ -218,7 +218,7 @@ public final class Hoard {
         c.fill(-5, 1, dais, 5, 1, DEPTH - 2, tiles);
         c.fill(-2, 1, dais - 1, 2, 1, dais - 1, bricks);
         placeLedgers(c);
-        strongbox(c, 0, 2, DEPTH - 2);
+        // The strongbox's place is the vault's (vault/Vaults), built there on the first visit.
     }
 
     /** The counting room's two ledger stands, on the dais, in world terms: the Quartermaster's trial's banks. */
@@ -251,7 +251,12 @@ public final class Hoard {
                 Math.max(a.getX(), b.getX()) + 1, b.getY() + 1, Math.max(a.getZ(), b.getZ()) + 1);
     }
 
-    /** The strongbox: a chest of the Hoard's best stock, which only the Quartermaster's key opens. */
+    /** Where the strongbox stood, in world terms: the Hoard's vault (vault/Vaults). */
+    public static BlockPos strongbox(Canvas c) {
+        return c.pos(0, 2, DEPTH - 2);
+    }
+
+    /** The strongbox: a chest of the Hoard's best stock, which only the Quartermaster's key opens. No longer built. */
     private static void strongbox(Canvas c, int x, int y, int z) {
         c.set(x, y, z, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, c.front));
         if (!(c.level.getBlockEntity(c.pos(x, y, z)) instanceof ChestBlockEntity chest)) return;

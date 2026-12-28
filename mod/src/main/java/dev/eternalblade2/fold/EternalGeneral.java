@@ -220,12 +220,15 @@ public abstract class EternalGeneral extends Monster implements dev.eternalblade
             output.store("trial_to", net.minecraft.world.phys.Vec3.CODEC, new net.minecraft.world.phys.Vec3(trialArena.maxX, trialArena.maxY, trialArena.maxZ));
         }
         if (home != null) output.store("home", BlockPos.CODEC, home);
+        output.store("fought", net.minecraft.core.UUIDUtil.CODEC.listOf(), java.util.List.copyOf(fought));
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         home = input.read("home", BlockPos.CODEC).orElse(null);
+        fought.clear();
+        input.read("fought", net.minecraft.core.UUIDUtil.CODEC.listOf()).ifPresent(fought::addAll);
         scale = input.getFloatOr("body_scale", 1.0F);
         maxBody = baseBody * scale;
         mendDelay = input.getIntOr("mend_delay", 0);
@@ -237,6 +240,19 @@ public abstract class EternalGeneral extends Monster implements dev.eternalblade
         setBody(input.getFloatOr("body", maxBody));
     }
 
+    // --- Its Core (vault/Vaults)
+
+    /** Every player who took part in its trial, and so gets its Core when it falls. */
+    private final java.util.Set<java.util.UUID> fought = new java.util.HashSet<>();
+
+    /** Gives its Core to everyone who fought it, the killer included. */
+    protected void giveCores(ServerLevel level, dev.eternalblade2.vault.General general, net.minecraft.world.damagesource.DamageSource source) {
+        if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) fought.add(player.getUUID());
+        dev.eternalblade2.trial.Trial trial = trial();
+        if (trial != null) for (net.minecraft.server.level.ServerPlayer player : trial.inside()) fought.add(player.getUUID());
+        dev.eternalblade2.vault.Vaults.giveCores(level, general, fought);
+    }
+
     // --- Keeping to its fortress
 
     /** Mending, which goes on whether or not it's thinking (so even a general frozen for a test mends). */
@@ -244,6 +260,8 @@ public abstract class EternalGeneral extends Monster implements dev.eternalblade
     public void aiStep() {
         super.aiStep();
         if (!(level() instanceof ServerLevel level)) return;
+        dev.eternalblade2.trial.Trial current = trial();
+        if (current != null && tickCount % 20 == 0) for (net.minecraft.server.level.ServerPlayer player : current.inside()) fought.add(player.getUUID());
         boolean now = mendDelay > 0 && isAlive() && body < maxBody && level.getGameTime() - lastStruck > mendDelay && canMend();
         if (now != mending) {
             mending = now;

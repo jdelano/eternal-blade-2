@@ -114,6 +114,10 @@ public final class ModBlocks {
                     .sound(SoundType.METAL).lightLevel(state -> state.getValue(RelayBlock.LIT) ? 10 : 0));
 
     /** The trials' pieces (trial/): wards and vent grates, the bank, and the sun lamp's pedestal. Like the Fold's stone, they can't be broken. */
+    /** A vault's door (vault/CoreLockBlock): keyed to one general's Core; can't be broken. */
+    public static final DeferredBlock<dev.eternalblade2.vault.CoreLockBlock> CORE_LOCK = BLOCKS.registerBlock("core_lock", dev.eternalblade2.vault.CoreLockBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.NETHERITE_BLOCK).lightLevel(state -> 6).isValidSpawn((state, level, pos, type) -> false));
     public static final DeferredBlock<dev.eternalblade2.trial.WardBlock> WARD = BLOCKS.registerBlock("ward", dev.eternalblade2.trial.WardBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
                     .sound(SoundType.DEEPSLATE).lightLevel(state -> state.getValue(dev.eternalblade2.trial.WardBlock.LIT) ? 12 : 4)

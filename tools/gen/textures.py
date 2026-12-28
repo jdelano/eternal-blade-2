@@ -1692,6 +1692,55 @@ def way_runes():
         save(img, "way_rune_%d" % n, "item")
 
 
+CORE_COLORS = {
+    "stoker": (255, 120, 40), "quartermaster": (230, 190, 70), "smith": (60, 200, 190), "crucible_lord": (210, 50, 40),
+    "gardener": (110, 210, 90), "beastmaster": (200, 140, 70), "siegebreaker": (170, 70, 70), "wayfinder": (140, 200, 255),
+    "herald": (190, 110, 255),
+}
+
+
+def cores():
+    """Each general's Core (vault/General): a shard of Entropy, a faceted crystal heart in its general's colour, a dark
+    flaw at its middle; and the Core lock, a vault's door: a slab of dark iron with a socket ringed in gold."""
+    rnd = random.Random(94)
+    for name, color in CORE_COLORS.items():
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                # A diamond, taller than wide, faceted down its middle.
+                d = abs(x - 7.5) / 5.5 + abs(y - 7.5) / 7.0
+                if d > 1.0:
+                    continue
+                c = color
+                if d > 0.82:
+                    c = shade(color, 0.45)[:3]
+                elif x < 7.5 and y < 7.5:
+                    c = shade(color, 1.35)[:3]
+                elif x >= 7.5 and y >= 7.5:
+                    c = shade(color, 0.7)[:3]
+                if abs(x - 7.5) < 1.2 and abs(y - 8) < 2.2:
+                    c = (30, 10, 40)
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.05, 0.05))
+        px[5, 4] = (255, 255, 255)
+        px[6, 3] = (255, 255, 255)
+        save(img, name + "_core", "item")
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            c = (40, 38, 46) if 0 < x < 15 and 0 < y < 15 else (22, 20, 26)
+            if x in (3, 12) or y in (3, 12):
+                c = (58, 56, 64)
+            d = math.hypot(x - 7.5, y - 7.5)
+            if 3.0 < d < 4.4:
+                c = (220, 170, 60)
+            elif d <= 3.0:
+                c = (60, 20, 80) if d > 1.4 else (150, 90, 220)
+            px[x, y] = shade(c, 1 + rnd.uniform(-0.06, 0.06))
+    save(img, "core_lock_front")
+
+
 ash()
 ashstone()
 relay()
@@ -1737,3 +1786,4 @@ clerk()
 rivets()
 branded_stag()
 way_runes()
+cores()

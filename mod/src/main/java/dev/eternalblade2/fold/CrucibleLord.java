@@ -497,8 +497,8 @@ public class CrucibleLord extends EternalGeneral {
         if (valves.isEmpty()) return;
         FortressSites sites = FortressSites.get(level.getServer());
         sites.markLordDefeated();
+        giveCores(level, dev.eternalblade2.vault.General.CRUCIBLE_LORD, source);
         spawnAtLocation(level, new ItemStack(ModItems.CRUCIBLE_ORDERS.get()));
-        sites.crucibleCanvas(level).map(Crucible::programDisk).filter(disk -> !disk.isEmpty()).ifPresent(disk -> spawnAtLocation(level, disk));
     }
 
     @Override

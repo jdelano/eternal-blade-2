@@ -424,6 +424,7 @@ public class Herald extends EternalGeneral {
         if (!spire) return;
         spawnAtLocation(level, new ItemStack(ModItems.LAST_ORDER.get()));
         FortressSites.get(level.getServer()).markHeraldDefeated();
+        giveCores(level, dev.eternalblade2.vault.General.HERALD, source);
     }
 
     @Override

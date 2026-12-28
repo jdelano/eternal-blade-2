@@ -375,12 +375,12 @@ public class Quartermaster extends EternalGeneral {
         super.die(source);
         if (!(level() instanceof ServerLevel level)) return;
         FortressSites.get(level.getServer()).markQuartermasterDefeated();
+        giveCores(level, dev.eternalblade2.vault.General.QUARTERMASTER, source);
         dismissClerks(level);
         BlockState barrel = Blocks.BARREL.defaultBlockState();
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, barrel), getX(), getY(1.0), getZ(), 120, 0.8, 0.8, 0.8, 0.2);
         level.playSound(null, blockPosition(), SoundEvents.IRON_GOLEM_DEATH, SoundSource.HOSTILE, 4.0F, 0.5F);
         spawnAtLocation(level, new ItemStack(ModItems.QUARTERMASTER_ORDERS.get()));
-        spawnAtLocation(level, new ItemStack(ModItems.QUARTERMASTER_KEY.get()));
     }
 
     @Override

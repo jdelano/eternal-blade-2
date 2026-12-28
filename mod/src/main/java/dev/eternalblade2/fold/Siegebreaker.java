@@ -410,8 +410,8 @@ public class Siegebreaker extends EternalGeneral {
         if (sentries.isEmpty()) return;
         for (BlockPos pos : sentries) SentryBlock.setTurned(level, pos, true);
         FortressSites.get(level.getServer()).markSiegebreakerDefeated();
+        giveCores(level, dev.eternalblade2.vault.General.SIEGEBREAKER, source);
         spawnAtLocation(level, new ItemStack(ModItems.SIEGEBREAKER_ORDERS.get()));
-        BuiltInRegistries.ITEM.getOptional(Identifier.parse("mffs:id_card")).ifPresent(card -> spawnAtLocation(level, new ItemStack(card)));
     }
 
     @Override

@@ -442,8 +442,8 @@ public class Wayfinder extends EternalGeneral {
         // Only the Waystation's own Wayfinder wins it: not one summoned elsewhere.
         if (!station) return;
         spawnAtLocation(level, new ItemStack(ModItems.WAYFINDER_ORDERS.get()));
-        BuiltInRegistries.ITEM.getOptional(Identifier.parse("waystones:warp_stone")).ifPresent(stone -> spawnAtLocation(level, new ItemStack(stone)));
         FortressSites.get(level.getServer()).markWayfinderDefeated(level);
+        giveCores(level, dev.eternalblade2.vault.General.WAYFINDER, source);
     }
 
     @Override

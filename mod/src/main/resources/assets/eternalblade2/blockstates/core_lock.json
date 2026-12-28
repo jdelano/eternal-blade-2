@@ -1,0 +1,139 @@
+{
+  "variants": {
+    "facing=north,general=stoker": {
+      "model": "eternalblade2:block/core_lock"
+    },
+    "facing=north,general=quartermaster": {
+      "model": "eternalblade2:block/core_lock"
+    },
+    "facing=north,general=smith": {
+      "model": "eternalblade2:block/core_lock"
+    },
+    "facing=north,general=crucible_lord": {
+      "model": "eternalblade2:block/core_lock"
+    },
+    "facing=north,general=gardener": {
+      "model": "eternalblade2:block/core_lock"
+    },
+    "facing=north,general=beastmaster": {
+      "model": "eternalblade2:block/core_lock"
+    },
+    "facing=north,general=siegebreaker": {
+      "model": "eternalblade2:block/core_lock"
+    },
+    "facing=north,general=wayfinder": {
+      "model": "eternalblade2:block/core_lock"
+    },
+    "facing=north,general=herald": {
+      "model": "eternalblade2:block/core_lock"
+    },
+    "facing=east,general=stoker": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 90
+    },
+    "facing=east,general=quartermaster": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 90
+    },
+    "facing=east,general=smith": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 90
+    },
+    "facing=east,general=crucible_lord": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 90
+    },
+    "facing=east,general=gardener": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 90
+    },
+    "facing=east,general=beastmaster": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 90
+    },
+    "facing=east,general=siegebreaker": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 90
+    },
+    "facing=east,general=wayfinder": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 90
+    },
+    "facing=east,general=herald": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 90
+    },
+    "facing=south,general=stoker": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 180
+    },
+    "facing=south,general=quartermaster": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 180
+    },
+    "facing=south,general=smith": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 180
+    },
+    "facing=south,general=crucible_lord": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 180
+    },
+    "facing=south,general=gardener": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 180
+    },
+    "facing=south,general=beastmaster": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 180
+    },
+    "facing=south,general=siegebreaker": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 180
+    },
+    "facing=south,general=wayfinder": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 180
+    },
+    "facing=south,general=herald": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 180
+    },
+    "facing=west,general=stoker": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 270
+    },
+    "facing=west,general=quartermaster": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 270
+    },
+    "facing=west,general=smith": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 270
+    },
+    "facing=west,general=crucible_lord": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 270
+    },
+    "facing=west,general=gardener": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 270
+    },
+    "facing=west,general=beastmaster": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 270
+    },
+    "facing=west,general=siegebreaker": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 270
+    },
+    "facing=west,general=wayfinder": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 270
+    },
+    "facing=west,general=herald": {
+      "model": "eternalblade2:block/core_lock",
+      "y": 270
+    }
+  }
+}

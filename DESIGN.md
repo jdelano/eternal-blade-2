@@ -232,8 +232,9 @@ tune.
   lives the relay won't light, so the fight comes first. It's fought with the empty gear, so it's sized for an
   8-damage sword: 240 health, slams that set you alight, a volley of fireballs every seven seconds; below half health
   it speeds up, throws bigger volleys and bursts into rings of fire. Its fire is the danger, since fire goes through
-  armor. When it falls it drops Entropy's orders to it, which point to the Quartermaster's Hoard in the Blight, and
-  the Purity Censer wakes in every player's Crown. These numbers are drafts.
+  armor. When it falls it drops Entropy's orders to it, which point to the Quartermaster's Hoard in the Blight; its
+  Core goes to everyone who fought it, for the Stokehold's vault, which wakes the Purity Censer ([The Cores and the
+  vaults](#the-cores-and-the-vaults)). These numbers are drafts.
 - **Its trial, the vents** ([The generals](#the-generals)): the furnace core heats while it lives, forty seconds of
   heat whenever no vent grate is held; four grates are set in the core's floor, and it goes for whoever stands on one.
   When the heat runs out, everyone in the core is unmade, and the Stoker goes back into its furnace.
@@ -262,10 +263,11 @@ tune.
   any other hit does at most 20, and the first empty-Blade hit brings Ada's word to charge it. Nothing heals it, so
   the power spent on it stays spent. It swings its key, hurls crates at anyone out of reach, and every 25 seconds
   takes its count: it stands still with its ledger open for five seconds while crates fall from the roof round every
-  player near, each landing marked in gold. It doesn't fight back while it counts, so that's the time to hit it.
-  Below half its body it's stocked up: faster, three crates to a throw, counting more often, two crates at a time.
-  When it falls it drops Entropy's orders to it, which point to the Drowned Smith under the Static Sea, and its key;
-  the Tidewalker's Astrolabe wakes in every player's Crown. These numbers are drafts.
+  player near, each landing marked in gold. It doesn't fight back while it counts, so that's the time to hit it. Below
+  half its body it's stocked up: faster, three crates to a throw, counting more often, two crates at a time. When it
+  falls it drops Entropy's orders to it, which point to the Drowned Smith under the Static Sea; its Core goes to
+  everyone who fought it, for the vault where the strongbox stood, which wakes the Tidewalker's Astrolabe. These
+  numbers are drafts.
 - **Its trial, the books** ([The generals](#the-generals)): while its books balance, every blow glances off it and the
   Blade's charge isn't spent, and the first time Ada says what to do. Its clerks, little strongboxes on legs with
   quills behind their lids, come out two at a time (one more for each more player) in the aisles between the vault
@@ -274,9 +276,9 @@ tune.
   counting room's dais throw its books out: it stands slumped over its torn ledger for six seconds, when every blow
   lands. Its count is crates to dodge, no longer a time to hit it. Its clerks go when it falls or wins. These numbers
   are drafts.
-- **The strongbox:** locked to the Quartermaster's key, and it can't be broken open. Inside (drafts): a crafting
-  terminal and two more storage disks for the network, and a Flux Plug, two Flux Points and Flux dust, to carry power
-  further.
+- **The strongbox** is the Hoard's vault now ([The Cores and the vaults](#the-cores-and-the-vaults)): a Core lock
+  where it stood, giving each player who brings the Quartermaster's Core (drafts) a crafting terminal and two more
+  storage disks for the network, and a Flux Plug, two Flux Points and Flux dust, to carry power further.
 
 *Built: the Drowned Foundry.*
 
@@ -312,9 +314,9 @@ tune.
   three shards crack its plating for eight seconds, when every blow lands, though it fights on. A rivet nobody stood
   in sets into a magma vent, dragging the water down and scalding anyone by it, until the Smith falls or wins. The
   bellows are a current to fight, no longer a time to hit it. These numbers are drafts.
-- **When it falls:** it drops Entropy's orders to it, which point to the Crucible Lord in the Cinderfields; the Ember
-  Core wakes in every player's Crown; and the Foundry's pumps wake: it drains a layer a second, from the roof down,
-  and the tide veil keeps it dry after, a workshop under the sea.
+- **When it falls:** it drops Entropy's orders to it, which point to the Crucible Lord in the Cinderfields; its Core
+  goes to everyone who fought it, for the Foundry's vault, which wakes the Ember Core; and the Foundry's pumps wake:
+  it drains a layer a second, from the roof down, and the tide veil keeps it dry after, a workshop under the sea.
 
 *Built: the Crucible.*
 
@@ -348,10 +350,10 @@ tune.
   floor with a ring of molten metal and it stokes the feeds open again, calling a new order. Shut in order, its crust
   cracks for twelve seconds as before (eight when stoked). With nobody in the Crucible its call waits. Ada's first
   word says to watch the order. These numbers are drafts.
-- **When it falls:** it drops Entropy's orders to it, which point to the Gardener in the Glow, and the line's
-  **program disk**, labelled for this Crucible's chests and furnaces: put in the manager, it shares the ore out among
-  the furnaces, keeps them in fuel and takes the metal to the store. The Leadheart Filter wakes in every player's
-  Crown.
+- **When it falls:** it drops Entropy's orders to it, which point to the Gardener in the Glow; its Core goes to
+  everyone who fought it, for the Crucible's vault, which wakes the Leadheart Filter and holds the line's **program
+  disk**, labelled for this Crucible's chests and furnaces: put in the manager, it shares the ore out among the
+  furnaces, keeps them in fuel and takes the metal to the store.
 
 *Built: the Sealed Garden.*
 
@@ -381,10 +383,10 @@ tune.
   down, the Gardener can't mend, every blow lands (light flakes off its bark to show it), and its thornbriar withers.
   Carried, the lamp dims over twenty seconds; set down, it shines ten; then it goes home to its pedestal and fills
   again. A Garden built before this gets its pedestal when the Gardener next wakes. These numbers are drafts.
-- **When it falls:** it drops Entropy's orders to it, which point to the Beastmaster in the Gale; the Stormeye Anchor
-  wakes in every player's Crown; and the glasshouse's tinted glass clears to green glass, a row a second from the
-  front, each row's beds sprouting a second later: inferium mostly, with coal, iron, copper, nature, water, dirt,
-  stone and wood (drafts). The garden is the player's to tend.
+- **When it falls:** it drops Entropy's orders to it, which point to the Beastmaster in the Gale; its Core goes to
+  everyone who fought it, for the Garden's vault, which wakes the Stormeye Anchor; and the glasshouse's tinted glass
+  clears to green glass, a row a second from the front, each row's beds sprouting a second later: inferium mostly,
+  with coal, iron, copper, nature, water, dirt, stone and wood (drafts). The garden is the player's to tend.
 
 *Built: the Menagerie.*
 
@@ -415,9 +417,9 @@ tune.
   wall doesn't daze it: it shakes the wall off. A stag driven into a pen has the gate swing shut behind it. Killed in
   a pen, its brand breaks clean and the Beastmaster reels, dazed for five seconds. Killed out in the hall, its brand
   bursts into another hound and the Beastmaster rages, fighting stoked for ten seconds. These numbers are drafts.
-- **When it falls:** it drops Entropy's orders to it, which point to the Siegebreaker in the Lightless, and Hostile
-  Neural Networks' **deep learner** it carried, which trains the data models the lab's chambers run on. The Lumen Lens
-  wakes in every player's Crown.
+- **When it falls:** it drops Entropy's orders to it, which point to the Siegebreaker in the Lightless; its Core goes
+  to everyone who fought it, for the Menagerie's vault, which wakes the Lumen Lens and holds Hostile Neural Networks'
+  **deep learner** it carried, which trains the data models the lab's chambers run on.
 
 *Built: the Bastion.*
 
@@ -462,9 +464,10 @@ tune.
   the barrage can see goes back to Entropy; from the walks that's all of them, so sentries are turned again after each
   barrage. Planted for a barrage, it can't be rocked. These numbers are drafts.
 - **When it falls:** it drops Entropy's orders to it, which point to the Wayfinder in the Waystation on the Shattered
-  Heights, and Modular Force Field Systems' **ID card** it carried, for the ward room's biometric identifier. Every
-  sentry turns for good and from then on shoots any monster that comes in sight: the Bastion's defences, against the
-  waves to come. The Skyward Gyroscope wakes in every player's Crown.
+  Heights; its Core goes to everyone who fought it, for the Bastion's vault, which holds Modular Force Field Systems'
+  **ID card** it carried, for the ward room's biometric identifier. Every sentry turns for good and from then on
+  shoots any monster that comes in sight: the Bastion's defences, against the waves to come. The vault wakes the
+  Skyward Gyroscope.
 
 *Built: the Waystation.*
 
@@ -499,11 +502,11 @@ tune.
   Gyroscope keeps them on the deck. Its blinks and echoes go on through a stop, and an echo called up during one shows
   a false rune over its dark lantern. A Waystation built before this gets its wards when the Wayfinder next wakes.
   These numbers are drafts.
-- **When it falls:** it drops Entropy's orders to it, which point to the Herald at the Signal Spire in the Seam, and
-  Waystones' **warp stone** it carried. The Waystation's network rises: a Waystones waystone at every fortress the
-  player holds (each one's general beaten), named for it and open to everyone, so nobody has to find and attune each
-  one first; at the Waystation, on the station house's dais. A fortress won afterwards gets its waystone too. The
-  Dynamo Heart wakes in every player's Crown.
+- **When it falls:** it drops Entropy's orders to it, which point to the Herald at the Signal Spire in the Seam; its
+  Core goes to everyone who fought it, for the Waystation's vault, which holds Waystones' **warp stone** it carried.
+  The Waystation's network rises: a Waystones waystone at every fortress the player holds (each one's general beaten),
+  named for it and open to everyone, so nobody has to find and attune each one first; at the Waystation, on the
+  station house's dais. A fortress won afterwards gets its waystone too. The vault wakes the Dynamo Heart.
 - **The Dynamo Heart's perk** (its new one, DESIGN.md "The empty start"): Ada's lit relay charges its wearer's
   Eternal gear wherever they are, as if they stood beside it, from whatever feeds it: the player's grid. The relay's
   chunk stays loaded from then on.
@@ -539,8 +542,9 @@ tune.
   broadcast back 10%. From 80% the bar turns red and a tone sounds every two seconds. Full, the Herald says the
   failsafe is spoken and the hall is unmade: a wipe, its pillars closing and its husks gone with it. So its glyphs are
   the way to survive it as well as the way to hurt it. These numbers are drafts.
-- **When it falls:** it drops Entropy's last order, the failsafe's own words, and the Last Breath Locket wakes in every
-  player's Crown: the Crown is whole. The Spire's waystone rises on the Waystation's network.
+- **When it falls:** it drops Entropy's last order, the failsafe's own words; its Core goes to everyone who fought it,
+  for the Spire's vault, which wakes the Last Breath Locket: the Crown is whole. The Spire's waystone rises on the
+  Waystation's network.
 - **The plans for the way out:** once the Herald has fallen, the transmitter fed 500,000 FE (a draft: the last fortress
   wants a real grid behind it) lights and sends what it held to Ada: Entropy's own design for a gate that unmakes a
   hole in the Fold's wall, powered by the nine generals' Cores. Every player is given the plans, and Ada starts building
@@ -694,8 +698,7 @@ Still to try with a team: the scaling has only been seen with one player.
 
 Each general carries a piece of Entropy, its **Core**: the Stoker's Core, the Quartermaster's Core and so on, each its
 own item. When a general falls, every player who fought it gets its Core, straight into their inventory, so nobody
-picks up anyone else's. The Relics no longer wake when a general falls, as built so far: each wakes at its fortress's
-**vault**.
+picks up anyone else's. The Relics no longer wake when a general falls: each wakes at its fortress's **vault**.
 
 - **The vault:** a sealed room of Fold brick in each fortress, its door a Core lock that can't be broken. A player who
   holds the fortress general's Core opens it: the lock takes the Core in, reads it, wakes the fortress's Relic in that
@@ -709,6 +712,21 @@ picks up anyone else's. The Relics no longer wake when a general falls, as built
   general's vault wakes an **echo** of it, the whole fight again, which drops a Core only for those who lack one **(to
   confirm)**: the first pack's *Pieces of Entropy*, in small.
 - The Cores are the gate's power too ([The way out](#the-way-out)). A Core set in the gate is spent.
+
+*Built: the Cores and the vaults; the echo fight is still to come.* Each general's Core is an item, a shard of Entropy
+in its colour, given straight into the inventory of every player who took part in its trial (or struck the last
+blow), unless they already hold one; a player who wasn't online then gets none, for now. Each fortress's vault is
+built the first time a player is in it: a cube of Fold brick three blocks a side on open floor in its back half,
+backed against a wall where it can be, its lock facing the gate, a soul lantern on top; in the Hoard, a lone lock
+where the strongbox stood. The lock tells a player whether its general still holds the place, which Core it wants,
+or that it has opened for them already. Opened, it throws out that player's spoils, for them alone to pick up, and
+wakes the Relic. The spoils (drafts): the Stokehold's, Mekanism energy and speed upgrades, an advanced energy cube
+and control circuits; the Hoard's, the strongbox's stock; the Foundry's, speed and energy upgrades and infused alloy;
+the Crucible's, the line's program disk, an autocrafter upgrade kit, speed upgrades and a label gun; the Garden's,
+prudentium essence, growth accelerators and a watering can; the Menagerie's, the deep learner and four blank data
+models; the Bastion's, the ID card and scale, speed and capacity modules; the Waystation's, the warp stone, warp
+scrolls and return scrolls; the Spire's, ultimate control circuits and Flux Points. Until the echo fight is built, an
+operator can wake a Relic by hand for a player who missed a fight (`/eternalblade2 relics wake`).
 
 ### Waves
 

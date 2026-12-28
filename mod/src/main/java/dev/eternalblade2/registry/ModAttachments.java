@@ -39,6 +39,9 @@ public final class ModAttachments {
     /** Which generals' falls a player has had their Relic for (fold/FortressSites): bit 0 the Stoker's. */
     public static final Supplier<AttachmentType<Integer>> SPOILS = ATTACHMENTS.register("spoils",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("spoils")).copyOnDeath().build());
+    /** Which fortresses' vaults have opened for a player (vault/Vaults): a bit for each general, its {@code bit()}. */
+    public static final Supplier<AttachmentType<Integer>> VAULTS = ATTACHMENTS.register("vaults",
+            () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("vaults")).copyOnDeath().build());
 
     /** Which of Ada's one-off hints a player has had (fold/Blight): bit 0 her warning off the Blight. */
     public static final Supplier<AttachmentType<Integer>> ADA_HINTS = ATTACHMENTS.register("ada_hints",
