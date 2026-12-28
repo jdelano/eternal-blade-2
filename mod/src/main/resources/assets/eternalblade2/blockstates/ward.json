@@ -11,6 +11,42 @@
     },
     "kind=vent,lit=true": {
       "model": "eternalblade2:block/ward_vent_lit"
+    },
+    "kind=rune_1,lit=false": {
+      "model": "eternalblade2:block/ward_rune_1"
+    },
+    "kind=rune_1,lit=true": {
+      "model": "eternalblade2:block/ward_rune_1_lit"
+    },
+    "kind=rune_2,lit=false": {
+      "model": "eternalblade2:block/ward_rune_2"
+    },
+    "kind=rune_2,lit=true": {
+      "model": "eternalblade2:block/ward_rune_2_lit"
+    },
+    "kind=rune_3,lit=false": {
+      "model": "eternalblade2:block/ward_rune_3"
+    },
+    "kind=rune_3,lit=true": {
+      "model": "eternalblade2:block/ward_rune_3_lit"
+    },
+    "kind=rune_4,lit=false": {
+      "model": "eternalblade2:block/ward_rune_4"
+    },
+    "kind=rune_4,lit=true": {
+      "model": "eternalblade2:block/ward_rune_4_lit"
+    },
+    "kind=rune_5,lit=false": {
+      "model": "eternalblade2:block/ward_rune_5"
+    },
+    "kind=rune_5,lit=true": {
+      "model": "eternalblade2:block/ward_rune_5_lit"
+    },
+    "kind=rune_6,lit=false": {
+      "model": "eternalblade2:block/ward_rune_6"
+    },
+    "kind=rune_6,lit=true": {
+      "model": "eternalblade2:block/ward_rune_6_lit"
     }
   }
 }

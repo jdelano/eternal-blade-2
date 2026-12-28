@@ -30,7 +30,14 @@ public class WardBlock extends Block {
 
     /** What a ward looks like. */
     public enum Kind implements StringRepresentable {
-        PLATE("plate"), VENT("vent");
+        PLATE("plate"), VENT("vent"),
+        /** The Waystation's six way-pillars' wards, each with its rune (fold/Wayfinder's trial). */
+        RUNE_1("rune_1"), RUNE_2("rune_2"), RUNE_3("rune_3"), RUNE_4("rune_4"), RUNE_5("rune_5"), RUNE_6("rune_6");
+
+        /** The ward carved with rune {@code i}, counted from 0. */
+        public static Kind rune(int i) {
+            return values()[RUNE_1.ordinal() + i];
+        }
 
         private final String name;
 

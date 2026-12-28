@@ -1647,6 +1647,51 @@ def branded_stag():
     save(img, "branded_stag", "entity")
 
 
+# The Wayfinder's six runes (its trial: the stops), one for each way-pillar's ward: strokes on a 16-pixel grid.
+WAY_RUNES = [
+    [((8, 2), (8, 13)), ((8, 2), (12, 6)), ((8, 7), (12, 11))],     # a stave with two branches
+    [((3, 13), (8, 2)), ((8, 2), (13, 13)), ((5, 9), (11, 9))],     # a peak, barred
+    [((3, 3), (13, 13)), ((13, 3), (3, 13)), ((8, 2), (8, 6))],     # a cross, crowned
+    [((4, 2), (4, 13)), ((12, 2), (12, 13)), ((4, 2), (12, 13))],   # two staves, a slash between
+    [((8, 2), (3, 8)), ((3, 8), (8, 13)), ((8, 13), (13, 8)), ((13, 8), (8, 2))],  # a diamond
+    [((3, 4), (13, 4)), ((8, 4), (8, 13)), ((4, 13), (12, 13))],    # a lintel on a post
+]
+
+
+def rune_strokes(px, strokes, color, ox=0, oy=0):
+    for (x0, y0), (x1, y1) in strokes:
+        n = max(abs(x1 - x0), abs(y1 - y0)) * 2 + 1
+        for i in range(n):
+            t = i / (n - 1)
+            px[round(x0 + (x1 - x0) * t) + ox, round(y0 + (y1 - y0) * t) + oy] = color
+
+
+def way_runes():
+    """The Wayfinder's runes: each way-pillar's ward, a plate of Fold stone with its rune cut in it (gold when held),
+    and the rune as it burns over the Wayfinder's lantern when it calls a stop, an item drawn in the air."""
+    rnd = random.Random(93)
+    stone, stone_dark = (44, 40, 52), (28, 25, 34)
+    for n, strokes in enumerate(WAY_RUNES, 1):
+        for lit in (False, True):
+            img = Image.new("RGBA", (16, 16))
+            px = img.load()
+            for x in range(16):
+                for y in range(16):
+                    c = stone_dark if x in (0, 15) or y in (0, 15) else stone
+                    if lit and 0 < x < 15 and 0 < y < 15:
+                        c = (110, 96, 70)
+                    px[x, y] = shade(c, 1 + rnd.uniform(-0.06, 0.06))
+            rune_strokes(px, strokes, (255, 214, 110) if lit else (140, 170, 230))
+            save(img, "ward_rune_%d" % n + ("_lit" if lit else ""))
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            rune_strokes(px, [((max(0, min(15, a + dx)), max(0, min(15, b + dy))), (max(0, min(15, c + dx)), max(0, min(15, d + dy))))
+                              for (a, b), (c, d) in strokes], (30, 110, 255, 255))
+        rune_strokes(px, strokes, (235, 250, 255, 255))
+        save(img, "way_rune_%d" % n, "item")
+
+
 ash()
 ashstone()
 relay()
@@ -1691,3 +1736,4 @@ stray()
 clerk()
 rivets()
 branded_stag()
+way_runes()

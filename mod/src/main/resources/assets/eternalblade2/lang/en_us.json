@@ -391,5 +391,15 @@
   "ada.eternalblade2.fragment.barrage": "...the mortar... the whole yard... get behind something... out of its sight...",
   "ada.eternalblade2.barrage": "It's turning its mortar on the whole courtyard. Get something solid between you and it, a breastwork or a wall, before the shells come down. Anything you've turned that it can see goes back to Entropy.",
   "death.attack.eternalblade2.barrage": "%1$s was caught in the open by a barrage",
-  "death.attack.eternalblade2.barrage.player": "%1$s was caught in the open by %2$s's barrage"
+  "death.attack.eternalblade2.barrage.player": "%1$s was caught in the open by %2$s's barrage",
+  "item.eternalblade2.way_rune": "Wayfinder's Rune",
+  "trial.eternalblade2.stop_next": "Next stop in %s s",
+  "trial.eternalblade2.stop_called": "Stop! The deck lurches in %s s",
+  "message.eternalblade2.wayfinder.stop": "It calls a stop: stand on the rune its lantern shows!",
+  "message.eternalblade2.wayfinder.lost": "Caught in its own lurch, it stands lost: strike!",
+  "message.eternalblade2.wayfinder.lurch": "The deck lurches!",
+  "death.attack.eternalblade2.lurch": "%1$s was thrown by the Waystation's lurch",
+  "death.attack.eternalblade2.lurch.player": "%1$s was thrown by the lurch of %2$s's stop",
+  "ada.eternalblade2.fragment.stops": "...the rune... over its lantern... the pillar with that rune... stand on it...",
+  "ada.eternalblade2.stops": "It's calling a stop. Read the rune over its lantern, the one that burns, not an echo's, and stand on the ward with that rune before a pillar. Hold it when the deck lurches and the lurch catches it instead."
 }

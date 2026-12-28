@@ -115,6 +115,7 @@ public final class Waystation {
             for (int y = bottom - 1; y > bottom - 6; y--) c.set(hx, y, hz, Blocks.IRON_CHAIN.defaultBlockState());
             c.set(hx, bottom - 6, hz, Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
         }
+        placeWards(c);
         int tip = lowest(c, 0, CENTER_Z);
         for (int y = tip - 1; y > tip - 4; y--) c.set(0, y, CENTER_Z, Blocks.IRON_CHAIN.defaultBlockState());
         c.set(0, tip - 4, CENTER_Z, Blocks.SOUL_LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
@@ -187,5 +188,32 @@ public final class Waystation {
             }
         }
         chest.setChanged();
+    }
+
+    /** The way-pillars' wards, in world terms, rune by rune: laid on the deck before each pillar, toward the hub. */
+    public static java.util.List<BlockPos> wards(Canvas c) {
+        java.util.List<BlockPos> list = new java.util.ArrayList<>();
+        for (int i = 0; i < 6; i++) {
+            double a = Math.toRadians(30 + 60 * i);
+            list.add(c.pos((int) Math.round(Math.sin(a) * 9), 1, CENTER_Z - (int) Math.round(Math.cos(a) * 9)));
+        }
+        return list;
+    }
+
+    /** Lays the wards into the deck (again, in a Waystation built before it had them). */
+    public static void placeWards(Canvas c) {
+        java.util.List<BlockPos> list = wards(c);
+        for (int i = 0; i < list.size(); i++) {
+            if (c.level.getBlockState(list.get(i)).getBlock() instanceof dev.eternalblade2.trial.WardBlock) continue;
+            c.level.setBlock(list.get(i), dev.eternalblade2.registry.ModBlocks.WARD.get().defaultBlockState()
+                    .setValue(dev.eternalblade2.trial.WardBlock.KIND, dev.eternalblade2.trial.WardBlock.Kind.rune(i)), net.minecraft.world.level.block.Block.UPDATE_ALL);
+        }
+    }
+
+    /** The deck and the station house, with room above and below: the Wayfinder's trial's arena, in world terms. */
+    public static net.minecraft.world.phys.AABB arena(Canvas c) {
+        BlockPos a = c.pos(-HALF_WIDTH, -3, 0), b = c.pos(HALF_WIDTH, HEIGHT + 2, DEPTH);
+        return new net.minecraft.world.phys.AABB(Math.min(a.getX(), b.getX()), a.getY(), Math.min(a.getZ(), b.getZ()),
+                Math.max(a.getX(), b.getX()) + 1, b.getY() + 1, Math.max(a.getZ(), b.getZ()) + 1);
     }
 }

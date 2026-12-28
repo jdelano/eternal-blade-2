@@ -109,6 +109,17 @@ public final class Ada {
     public static final int HINT_BRANDS = 131072;
     /** {@link ModAttachments#ADA_HINTS}: Ada has told this player about the Siegebreaker's barrage (fold/Siegebreaker's trial). */
     public static final int HINT_BARRAGE = 262144;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has told this player about the Wayfinder's stops (fold/Wayfinder's trial). */
+    public static final int HINT_STOPS = 524288;
+
+    /** Once per player: Ada's word the first time the Wayfinder calls a stop. */
+    public static void stops(ServerPlayer player) {
+        int hints = player.getData(ModAttachments.ADA_HINTS);
+        if ((hints & HINT_STOPS) != 0) return;
+        player.setData(ModAttachments.ADA_HINTS, hints | HINT_STOPS);
+        boolean clear = FortressSites.get(player.level().getServer()).relayLit();
+        say(player, clear ? "ada.eternalblade2.stops" : "ada.eternalblade2.fragment.stops", !clear);
+    }
 
     /** Once per player: Ada's word the first time the Siegebreaker plants itself for a barrage. */
     public static void barrage(ServerPlayer player) {

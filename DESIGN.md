@@ -490,6 +490,15 @@ tune.
     the player the first time.
   - Below half its body it's stoked: faster, blinking more often with less warning, splitting more often and into
     three echoes. These numbers are drafts.
+- **Its trial, the stops** ([The generals](#the-generals)): before each of the six way-pillars a ward lies on the
+  deck, carved with that pillar's rune. A bar counts down thirty seconds to each **stop**. Then a bell rings, Ada's
+  first word says what to do, and its rune burns in the air over the Wayfinder's head; with more players it calls one
+  rune for each, side by side. Ten seconds later the deck lurches. If every rune it called has someone on its ward,
+  the lurch catches the Wayfinder instead, and it stands lost for five seconds, fighting no one. Otherwise everyone
+  not on a ward takes 14 damage through armor (as the Siegebreaker's barrage does, **to confirm**) and is thrown; the
+  Gyroscope keeps them on the deck. Its blinks and echoes go on through a stop, and an echo called up during one shows
+  a false rune over its dark lantern. A Waystation built before this gets its wards when the Wayfinder next wakes.
+  These numbers are drafts.
 - **When it falls:** it drops Entropy's orders to it, which point to the Herald at the Signal Spire in the Seam, and
   Waystones' **warp stone** it carried. The Waystation's network rises: a Waystones waystone at every fortress the
   player holds (each one's general beaten), named for it and open to everyone, so nobody has to find and attune each
@@ -668,6 +677,9 @@ game:
 - **The Siegebreaker's barrage:** the countdown bar, the warning with each player told whether they're covered, cover
   judged by sight of the Siegebreaker, the hit through armor (its own damage type), and turned sentries in sight going
   back to Entropy.
+- **The Wayfinder's stops:** the six rune wards on the Waystation's deck, the countdown bar, the called runes drawn
+  over its head (and false ones over an echo's), the lurch through armor (its own damage type), and its standing lost
+  when every called rune is held.
 
 Still to try with a team: the scaling has only been seen with one player.
 ### The Cores and the vaults
@@ -845,7 +857,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    are built too: every biome and fortress of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
-   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the trials of the Stoker, the Quartermaster, the Drowned Smith, the Crucible Lord, the Gardener, the Beastmaster and the Siegebreaker.*
+   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the trials of the Stoker, the Quartermaster, the Drowned Smith, the Crucible Lord, the Gardener, the Beastmaster, the Siegebreaker and the Wayfinder.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
 8. **Home:** the dimension and Eternal Hall, room by room, and Ada.

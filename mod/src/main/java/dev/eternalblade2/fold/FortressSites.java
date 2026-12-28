@@ -1,5 +1,6 @@
 package dev.eternalblade2.fold;
 
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Block;
 import com.mojang.datafixers.util.Pair;
@@ -1072,12 +1073,26 @@ public final class FortressSites extends SavedData {
     }
 
     /** Wakes the Drowned Smith in its forge hall the first time a player walks into the Foundry, and not again once it's fallen. */
+    /**
+     * Whether every chunk {@code box} touches has its entities loaded: until then a search there can't see a general
+     * already woken, and a wake would wake another.
+     */
+    private static boolean entitiesLoaded(ServerLevel level, AABB box) {
+        for (int cx = Mth.floor(box.minX) >> 4; cx <= Mth.floor(box.maxX) >> 4; cx++) {
+            for (int cz = Mth.floor(box.minZ) >> 4; cz <= Mth.floor(box.maxZ) >> 4; cz++) {
+                if (!level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.pack(cx, cz))) return false;
+            }
+        }
+        return true;
+    }
+
     private void wakeSmith(ServerLevel level) {
         if (smithDefeated || foundryState == FOUNDRY_PLANNED || foundry.isEmpty()) return;
         AABB box = foundryBox(level);
         List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
         Canvas c = new Canvas(level, foundry.get(), foundryBack);
         // One woken before it had its trial is given it.
+        if (!entitiesLoaded(level, box.inflate(EternalGeneral.LEASH + 8))) return;
         List<DrownedSmith> awake = level.getEntitiesOfClass(DrownedSmith.class, box.inflate(EternalGeneral.LEASH + 8));
         for (DrownedSmith old : awake) {
             if (!old.hasTrial()) old.setTrialArena(Foundry.arena(c));
@@ -1159,6 +1174,7 @@ public final class FortressSites extends SavedData {
         AABB box = crucibleBox(c);
         List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
         // One woken before it had its trial is given it.
+        if (!entitiesLoaded(level, box.inflate(EternalGeneral.LEASH + 8))) return;
         List<CrucibleLord> awake = level.getEntitiesOfClass(CrucibleLord.class, box.inflate(EternalGeneral.LEASH + 8));
         for (CrucibleLord old : awake) {
             if (!old.hasTrial()) old.setTrialArena(Crucible.arena(c));
@@ -1215,6 +1231,7 @@ public final class FortressSites extends SavedData {
         AABB box = gardenBox(c);
         List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
         // One woken before it had its trial is given it.
+        if (!entitiesLoaded(level, box.inflate(EternalGeneral.LEASH + 8))) return;
         List<Gardener> awake = level.getEntitiesOfClass(Gardener.class, box.inflate(EternalGeneral.LEASH + 8));
         for (Gardener old : awake) {
             if (!old.hasTrial()) {
@@ -1293,6 +1310,7 @@ public final class FortressSites extends SavedData {
                 Vec3.atLowerCornerOf(c.pos(Menagerie.HALF_WIDTH + 1, Menagerie.HEIGHT + 3, Menagerie.DEPTH + 1)));
         List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
         // One woken before it had its trial is given it.
+        if (!entitiesLoaded(level, box.inflate(EternalGeneral.LEASH + 8))) return;
         List<Beastmaster> awake = level.getEntitiesOfClass(Beastmaster.class, box.inflate(EternalGeneral.LEASH + 8));
         for (Beastmaster old : awake) {
             if (!old.hasTrial()) old.setTrialArena(Menagerie.arena(c));
@@ -1344,6 +1362,7 @@ public final class FortressSites extends SavedData {
                 Vec3.atLowerCornerOf(c.pos(Bastion.HALF_WIDTH + 1, Bastion.HEIGHT + 3, Bastion.DEPTH + 1)));
         List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
         // One woken before it had its trial is given it.
+        if (!entitiesLoaded(level, box.inflate(EternalGeneral.LEASH + 8))) return;
         List<Siegebreaker> awake = level.getEntitiesOfClass(Siegebreaker.class, box.inflate(EternalGeneral.LEASH + 8));
         for (Siegebreaker old : awake) {
             if (!old.hasTrial()) old.setTrialArena(Bastion.arena(c));
@@ -1380,14 +1399,27 @@ public final class FortressSites extends SavedData {
         Canvas c = new Canvas(level, waystation.gate.get(), waystation.back);
         AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-Waystation.HALF_WIDTH - 1, -3, -1)),
                 Vec3.atLowerCornerOf(c.pos(Waystation.HALF_WIDTH + 1, Waystation.HEIGHT + 3, Waystation.DEPTH + 1)));
-        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
-        if (inside.isEmpty() || !level.getEntitiesOfClass(Wayfinder.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
+        // One woken before it had its trial is given it, and the deck its wards.
+        if (!entitiesLoaded(level, box.inflate(EternalGeneral.LEASH + 8))) return;
+        List<Wayfinder> awake = level.getEntitiesOfClass(Wayfinder.class, box.inflate(EternalGeneral.LEASH + 8));
+        for (Wayfinder old : awake) {
+            if (!old.hasTrial()) {
+                Waystation.placeWards(c);
+                old.setWards(Waystation.wards(c));
+                old.setTrialArena(Waystation.arena(c));
+            }
+        }
+        if (inside.isEmpty() || !awake.isEmpty()) return;
         Wayfinder wayfinder = ModEntities.WAYFINDER.get().create(level, EntitySpawnReason.EVENT);
         if (wayfinder == null) return;
         BlockPos at = c.pos(0, 1, Waystation.CENTER_Z);
         wayfinder.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         wayfinder.setHome(at);
         wayfinder.setStation(true);
+        Waystation.placeWards(c);
+        wayfinder.setWards(Waystation.wards(c));
+        wayfinder.setTrialArena(Waystation.arena(c));
         level.addFreshEntity(wayfinder);
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, at.getX() + 0.5, at.getY() + 1.5, at.getZ() + 0.5, 60, 0.5, 1.0, 0.5, 0.2);
         level.playSound(null, at, SoundEvents.ILLUSIONER_PREPARE_MIRROR, SoundSource.HOSTILE, 4.0F, 0.5F);
@@ -1512,6 +1544,7 @@ public final class FortressSites extends SavedData {
         AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-SignalSpire.HALF_WIDTH - 1, -2, -1)),
                 Vec3.atLowerCornerOf(c.pos(SignalSpire.HALF_WIDTH + 1, SignalSpire.HEIGHT + 3, SignalSpire.DEPTH + 1)));
         List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
+        if (!entitiesLoaded(level, box.inflate(EternalGeneral.LEASH + 8))) return;
         if (inside.isEmpty() || !level.getEntitiesOfClass(Herald.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
         Herald herald = ModEntities.HERALD.get().create(level, EntitySpawnReason.EVENT);
         if (herald == null) return;
@@ -1537,6 +1570,7 @@ public final class FortressSites extends SavedData {
         List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, fortress, player -> !player.isSpectator() && player.isAlive());
         // It may have followed someone out, up to its leash: look that far round the Hoard for it. One woken before it
         // had its trial is given it.
+        if (!entitiesLoaded(level, fortress.inflate(Quartermaster.LEASH + 8))) return;
         List<Quartermaster> awake = level.getEntitiesOfClass(Quartermaster.class, fortress.inflate(Quartermaster.LEASH + 8));
         for (Quartermaster old : awake) {
             if (!old.hasTrial()) {
@@ -1568,6 +1602,7 @@ public final class FortressSites extends SavedData {
                 Vec3.atLowerCornerOf(c.pos(Stokehold.HALF_WIDTH + 1, 24, Stokehold.DEPTH + 1)));
         // Living players only: one lying dead in the core after a wipe doesn't bring it straight back out.
         List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, fortress, player -> !player.isSpectator() && player.isAlive());
+        if (!entitiesLoaded(level, fortress)) return;
         if (inside.isEmpty() || !level.getEntitiesOfClass(Stoker.class, fortress).isEmpty()) return;
         Stoker stoker = ModEntities.STOKER.get().create(level, EntitySpawnReason.EVENT);
         if (stoker == null) return;

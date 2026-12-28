@@ -1,5 +1,13 @@
 package dev.eternalblade2.fold;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.phys.AABB;
+import dev.eternalblade2.trial.WardBlock;
+import dev.eternalblade2.trial.Trial;
 import dev.eternalblade2.registry.ModAttachments;
 import dev.eternalblade2.registry.ModEntities;
 import dev.eternalblade2.registry.ModItems;
@@ -72,7 +80,16 @@ public class Wayfinder extends EternalGeneral {
     private static final float SLAM = 12.0F;
     private static final double SLAM_RADIUS = 2.5, ECHO_RING = 6.0;
     private static final double STOKED_SPEED = 0.33;
-    public static final int NONE = 0, MARKING = 1;
+    public static final int NONE = 0, MARKING = 1, LOST = 2;
+    /** Its trial, the stops: how often it calls one, how long before the deck lurches, how long it stands lost, how hard the lurch hits. */
+    public static final int STOP_GAP = 600, STOP_WARNING = 200, LOST_TIME = 100;
+    public static final float LURCH_DAMAGE = 14.0F;
+    public static final ResourceKey<DamageType> LURCH = ResourceKey.create(Registries.DAMAGE_TYPE, dev.eternalblade2.EternalBlade2.id("lurch"));
+    /** The runes it shows at its lantern, one bit each: those it's calling a stop at. */
+    private static final EntityDataAccessor<Integer> RUNES = SynchedEntityData.defineId(Wayfinder.class, EntityDataSerializers.INT);
+    private final List<BlockPos> wards = new ArrayList<>();
+    private int nextStop = STOP_GAP, calling, called;
+    private net.minecraft.server.level.@Nullable ServerBossEvent stopBar;
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(Wayfinder.class, EntityDataSerializers.INT);
 
     private boolean station;
@@ -100,6 +117,7 @@ public class Wayfinder extends EternalGeneral {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(STATE, NONE);
+        builder.define(RUNES, 0);
     }
 
     @Override
@@ -117,7 +135,146 @@ public class Wayfinder extends EternalGeneral {
         station = value;
     }
 
-    /** {@link #NONE} or {@link #MARKING}. */
+    // --- Its trial: the stops
+
+    /** The way-pillars' wards, rune by rune (fold/Waystation). */
+    public void setWards(List<BlockPos> list) {
+        wards.clear();
+        wards.addAll(list);
+    }
+
+    /** The runes showing at its lantern, one bit each. */
+    public int runes() {
+        return entityData.get(RUNES);
+    }
+
+    @Override
+    protected Trial openTrial(ServerLevel level, AABB arena) {
+        Trial trial = Trial.start(level, arena, this);
+        stopBar = trial.bar(Component.translatable("trial.eternalblade2.stop_next", (nextStop + 19) / 20), BossEvent.BossBarColor.BLUE);
+        calling = 0;
+        called = 0;
+        entityData.set(RUNES, 0);
+        return trial;
+    }
+
+    private boolean onWard(Trial trial, BlockPos ward) {
+        for (ServerPlayer player : trial.inside()) {
+            if (Trial.standsOn(player, ward)) return true;
+        }
+        return false;
+    }
+
+    private boolean onAnyWard(ServerPlayer player) {
+        for (BlockPos ward : wards) {
+            if (Trial.standsOn(player, ward)) return true;
+        }
+        return false;
+    }
+
+    /** Runes it isn't calling, as many as it is: what an echo's dark lantern shows. */
+    private int falseRunes() {
+        List<Integer> free = new ArrayList<>();
+        for (int i = 0; i < 6; i++) if ((called & (1 << i)) == 0) free.add(i);
+        java.util.Collections.shuffle(free, new java.util.Random(random.nextLong()));
+        int mask = 0;
+        for (int i = 0; i < Math.min(Integer.bitCount(called), free.size()); i++) mask |= 1 << free.get(i);
+        return mask;
+    }
+
+    /** The countdown to a stop, the call, and the lurch; the wards lit under whoever stands on them. */
+    private void stopTick(ServerLevel level) {
+        Trial trial = trial();
+        if (trial == null || stopBar == null || wards.size() < 6) return;
+        for (BlockPos ward : wards) {
+            BlockState state = level.getBlockState(ward);
+            if (state.getBlock() instanceof WardBlock && state.getValue(WardBlock.LIT) != onWard(trial, ward)) {
+                level.setBlock(ward, state.setValue(WardBlock.LIT, !state.getValue(WardBlock.LIT)), Block.UPDATE_ALL);
+            }
+        }
+        if (calling > 0) {
+            calling--;
+            stopBar.setProgress(calling / (float) STOP_WARNING);
+            if (calling % 10 == 0) stopBar.setName(Component.translatable("trial.eternalblade2.stop_called", (calling + 19) / 20));
+            if (calling % 40 == 0 && calling > 0) level.playSound(null, blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 2.0F, 0.6F);
+            if (calling == 0) lurch(level, trial);
+            return;
+        }
+        if (trial.inside().isEmpty()) return;
+        if (nextStop > 0) nextStop--;
+        stopBar.setProgress(1.0F - nextStop / (float) STOP_GAP);
+        if (tickCount % 10 == 0) stopBar.setName(Component.translatable("trial.eternalblade2.stop_next", (nextStop + 19) / 20));
+        if (nextStop > 0) return;
+        // A stop for each player, all at once.
+        List<Integer> runes = new ArrayList<>(List.of(0, 1, 2, 3, 4, 5));
+        java.util.Collections.shuffle(runes, new java.util.Random(random.nextLong()));
+        called = 0;
+        for (int i = 0; i < Math.min(trial.players(), 6); i++) called |= 1 << runes.get(i);
+        entityData.set(RUNES, called);
+        calling = STOP_WARNING;
+        for (WayfinderEcho echo : level.getEntitiesOfClass(WayfinderEcho.class, trial.arena())) echo.setRunes(falseRunes());
+        level.playSound(null, blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 3.0F, 0.5F);
+        level.playSound(null, blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 2.0F, 0.6F);
+        for (ServerPlayer player : trial.inside()) {
+            player.sendOverlayMessage(Component.translatable("message.eternalblade2.wayfinder.stop"));
+            Ada.stops(player);
+        }
+    }
+
+    /** The deck lurches: it stands lost if every rune it called is held, and otherwise everyone off the wards is thrown. */
+    private void lurch(ServerLevel level, Trial trial) {
+        boolean held = true;
+        for (int i = 0; i < 6; i++) {
+            if ((called & (1 << i)) != 0 && !onWard(trial, wards.get(i))) held = false;
+        }
+        called = 0;
+        entityData.set(RUNES, 0);
+        for (WayfinderEcho echo : level.getEntitiesOfClass(WayfinderEcho.class, trial.arena())) echo.setRunes(0);
+        nextStop = STOP_GAP;
+        level.playSound(null, blockPosition(), SoundEvents.CHAIN_BREAK, SoundSource.HOSTILE, 3.0F, 0.5F);
+        level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2.0F, 0.5F);
+        if (held) {
+            entityData.set(STATE, LOST);
+            phase = LOST_TIME;
+            getNavigation().stop();
+            level.playSound(null, blockPosition(), SoundEvents.ILLUSIONER_CAST_SPELL, SoundSource.HOSTILE, 3.0F, 0.5F);
+            level.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY(1.0), getZ(), 60, 0.6, 1.0, 0.6, 0.2);
+            for (ServerPlayer player : trial.inside()) player.sendOverlayMessage(Component.translatable("message.eternalblade2.wayfinder.lost"));
+            return;
+        }
+        AABB deck = trial.arena();
+        for (int i = 0; i < 30; i++) {
+            double x = deck.minX + random.nextDouble() * deck.getXsize(), z = deck.minZ + random.nextDouble() * deck.getZsize();
+            level.sendParticles(ParticleTypes.CLOUD, x, getY() + 0.2, z, 2, 0.4, 0.05, 0.4, 0.05);
+        }
+        for (ServerPlayer player : trial.inside()) {
+            if (onAnyWard(player)) continue;
+            player.invulnerableTime = 0;
+            if (player.hurtServer(level, damageSources().source(LURCH, this), LURCH_DAMAGE)) {
+                // A knockback, which the Skyward Gyroscope's steadiness stands against: it holds its wearer on the deck.
+                double a = random.nextDouble() * Math.PI * 2;
+                player.knockback(1.4, Math.cos(a), Math.sin(a));
+                player.hurtMarked = true;
+            }
+            player.sendOverlayMessage(Component.translatable("message.eternalblade2.wayfinder.lurch"));
+        }
+    }
+
+    private void unlightWards(ServerLevel level) {
+        for (BlockPos ward : wards) {
+            BlockState state = level.getBlockState(ward);
+            if (state.getBlock() instanceof WardBlock && state.getValue(WardBlock.LIT)) level.setBlock(ward, state.setValue(WardBlock.LIT, false), Block.UPDATE_ALL);
+        }
+    }
+
+    @Override
+    public void onWipe(ServerLevel level, Trial trial) {
+        unlightWards(level);
+        for (WayfinderEcho echo : level.getEntitiesOfClass(WayfinderEcho.class, trial.arena())) echo.vanish();
+        super.onWipe(level, trial);
+    }
+
+    /** {@link #NONE}, {@link #MARKING} or {@link #LOST}. */
     public int state() {
         return entityData.get(STATE);
     }
@@ -139,6 +296,14 @@ public class Wayfinder extends EternalGeneral {
         if (stoked() && getAttributeBaseValue(Attributes.MOVEMENT_SPEED) < STOKED_SPEED) {
             getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(STOKED_SPEED);
             level.playSound(null, blockPosition(), SoundEvents.ILLUSIONER_PREPARE_MIRROR, SoundSource.HOSTILE, 3.0F, 0.6F);
+        }
+        stopTick(level);
+        if (state() == LOST) {
+            // Caught in its own lurch: it stands, lost, and fights no one.
+            getNavigation().stop();
+            if (phase % 10 == 0) level.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY(1.0), getZ(), 12, 0.5, 0.8, 0.5, 0.05);
+            if (--phase <= 0) entityData.set(STATE, NONE);
+            return;
         }
         if (state() == MARKING) {
             getNavigation().stop();
@@ -217,6 +382,8 @@ public class Wayfinder extends EternalGeneral {
             if (echo == null) continue;
             echo.snapTo(spot.x, spot.y, spot.z, getYRot(), 0.0F);
             echo.setTarget(target);
+            // Calling a stop, an echo's dark lantern shows a false rune.
+            if (called != 0) echo.setRunes(falseRunes());
             level.addFreshEntity(echo);
         }
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(LEASH))) echoHint(player);
@@ -271,6 +438,7 @@ public class Wayfinder extends EternalGeneral {
         if (!(level() instanceof ServerLevel level)) return;
         level.playSound(null, blockPosition(), SoundEvents.ILLUSIONER_DEATH, SoundSource.HOSTILE, 4.0F, 0.5F);
         for (WayfinderEcho echo : level.getEntitiesOfClass(WayfinderEcho.class, getBoundingBox().inflate(LEASH * 2))) echo.vanish();
+        unlightWards(level);
         // Only the Waystation's own Wayfinder wins it: not one summoned elsewhere.
         if (!station) return;
         spawnAtLocation(level, new ItemStack(ModItems.WAYFINDER_ORDERS.get()));
@@ -282,14 +450,18 @@ public class Wayfinder extends EternalGeneral {
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
         output.putBoolean("station", station);
+        output.store("way_wards", BlockPos.CODEC.listOf(), List.copyOf(wards));
         // Not read back: a blink in progress is dropped. Saved so a command can see what it's doing.
         output.putInt("state", state());
+        output.putInt("runes", runes());
     }
 
     @Override
     protected void readAdditionalSaveData(ValueInput input) {
         super.readAdditionalSaveData(input);
         station = input.getBooleanOr("station", false);
+        wards.clear();
+        input.read("way_wards", BlockPos.CODEC.listOf()).ifPresent(wards::addAll);
     }
 
     @Override

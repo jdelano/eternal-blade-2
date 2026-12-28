@@ -6,4 +6,10 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 public class WayfinderRenderState extends LivingEntityRenderState {
     public float attackTime;
     public boolean marking;
+    /** The runes burning over its lantern (its trial's stops): how many, and each one's drawing. */
+    public int runeCount;
+    public final net.minecraft.client.renderer.item.ItemStackRenderState[] runes = {
+            new net.minecraft.client.renderer.item.ItemStackRenderState(), new net.minecraft.client.renderer.item.ItemStackRenderState(),
+            new net.minecraft.client.renderer.item.ItemStackRenderState(), new net.minecraft.client.renderer.item.ItemStackRenderState(),
+            new net.minecraft.client.renderer.item.ItemStackRenderState(), new net.minecraft.client.renderer.item.ItemStackRenderState()};
 }

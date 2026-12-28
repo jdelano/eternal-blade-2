@@ -22,6 +22,9 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class WayfinderEcho extends Monster {
     private static final int LIFE = 240;
+    /** The false runes its dark lantern shows while the Wayfinder calls a stop, one bit each. */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> RUNES =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(WayfinderEcho.class, net.minecraft.network.syncher.EntityDataSerializers.INT);
 
     public WayfinderEcho(EntityType<? extends WayfinderEcho> type, Level level) {
         super(type, level);
@@ -35,6 +38,20 @@ public class WayfinderEcho extends Monster {
                 .add(Attributes.MOVEMENT_SPEED, 0.28)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
                 .add(Attributes.FOLLOW_RANGE, 40.0);
+    }
+
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(RUNES, 0);
+    }
+
+    public int runes() {
+        return entityData.get(RUNES);
+    }
+
+    public void setRunes(int mask) {
+        entityData.set(RUNES, mask);
     }
 
     @Override
