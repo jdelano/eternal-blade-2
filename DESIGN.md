@@ -533,6 +533,12 @@ tune.
     edge, never more than four.
   - Below half its body it's stoked: two glyphs at a time and sooner, three pillars in a line, a call more often, and
     struck dumb for less. These numbers are drafts.
+- **Its trial, the broadcast** ([The generals](#the-generals)): while it speaks (not while it's struck dumb) its
+  broadcast fills a bar of its own: seventy-five seconds for one player, half again as fast for each more. Once it's a
+  tenth done, Ada says what it means. Every glyph struck back into it, as well as striking it dumb, knocks the
+  broadcast back 10%. From 80% the bar turns red and a tone sounds every two seconds. Full, the Herald says the
+  failsafe is spoken and the hall is unmade: a wipe, its pillars closing and its husks gone with it. So its glyphs are
+  the way to survive it as well as the way to hurt it. These numbers are drafts.
 - **When it falls:** it drops Entropy's last order, the failsafe's own words, and the Last Breath Locket wakes in every
   player's Crown: the Crown is whole. The Spire's waystone rises on the Waystation's network.
 - **The plans for the way out:** once the Herald has fallen, the transmitter fed 500,000 FE (a draft: the last fortress
@@ -625,7 +631,7 @@ does alone: holding, hunting, carrying, striking. The numbers below are for one 
    broadcast unmakes the hall: a wipe. So its glyphs are the way to survive it, not only the way to hurt it. Teams
    fill it faster.
 
-*Built: the pieces, and the Stoker's trial.* The companion mod's `trial/` package holds the pieces, each tried in
+*Built: the pieces, and every general's trial.* The companion mod's `trial/` package holds the pieces, each tried in
 game:
 
 - **Wards** are a block, a plate of Fold stone two pixels thick (or, in the Stokehold, a vent grate set into the
@@ -680,6 +686,8 @@ game:
 - **The Wayfinder's stops:** the six rune wards on the Waystation's deck, the countdown bar, the called runes drawn
   over its head (and false ones over an echo's), the lurch through armor (its own damage type), and its standing lost
   when every called rune is held.
+- **The Herald's broadcast:** the bar filling while it speaks (faster with more players), knocked back by each
+  returned glyph, turning red at 80%, and the wipe when it's full.
 
 Still to try with a team: the scaling has only been seen with one player.
 ### The Cores and the vaults
@@ -857,7 +865,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    are built too: every biome and fortress of step 4.
 4. The remaining biomes, fortresses, generals and animals, in fortress order.
 5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
-   the scaling), then each general's trial, in fortress order. *Started: the pieces, and the trials of the Stoker, the Quartermaster, the Drowned Smith, the Crucible Lord, the Gardener, the Beastmaster, the Siegebreaker and the Wayfinder.*
+   the scaling), then each general's trial, in fortress order. *Built: the pieces, and all nine generals' trials; still to try with a team.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
 8. **Home:** the dimension and Eternal Hall, room by room, and Ada.

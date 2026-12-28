@@ -1,5 +1,7 @@
 package dev.eternalblade2.fold;
 
+import net.minecraft.world.phys.AABB;
+import dev.eternalblade2.trial.Trial;
 import dev.eternalblade2.registry.ModAttachments;
 import dev.eternalblade2.registry.ModBlocks;
 import dev.eternalblade2.registry.ModItems;
@@ -71,6 +73,14 @@ public class Herald extends EternalGeneral {
     private static final float TEAR_DAMAGE = 10.0F;
     private static final double ORBIT = 7.0, HOVER = 5.0, LOW = 1.2;
     public static final int SPEAKING = 0, SILENT = 1, CASTING = 2;
+    /**
+     * Its trial, the broadcast: how many ticks of its speaking fill the bar for one player (each more player fills it
+     * half as fast again), and how much a returned glyph knocks it back.
+     */
+    public static final int BROADCAST = 1500, KNOCK_BACK = 150;
+    private float broadcast;
+    private int shownBroadcast = -1;
+    private net.minecraft.server.level.@org.jspecify.annotations.Nullable ServerBossEvent broadcastBar;
     private static final EntityDataAccessor<Integer> STATE = SynchedEntityData.defineId(Herald.class, EntityDataSerializers.INT);
 
     private boolean spire;
@@ -112,6 +122,58 @@ public class Herald extends EternalGeneral {
         spire = value;
     }
 
+    // --- Its trial: the broadcast
+
+    @Override
+    protected Trial openTrial(ServerLevel level, AABB arena) {
+        Trial trial = Trial.start(level, arena, this);
+        broadcast = 0.0F;
+        shownBroadcast = -1;
+        broadcastBar = trial.bar(Component.translatable("trial.eternalblade2.broadcast", 0), BossEvent.BossBarColor.PURPLE);
+        broadcastBar.setProgress(0.0F);
+        return trial;
+    }
+
+    /** The broadcast fills while it speaks, faster with more players; full, it unmakes the hall. */
+    private void broadcastTick(ServerLevel level) {
+        Trial trial = trial();
+        if (trial == null || broadcastBar == null || trial.inside().isEmpty() || state() == SILENT) return;
+        broadcast += 1.0F + 0.5F * (trial.players() - 1);
+        int percent = Math.min(100, (int) (broadcast * 100.0F / BROADCAST));
+        if (percent != shownBroadcast) {
+            shownBroadcast = percent;
+            broadcastBar.setProgress(Math.min(1.0F, broadcast / BROADCAST));
+            broadcastBar.setName(Component.translatable("trial.eternalblade2.broadcast", percent));
+            broadcastBar.setColor(percent >= 80 ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.PURPLE);
+        }
+        if (percent >= 10) {
+            for (ServerPlayer player : trial.inside()) Ada.broadcast(player);
+        }
+        if (percent >= 80 && tickCount % 40 == 0) {
+            level.playSound(null, blockPosition(), SoundEvents.BEACON_AMBIENT, SoundSource.HOSTILE, 4.0F, 1.6F);
+        }
+        if (broadcast < BROADCAST) return;
+        // Complete: the hall is unmade with everyone in it.
+        speak(level, "message.eternalblade2.herald.broadcast_done");
+        level.playSound(null, blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 5.0F, 0.6F);
+        trial.wipe();
+    }
+
+    /** Its pillars close and its husks go with it. */
+    private void clearHall(ServerLevel level) {
+        if (level.isClientSide()) return;
+        for (BlockPos pos : pillars) closePillar(level, pos);
+        pillars.clear();
+        pillarTimes.clear();
+        for (Mob mob : level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(LEASH * 2), mob -> mob.entityTags().contains(UNMADE))) mob.discard();
+    }
+
+    @Override
+    public void onWipe(ServerLevel level, Trial trial) {
+        clearHall(level);
+        super.onWipe(level, trial);
+    }
+
     /** {@link #SPEAKING}, {@link #SILENT} or {@link #CASTING}. */
     public int state() {
         return entityData.get(STATE);
@@ -138,6 +200,7 @@ public class Herald extends EternalGeneral {
         LivingEntity target = getTarget();
         hover(target);
         tickPillars(level);
+        broadcastTick(level);
         if (steady > 0) steady--;
         if (stoked() && !spokeStoked) {
             spokeStoked = true;
@@ -303,6 +366,8 @@ public class Herald extends EternalGeneral {
         entityData.set(STATE, SILENT);
         phase = stoked() ? SILENCE_STOKED : SILENCE;
         marks.clear();
+        // Struck dumb, its broadcast falls back.
+        broadcast = Math.max(0.0F, broadcast - KNOCK_BACK);
         level.playSound(null, blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 3.0F, 0.6F);
         level.playSound(null, blockPosition(), SoundEvents.ILLUSIONER_HURT, SoundSource.HOSTILE, 3.0F, 0.4F);
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(LEASH))) {
@@ -354,10 +419,7 @@ public class Herald extends EternalGeneral {
         if (!(level() instanceof ServerLevel level)) return;
         level.playSound(null, blockPosition(), SoundEvents.WITHER_DEATH, SoundSource.HOSTILE, 3.0F, 0.6F);
         speak(level, "message.eternalblade2.herald.last_words");
-        for (BlockPos pos : pillars) closePillar(level, pos);
-        pillars.clear();
-        pillarTimes.clear();
-        for (Mob mob : level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(LEASH * 2), mob -> mob.entityTags().contains(UNMADE))) mob.discard();
+        clearHall(level);
         // Only the Signal Spire's own Herald wins it: not one summoned elsewhere.
         if (!spire) return;
         spawnAtLocation(level, new ItemStack(ModItems.LAST_ORDER.get()));
@@ -367,6 +429,8 @@ public class Herald extends EternalGeneral {
     @Override
     protected void addAdditionalSaveData(ValueOutput output) {
         super.addAdditionalSaveData(output);
+        // Not read back (a trial starts over on load). Saved so a command can see it.
+        output.putFloat("broadcast", broadcast);
         output.putBoolean("spire", spire);
         output.putBoolean("spoke_stoked", spokeStoked);
         output.store("pillars", BlockPos.CODEC.listOf(), List.copyOf(pillars));

@@ -20,9 +20,9 @@ Beastmaster; the Bastion in the Lightless, with its force field machines, its wa
 Waystation hung over the Heights' void, with the Wayfinder and the Waystones network it opens between the fortresses;
 and the Signal Spire in the Seam, with the Herald and the transmitter that sends Ada the plans for the way out. The
 trials the generals' fights are built round have their shared pieces (wards and their clock, charges and the bank,
-hiders, wanderers, burdens, mending) and a sandbox to try them in, and the Stoker's vents, the Quartermaster's books,
-the Drowned Smith's rivets, the Crucible Lord's called order, the Gardener's sun lamp, the Beastmaster's branded
-stags, the Siegebreaker's barrage and the Wayfinder's stops are the first trials.
+hiders, wanderers, burdens, mending) and a sandbox to try them in, and every general has its trial: the Stoker's
+vents, the Quartermaster's books, the Drowned Smith's rivets, the Crucible Lord's called order, the Gardener's sun
+lamp, the Beastmaster's branded stags, the Siegebreaker's barrage, the Wayfinder's stops and the Herald's broadcast.
 
 ## How this repo works
 

@@ -111,6 +111,17 @@ public final class Ada {
     public static final int HINT_BARRAGE = 262144;
     /** {@link ModAttachments#ADA_HINTS}: Ada has told this player about the Wayfinder's stops (fold/Wayfinder's trial). */
     public static final int HINT_STOPS = 524288;
+    /** {@link ModAttachments#ADA_HINTS}: Ada has told this player about the Herald's broadcast (fold/Herald's trial). */
+    public static final int HINT_BROADCAST = 1048576;
+
+    /** Once per player: Ada's word once the Herald's broadcast is a tenth done. */
+    public static void broadcast(ServerPlayer player) {
+        int hints = player.getData(ModAttachments.ADA_HINTS);
+        if ((hints & HINT_BROADCAST) != 0) return;
+        player.setData(ModAttachments.ADA_HINTS, hints | HINT_BROADCAST);
+        boolean clear = FortressSites.get(player.level().getServer()).relayLit();
+        say(player, clear ? "ada.eternalblade2.broadcast" : "ada.eternalblade2.fragment.broadcast", !clear);
+    }
 
     /** Once per player: Ada's word the first time the Wayfinder calls a stop. */
     public static void stops(ServerPlayer player) {

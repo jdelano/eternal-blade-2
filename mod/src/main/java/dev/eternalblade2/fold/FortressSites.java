@@ -1543,9 +1543,14 @@ public final class FortressSites extends SavedData {
         Canvas c = new Canvas(level, spire.gate.get(), spire.back);
         AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-SignalSpire.HALF_WIDTH - 1, -2, -1)),
                 Vec3.atLowerCornerOf(c.pos(SignalSpire.HALF_WIDTH + 1, SignalSpire.HEIGHT + 3, SignalSpire.DEPTH + 1)));
-        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator());
+        List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator() && player.isAlive());
         if (!entitiesLoaded(level, box.inflate(EternalGeneral.LEASH + 8))) return;
-        if (inside.isEmpty() || !level.getEntitiesOfClass(Herald.class, box.inflate(EternalGeneral.LEASH + 8)).isEmpty()) return;
+        // One woken before it had its trial is given it.
+        List<Herald> awake = level.getEntitiesOfClass(Herald.class, box.inflate(EternalGeneral.LEASH + 8));
+        for (Herald old : awake) {
+            if (!old.hasTrial()) old.setTrialArena(SignalSpire.arena(c));
+        }
+        if (inside.isEmpty() || !awake.isEmpty()) return;
         Herald herald = ModEntities.HERALD.get().create(level, EntitySpawnReason.EVENT);
         if (herald == null) return;
         BlockPos home = c.pos(0, 1, SignalSpire.CENTER_Z);
@@ -1553,6 +1558,7 @@ public final class FortressSites extends SavedData {
         herald.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         herald.setHome(home);
         herald.setSpire(true);
+        herald.setTrialArena(SignalSpire.arena(c));
         level.addFreshEntity(herald);
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, at.getX() + 0.5, at.getY() + 1.5, at.getZ() + 0.5, 80, 0.5, 1.0, 0.5, 0.2);
         level.playSound(null, at, SoundEvents.BEACON_ACTIVATE, SoundSource.HOSTILE, 4.0F, 0.4F);

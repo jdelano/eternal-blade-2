@@ -143,4 +143,11 @@ public final class SignalSpire {
     public static BlockPos transmitter(Canvas c) {
         return c.pos(0, 1, CENTER_Z - 2);
     }
+
+    /** The broadcast hall inside its walls, and the air the Herald circles in: its trial's arena, in world terms. */
+    public static net.minecraft.world.phys.AABB arena(Canvas c) {
+        BlockPos a = c.pos(-HALF_WIDTH, -1, 0), b = c.pos(HALF_WIDTH, HEIGHT + 4, DEPTH);
+        return new net.minecraft.world.phys.AABB(Math.min(a.getX(), b.getX()), a.getY(), Math.min(a.getZ(), b.getZ()),
+                Math.max(a.getX(), b.getX()) + 1, b.getY() + 1, Math.max(a.getZ(), b.getZ()) + 1);
+    }
 }
