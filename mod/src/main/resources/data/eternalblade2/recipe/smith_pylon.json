@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "UDU",
+    "E#E",
+    "UDU"
+  ],
+  "key": {
+    "U": "mekanism:ultimate_control_circuit",
+    "D": "minecraft:diamond",
+    "E": "minecraft:emerald",
+    "#": "eternalblade2:seamstone"
+  },
+  "result": {
+    "id": "eternalblade2:smith_pylon",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ]
+}

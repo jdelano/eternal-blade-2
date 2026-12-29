@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "S#S",
+    "SSS"
+  ],
+  "key": {
+    "S": "eternalblade2:seamstone",
+    "#": "eternalblade2:last_order"
+  },
+  "result": {
+    "id": "eternalblade2:herald_pylon",
+    "count": 1
+  }
+}

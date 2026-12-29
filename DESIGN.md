@@ -764,6 +764,23 @@ her half on the other side.
 - **Opening it:** with all nine pylons lit and the battery full, a player uses the plans on the arch. The gate starts
   to open, Ada's half meeting it from the other side, and as the Cores burn, what's left of Entropy comes to stop it.
 
+*Built: the gate; the last stand is next.* Once the transmitter has sent the plans, the gate is laid out the first
+time a player (not spectating) is in the hall: nine **pylon sockets** on the ring of rift, one for each general in
+fortress order clockwise from the gate's left, clear of the way in, each with a gem in its general's colour; and the
+**arch**, seven blocks wide and seven high, of Fold brick banded with rift, over the transmitter, the **Gate Battery**
+in the foot of its left leg. A socket takes only its own fortress's **pylon**, then only its general's Core, and
+lights: the pylon blazes in the Core's colour. Nothing set in a socket comes back out. Touched, the battery tells how
+many pylons burn and how full it is; it takes power on any side. Touched with the plans before everything is in place,
+it says so; after, the gate is ready to open, and Ada says what's coming. The plans' text now lists the parts. The
+pylons' recipes (drafts), each round a heart of seamstone: the Stokehold's, turbine casings and electromagnetic coils;
+the Hoard's, cosmic storage disks and advanced vault circuits; the Foundry's, ultimate control circuits with diamonds
+and emeralds (the Remaker's rarest remakes); the Crucible's, the **gate lattice** with iron blocks and magma; the
+Garden's, supremium blocks and essence; the Menagerie's, eight predictions; the Bastion's, focus matrices and fortron
+capacitors; the Waystation's, warp stones and warp plates; the Spire's, eight seamstone round the Herald's last order.
+The gate lattice is four levels deep, each four of the last: a lattice is four frames, four netherite ingots and a
+nether star; a frame four nodes and four quartz blocks; a node four struts and a diamond; a strut iron, copper and
+gold ingots and redstone, sixty-four of them at the root.
+
 ### The last stand
 
 - **The Remnant:** whatever is left of Entropy, dragged together out of the Seam by its Cores burning: a towering

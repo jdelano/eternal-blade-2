@@ -114,6 +114,15 @@ public final class ModBlocks {
                     .sound(SoundType.METAL).lightLevel(state -> state.getValue(RelayBlock.LIT) ? 10 : 0));
 
     /** The trials' pieces (trial/): wards and vent grates, the bank, and the sun lamp's pedestal. Like the Fold's stone, they can't be broken. */
+    /** The gate's pylon sockets (gate/PylonSocketBlock), round the Signal Spire's ring: can't be broken. */
+    public static final DeferredBlock<dev.eternalblade2.gate.PylonSocketBlock> PYLON_SOCKET = BLOCKS.registerBlock("pylon_socket", dev.eternalblade2.gate.PylonSocketBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion()
+                    .sound(SoundType.AMETHYST).isValidSpawn((state, level, pos, type) -> false)
+                    .lightLevel(state -> switch (state.getValue(dev.eternalblade2.gate.PylonSocketBlock.STAGE)) { case LIT -> 15; case BUILT -> 6; default -> 3; }));
+    /** The gate's arch's battery (gate/GateBatteryBlock): takes power; can't be broken. */
+    public static final DeferredBlock<dev.eternalblade2.gate.GateBatteryBlock> GATE_BATTERY = BLOCKS.registerBlock("gate_battery", dev.eternalblade2.gate.GateBatteryBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.NETHERITE_BLOCK).lightLevel(state -> 9).isValidSpawn((state, level, pos, type) -> false));
     /** A vault's door (vault/CoreLockBlock): keyed to one general's Core; can't be broken. */
     public static final DeferredBlock<dev.eternalblade2.vault.CoreLockBlock> CORE_LOCK = BLOCKS.registerBlock("core_lock", dev.eternalblade2.vault.CoreLockBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()

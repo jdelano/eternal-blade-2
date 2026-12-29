@@ -1,0 +1,85 @@
+{
+  "variants": {
+    "general=stoker,stage=empty": {
+      "model": "eternalblade2:block/pylon_socket_stoker_empty"
+    },
+    "general=stoker,stage=built": {
+      "model": "eternalblade2:block/pylon_socket_stoker_built"
+    },
+    "general=stoker,stage=lit": {
+      "model": "eternalblade2:block/pylon_socket_stoker_lit"
+    },
+    "general=quartermaster,stage=empty": {
+      "model": "eternalblade2:block/pylon_socket_quartermaster_empty"
+    },
+    "general=quartermaster,stage=built": {
+      "model": "eternalblade2:block/pylon_socket_quartermaster_built"
+    },
+    "general=quartermaster,stage=lit": {
+      "model": "eternalblade2:block/pylon_socket_quartermaster_lit"
+    },
+    "general=smith,stage=empty": {
+      "model": "eternalblade2:block/pylon_socket_smith_empty"
+    },
+    "general=smith,stage=built": {
+      "model": "eternalblade2:block/pylon_socket_smith_built"
+    },
+    "general=smith,stage=lit": {
+      "model": "eternalblade2:block/pylon_socket_smith_lit"
+    },
+    "general=crucible_lord,stage=empty": {
+      "model": "eternalblade2:block/pylon_socket_crucible_lord_empty"
+    },
+    "general=crucible_lord,stage=built": {
+      "model": "eternalblade2:block/pylon_socket_crucible_lord_built"
+    },
+    "general=crucible_lord,stage=lit": {
+      "model": "eternalblade2:block/pylon_socket_crucible_lord_lit"
+    },
+    "general=gardener,stage=empty": {
+      "model": "eternalblade2:block/pylon_socket_gardener_empty"
+    },
+    "general=gardener,stage=built": {
+      "model": "eternalblade2:block/pylon_socket_gardener_built"
+    },
+    "general=gardener,stage=lit": {
+      "model": "eternalblade2:block/pylon_socket_gardener_lit"
+    },
+    "general=beastmaster,stage=empty": {
+      "model": "eternalblade2:block/pylon_socket_beastmaster_empty"
+    },
+    "general=beastmaster,stage=built": {
+      "model": "eternalblade2:block/pylon_socket_beastmaster_built"
+    },
+    "general=beastmaster,stage=lit": {
+      "model": "eternalblade2:block/pylon_socket_beastmaster_lit"
+    },
+    "general=siegebreaker,stage=empty": {
+      "model": "eternalblade2:block/pylon_socket_siegebreaker_empty"
+    },
+    "general=siegebreaker,stage=built": {
+      "model": "eternalblade2:block/pylon_socket_siegebreaker_built"
+    },
+    "general=siegebreaker,stage=lit": {
+      "model": "eternalblade2:block/pylon_socket_siegebreaker_lit"
+    },
+    "general=wayfinder,stage=empty": {
+      "model": "eternalblade2:block/pylon_socket_wayfinder_empty"
+    },
+    "general=wayfinder,stage=built": {
+      "model": "eternalblade2:block/pylon_socket_wayfinder_built"
+    },
+    "general=wayfinder,stage=lit": {
+      "model": "eternalblade2:block/pylon_socket_wayfinder_lit"
+    },
+    "general=herald,stage=empty": {
+      "model": "eternalblade2:block/pylon_socket_herald_empty"
+    },
+    "general=herald,stage=built": {
+      "model": "eternalblade2:block/pylon_socket_herald_built"
+    },
+    "general=herald,stage=lit": {
+      "model": "eternalblade2:block/pylon_socket_herald_lit"
+    }
+  }
+}

@@ -488,6 +488,21 @@ public final class FortressSites extends SavedData {
         return true;
     }
 
+    /** The Signal Spire, laid out from its gate, once built; null before. */
+    public @org.jspecify.annotations.Nullable Canvas spireCanvas(ServerLevel level) {
+        return spire.built && spire.gate.isPresent() ? new Canvas(level, spire.gate.get(), spire.back) : null;
+    }
+
+    /** Once the transmitter has sent the plans, lays the gate out in the Spire's hall when a player is there (gate/Gate). */
+    private void buildGate(ServerLevel level) {
+        if (!spire.transmitterLit) return;
+        Canvas c = spireCanvas(level);
+        if (c == null || level.getBlockState(dev.eternalblade2.gate.Gate.battery(c)).is(dev.eternalblade2.registry.ModBlocks.GATE_BATTERY.get())) return;
+        AABB box = SignalSpire.arena(c);
+        if (level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator()).isEmpty() || !entitiesLoaded(level, box)) return;
+        dev.eternalblade2.gate.Gate.build(c, SignalSpire.CENTER_Z);
+    }
+
     /** Builds each fortress's vault the first time a player is in it with its chunks loaded (vault/Vaults). */
     private void buildVaults(ServerLevel level) {
         dev.eternalblade2.vault.Vaults.Sites built = dev.eternalblade2.vault.Vaults.Sites.get(level.getServer());
@@ -995,7 +1010,10 @@ public final class FortressSites extends SavedData {
         sites.wakeWayfinder(level);
         sites.buildSpire(level);
         sites.wakeHerald(level);
-        if (level.getGameTime() % 40 == 0) sites.buildVaults(level);
+        if (level.getGameTime() % 40 == 0) {
+            sites.buildVaults(level);
+            sites.buildGate(level);
+        }
         if (level.getGameTime() % 200 == 0) sites.extendNetwork(level, false);
         if (sites.built) {
             sites.wakeStoker(level);

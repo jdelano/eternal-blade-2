@@ -64,12 +64,24 @@ public final class ModItems {
     /** Each general's Core (vault/General): given to every player who fought it, the key to its fortress's vault. */
     public static final java.util.Map<dev.eternalblade2.vault.General, DeferredItem<LoreItem>> CORES = new java.util.EnumMap<>(dev.eternalblade2.vault.General.class);
 
+    /** The gate's pylons (gate/Gate), one from each fortress's work, set on the Signal Spire's sockets. */
+    public static final java.util.Map<dev.eternalblade2.vault.General, DeferredItem<LoreItem>> PYLONS = new java.util.EnumMap<>(dev.eternalblade2.vault.General.class);
+
     static {
         for (dev.eternalblade2.vault.General general : dev.eternalblade2.vault.General.values()) {
             CORES.put(general, ITEMS.registerItem(general.id() + "_core", LoreItem::new,
                     () -> new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+            PYLONS.put(general, ITEMS.registerItem(general.id() + "_pylon", LoreItem::new,
+                    () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant()));
         }
     }
+
+    /** The gate lattice and its parts (the Crucible's pylon): a recipe hundreds of steps deep. */
+    public static final DeferredItem<LoreItem> LATTICE_STRUT = ITEMS.registerItem("lattice_strut", LoreItem::new, () -> new Item.Properties());
+    public static final DeferredItem<LoreItem> LATTICE_NODE = ITEMS.registerItem("lattice_node", LoreItem::new, () -> new Item.Properties());
+    public static final DeferredItem<LoreItem> LATTICE_FRAME = ITEMS.registerItem("lattice_frame", LoreItem::new, () -> new Item.Properties());
+    public static final DeferredItem<LoreItem> GATE_LATTICE = ITEMS.registerItem("gate_lattice", LoreItem::new,
+            () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
     /** The Fold's blocks (registry/ModBlocks). */
     public static final DeferredItem<BlockItem> ASH = ITEMS.registerSimpleBlockItem(ModBlocks.ASH);
     public static final DeferredItem<BlockItem> ASHSTONE = ITEMS.registerSimpleBlockItem(ModBlocks.ASHSTONE);

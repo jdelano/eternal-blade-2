@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TCT",
+    "C#C",
+    "TCT"
+  ],
+  "key": {
+    "T": "mekanismgenerators:turbine_casing",
+    "C": "mekanismgenerators:electromagnetic_coil",
+    "#": "eternalblade2:seamstone"
+  },
+  "result": {
+    "id": "eternalblade2:stoker_pylon",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanismgenerators"
+    }
+  ]
+}

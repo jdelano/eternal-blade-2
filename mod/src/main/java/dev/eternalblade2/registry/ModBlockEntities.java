@@ -18,6 +18,8 @@ public final class ModBlockEntities {
 
     public static final Supplier<BlockEntityType<RelayBlockEntity>> RELAY = BLOCK_ENTITIES.register("relay",
             () -> new BlockEntityType<>(RelayBlockEntity::new, ModBlocks.RELAY.get()));
+    public static final Supplier<BlockEntityType<dev.eternalblade2.gate.GateBatteryBlockEntity>> GATE_BATTERY = BLOCK_ENTITIES.register("gate_battery",
+            () -> new BlockEntityType<>(dev.eternalblade2.gate.GateBatteryBlockEntity::new, ModBlocks.GATE_BATTERY.get()));
     public static final Supplier<BlockEntityType<TransmitterBlockEntity>> TRANSMITTER = BLOCK_ENTITIES.register("transmitter",
             () -> new BlockEntityType<>(TransmitterBlockEntity::new, ModBlocks.TRANSMITTER.get()));
 
@@ -34,6 +36,7 @@ public final class ModBlockEntities {
     private static void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.Energy.BLOCK, RELAY.get(), (relay, side) -> relay.energy());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, TRANSMITTER.get(), (transmitter, side) -> transmitter.energy());
+        event.registerBlockEntity(Capabilities.Energy.BLOCK, GATE_BATTERY.get(), (battery, side) -> battery.energy());
         event.registerBlockEntity(Capabilities.Energy.BLOCK, REMAKER.get(), (remaker, side) -> remaker.energy());
         event.registerBlockEntity(Capabilities.Item.BLOCK, REMAKER.get(), WorldlyContainerWrapper::new);
     }

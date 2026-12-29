@@ -1741,6 +1741,83 @@ def cores():
     save(img, "core_lock_front")
 
 
+def gate():
+    """The gate (gate/Gate): each pylon socket's plate, a ring of dark iron round a gem in its general's colour; its
+    pylon, a pillar of Fold stone banded in that colour, dim until its Core is set and blazing after; the arch's
+    battery, dark iron with violet cells; and, as items, each pylon and the gate lattice's four stages."""
+    rnd = random.Random(95)
+    for name, color in CORE_COLORS.items():
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                d = math.hypot(x - 7.5, y - 7.5)
+                c = (34, 32, 40) if 0 < x < 15 and 0 < y < 15 else (20, 18, 24)
+                if 5.0 < d < 6.3:
+                    c = (90, 86, 100)
+                elif d < 2.5:
+                    c = color if d < 1.6 else shade(color, 0.5)[:3]
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.05, 0.05))
+        save(img, "socket_top_" + name)
+        for lit in (False, True):
+            img = Image.new("RGBA", (16, 16))
+            px = img.load()
+            for x in range(16):
+                for y in range(16):
+                    c = (52, 48, 62) if x not in (0, 15) else (36, 33, 44)
+                    if y % 5 == 2 and 1 < x < 14:
+                        c = color if lit else shade(color, 0.35)[:3]
+                    if lit and abs(x - 7.5) < 1.5:
+                        c = shade(color, 1.3)[:3]
+                    px[x, y] = shade(c, 1 + rnd.uniform(-0.06, 0.06))
+            save(img, "pylon_" + name + ("_lit" if lit else ""))
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(4, 12):
+            for y in range(1, 16):
+                c = (52, 48, 62)
+                if y % 5 == 2:
+                    c = color
+                if y < 3 and 6 <= x <= 9:
+                    c = shade(color, 1.4)[:3]
+                px[x, y] = shade(c, 1 + rnd.uniform(-0.05, 0.05))
+        save(img, name + "_pylon", "item")
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            c = (34, 32, 40) if 0 < x < 15 and 0 < y < 15 else (20, 18, 24)
+            if 2 <= x <= 13 and 2 <= y <= 13 and (x % 4 != 1) and (y % 4 != 1):
+                c = (150, 90, 230) if (x + y) % 3 else (90, 50, 160)
+            px[x, y] = shade(c, 1 + rnd.uniform(-0.06, 0.06))
+    save(img, "gate_battery")
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            px[x, y] = shade((34, 32, 40) if 0 < x < 15 and 0 < y < 15 else (20, 18, 24), 1 + rnd.uniform(-0.06, 0.06))
+    save(img, "socket_side")
+    metal = {"lattice_strut": ((200, 200, 205), 1), "lattice_node": ((230, 190, 80), 2), "lattice_frame": ((120, 230, 220), 3), "gate_lattice": ((190, 120, 255), 4)}
+    for name, (color, level) in metal.items():
+        img = Image.new("RGBA", (16, 16))
+        px = img.load()
+        for x in range(16):
+            for y in range(16):
+                on = False
+                if level == 1:
+                    on = abs(x - y) <= 1 and 2 <= x <= 13
+                elif level == 2:
+                    on = abs(x - y) <= 1 or abs(x + y - 15) <= 1
+                else:
+                    on = x in (2, 13) or y in (2, 13) or abs(x - y) <= 0 or abs(x + y - 15) <= 0
+                    if level == 4:
+                        on = on or x in (7, 8) or y in (7, 8)
+                    on = on and 2 <= x <= 13 and 2 <= y <= 13
+                if on:
+                    px[x, y] = shade(color, 1 + rnd.uniform(-0.12, 0.12))
+        save(img, name, "item")
+
+
 ash()
 ashstone()
 relay()
@@ -1787,3 +1864,4 @@ rivets()
 branded_stag()
 way_runes()
 cores()
+gate()

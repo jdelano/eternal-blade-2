@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ILI",
+    "M#M",
+    "IMI"
+  ],
+  "key": {
+    "I": "minecraft:iron_block",
+    "L": "eternalblade2:gate_lattice",
+    "M": "minecraft:magma_block",
+    "#": "eternalblade2:seamstone"
+  },
+  "result": {
+    "id": "eternalblade2:crucible_lord_pylon",
+    "count": 1
+  }
+}

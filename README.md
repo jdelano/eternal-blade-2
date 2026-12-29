@@ -25,7 +25,8 @@ vents, the Quartermaster's books, the Drowned Smith's rivets, the Crucible Lord'
 lamp, the Beastmaster's branded stags, the Siegebreaker's barrage, the Wayfinder's stops and the Herald's broadcast.
 Each general's Core goes to everyone who fought it, and opens its fortress's vault, which wakes the fortress's Relic
 and holds its spoils. A player who missed a fight can call up an echo of its general at the vault, for a Core of their
-own.
+own. The way out has begun: once the plans are sent, the gate is laid out in the Signal Spire's hall, nine pylons, one
+from each fortress's work and each lit with its general's Core, and an arch whose battery wants 100,000,000 FE.
 
 ## How this repo works
 

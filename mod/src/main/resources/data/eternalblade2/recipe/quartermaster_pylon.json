@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DCD",
+    "C#C",
+    "DCD"
+  ],
+  "key": {
+    "D": "ironvault:cosmic_storage_disk",
+    "C": "ironvault:advanced_vault_circuit",
+    "#": "eternalblade2:seamstone"
+  },
+  "result": {
+    "id": "eternalblade2:quartermaster_pylon",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ironvault"
+    }
+  ]
+}

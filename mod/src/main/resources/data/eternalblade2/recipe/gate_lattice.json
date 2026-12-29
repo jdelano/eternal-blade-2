@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FNF",
+    "N#N",
+    "FNF"
+  ],
+  "key": {
+    "F": "eternalblade2:lattice_frame",
+    "N": "minecraft:netherite_ingot",
+    "#": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "eternalblade2:gate_lattice",
+    "count": 1
+  }
+}

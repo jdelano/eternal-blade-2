@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FMF",
+    "M#M",
+    "FMF"
+  ],
+  "key": {
+    "F": "mffs:focus_matrix",
+    "M": "mffs:fortron_capacitor",
+    "#": "eternalblade2:seamstone"
+  },
+  "result": {
+    "id": "eternalblade2:siegebreaker_pylon",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mffs"
+    }
+  ]
+}
