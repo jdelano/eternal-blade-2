@@ -39,6 +39,9 @@ public final class ModAttachments {
     /** Which generals' falls a player has had their Relic for (fold/FortressSites): bit 0 the Stoker's. */
     public static final Supplier<AttachmentType<Integer>> SPOILS = ATTACHMENTS.register("spoils",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("spoils")).copyOnDeath().build());
+    /** Whether a player has stepped out of the Fold and seen the ending (gate/SteppingOut). */
+    public static final Supplier<AttachmentType<Boolean>> ENDING_SEEN = ATTACHMENTS.register("ending_seen",
+            () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("ending_seen")).copyOnDeath().build());
     /** Which fortresses' vaults have opened for a player (vault/Vaults): a bit for each general, its {@code bit()}. */
     public static final Supplier<AttachmentType<Integer>> VAULTS = ATTACHMENTS.register("vaults",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("vaults")).copyOnDeath().build());

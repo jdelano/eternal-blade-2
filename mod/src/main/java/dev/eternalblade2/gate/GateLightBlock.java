@@ -14,7 +14,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * The gate's light, filling the arch once the gate has opened wide (DESIGN.md, "The way out"): Ada's side showing
- * through. Nothing stops in it; it can't be broken. Walking through it is the way out ("Stepping out", still to come).
+ * through. Nothing stops in it; it can't be broken. Walking into it takes a player home, and the gate at home leads back
+ * ({@link SteppingOut}).
  */
 public class GateLightBlock extends Block {
     public static final MapCodec<GateLightBlock> CODEC = simpleCodec(GateLightBlock::new);
@@ -31,6 +32,14 @@ public class GateLightBlock extends Block {
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return Shapes.empty();
+    }
+
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, net.minecraft.world.entity.Entity entity,
+            net.minecraft.world.entity.InsideBlockEffectApplier effects, boolean precise) {
+        if (level instanceof net.minecraft.server.level.ServerLevel server && entity instanceof net.minecraft.server.level.ServerPlayer player && !player.isSpectator()) {
+            SteppingOut.enter(server, player);
+        }
     }
 
     @Override

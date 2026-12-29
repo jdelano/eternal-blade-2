@@ -73,6 +73,7 @@ public final class EternalBlade2 {
         EternalMekaTool.register(modBus);
         RelicEvents.register(NeoForge.EVENT_BUS);
         RelicNet.register(modBus);
+        dev.eternalblade2.gate.SteppingOut.register(modBus);
         GearPower.register(modBus);
         CrownCore.register(NeoForge.EVENT_BUS);
         StartingKit.register(NeoForge.EVENT_BUS);

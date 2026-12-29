@@ -14,5 +14,9 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> SHIELD_HIT = SOUNDS.register("shield.hit",
             () -> SoundEvent.createVariableRangeEvent(EternalBlade2.id("shield.hit")));
 
+    /** "The Final Homecoming", the first pack's ending song, under the ending (client/EndingScreen; sounds/music/ending.ogg). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> ENDING = SOUNDS.register("music.ending",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade2.id("music.ending")));
+
     private ModSounds() {}
 }

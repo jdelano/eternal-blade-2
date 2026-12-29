@@ -806,7 +806,7 @@ gold ingots and redstone, sixty-four of them at the root.
 - **The end of it:** after the third window the gate opens wide. Its light takes the Remnant, and with it the last of
   the Cores: Entropy's end, for good. Ada stands in the gate.
 
-*Built: the last stand; stepping out is next.* The plans on the full battery, every pylon lit, start it: six shards of
+*Built: the last stand.* The plans on the full battery, every pylon lit, start it: six shards of
 seamstone, two blocks across and four or five high, burst up round the hall's edge clear of the lantern posts; four
 wards light in a row before the arch, and a bank stands in front of the battery; and the **Remnant** drags itself
 together before the arch, a body of 240,000 (scaled with the players, as every general's), drawn half again as big as
@@ -830,6 +830,18 @@ and Ada say she's there. The plans used on the battery after that say the gate s
 Walking through the gate after Ada plays the ending: the first pack's ending screen and credits, ported, with new
 cards (the way out, Ada, home), and then the player is home. Their spawn is at home from then on, and the gate stands
 open both ways: the Fold, its fortresses and its farms are still there to go back to **(to confirm)**.
+
+*Built: stepping out, and home's arrival plaza; Eternal Hall is next.* Walking into the gate's light, once it has
+opened wide, takes a player home: a dimension of its own (`eternalblade2:home`), generated as Minecraft's own
+overworld. Their spawn is set there. The first time, the ending plays: three cards, each a picture and a line (the
+gate opening wide in the Spire's hall with the nine pylons round it, Ada in its light with a hand held out, and a great
+house on a hill at dawn; painted by tools/gen/ending_art.py), then the first pack's credits roll, ported: the pack's
+name, its last words, Entropy's generals, the credit, and every mod in the pack, to "The Final Homecoming" (the first
+pack's song), keeping time to it. Space moves on a card and speeds the roll; Escape ends it. Each later crossing just
+goes home, and Ada says welcome home. Until Eternal Hall is built, home is an arrival plaza of stone brick at the middle
+of the world, built the first time anyone comes home, with an arch of deepslate brick and amethyst whose light leads
+back into the Fold, before the gate in the Signal Spire's hall. Adding home to a world made before it brings up
+Minecraft's warning about experimental settings once.
 
 ## Home
 

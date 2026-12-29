@@ -7,5 +7,13 @@
       "eternalblade2:shield_hit4"
     ],
     "subtitle": "subtitles.eternalblade2.shield.hit"
+  },
+  "music.ending": {
+    "sounds": [
+      {
+        "name": "eternalblade2:music/ending",
+        "stream": true
+      }
+    ]
   }
 }
