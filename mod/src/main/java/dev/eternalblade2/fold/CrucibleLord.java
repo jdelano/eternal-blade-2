@@ -498,7 +498,7 @@ public class CrucibleLord extends EternalGeneral {
         FortressSites sites = FortressSites.get(level.getServer());
         sites.markLordDefeated();
         giveCores(level, dev.eternalblade2.vault.General.CRUCIBLE_LORD, source);
-        spawnAtLocation(level, new ItemStack(ModItems.CRUCIBLE_ORDERS.get()));
+        if (!isEcho()) spawnAtLocation(level, new ItemStack(ModItems.CRUCIBLE_ORDERS.get()));
     }
 
     @Override

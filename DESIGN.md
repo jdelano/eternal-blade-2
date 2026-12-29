@@ -709,24 +709,28 @@ picks up anyone else's. The Relics no longer wake when a general falls: each wak
   the strongbox's stock) and upgrades for the fortress's system (drafts). The orders still drop where the general
   falls.
 - **A player who missed a fight** (who joined later, or was elsewhere) has no Core. Bringing none to a fallen
-  general's vault wakes an **echo** of it, the whole fight again, which drops a Core only for those who lack one **(to
-  confirm)**: the first pack's *Pieces of Entropy*, in small.
+  general's vault wakes an **echo** of it, the whole fight again, which drops a Core only for those who lack one: the
+  first pack's *Pieces of Entropy*, in small.
 - The Cores are the gate's power too ([The way out](#the-way-out)). A Core set in the gate is spent.
 
-*Built: the Cores and the vaults; the echo fight is still to come.* Each general's Core is an item, a shard of Entropy
-in its colour, given straight into the inventory of every player who took part in its trial (or struck the last
-blow), unless they already hold one; a player who wasn't online then gets none, for now. Each fortress's vault is
-built the first time a player is in it: a cube of Fold brick three blocks a side on open floor in its back half,
-backed against a wall where it can be, its lock facing the gate, a soul lantern on top; in the Hoard, a lone lock
-where the strongbox stood. The lock tells a player whether its general still holds the place, which Core it wants,
-or that it has opened for them already. Opened, it throws out that player's spoils, for them alone to pick up, and
-wakes the Relic. The spoils (drafts): the Stokehold's, Mekanism energy and speed upgrades, an advanced energy cube
-and control circuits; the Hoard's, the strongbox's stock; the Foundry's, speed and energy upgrades and infused alloy;
-the Crucible's, the line's program disk, an autocrafter upgrade kit, speed upgrades and a label gun; the Garden's,
-prudentium essence, growth accelerators and a watering can; the Menagerie's, the deep learner and four blank data
-models; the Bastion's, the ID card and scale, speed and capacity modules; the Waystation's, the warp stone, warp
-scrolls and return scrolls; the Spire's, ultimate control circuits and Flux Points. Until the echo fight is built, an
-operator can wake a Relic by hand for a player who missed a fight (`/eternalblade2 relics wake`).
+*Built: the Cores, the vaults and the echo fight.* Each general's Core is an item, a shard of Entropy in its colour,
+given straight into the inventory of every player who took part in its trial (or struck the last blow), unless they
+already hold one or their vault has opened for them. Each fortress's vault is built the first time a player is in it:
+a cube of Fold brick three blocks a side on open floor in its back half, backed against a wall where it can be, its
+lock facing the gate, a soul lantern on top; in the Hoard, a lone lock where the strongbox stood. The lock tells a
+player whether its general still holds the place, which Core it wants, or that it has opened for them already. Opened,
+it throws out that player's spoils, for them alone to pick up, and wakes the Relic. The spoils (drafts): the
+Stokehold's, Mekanism energy and speed upgrades, an advanced energy cube and control circuits; the Hoard's, the
+strongbox's stock; the Foundry's, speed and energy upgrades and infused alloy; the Crucible's, the line's program
+disk, an autocrafter upgrade kit, speed upgrades and a label gun; the Garden's, prudentium essence, growth
+accelerators and a watering can; the Menagerie's, the deep learner and four blank data models; the Bastion's, the ID
+card and scale, speed and capacity modules; the Waystation's, the warp stone, warp scrolls and return scrolls; the
+Spire's, ultimate control circuits and Flux Points. **The echo:** a player whose vault hasn't opened, with no Core in
+their inventory, who touches the lock empty-handed is told what an echo is, and a second touch within ten seconds
+calls one up: the general wakes as it first did, set up for its whole fight and its trial, its bar named an echo. It
+drops no orders, and its Core goes only to those who fought it and lack one. The fortress plays its part again: the
+Bastion's sentries go back to Entropy for the fight and turn again when it falls. An echo left with no one in its
+trial for a minute fades, and only one general, echo or not, can be in a fortress at once.
 
 ### Waves
 

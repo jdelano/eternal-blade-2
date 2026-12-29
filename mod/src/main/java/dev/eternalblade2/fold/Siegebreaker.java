@@ -411,7 +411,7 @@ public class Siegebreaker extends EternalGeneral {
         for (BlockPos pos : sentries) SentryBlock.setTurned(level, pos, true);
         FortressSites.get(level.getServer()).markSiegebreakerDefeated();
         giveCores(level, dev.eternalblade2.vault.General.SIEGEBREAKER, source);
-        spawnAtLocation(level, new ItemStack(ModItems.SIEGEBREAKER_ORDERS.get()));
+        if (!isEcho()) spawnAtLocation(level, new ItemStack(ModItems.SIEGEBREAKER_ORDERS.get()));
     }
 
     @Override

@@ -323,7 +323,7 @@ public class Gardener extends EternalGeneral {
         if (home() == null) return;
         FortressSites.get(level.getServer()).markGardenerDefeated();
         giveCores(level, dev.eternalblade2.vault.General.GARDENER, source);
-        spawnAtLocation(level, new ItemStack(ModItems.GARDENER_ORDERS.get()));
+        if (!isEcho()) spawnAtLocation(level, new ItemStack(ModItems.GARDENER_ORDERS.get()));
     }
 
     @Override

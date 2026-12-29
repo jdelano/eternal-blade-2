@@ -66,6 +66,11 @@ public final class Vaults {
         }
     }
 
+    /** When each player last touched a lock empty-handed without its Core, and which: a second touch soon after calls up an echo. */
+    private static final Map<UUID, Long> ECHO_ASKED = new HashMap<>();
+    private static final Map<UUID, General> ECHO_FOR = new HashMap<>();
+    private static final int ECHO_CONFIRM = 200;
+
     public static boolean opened(ServerPlayer player, General general) {
         return (player.getData(ModAttachments.VAULTS) & general.bit()) != 0;
     }
@@ -85,9 +90,30 @@ public final class Vaults {
             return;
         }
         if (!core) {
+            Component wanted = Component.translatable(general.core().getDescriptionId());
             General other = coreIn(stack);
-            if (other != null) tell(player, "vault.eternalblade2.wrong_core", Component.translatable(general.core().getDescriptionId()));
-            else tell(player, "vault.eternalblade2.wants", Component.translatable(general.core().getDescriptionId()));
+            if (other != null) {
+                tell(player, "vault.eternalblade2.wrong_core", wanted);
+            } else if (!stack.isEmpty() || player.getInventory().contains(new ItemStack(general.core()))) {
+                tell(player, "vault.eternalblade2.wants", wanted);
+            } else {
+                // Empty-handed, with none: a second touch soon after calls up an echo of the general.
+                long now = level.getGameTime();
+                Long asked = ECHO_ASKED.get(player.getUUID());
+                if (asked != null && now - asked < ECHO_CONFIRM && ECHO_FOR.get(player.getUUID()) == general) {
+                    ECHO_ASKED.remove(player.getUUID());
+                    if (FortressSites.get(level.getServer()).wakeEcho(level, general)) {
+                        level.playSound(null, pos, SoundEvents.VAULT_OPEN_SHUTTER, SoundSource.BLOCKS, 1.5F, 0.5F);
+                        level.playSound(null, pos, SoundEvents.ILLUSIONER_PREPARE_MIRROR, SoundSource.HOSTILE, 2.0F, 0.6F);
+                    } else {
+                        tell(player, "vault.eternalblade2.echo_here", general.displayName());
+                    }
+                } else {
+                    ECHO_ASKED.put(player.getUUID(), now);
+                    ECHO_FOR.put(player.getUUID(), general);
+                    player.sendSystemMessage(Component.translatable("vault.eternalblade2.echo_offer", wanted, general.displayName()).withStyle(ChatFormatting.GRAY));
+                }
+            }
             level.playSound(null, pos, SoundEvents.VAULT_INSERT_ITEM_FAIL, SoundSource.BLOCKS, 1.0F, 0.9F);
             return;
         }
@@ -130,7 +156,8 @@ public final class Vaults {
     public static void giveCores(ServerLevel level, General general, Collection<UUID> fought) {
         for (UUID id : fought) {
             ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
-            if (player == null || player.getInventory().contains(new ItemStack(general.core()))) continue;
+            // Only for those who lack one: not who holds one, or whose vault has opened.
+            if (player == null || opened(player, general) || player.getInventory().contains(new ItemStack(general.core()))) continue;
             ItemStack core = new ItemStack(general.core());
             if (!player.getInventory().add(core)) player.drop(core, false);
             player.sendSystemMessage(Component.translatable("vault.eternalblade2.core_taken", Component.translatable(general.core().getDescriptionId()), general.fortress())

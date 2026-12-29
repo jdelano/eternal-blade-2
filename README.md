@@ -24,7 +24,8 @@ hiders, wanderers, burdens, mending) and a sandbox to try them in, and every gen
 vents, the Quartermaster's books, the Drowned Smith's rivets, the Crucible Lord's called order, the Gardener's sun
 lamp, the Beastmaster's branded stags, the Siegebreaker's barrage, the Wayfinder's stops and the Herald's broadcast.
 Each general's Core goes to everyone who fought it, and opens its fortress's vault, which wakes the fortress's Relic
-and holds its spoils.
+and holds its spoils. A player who missed a fight can call up an echo of its general at the vault, for a Core of their
+own.
 
 ## How this repo works
 

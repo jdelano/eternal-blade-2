@@ -375,7 +375,7 @@ public class DrownedSmith extends EternalGeneral {
         clearRivets(level);
         level.sendParticles(ParticleTypes.BUBBLE_POP, getX(), getY(1.0), getZ(), 120, 1.0, 1.0, 1.0, 0.2);
         level.playSound(null, blockPosition(), SoundEvents.IRON_GOLEM_DEATH, SoundSource.HOSTILE, 4.0F, 0.4F);
-        spawnAtLocation(level, new ItemStack(ModItems.SMITH_ORDERS.get()));
+        if (!isEcho()) spawnAtLocation(level, new ItemStack(ModItems.SMITH_ORDERS.get()));
     }
 
     @Override

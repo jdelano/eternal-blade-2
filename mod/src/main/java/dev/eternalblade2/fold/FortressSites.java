@@ -447,6 +447,47 @@ public final class FortressSites extends SavedData {
         };
     }
 
+    /**
+     * Calls up an echo of fallen {@code general} in its fortress (vault/Vaults): the whole fight again, its Core only for
+     * those who lack one. False if its fortress isn't built, or it or an echo of it is already there.
+     */
+    public boolean wakeEcho(ServerLevel level, dev.eternalblade2.vault.General general) {
+        Canvas c = vaultCanvas(level, general);
+        if (c == null) return false;
+        int[] size = vaultSize(general);
+        AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-size[0] - 1, -2, -1)), Vec3.atLowerCornerOf(c.pos(size[0] + 1, 24, size[1] + 1)));
+        Class<? extends net.minecraft.world.entity.LivingEntity> kind = switch (general) {
+            case STOKER -> Stoker.class;
+            case QUARTERMASTER -> Quartermaster.class;
+            case SMITH -> DrownedSmith.class;
+            case CRUCIBLE_LORD -> CrucibleLord.class;
+            case GARDENER -> Gardener.class;
+            case BEASTMASTER -> Beastmaster.class;
+            case SIEGEBREAKER -> Siegebreaker.class;
+            case WAYFINDER -> Wayfinder.class;
+            case HERALD -> Herald.class;
+        };
+        if (!level.getEntitiesOfClass(kind, box.inflate(EternalGeneral.LEASH + 8), net.minecraft.world.entity.LivingEntity::isAlive).isEmpty()) return false;
+        var echo = switch (general) {
+            case STOKER -> spawnStoker(level, c, List.of());
+            case QUARTERMASTER -> spawnQuartermaster(level, c, List.of());
+            case SMITH -> spawnSmith(level, c, List.of());
+            case CRUCIBLE_LORD -> spawnLord(level, c, List.of());
+            case GARDENER -> spawnGardener(level, c, List.of());
+            case BEASTMASTER -> spawnBeastmaster(level, c, List.of());
+            case SIEGEBREAKER -> spawnSiegebreaker(level, c, List.of());
+            case WAYFINDER -> spawnWayfinder(level, c, List.of());
+            case HERALD -> spawnHerald(level, c, List.of());
+        };
+        if (echo instanceof EternalGeneral eternal) eternal.setEcho(true);
+        else if (echo instanceof Stoker stoker) stoker.setEcho(true);
+        else return false;
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, box, player -> !player.isSpectator())) {
+            player.sendSystemMessage(Component.translatable("vault.eternalblade2.echo_wakes", general.displayName()));
+        }
+        return true;
+    }
+
     /** Builds each fortress's vault the first time a player is in it with its chunks loaded (vault/Vaults). */
     private void buildVaults(ServerLevel level) {
         dev.eternalblade2.vault.Vaults.Sites built = dev.eternalblade2.vault.Vaults.Sites.get(level.getServer());
@@ -1162,8 +1203,13 @@ public final class FortressSites extends SavedData {
             if (!old.hasTrial()) old.setTrialArena(Foundry.arena(c));
         }
         if (inside.isEmpty() || !awake.isEmpty()) return;
+        spawnSmith(level, c, inside);
+    }
+
+    /** Wakes the Drowned Smith in its fortress, set up for its fight (and its trial); {@code inside} hear it wake. An echo's too. */
+    private net.minecraft.world.entity.@org.jspecify.annotations.Nullable LivingEntity spawnSmith(ServerLevel level, Canvas c, List<ServerPlayer> inside) {
         DrownedSmith smith = ModEntities.DROWNED_SMITH.get().create(level, EntitySpawnReason.EVENT);
-        if (smith == null) return;
+        if (smith == null) return null;
         BlockPos at = c.pos(0, 1, Foundry.SMITH_SPAWN);
         smith.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         smith.setHome(at);
@@ -1171,6 +1217,7 @@ public final class FortressSites extends SavedData {
         level.addFreshEntity(smith);
         level.playSound(null, at, SoundEvents.ANVIL_LAND, SoundSource.HOSTILE, 4.0F, 0.4F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.smith.wakes"));
+        return smith;
     }
 
     /** The next layer of the Foundry's water to drain, from the roof down; not saved, so a restart begins again at the top. */
@@ -1244,8 +1291,13 @@ public final class FortressSites extends SavedData {
             if (!old.hasTrial()) old.setTrialArena(Crucible.arena(c));
         }
         if (inside.isEmpty() || !awake.isEmpty()) return;
+        spawnLord(level, c, inside);
+    }
+
+    /** Wakes the Crucible Lord in its fortress, set up for its fight (and its trial); {@code inside} hear it wake. An echo's too. */
+    private net.minecraft.world.entity.@org.jspecify.annotations.Nullable LivingEntity spawnLord(ServerLevel level, Canvas c, List<ServerPlayer> inside) {
         CrucibleLord lord = ModEntities.CRUCIBLE_LORD.get().create(level, EntitySpawnReason.EVENT);
-        if (lord == null) return;
+        if (lord == null) return null;
         BlockPos at = c.pos(0, 1, Crucible.LORD_SPAWN);
         lord.snapTo(at.getX() + 0.5, at.getY() - 1, at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         lord.setHome(at);
@@ -1264,6 +1316,7 @@ public final class FortressSites extends SavedData {
         level.playSound(null, at, SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 4.0F, 0.3F);
         level.playSound(null, at, SoundEvents.LAVA_POP, SoundSource.HOSTILE, 4.0F, 0.5F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.crucible_lord.wakes"));
+        return lord;
     }
 
     /** Builds the Sealed Garden once every chunk under it is loaded, its floor just above the highest of the ground under it. */
@@ -1304,8 +1357,13 @@ public final class FortressSites extends SavedData {
             }
         }
         if (inside.isEmpty() || !awake.isEmpty()) return;
+        spawnGardener(level, c, inside);
+    }
+
+    /** Wakes the Gardener in its fortress, set up for its fight (and its trial); {@code inside} hear it wake. An echo's too. */
+    private net.minecraft.world.entity.@org.jspecify.annotations.Nullable LivingEntity spawnGardener(ServerLevel level, Canvas c, List<ServerPlayer> inside) {
         Gardener gardener = ModEntities.GARDENER.get().create(level, EntitySpawnReason.EVENT);
-        if (gardener == null) return;
+        if (gardener == null) return null;
         BlockPos at = c.pos(0, 1, Garden.GARDENER_SPAWN - 4);
         gardener.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         gardener.setHome(at);
@@ -1314,6 +1372,7 @@ public final class FortressSites extends SavedData {
         level.addFreshEntity(gardener);
         level.playSound(null, at, SoundEvents.CREAKING_ACTIVATE, SoundSource.HOSTILE, 4.0F, 0.5F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.gardener.wakes"));
+        return gardener;
     }
 
     /** The next row of the glasshouse to clear; not saved, so a restart begins again at the first. */
@@ -1380,8 +1439,13 @@ public final class FortressSites extends SavedData {
             if (!old.hasTrial()) old.setTrialArena(Menagerie.arena(c));
         }
         if (inside.isEmpty() || !awake.isEmpty()) return;
+        spawnBeastmaster(level, c, inside);
+    }
+
+    /** Wakes the Beastmaster in its fortress, set up for its fight (and its trial); {@code inside} hear it wake. An echo's too. */
+    private net.minecraft.world.entity.@org.jspecify.annotations.Nullable LivingEntity spawnBeastmaster(ServerLevel level, Canvas c, List<ServerPlayer> inside) {
         Beastmaster beastmaster = ModEntities.BEASTMASTER.get().create(level, EntitySpawnReason.EVENT);
-        if (beastmaster == null) return;
+        if (beastmaster == null) return null;
         BlockPos at = c.pos(0, 2, Menagerie.BEASTMASTER_SPAWN);
         beastmaster.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         beastmaster.setHome(at);
@@ -1397,6 +1461,7 @@ public final class FortressSites extends SavedData {
         level.addFreshEntity(beastmaster);
         level.playSound(null, at, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 4.0F, 0.5F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.beastmaster.wakes"));
+        return beastmaster;
     }
 
     /** Builds the Bastion once every chunk under it is loaded, its floor just above the highest of the ground under it. */
@@ -1432,8 +1497,13 @@ public final class FortressSites extends SavedData {
             if (!old.hasTrial()) old.setTrialArena(Bastion.arena(c));
         }
         if (inside.isEmpty() || !awake.isEmpty()) return;
+        spawnSiegebreaker(level, c, inside);
+    }
+
+    /** Wakes the Siegebreaker in its fortress, set up for its fight (and its trial); {@code inside} hear it wake. An echo's too. */
+    private net.minecraft.world.entity.@org.jspecify.annotations.Nullable LivingEntity spawnSiegebreaker(ServerLevel level, Canvas c, List<ServerPlayer> inside) {
         Siegebreaker breaker = ModEntities.SIEGEBREAKER.get().create(level, EntitySpawnReason.EVENT);
-        if (breaker == null) return;
+        if (breaker == null) return null;
         BlockPos at = c.pos(0, 1, Bastion.SIEGEBREAKER_SPAWN);
         breaker.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         breaker.setHome(at);
@@ -1445,6 +1515,7 @@ public final class FortressSites extends SavedData {
         level.playSound(null, at, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.HOSTILE, 4.0F, 0.3F);
         level.playSound(null, at, SoundEvents.PISTON_EXTEND, SoundSource.HOSTILE, 4.0F, 0.4F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.siegebreaker.wakes"));
+        return breaker;
     }
 
     /** Builds the Waystation once every chunk under it is loaded, at its fixed height. */
@@ -1475,8 +1546,13 @@ public final class FortressSites extends SavedData {
             }
         }
         if (inside.isEmpty() || !awake.isEmpty()) return;
+        spawnWayfinder(level, c, inside);
+    }
+
+    /** Wakes the Wayfinder in its fortress, set up for its fight (and its trial); {@code inside} hear it wake. An echo's too. */
+    private net.minecraft.world.entity.@org.jspecify.annotations.Nullable LivingEntity spawnWayfinder(ServerLevel level, Canvas c, List<ServerPlayer> inside) {
         Wayfinder wayfinder = ModEntities.WAYFINDER.get().create(level, EntitySpawnReason.EVENT);
-        if (wayfinder == null) return;
+        if (wayfinder == null) return null;
         BlockPos at = c.pos(0, 1, Waystation.CENTER_Z);
         wayfinder.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         wayfinder.setHome(at);
@@ -1488,6 +1564,7 @@ public final class FortressSites extends SavedData {
         level.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, at.getX() + 0.5, at.getY() + 1.5, at.getZ() + 0.5, 60, 0.5, 1.0, 0.5, 0.2);
         level.playSound(null, at, SoundEvents.ILLUSIONER_PREPARE_MIRROR, SoundSource.HOSTILE, 4.0F, 0.5F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.wayfinder.wakes"));
+        return wayfinder;
     }
 
     /** A fortress on the Waystation's network: where it is, whether the player holds it (its general beaten), its stone. */
@@ -1615,8 +1692,13 @@ public final class FortressSites extends SavedData {
             if (!old.hasTrial()) old.setTrialArena(SignalSpire.arena(c));
         }
         if (inside.isEmpty() || !awake.isEmpty()) return;
+        spawnHerald(level, c, inside);
+    }
+
+    /** Wakes the Herald in its fortress, set up for its fight (and its trial); {@code inside} hear it wake. An echo's too. */
+    private net.minecraft.world.entity.@org.jspecify.annotations.Nullable LivingEntity spawnHerald(ServerLevel level, Canvas c, List<ServerPlayer> inside) {
         Herald herald = ModEntities.HERALD.get().create(level, EntitySpawnReason.EVENT);
-        if (herald == null) return;
+        if (herald == null) return null;
         BlockPos home = c.pos(0, 1, SignalSpire.CENTER_Z);
         BlockPos at = c.pos(0, 6, SignalSpire.CENTER_Z - 7);
         herald.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
@@ -1629,6 +1711,7 @@ public final class FortressSites extends SavedData {
         level.playSound(null, at, SoundEvents.EVOKER_PREPARE_ATTACK, SoundSource.HOSTILE, 4.0F, 0.4F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.herald.wakes"));
         herald.speak(level, "message.eternalblade2.herald.first_words");
+        return herald;
     }
 
     /** Wakes the Quartermaster in its counting room the first time a player walks into the Hoard, and not again once it's fallen. */
@@ -1649,8 +1732,13 @@ public final class FortressSites extends SavedData {
             }
         }
         if (inside.isEmpty() || !awake.isEmpty()) return;
+        spawnQuartermaster(level, c, inside);
+    }
+
+    /** Wakes the Quartermaster in its fortress, set up for its fight (and its trial); {@code inside} hear it wake. An echo's too. */
+    private net.minecraft.world.entity.@org.jspecify.annotations.Nullable LivingEntity spawnQuartermaster(ServerLevel level, Canvas c, List<ServerPlayer> inside) {
         Quartermaster quartermaster = ModEntities.QUARTERMASTER.get().create(level, EntitySpawnReason.EVENT);
-        if (quartermaster == null) return;
+        if (quartermaster == null) return null;
         BlockPos at = c.pos(0, 1, Hoard.QUARTERMASTER_SPAWN);
         quartermaster.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         quartermaster.setHome(at);
@@ -1659,6 +1747,7 @@ public final class FortressSites extends SavedData {
         level.addFreshEntity(quartermaster);
         level.playSound(null, at, SoundEvents.IRON_GOLEM_REPAIR, SoundSource.HOSTILE, 4.0F, 0.4F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.quartermaster.wakes"));
+        return quartermaster;
     }
 
     /**
@@ -1674,8 +1763,13 @@ public final class FortressSites extends SavedData {
         List<ServerPlayer> inside = level.getEntitiesOfClass(ServerPlayer.class, fortress, player -> !player.isSpectator() && player.isAlive());
         if (!entitiesLoaded(level, fortress)) return;
         if (inside.isEmpty() || !level.getEntitiesOfClass(Stoker.class, fortress).isEmpty()) return;
+        spawnStoker(level, c, inside);
+    }
+
+    /** Wakes the Stoker in its fortress, set up for its fight (and its trial); {@code inside} hear it wake. An echo's too. */
+    private net.minecraft.world.entity.@org.jspecify.annotations.Nullable LivingEntity spawnStoker(ServerLevel level, Canvas c, List<ServerPlayer> inside) {
         Stoker stoker = ModEntities.STOKER.get().create(level, EntitySpawnReason.EVENT);
-        if (stoker == null) return;
+        if (stoker == null) return null;
         BlockPos at = c.pos(0, 1, Stokehold.STOKER_SPAWN);
         stoker.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         Stokehold.placeVents(c);
@@ -1683,5 +1777,6 @@ public final class FortressSites extends SavedData {
         level.addFreshEntity(stoker);
         level.playSound(null, at, SoundEvents.BLAZE_AMBIENT, SoundSource.HOSTILE, 4.0F, 0.4F);
         for (ServerPlayer player : inside) player.sendSystemMessage(Component.translatable("message.eternalblade2.stoker.wakes"));
+        return stoker;
     }
 }

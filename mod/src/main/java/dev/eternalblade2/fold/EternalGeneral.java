@@ -221,6 +221,7 @@ public abstract class EternalGeneral extends Monster implements dev.eternalblade
         }
         if (home != null) output.store("home", BlockPos.CODEC, home);
         output.store("fought", net.minecraft.core.UUIDUtil.CODEC.listOf(), java.util.List.copyOf(fought));
+        output.putBoolean("echo", echo);
     }
 
     @Override
@@ -229,6 +230,8 @@ public abstract class EternalGeneral extends Monster implements dev.eternalblade
         home = input.read("home", BlockPos.CODEC).orElse(null);
         fought.clear();
         input.read("fought", net.minecraft.core.UUIDUtil.CODEC.listOf()).ifPresent(fought::addAll);
+        echo = input.getBooleanOr("echo", false);
+        bossEvent.setName(barName());
         scale = input.getFloatOr("body_scale", 1.0F);
         maxBody = baseBody * scale;
         mendDelay = input.getIntOr("mend_delay", 0);
@@ -241,6 +244,26 @@ public abstract class EternalGeneral extends Monster implements dev.eternalblade
     }
 
     // --- Its Core (vault/Vaults)
+
+    /** An echo, called up at a vault by someone without its Core: no orders, its Core only for those who lack one. */
+    private boolean echo;
+    /** How long an echo has had no one in its trial; it fades after {@link #ECHO_FADE}. */
+    private int echoAlone;
+    public static final int ECHO_FADE = 1200;
+
+    public boolean isEcho() {
+        return echo;
+    }
+
+    public void setEcho(boolean value) {
+        echo = value;
+        bossEvent.setName(barName());
+    }
+
+    /** Its name on its bar: an echo's says so. */
+    protected Component barName() {
+        return echo ? Component.translatable("general.eternalblade2.echo", getType().getDescription()) : getType().getDescription();
+    }
 
     /** Every player who took part in its trial, and so gets its Core when it falls. */
     private final java.util.Set<java.util.UUID> fought = new java.util.HashSet<>();
@@ -262,12 +285,25 @@ public abstract class EternalGeneral extends Monster implements dev.eternalblade
         if (!(level() instanceof ServerLevel level)) return;
         dev.eternalblade2.trial.Trial current = trial();
         if (current != null && tickCount % 20 == 0) for (net.minecraft.server.level.ServerPlayer player : current.inside()) fought.add(player.getUUID());
+        // An echo left alone fades.
+        if (echo && isAlive()) {
+            echoAlone = current == null || current.inside().isEmpty() ? echoAlone + 1 : 0;
+            if (echoAlone > ECHO_FADE) {
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, getX(), getY(0.5), getZ(), 60, 0.6, 1.0, 0.6, 0.1);
+                if (current != null) {
+                    onWipe(level, current);
+                    current.end();
+                } else {
+                    discard();
+                }
+                return;
+            }
+        }
         boolean now = mendDelay > 0 && isAlive() && body < maxBody && level.getGameTime() - lastStruck > mendDelay && canMend();
         if (now != mending) {
             mending = now;
             bossEvent.setColor(now ? BossEvent.BossBarColor.GREEN : color);
-            bossEvent.setName(now ? Component.translatable("trial.eternalblade2.mending", getType().getDescription())
-                    : getType().getDescription());
+            bossEvent.setName(now ? Component.translatable("trial.eternalblade2.mending", barName()) : barName());
         }
         if (mending && tickCount % 20 == 0) {
             setBody(body + maxBody * mendRate);

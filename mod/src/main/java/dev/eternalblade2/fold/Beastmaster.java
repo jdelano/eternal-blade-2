@@ -445,7 +445,7 @@ public class Beastmaster extends EternalGeneral {
         if (pens.isEmpty()) return;
         FortressSites.get(level.getServer()).markBeastmasterDefeated();
         giveCores(level, dev.eternalblade2.vault.General.BEASTMASTER, source);
-        spawnAtLocation(level, new ItemStack(ModItems.BEASTMASTER_ORDERS.get()));
+        if (!isEcho()) spawnAtLocation(level, new ItemStack(ModItems.BEASTMASTER_ORDERS.get()));
     }
 
     @Override

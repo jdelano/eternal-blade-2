@@ -458,5 +458,9 @@
   "vault.eternalblade2.wants": "The lock wants %s.",
   "vault.eternalblade2.no_crown": "You'll need your Crown for what this vault holds.",
   "vault.eternalblade2.opens": "The lock reads %s and gives it back. The vault opens, and the %s wakes in your Crown.",
-  "vault.eternalblade2.core_taken": "You take %s. Its vault is in %s."
+  "vault.eternalblade2.core_taken": "You take %s. Its vault is in %s.",
+  "general.eternalblade2.echo": "%s (echo)",
+  "vault.eternalblade2.echo_offer": "The lock wants %s. Touch it again with an empty hand to call up an echo of %s: the whole fight again, and its Core for whoever lacks one.",
+  "vault.eternalblade2.echo_wakes": "The lock's light gathers into an echo of %s.",
+  "vault.eternalblade2.echo_here": "%s, or an echo of it, is already here."
 }

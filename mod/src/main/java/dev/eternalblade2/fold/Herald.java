@@ -422,7 +422,7 @@ public class Herald extends EternalGeneral {
         clearHall(level);
         // Only the Signal Spire's own Herald wins it: not one summoned elsewhere.
         if (!spire) return;
-        spawnAtLocation(level, new ItemStack(ModItems.LAST_ORDER.get()));
+        if (!isEcho()) spawnAtLocation(level, new ItemStack(ModItems.LAST_ORDER.get()));
         FortressSites.get(level.getServer()).markHeraldDefeated();
         giveCores(level, dev.eternalblade2.vault.General.HERALD, source);
     }
