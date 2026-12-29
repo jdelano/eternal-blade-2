@@ -29,7 +29,8 @@ own. The way out has begun: once the plans are sent, the gate is laid out in the
 from each fortress's work and each lit with its general's Core, and an arch whose battery wants 100,000,000 FE.
 Opening it starts the last stand against the Remnant, a patchwork of every general, held fast and hurt only in the
 gate's light, three stages of it. When it's gone, walking into the gate's light plays the ending and takes the player
-home, an ordinary overworld, where Eternal Hall is still to be built.
+home, an ordinary overworld, to Eternal Hall: a great house round a courtyard with a glasshouse behind it, built and
+planted, its rooms waiting for their machines.
 
 ## How this repo works
 

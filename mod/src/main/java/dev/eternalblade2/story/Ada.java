@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
@@ -34,7 +35,7 @@ public final class Ada {
     private static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.level().getGameTime() % 20 != 0) return;
         int stage = player.getData(ModAttachments.ADA_STAGE);
-        if (stage >= HEARD_CLEARLY) return;
+        if (stage >= HEARD_CLEARLY || player.level().dimension() != Level.OVERWORLD) return;
         long now = player.level().getGameTime();
         FortressSites sites = FortressSites.get(player.level().getServer());
         if (sites.relayLit()) {

@@ -831,17 +831,16 @@ Walking through the gate after Ada plays the ending: the first pack's ending scr
 cards (the way out, Ada, home), and then the player is home. Their spawn is at home from then on, and the gate stands
 open both ways: the Fold, its fortresses and its farms are still there to go back to **(to confirm)**.
 
-*Built: stepping out, and home's arrival plaza; Eternal Hall is next.* Walking into the gate's light, once it has
+*Built: stepping out.* Walking into the gate's light, once it has
 opened wide, takes a player home: a dimension of its own (`eternalblade2:home`), generated as Minecraft's own
 overworld. Their spawn is set there. The first time, the ending plays: three cards, each a picture and a line (the
 gate opening wide in the Spire's hall with the nine pylons round it, Ada in its light with a hand held out, and a great
 house on a hill at dawn; painted by tools/gen/ending_art.py), then the first pack's credits roll, ported: the pack's
 name, its last words, Entropy's generals, the credit, and every mod in the pack, to "The Final Homecoming" (the first
 pack's song), keeping time to it. Space moves on a card and speeds the roll; Escape ends it. Each later crossing just
-goes home, and Ada says welcome home. Until Eternal Hall is built, home is an arrival plaza of stone brick at the middle
-of the world, built the first time anyone comes home, with an arch of deepslate brick and amethyst whose light leads
-back into the Fold, before the gate in the Signal Spire's hall. Adding home to a world made before it brings up
-Minecraft's warning about experimental settings once.
+goes home, and Ada says welcome home. Home's way back into the Fold is the gate in Eternal Hall's gate room, whose light
+leads to the gate in the Signal Spire's hall. Adding home to a world made before it brings up Minecraft's warning about
+experimental settings once.
 
 ## Home
 
@@ -883,6 +882,37 @@ whole first pack: huge, finished, everything running.
   - **The library, the kitchen and dining hall, the map room, and bedrooms** for four.
 - **New mods** it brings: AgriTech: Evolved and Mystical Agradditions, both in the first pack, so known to work on
   26.1.2 **(to confirm)**.
+
+*Started: the house.* Eternal Hall stands at the middle of home, built in code (home/Hall) once the gate has opened
+wide: home's grounds load a few chunks at a time while the player is still in the Fold, and the hall goes up in one
+pass of about two seconds when they're ready (or at the first crossing, if someone is quicker). `/eternalblade2 home
+rebuild` puts it back; anyone on the grounds is brought in through the gate room. Each room's name shows over the
+hotbar as the player walks in. What's there now:
+
+- **The house:** four ranges round a courtyard, 65 blocks wide and 57 deep, three floors under pitched roofs of
+  deepslate tile, walls of quartz brick banded with polished deepslate at each floor; a tower at each outer corner
+  rising past the ridge to an open lookout under a pyramid cap (the observatory and the ward room will be up there),
+  a pillared portico at the front door, and chimneys smoking on the ridges. The lawns are levelled round it and
+  slope away into the land.
+- **The plan of rooms** **(to confirm)**: on the ground floor, the front range holds the gate room (two floors high,
+  with home's gate, where the player arrives and respawns), the great hall (two floors high: a checkered floor,
+  quartz pillars, a chandelier) and the travel hall; the west wing is the power hall (two floors high, for the
+  turbine and the reactor); the east wing the lab; the back range the ore works, the kitchen and dining hall and the
+  factory floor. On the first floor: the map room over the travel hall, the armory over the lab, and the library,
+  Ada's study and a spare room along the back. On the top floor: four bedrooms off a corridor at the front, a spare
+  room over each wing and one over the great hall, and the long gallery the length of the back range (the first
+  pack's trophies). The server room is the cellar, under the back range, in the middle of everything the network
+  reaches. A stair hall at the back of each wing climbs from the cellar to the top floor.
+- **The courtyard:** lawns, paths, flowers, lamps and a fountain.
+- **The glasshouse:** behind the house, joined to it by a glazed passage: a vault of glass between brick ribs, 49
+  wide and 45 deep, its beds planted with every Mystical Agriculture crop this pack can grow (62), ripe, on inferium
+  farmland with water between. The self-harvesting planters come with AgriTech: Evolved.
+- **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
+  The lawns aren't warded yet: that's the MFFS field.
+
+Still to come, room by room: each room's machines (the power hall's cubes and generators, the server room's network,
+the ore works, the factory floor, the lab, the armory, the travel hall's waystones, the wards and the observatory),
+the trophies, the stables and pens, the two new mods, and Ada at her desk with a word for each room.
 
 ## Living in the Fold
 
@@ -938,7 +968,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    the scaling), then each general's trial, in fortress order. *Built: the pieces, and all nine generals' trials; still to try with a team.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
-8. **Home:** the dimension and Eternal Hall, room by room, and Ada.
+8. **Home:** the dimension and Eternal Hall, room by room, and Ada. *Started: the dimension and the house.*
 
 ### To check early
 
