@@ -1818,6 +1818,112 @@ def gate():
         save(img, name, "item")
 
 
+def remnant():
+    """The Remnant (128x128), on client/RemnantModel's boxes: a patchwork of Entropy's generals. A chest of riveted iron
+    with the Stoker's furnace burning behind a grate for a heart; the Drowned Smith's sea-green helm, eyes glowing in its
+    slit, under a crown of the Herald's violet spines; the Siegebreaker's iron arm and tower shield, a red bar across it;
+    the Wayfinder's dusk-blue sleeve and his lantern, its glass alight; one leg of iron, one charred and cracked with
+    embers."""
+    rnd = random.Random(96)
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    px = img.load()
+
+    def faces(u, v, w, h, d):
+        return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+                "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+    def box(u, v, w, h, d, paint):
+        for name, (x0, y0, fw, fh) in faces(u, v, w, h, d).items():
+            for x in range(x0, x0 + fw):
+                for y in range(y0, y0 + fh):
+                    c = paint(x - x0, y - y0, fw, fh, name)
+                    px[x, y] = c if len(c) == 4 else c + (255,)
+
+    def j(c, a=0.06):
+        return shade(c, 1 + rnd.uniform(-a, a))[:3]
+
+    iron, iron_dark, rivet = (78, 76, 86), (52, 50, 58), (130, 126, 136)
+
+    def plate(x, y, w, h, name, base=iron):
+        if (x % 6 == 1 and y % 6 == 1):
+            return rivet
+        if x in (0, w - 1) or y in (0, h - 1):
+            return j(iron_dark)
+        return j(base)
+
+    def chest(x, y, w, h, name):
+        if name == "front" and 4 <= x <= w - 5 and 5 <= y <= h - 5:
+            if x in (4, w - 5) or y in (5, h - 5):
+                return (40, 36, 40)
+            if x % 3 == 0:
+                return (60, 30, 20)
+            return j((255, 150, 50) if (x + y) % 4 else (255, 210, 90), 0.1)
+        return plate(x, y, w, h, name)
+
+    box(0, 0, 18, 18, 10, chest)
+    helm_c = (70, 104, 100)
+
+    def helm(x, y, w, h, name):
+        if name == "front" and y in (4, 5) and 1 <= x <= w - 2:
+            return (130, 250, 240) if x in (3, w - 4) else (14, 18, 20)
+        if y in (0, h - 1) and name not in ("top", "bottom"):
+            return j(shade(helm_c, 0.7)[:3])
+        return j(helm_c)
+
+    box(56, 0, 10, 10, 10, helm)
+
+    def spine(x, y, w, h, name):
+        return (230, 190, 255) if y == 0 else j((160, 90, 230), 0.1)
+
+    box(96, 0, 1, 8, 1, spine)
+
+    def siege_arm(x, y, w, h, name):
+        return plate(x, y, w, h, name, (92, 88, 96))
+
+    box(0, 28, 6, 18, 6, siege_arm)
+
+    def shield(x, y, w, h, name):
+        if name == "left" and (abs(y - h // 2) <= 1 or abs(x - w // 2) <= 1):
+            return j((170, 40, 40), 0.08)
+        if x in (0, w - 1) or y in (0, h - 1):
+            return j((120, 116, 124))
+        return j((88, 84, 92))
+
+    box(24, 28, 2, 22, 18, shield)
+    sleeve = (54, 60, 82)
+
+    def wayfinder_arm(x, y, w, h, name):
+        if y >= h - 2 and name not in ("top", "bottom"):
+            return (176, 150, 92)
+        return j(sleeve if (x * 5 + y) % 9 else shade(sleeve, 0.75)[:3])
+
+    box(64, 28, 6, 18, 6, wayfinder_arm)
+
+    def lantern(x, y, w, h, name):
+        if x in (0, w - 1) or y in (0, h - 1):
+            return (40, 38, 36)
+        return j((150, 240, 228) if name not in ("top", "bottom") else (80, 76, 70), 0.08)
+
+    box(88, 28, 5, 6, 5, lantern)
+
+    box(0, 72, 7, 16, 7, lambda x, y, w, h, name: plate(x, y, w, h, name))
+
+    def charred(x, y, w, h, name):
+        if (x * 7 + y * 3) % 11 == 0:
+            return j((255, 120, 30), 0.1)
+        return j((34, 28, 28))
+
+    box(28, 72, 7, 16, 7, charred)
+    save(img, "remnant", "entity")
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for x in range(16):
+        for y in range(16):
+            d = abs(x - 7.5) / 8.0
+            px[x, y] = (230, 210, 255, int(140 + 70 * (1 - d) + rnd.uniform(-20, 20)))
+    save(img, "gate_light")
+
+
 ash()
 ashstone()
 relay()
@@ -1865,3 +1971,4 @@ branded_stag()
 way_runes()
 cores()
 gate()
+remnant()

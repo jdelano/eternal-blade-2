@@ -98,6 +98,9 @@ public final class ModEntities {
                     .clientTrackingRange(6).updateInterval(2));
     public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.trial.Stray>> STRAY = ENTITIES.registerEntityType("stray",
             dev.eternalblade2.trial.Stray::new, MobCategory.CREATURE, builder -> builder.sized(0.9F, 1.4F).clientTrackingRange(8));
+    /** The Remnant (gate/Remnant), the last stand's foe. */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.gate.Remnant>> REMNANT = ENTITIES.registerEntityType("remnant",
+            dev.eternalblade2.gate.Remnant::new, MobCategory.MONSTER, builder -> builder.sized(1.8F, 4.2F).fireImmune().clientTrackingRange(10));
     /** The Beastmaster's branded stags (fold/BrandedStag), the wanderers of its trial. */
     public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.fold.BrandedStag>> BRANDED_STAG = ENTITIES.registerEntityType("branded_stag",
             dev.eternalblade2.fold.BrandedStag::new, MobCategory.CREATURE, builder -> builder.sized(0.9F, 1.4F).clientTrackingRange(8));
@@ -124,6 +127,7 @@ public final class ModEntities {
             event.put(STRAY.get(), dev.eternalblade2.trial.Stray.createAttributes().build());
             event.put(CLERK.get(), dev.eternalblade2.fold.Clerk.createAttributes().build());
             event.put(BRANDED_STAG.get(), dev.eternalblade2.trial.Stray.createAttributes().build());
+            event.put(REMNANT.get(), dev.eternalblade2.gate.Remnant.createAttributes().build());
         });
     }
 }

@@ -764,7 +764,7 @@ her half on the other side.
 - **Opening it:** with all nine pylons lit and the battery full, a player uses the plans on the arch. The gate starts
   to open, Ada's half meeting it from the other side, and as the Cores burn, what's left of Entropy comes to stop it.
 
-*Built: the gate; the last stand is next.* Once the transmitter has sent the plans, the gate is laid out the first
+*Built: the gate.* Once the transmitter has sent the plans, the gate is laid out the first
 time a player (not spectating) is in the hall: nine **pylon sockets** on the ring of rift, one for each general in
 fortress order clockwise from the gate's left, clear of the way in, each with a gem in its general's colour; and the
 **arch**, seven blocks wide and seven high, of Fold brick banded with rift, over the transmitter, the **Gate Battery**
@@ -805,6 +805,25 @@ gold ingots and redstone, sixty-four of them at the root.
   bearer a wave, and half again to its body, as every trial.
 - **The end of it:** after the third window the gate opens wide. Its light takes the Remnant, and with it the last of
   the Cores: Entropy's end, for good. Ada stands in the gate.
+
+*Built: the last stand; stepping out is next.* The plans on the full battery, every pylon lit, start it: six shards of
+seamstone, two blocks across and four or five high, burst up round the hall's edge clear of the lantern posts; four
+wards light in a row before the arch, and a bank stands in front of the battery; and the **Remnant** drags itself
+together before the arch, a body of 240,000 (scaled with the players, as every general's), drawn half again as big as
+its model: a riveted chest with the Stoker's furnace burning behind a grate, the Smith's sea-green helm under the
+Herald's violet spines, the Siegebreaker's arm and tower shield, the Wayfinder's sleeve and lantern, one iron leg and
+one charred. Its trial is the general kind: the gate's clock (thirty seconds) with its four wards, one held for each
+player, and the gate's battery as its bank, ten charges a stage and three more for each more player. Bearers rise
+behind the shards in waves of two, one more for each more player, two charges each, the next wave ten seconds after
+the last is gone. It fights with its generals' moves, one every five seconds at first and every three by the last
+stage: the Siegebreaker's mortar and the Stoker's fire (which burns only what it hits) from the first stage, the
+Wayfinder's blink from the second, and from the third a bolt of unmaking at whoever holds a ward. Nothing lands
+outside a window, and Ada's first word says so. A full bank holds it fast for fifteen seconds; a blow that would take
+it past the end of its third stops there and opens the gate a stage further (kept through a wipe); a window that runs
+out before its third is empty just ends. Between windows it mends 1% of its body a second, back to the top of its
+third, unless a ward is held. It can't leave the hall: stepped out of it, it's put back. The third third emptied, the
+gate's light fills the arch, the Cores burn away in their pylons (dark again), and every player hears that it's over
+and Ada say she's there. The plans used on the battery after that say the gate stands open.
 
 ### Stepping out
 

@@ -92,6 +92,11 @@ public abstract class EternalGeneral extends Monster implements dev.eternalblade
         return body;
     }
 
+    /** Where it keeps to. */
+    public @Nullable BlockPos getHome() {
+        return home;
+    }
+
     public float getMaxBody() {
         return maxBody;
     }

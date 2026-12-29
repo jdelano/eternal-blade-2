@@ -123,6 +123,10 @@ public final class ModBlocks {
     public static final DeferredBlock<dev.eternalblade2.gate.GateBatteryBlock> GATE_BATTERY = BLOCKS.registerBlock("gate_battery", dev.eternalblade2.gate.GateBatteryBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(-1.0F, 3600000.0F).noLootTable()
                     .sound(SoundType.NETHERITE_BLOCK).lightLevel(state -> 9).isValidSpawn((state, level, pos, type) -> false));
+    /** The gate's light (gate/GateLightBlock), filling the arch once it has opened wide. */
+    public static final DeferredBlock<dev.eternalblade2.gate.GateLightBlock> GATE_LIGHT = BLOCKS.registerBlock("gate_light", dev.eternalblade2.gate.GateLightBlock::new,
+            () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion()
+                    .lightLevel(state -> 15).sound(SoundType.AMETHYST).isValidSpawn((state, level, pos, type) -> false));
     /** A vault's door (vault/CoreLockBlock): keyed to one general's Core; can't be broken. */
     public static final DeferredBlock<dev.eternalblade2.vault.CoreLockBlock> CORE_LOCK = BLOCKS.registerBlock("core_lock", dev.eternalblade2.vault.CoreLockBlock::new,
             () -> BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()

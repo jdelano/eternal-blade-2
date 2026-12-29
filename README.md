@@ -27,6 +27,8 @@ Each general's Core goes to everyone who fought it, and opens its fortress's vau
 and holds its spoils. A player who missed a fight can call up an echo of its general at the vault, for a Core of their
 own. The way out has begun: once the plans are sent, the gate is laid out in the Signal Spire's hall, nine pylons, one
 from each fortress's work and each lit with its general's Core, and an arch whose battery wants 100,000,000 FE.
+Opening it starts the last stand against the Remnant, a patchwork of every general, held fast and hurt only in the
+gate's light, three stages of it.
 
 ## How this repo works
 

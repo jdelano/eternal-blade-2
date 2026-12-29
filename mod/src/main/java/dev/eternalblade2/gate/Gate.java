@@ -35,6 +35,46 @@ public final class Gate {
 
     private Gate() {}
 
+    /** How far the gate has opened: the stages filled (kept through a wipe), and whether it has opened wide. */
+    public static final class State extends net.minecraft.world.level.saveddata.SavedData {
+        private static final com.mojang.serialization.Codec<State> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.create(instance -> instance.group(
+                com.mojang.serialization.Codec.INT.optionalFieldOf("stage", 0).forGetter(State::stage),
+                com.mojang.serialization.Codec.BOOL.optionalFieldOf("ended", false).forGetter(State::ended)).apply(instance, State::new));
+        private static final net.minecraft.world.level.saveddata.SavedDataType<State> TYPE =
+                new net.minecraft.world.level.saveddata.SavedDataType<>(EternalBlade2.id("gate"), State::new, CODEC);
+        private int stage;
+        private boolean ended;
+
+        private State() {}
+
+        private State(int stage, boolean ended) {
+            this.stage = stage;
+            this.ended = ended;
+        }
+
+        public static State get(net.minecraft.server.MinecraftServer server) {
+            return server.overworld().getDataStorage().computeIfAbsent(TYPE);
+        }
+
+        public int stage() {
+            return stage;
+        }
+
+        public boolean ended() {
+            return ended;
+        }
+
+        void setStage(int value) {
+            stage = Math.min(3, value);
+            setDirty();
+        }
+
+        void setEnded() {
+            ended = true;
+            setDirty();
+        }
+    }
+
     /** Each general's socket, in world terms, in fortress order: round the ring from the gate's left, clear of the way in. */
     public static List<BlockPos> sockets(Canvas c, int centerZ) {
         List<BlockPos> list = new ArrayList<>();
@@ -88,6 +128,16 @@ public final class Gate {
         int lit = litPylons(level);
         Component status = Component.translatable("gate.eternalblade2.status", lit, General.values().length,
                 format.format(battery.stored()), format.format(GateBatteryBlockEntity.CAPACITY));
+        State state = State.get(level.getServer());
+        if (state.ended()) {
+            player.sendOverlayMessage(Component.translatable("gate.eternalblade2.stands_open"));
+            return;
+        }
+        Canvas c = FortressSites.get(level.getServer()).spireCanvas(level);
+        if (c != null && !level.getEntitiesOfClass(Remnant.class, dev.eternalblade2.fold.SignalSpire.arena(c).inflate(16), Remnant::isAlive).isEmpty()) {
+            player.sendOverlayMessage(Component.translatable("gate.eternalblade2.opening", state.stage()));
+            return;
+        }
         if (!stack.is(ModItems.THE_WAY_OUT.get())) {
             player.sendOverlayMessage(status);
             return;
@@ -100,8 +150,7 @@ public final class Gate {
         level.playSound(null, pos, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.BLOCKS, 2.0F, 0.6F);
         level.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 2.0F, 0.5F);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 60, 0.6, 1.0, 0.6, 0.1);
-        player.sendSystemMessage(Component.translatable("gate.eternalblade2.ready").withStyle(ChatFormatting.LIGHT_PURPLE));
-        boolean clear = FortressSites.get(level.getServer()).relayLit();
-        Ada.say(player, clear ? "ada.eternalblade2.gate_ready" : "ada.eternalblade2.fragment.gate_ready", !clear);
+        // The gate starts to open: the Cores burn, and what's left of Entropy comes.
+        if (c != null) LastStand.begin(level, c);
     }
 }
