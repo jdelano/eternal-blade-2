@@ -7,6 +7,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
@@ -108,6 +109,7 @@ public final class Hall {
         greatHall(c);
         gateRoom(c);
         glasshouse(c);
+        PowerHall.build(c);
         lights(c);
         EternalBlade2.LOGGER.info("Built Eternal Hall at {} in {} ms", c.origin, (System.nanoTime() - start) / 1_000_000);
     }
@@ -539,7 +541,13 @@ public final class Hall {
         return plant.getBlock() instanceof CropBlock block ? block.getStateForAge(block.getMaxAge()) : plant;
     }
 
-    /** The places a monster could stand in the rooms with no light on them: local x, y, z (for /eternalblade2 home dark). */
+    /** Whether a lantern's chain can drop from the ceiling of a two-floor room to halfway down without going through anything. */
+    private static boolean clearBelow(Canvas c, int x, int z) {
+        for (int y = STOREY; y < 2 * STOREY - 1; y++) if (!c.get(x, y, z).isAir()) return false;
+        return true;
+    }
+
+    /** The places a monster could spawn in the rooms, with no light on them: local x, y, z (for /eternalblade2 home dark). */
     public static List<int[]> darkSpots(Canvas c) {
         List<int[]> dark = new java.util.ArrayList<>();
         for (Room room : ROOMS) {
@@ -547,7 +555,7 @@ public final class Hall {
                 for (int y = room.y0(); y <= room.y1(); y++) {
                     for (int z = room.z0(); z <= room.z1(); z++) {
                         BlockPos pos = c.pos(x, y, z);
-                        if (!c.level.getBlockState(pos).isAir() || !c.level.getBlockState(pos.below()).isSolidRender()) continue;
+                        if (!c.level.getBlockState(pos).isAir() || !c.level.getBlockState(pos.below()).isValidSpawn(c.level, pos.below(), EntityType.ZOMBIE)) continue;
                         if (c.level.getBrightness(LightLayer.BLOCK, pos) == 0 && c.level.getBrightness(LightLayer.SKY, pos) < 8) dark.add(new int[] {x, y, z});
                     }
                 }
@@ -565,7 +573,7 @@ public final class Hall {
                     if (c.get(x, ceiling, z).isAir() && c.get(x, ceiling + 1, z).isSolidRender()) c.set(x, ceiling, z, HANGING);
                 }
                 // The two-floor rooms' lanterns hang low on chains, or their floors would be dark enough to spawn on.
-                if (tall(x, z) && c.get(x, STOREY, z).isAir() && c.get(x, 2 * STOREY - 1, z).is(Blocks.LANTERN)) {
+                if (tall(x, z) && clearBelow(c, x, z) && c.get(x, 2 * STOREY - 1, z).is(Blocks.LANTERN)) {
                     for (int y = STOREY + 1; y < 2 * STOREY; y++) c.set(x, y, z, Blocks.IRON_CHAIN.defaultBlockState());
                     c.set(x, STOREY, z, HANGING);
                 }

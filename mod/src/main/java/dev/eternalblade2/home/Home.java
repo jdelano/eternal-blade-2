@@ -1,6 +1,7 @@
 package dev.eternalblade2.home;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.fold.Canvas;
 import dev.eternalblade2.gate.Gate;
@@ -47,19 +48,26 @@ public final class Home {
     /** The chunks under the grounds, from the middle chunk: enough to cover the house, the glasshouse, the lawns and their slopes. */
     private static final int CENTER_CHUNK_Z = -2, RADIUS = 7;
     private static final Map<UUID, String> ROOM = new HashMap<>();
+    /** A hall just built, whose multiblocks are formed a moment later (home/PowerHall), and when. */
+    private static Canvas formAt;
+    private static int formTick;
 
     private Home() {}
 
-    /** Where Eternal Hall stands, once built. */
+    /** Where Eternal Hall stands, once built, and its Flux network. */
     static final class Site extends SavedData {
-        private static final Codec<Site> CODEC = BlockPos.CODEC.optionalFieldOf("hall").codec().xmap(Site::new, site -> site.hall);
+        private static final Codec<Site> CODEC = RecordCodecBuilder.create(i -> i.group(
+                BlockPos.CODEC.optionalFieldOf("hall").forGetter(site -> site.hall),
+                Codec.INT.optionalFieldOf("flux", -1).forGetter(site -> site.flux)).apply(i, Site::new));
         private static final SavedDataType<Site> TYPE = new SavedDataType<>(EternalBlade2.id("home"), Site::new, CODEC);
         private Optional<BlockPos> hall = Optional.empty();
+        private int flux = -1;
 
         private Site() {}
 
-        private Site(Optional<BlockPos> hall) {
+        private Site(Optional<BlockPos> hall, int flux) {
             this.hall = hall;
+            this.flux = flux;
         }
 
         static Site get(MinecraftServer server) {
@@ -91,6 +99,9 @@ public final class Home {
         BlockPos b = c.pos(Hall.SITE_X + Hall.SLOPE, Hall.CLEAR, Hall.SITE_Z1 + Hall.SLOPE);
         for (Entity entity : home.getEntitiesOfClass(Entity.class, AABB.encapsulatingFullBlocks(a, b), e -> !(e instanceof Player))) entity.discard();
         Hall.build(c);
+        site.flux = PowerHall.power(c, site.flux);
+        formAt = c;
+        formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);
         site.setDirty();
         // Anyone standing on the grounds when it's built (or put back) is brought in through the gate room.
@@ -121,6 +132,10 @@ public final class Home {
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
         MinecraftServer server = event.getServer();
+        if (formAt != null && server.getTickCount() >= formTick) {
+            PowerHall.form(formAt);
+            formAt = null;
+        }
         if (server.getTickCount() % 40 != 0 || !Gate.State.get(server).ended()) return;
         ServerLevel home = server.getLevel(SteppingOut.HOME);
         if (home == null || Site.get(server).hall.isPresent()) return;

@@ -909,8 +909,17 @@ hotbar as the player walks in. What's there now:
   farmland with water between. The self-harvesting planters come with AgriTech: Evolved.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   The lawns aren't warded yet: that's the MFFS field.
+- **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
+  from a creative chemical tank, its rotor and steam showing through glass, vents round its upper walls; behind it a
+  Fusion Reactor, formed but cold **(to confirm: light it?)**; and at the back the real power, six Creative Energy
+  Cubes round a Flux Plug. The turbine's valve feeds a second plug. They make a Flux network, "Eternal Hall", Ada's and
+  public, and a Flux Point in each room that will want power gives it out: the server room, the ore works, the factory
+  floor, the lab, the armory, the glasshouse and the four spare rooms (so whatever the player brings home is powered).
+  Placed in code, Mekanism's machines start with every side switched off, so the build sets the cubes and the tank to
+  push out of their fronts, and forms the turbine and the reactor a moment after building them (a multiblock otherwise
+  waits for one of its blocks to change); the log says why if one won't form.
 
-Still to come, room by room: each room's machines (the power hall's cubes and generators, the server room's network,
+Still to come, room by room: each room's machines (the server room's network,
 the ore works, the factory floor, the lab, the armory, the travel hall's waystones, the wards and the observatory),
 the trophies, the stables and pens, the two new mods, and Ada at her desk with a word for each room.
 

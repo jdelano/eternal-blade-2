@@ -30,7 +30,8 @@ from each fortress's work and each lit with its general's Core, and an arch whos
 Opening it starts the last stand against the Remnant, a patchwork of every general, held fast and hurt only in the
 gate's light, three stages of it. When it's gone, walking into the gate's light plays the ending and takes the player
 home, an ordinary overworld, to Eternal Hall: a great house round a courtyard with a glasshouse behind it, built and
-planted, its rooms waiting for their machines.
+planted, its power hall running (a turbine and a fusion reactor before a bank of creative energy cubes, carried
+through the house by a Flux network), its other rooms waiting for their machines.
 
 ## How this repo works
 
