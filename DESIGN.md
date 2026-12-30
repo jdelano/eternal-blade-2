@@ -971,6 +971,16 @@ hotbar as the player walks in. What's there now:
   along the walkway and a lectern furnish the rest. In game: about 36 cycles a minute, 512 rotten flesh, 112 blaze
   rods, 48 ender pearls, 48 ghast tears and 7 nether stars a minute among the rest; the drops are taken in as they
   come, with no limit **(to confirm)**.
+- **The armory** *(built)*, over the lab: where the Eternal gear is kept, charged and fitted out. Four gear bays along
+  the east wall, one for each bedroom: an armor stand to rack a set on, and a Mekanism chargepad before it, which
+  charges whatever a player standing on it wears and carries (a chargepad charges players, not stands). Along the west
+  wall the module board: every MekaSuit and Meka-Tool module there is, the Eternal Blade's own Arc Blade unit among
+  them (34), each in a glowing frame, fixed so it stays; under it the Modification Station that fits them, and a
+  crafting terminal beside it. The network starts with each module stocked to the most the gear can take (8 energy
+  units, 4 jetpack units, one elytra unit, and so on). The chargepads take their power from slim Interfaces with FE
+  Cards in the floor under them, faced as the floor's planks above and below; the station, which only takes power from
+  behind, from one in the board behind it, faced as the board. Those cables join the lab's under the floor, and so the
+  network.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   The lawns aren't warded yet: that's the MFFS field.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
@@ -1012,8 +1022,8 @@ hotbar as the player walks in. What's there now:
   lists for half a second and the lists of blocks and autocrafters for the tick (a mixin); with it the hall runs at
   full speed (P95 about 40 to 50 ms). A stopgap until Iron Vault keeps them itself **(to confirm)**.
 
-Still to come, room by room: each room's machines (the armory, the travel hall's waystones, the wards and the
-observatory), the trophies, the stables and pens, and Ada at her desk with a word for each room.
+Still to come, room by room: each room's machines (the travel hall's waystones, the wards and the observatory), the
+trophies, the stables and pens, and Ada at her desk with a word for each room.
 
 ## Living in the Fold
 

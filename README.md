@@ -37,7 +37,8 @@ rows of autocrafters, on an Iron Vault network that starts stocked; its ore work
 each on an Iron Vault Interface that powers and feeds it, running every ore in the network through Mekanism's five-
 times chain and back; its factory floor, three lines of machines in a wall run by Super Factory Manager programs,
 keeping the house stocked with stone, glass, planks and Mekanism's alloys and circuits; its lab, two Hostile Neural
-Networks Data Centers running every data model at the top tier; its other rooms waiting for their machines.
+Networks Data Centers running every data model at the top tier; its armory, gear bays with chargepads and a board of
+every MekaSuit module over the Modification Station; its other rooms waiting for their machines.
 
 ## How this repo works
 

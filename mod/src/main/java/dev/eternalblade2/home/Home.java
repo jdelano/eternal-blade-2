@@ -105,6 +105,7 @@ public final class Home {
         OreWorks.run(c);
         FactoryFloor.run(c);
         Lab.run(c);
+        Armory.run(c);
         formAt = c;
         formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);

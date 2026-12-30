@@ -246,6 +246,8 @@ public final class ServerRoom {
         // The stores: the stores laid by, and plenty of each pattern's ingredients.
         Map<Item, Long> stores = new LinkedHashMap<>();
         STORES.forEach((id, count) -> item(id).ifPresent(item -> stores.merge(item, (long) count, Long::sum)));
+        // The armory's modules, each to the most the gear can take (home/Armory).
+        Armory.modules().forEach((item, most) -> stores.merge(item, (long) most, Long::sum));
         for (PatternData pattern : patterns) {
             for (ItemStack input : pattern.inputs()) if (!input.isEmpty()) stores.merge(input.getItem(), 4096L, Math::max);
         }
