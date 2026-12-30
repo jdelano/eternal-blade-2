@@ -2,31 +2,41 @@ package dev.eternalblade2.home;
 
 import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.fold.Canvas;
-import dev.ironvault.bus.CableBusBlockEntity;
-import dev.ironvault.bus.Part;
-import dev.ironvault.bus.PartType;
-import dev.ironvault.bus.TransferPart;
+import dev.eternalblade2.fold.RemakeTable;
+import dev.ironvault.crafting.GhostChemical;
+import dev.ironvault.crafting.GhostFluid;
+import dev.ironvault.iface.InterfaceBlockEntity;
+import dev.ironvault.iface.InterfaceLogic;
+import dev.ironvault.item.ChemicalDiskItem;
+import dev.ironvault.item.EnergyDiskItem;
+import dev.ironvault.item.FluidDiskItem;
+import dev.ironvault.setup.ModComponents;
+import dev.ironvault.storage.ChemicalDiskSavedData;
+import dev.ironvault.storage.ChemicalResource;
+import dev.ironvault.storage.EnergyDiskSavedData;
+import dev.ironvault.storage.FluidDiskSavedData;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
-import mekanism.api.MekanismAPI;
+import java.util.Set;
+import java.util.UUID;
 import mekanism.api.RelativeSide;
 import mekanism.api.Upgrade;
-import mekanism.api.chemical.Chemical;
-import mekanism.api.chemical.ChemicalStack;
-import mekanism.api.chemical.IChemicalTank;
 import mekanism.common.lib.transmitter.TransmissionType;
-import mekanism.common.tile.TileEntityChemicalTank;
-import mekanism.common.tile.TileEntityFluidTank;
 import mekanism.common.tile.base.TileEntityMekanism;
 import mekanism.common.tile.component.TileComponentConfig;
 import mekanism.common.tile.component.config.ConfigInfo;
 import mekanism.common.tile.component.config.DataType;
 import mekanism.common.tile.prefab.TileEntityConfigurableMachine;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.Container;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.BarrelBlock;
@@ -39,50 +49,46 @@ import net.minecraft.world.level.block.StonecutterBlock;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
 /**
- * Eternal Hall's ore works (DESIGN.md, "Home"), fed from the network and back into it: its machines built into a wall
- * along the back of the room, the rest of the room a workshop. Set into the wall's face, each line runs left to right
- * from an Iron Vault exporter port to an interface, each machine pushing into the next:
+ * Eternal Hall's ore works (DESIGN.md, "Home"): its machines built into a wall along the back of the room, each standing
+ * on an Iron Vault Advanced Interface that joins it to the network, and the rest of the room a workshop. Each Interface
+ * carries an FE Card, powering the machine over it from the network's FE disk, and pushes in what that machine needs
+ * from the network's disks; whatever a machine makes for the network it hands back down into its Interface.
  * <ul>
- *   <li>Three metal lines, one above another: Mekanism's processing at its full five times. The exporter feeds each
- *       every ore, raw ore and raw block of the metals Mekanism knows from the network; a chemical dissolution chamber,
- *       a washer and a crystallizer, then ultimate injecting, purifying, crushing, enriching and smelting factories;
- *       and the ingots go back into the network through the interface. In the bands between the lines, creative tanks
- *       give the sulfuric acid, hydrogen chloride and oxygen to the machines above and below them, and the water to the
- *       washer below.</li>
- *   <li>The gem line: an ultimate enriching factory doubling the gem ores (diamond, emerald, redstone, lapis, coal,
- *       quartz, fluorite); the Remaker, the Fold's unmaking run backwards, fed the network's ash and its makings taken
- *       back; and a crafting terminal, at the height of a hand.</li>
+ *   <li>Three metal lines, one above another: Mekanism's processing at its full five times. A chemical dissolution
+ *       chamber, its Interface pushing in every ore, raw ore and raw block of the metals Mekanism knows and sulfuric
+ *       acid; a washer (water); a crystallizer; then ultimate injecting (hydrogen chloride), purifying (oxygen),
+ *       crushing, enriching and smelting factories, each machine pushing into the next, and the ingots down into the
+ *       smelting factory's Interface.</li>
+ *   <li>Three gem factories, one above another: ultimate enriching factories doubling the gem ores (diamond, emerald,
+ *       redstone, lapis, coal, quartz, fluorite).</li>
+ *   <li>The Remaker, the Fold's unmaking run backwards, its Interface pushing in the network's ash and pulling out what
+ *       it makes; and a crafting terminal, at the height of a hand.</li>
  * </ul>
- * Behind the face, inside the wall, Mekanism cables bring the power from the Flux network to every machine (Iron Vault
- * has no card to carry power), and Iron Vault cables join the ports to the room's wireless client; the rest of the wall
- * is solid. Every machine carries eight speed upgrades and eight energy upgrades.
+ * The chemicals and the water are on Iron Vault disks in the server room (home/ServerRoom), stocked full; the cables
+ * joining the Interfaces to the room's wireless client run inside the wall, behind the face, the rest of which is solid.
+ * Every machine carries eight speed upgrades and eight energy upgrades.
  */
 public final class OreWorks {
     /** The machine wall: its face (local z), the service run behind it, then solid to the outer wall. */
     private static final int FACE = Hall.DEPTH - 3, SERVICE = Hall.DEPTH - 2, SOLID = Hall.DEPTH - 1;
-    /** The metal lines' heights in the wall, and where they run (the exporter port at START, the interface at END). */
-    private static final int[] TIERS = {1, 3, 5};
-    private static final int START = -30, END = -21, EAST = -19, GEM_Y = 1, REMAKER_Y = 3, TERMINAL_X = -15, TERMINAL_Y = 2;
-    /** The metal line, left to right after its exporter; the gem line's one machine. */
+    /** The machines' heights in the wall, each with its Interface beneath it. */
+    private static final int[] TIERS = {2, 4, 6};
+    /** The first metal machine's column; the riser inside the wall joining the rows; the gem factories, Remaker, terminal. */
+    private static final int START = -30, RISER = -22, GEMS_X = -21, REMAKER_X = -19, TERMINAL_X = -16, HAND = 2;
+    /** The metal line, left to right. */
     private static final String[] METAL_LINE = {"chemical_dissolution_chamber", "chemical_washer", "chemical_crystallizer",
             "ultimate_injecting_factory", "ultimate_purifying_factory", "ultimate_crushing_factory", "ultimate_enriching_factory",
             "ultimate_smelting_factory"};
-    /** What each line's exporter takes from the network. */
-    private static final String METAL_TAGS = "c:raw_materials c:ores/iron c:ores/gold c:ores/copper c:ores/osmium c:ores/tin c:ores/lead c:ores/uranium";
-    /** The raw blocks the metal line takes too, by name (a filter's tags only run to 200 letters). */
-    private static final String[] RAW_BLOCKS = {"minecraft:raw_iron_block", "minecraft:raw_gold_block", "minecraft:raw_copper_block",
-            "mekanism:block_raw_osmium", "mekanism:block_raw_tin", "mekanism:block_raw_lead", "mekanism:block_raw_uranium"};
-    private static final String GEM_TAGS = "c:ores/diamond c:ores/emerald c:ores/redstone c:ores/lapis c:ores/coal c:ores/quartz c:ores/fluorite";
-    /** The creative tanks over the metal line: which machine (index), and what. */
-    private static final String[][] TANKS = {{"0", "mekanism:sulfuric_acid"}, {"3", "mekanism:hydrogen_chloride"}, {"4", "mekanism:oxygen"}};
-    private static final int WATER = 1;
-    /** The Flux Points powering the wall's cables, inside the wall (home/PowerHall joins them to the network). */
-    static final List<int[]> FEEDS = List.of(new int[] {-25, 3, SOLID}, new int[] {EAST + 1, 2, SOLID});
-    /** Where the room's wireless client stands: inside the wall, on the cable joining the ports (home/ServerRoom). */
-    static final int[] CLIENT = {-20, 6, SERVICE};
+    private static final int DISSOLVE = 0, WASH = 1, INJECT = 3, PURIFY = 4, SMELT = 7;
+    private static final String[] METALS = {"iron", "gold", "copper", "osmium", "tin", "lead", "uranium"};
+    private static final String[] GEMS = {"diamond", "emerald", "redstone", "lapis", "coal", "quartz", "fluorite"};
+    /** The chemicals the metal lines take, each on a disk of its own (home/ServerRoom). */
+    private static final String ACID = "mekanism:sulfuric_acid", CHLORIDE = "mekanism:hydrogen_chloride", OXYGEN = "mekanism:oxygen";
+    /** Where the room's wireless client stands: inside the wall, atop the riser (home/ServerRoom). */
+    static final int[] CLIENT = {RISER, 6, SERVICE};
 
     private OreWorks() {}
 
@@ -91,13 +97,17 @@ public final class OreWorks {
         return state == null ? Blocks.AIR.defaultBlockState() : state;
     }
 
+    private static ItemStack item(String id) {
+        Identifier key = Identifier.parse(id);
+        return BuiltInRegistries.ITEM.containsKey(key) ? new ItemStack(BuiltInRegistries.ITEM.getValue(key)) : ItemStack.EMPTY;
+    }
+
     /** The wall and the workshop, placed (home/Hall's one pass). */
     static void build(Canvas c) {
-        BlockState cable = block("ironvault:cable"), face = block("ironvault:interface");
-        BlockState power = block("mekanism:ultimate_universal_cable"), panel = block("mekanism:steel_casing");
-        BlockState wall = Blocks.QUARTZ_BRICKS.defaultBlockState(), chemical = block("mekanism:creative_chemical_tank");
+        BlockState cable = block("ironvault:cable"), port = block("ironvault:advanced_interface");
+        BlockState panel = block("mekanism:steel_casing"), wall = Blocks.QUARTZ_BRICKS.defaultBlockState();
         int x0 = -Hall.HALF + 1, x1 = -Hall.INNER - 1;
-        // The wall: steel panels in its face, solid behind; the machines and services go in after.
+        // The wall: steel panels in its face, solid behind; the machines and their Interfaces go in after.
         for (int x = x0; x <= x1; x++) {
             for (int y = 1; y < Hall.STOREY; y++) {
                 c.set(x, y, FACE, panel);
@@ -105,33 +115,24 @@ public final class OreWorks {
                 c.set(x, y, SOLID, wall);
             }
         }
-        // The metal lines, one above another, the tanks in the bands between them.
         for (int y : TIERS) {
-            c.set(START, y, FACE, cable);
-            for (int i = 0; i < METAL_LINE.length; i++) c.set(START + 1 + i, y, FACE, Canvas.facing(block("mekanism:" + METAL_LINE[i]), c.front));
-            c.set(END, y, FACE, face);
+            for (int i = 0; i < METAL_LINE.length; i++) {
+                c.set(START + i, y, FACE, Canvas.facing(block("mekanism:" + METAL_LINE[i]), c.front));
+                c.set(START + i, y - 1, FACE, port);
+            }
+            c.set(GEMS_X, y, FACE, Canvas.facing(block("mekanism:ultimate_enriching_factory"), c.front));
+            c.set(GEMS_X, y - 1, FACE, port);
+            // Inside the wall: each row of Interfaces joined to the riser.
+            c.set(START + METAL_LINE.length - 1, y - 1, SERVICE, cable);
+            c.set(GEMS_X, y - 1, SERVICE, cable);
         }
-        for (int band : new int[] {2, 4}) {
-            for (String[] tank : TANKS) c.set(START + 1 + Integer.parseInt(tank[0]), band, FACE, chemical);
-        }
-        for (int band : new int[] {2, 4, 6}) c.set(START + 1 + WATER, band, FACE, block("mekanism:creative_fluid_tank"));
-        // The gem line, the Remaker and the terminal.
-        c.set(EAST, GEM_Y, FACE, cable);
-        c.set(EAST + 1, GEM_Y, FACE, Canvas.facing(block("mekanism:ultimate_enriching_factory"), c.front));
-        c.set(EAST + 2, GEM_Y, FACE, face);
-        c.set(EAST, REMAKER_Y, FACE, cable);
-        c.set(EAST + 1, REMAKER_Y, FACE, Canvas.facing(block("eternalblade2:remaker"), c.front));
-        c.set(EAST + 2, REMAKER_Y, FACE, cable);
-        c.set(TERMINAL_X, TERMINAL_Y, FACE, Canvas.facing(block("ironvault:crafting_terminal"), c.front));
-        // Inside the wall: power behind every machine, the network behind every port, joined along the top.
-        for (int x = START + 1; x < END; x++) for (int y = 1; y <= 5; y++) c.set(x, y, SERVICE, power);
-        for (int y = GEM_Y; y <= REMAKER_Y; y++) c.set(EAST + 1, y, SERVICE, power);
-        for (int x : new int[] {START, END}) for (int y = 1; y <= 6; y++) c.set(x, y, SERVICE, cable);
-        for (int x : new int[] {EAST, EAST + 2}) for (int y = 1; y <= 6; y++) c.set(x, y, SERVICE, cable);
-        for (int y = TERMINAL_Y; y <= 6; y++) c.set(TERMINAL_X, y, SERVICE, cable);
-        c.fill(START, 6, SERVICE, TERMINAL_X, 6, SERVICE, cable);
-        for (int[] at : FEEDS) c.set(at[0], at[1], at[2], block("fluxnetworks:flux_point"));
-        // The room's wireless client, on that cable (the wall went up over where home/ServerRoom put it).
+        c.set(REMAKER_X, HAND, FACE, Canvas.facing(block("eternalblade2:remaker"), c.front));
+        c.set(REMAKER_X, HAND - 1, FACE, port);
+        c.set(TERMINAL_X, HAND, FACE, Canvas.facing(block("ironvault:crafting_terminal"), c.front));
+        c.fill(RISER, 1, SERVICE, RISER, 5, SERVICE, cable);
+        c.fill(GEMS_X, 1, SERVICE, TERMINAL_X, 1, SERVICE, cable);
+        c.set(TERMINAL_X, HAND, SERVICE, cable);
+        // The room's wireless client, atop the riser (the wall went up over where home/ServerRoom put it).
         c.set(CLIENT[0], CLIENT[1], CLIENT[2], block("ironvault:advanced_wireless_client"));
         workshop(c);
     }
@@ -168,71 +169,126 @@ public final class OreWorks {
         c.set(-31, 1, 51, Blocks.GRINDSTONE.defaultBlockState().setValue(GrindstoneBlock.FACE, AttachFace.FLOOR).setValue(GrindstoneBlock.FACING, c.right));
     }
 
-    /** The lines switched on, once placed: the buses set, the machines configured and upgraded, the tanks filled. */
+    /** The works switched on, once placed: each Interface carded and listed, each machine configured and upgraded. */
     static void run(Canvas c) {
-        ServerLevel level = c.level;
-        for (int y : TIERS) bus(c, START, y, c.right, PartType.EXPORTER, METAL_TAGS, RAW_BLOCKS);
-        bus(c, EAST, GEM_Y, c.right, PartType.EXPORTER, GEM_TAGS, null);
-        bus(c, EAST, REMAKER_Y, c.right, PartType.EXPORTER, null, new String[] {"eternalblade2:ash"});
-        bus(c, EAST + 2, REMAKER_Y, c.left, PartType.IMPORTER, null, null);
-        for (int y : TIERS) line(c, y);
-        if (level.getBlockEntity(c.pos(EAST + 1, GEM_Y, FACE)) instanceof TileEntityConfigurableMachine factory) {
-            set(factory.getConfig(), TransmissionType.ITEM, c.front, c.left, DataType.INPUT);
-            set(factory.getConfig(), TransmissionType.ITEM, c.front, c.right, DataType.OUTPUT);
-            switchOn(level, factory, factory.getConfig());
-        }
-        for (int band : new int[] {2, 4}) {
-            for (String[] tank : TANKS) {
-                if (!(level.getBlockEntity(c.pos(START + 1 + Integer.parseInt(tank[0]), band, FACE)) instanceof TileEntityChemicalTank creative)) continue;
-                Chemical chemical = MekanismAPI.CHEMICAL_REGISTRY.getValue(Identifier.parse(tank[1]));
-                for (IChemicalTank inside : creative.getChemicalTanks(null)) inside.setStack(new ChemicalStack(chemical, inside.getCapacity()));
-                ConfigInfo info = creative.getConfig().getConfig(TransmissionType.CHEMICAL);
-                if (info != null) {
-                    // Into the machines above and below.
-                    info.setDataType(DataType.OUTPUT, RelativeSide.BOTTOM);
-                    info.setDataType(DataType.OUTPUT, RelativeSide.TOP);
-                    info.setEjecting(true);
+        List<ItemStack> ores = tagged(METALS, "c:ores/", "c:raw_materials/", "c:storage_blocks/raw_");
+        List<ItemStack> gems = tagged(GEMS, "c:ores/");
+        for (int y : TIERS) {
+            for (int i = 0; i < METAL_LINE.length; i++) {
+                List<ItemStack> push = new ArrayList<>();
+                switch (i) {
+                    case DISSOLVE -> {
+                        push.add(chemical(ACID));
+                        push.addAll(ores);
+                    }
+                    case WASH -> push.add(GhostFluid.stack(FluidResource.of(Fluids.WATER), 1000));
+                    case INJECT -> push.add(chemical(CHLORIDE));
+                    case PURIFY -> push.add(chemical(OXYGEN));
+                    default -> { }
                 }
-                level.invalidateCapabilities(creative.getBlockPos());
-                creative.setChanged();
+                port(c, START + i, y - 1, push, List.of());
+            }
+            line(c, y);
+            port(c, GEMS_X, y - 1, gems, List.of());
+            if (c.level.getBlockEntity(c.pos(GEMS_X, y, FACE)) instanceof TileEntityConfigurableMachine factory) {
+                TileComponentConfig config = factory.getConfig();
+                // Ores in from the Interfaces under and over it, gems back out into them.
+                for (Direction side : new Direction[] {Direction.DOWN, Direction.UP}) {
+                    if (!set(config, TransmissionType.ITEM, c.front, side, DataType.INPUT_OUTPUT)) {
+                        EternalBlade2.LOGGER.warn("The ore works' gem factory at {} won't both take and give through one side", factory.getBlockPos());
+                    }
+                }
+                switchOn(c.level, factory, config);
             }
         }
-        for (int band : new int[] {2, 4, 6}) {
-            if (level.getBlockEntity(c.pos(START + 1 + WATER, band, FACE)) instanceof TileEntityFluidTank water) {
-                water.fluidTank.setStack(new FluidStack(Fluids.WATER, water.fluidTank.getCapacity()));
-                // A fluid tank only pours into what's below it while it's switched on.
-                water.setActive(true);
-                water.setChanged();
-            }
-        }
+        List<ItemStack> makes = new ArrayList<>();
+        for (Item made : RemakeTable.makes()) makes.add(new ItemStack(made));
+        port(c, REMAKER_X, HAND - 1, List.of(item("eternalblade2:ash")), makes);
     }
 
-    /** One metal line switched on: each machine taking from the last and giving to the next, gases from the bands. */
+    /** Every item in some tags, a tag for each name after each prefix (c:ores/iron, c:raw_materials/iron...). */
+    private static List<ItemStack> tagged(String[] names, String... prefixes) {
+        Set<Item> items = new LinkedHashSet<>();
+        for (String name : names) {
+            for (String prefix : prefixes) {
+                TagKey<Item> tag = TagKey.create(Registries.ITEM, Identifier.parse(prefix + name));
+                for (Holder<Item> holder : BuiltInRegistries.ITEM.getTagOrEmpty(tag)) items.add(holder.value());
+            }
+        }
+        List<ItemStack> stacks = new ArrayList<>();
+        for (Item item : items) stacks.add(new ItemStack(item));
+        return stacks;
+    }
+
+    private static ItemStack chemical(String id) {
+        return GhostChemical.stack(ChemicalResource.of(Identifier.parse(id)), 1000);
+    }
+
+    /**
+     * A machine's Interface: an FE Card to power it, Stack Upgrades for room, and its entries (what it pushes into the
+     * machine from the network, then what it pulls out of the machine into the network).
+     */
+    private static void port(Canvas c, int x, int y, List<ItemStack> push, List<ItemStack> pull) {
+        if (!(c.level.getBlockEntity(c.pos(x, y, FACE)) instanceof InterfaceBlockEntity port)) {
+            EternalBlade2.LOGGER.warn("The ore works' Interface at {} is missing", c.pos(x, y, FACE));
+            return;
+        }
+        InterfaceLogic logic = port.logic();
+        logic.energy().card().setItem(0, item("ironvault:energy_card"));
+        int wanted = push.size() + pull.size(), entries = Math.min(wanted, InterfaceLogic.MAX_ENTRIES);
+        if (wanted > entries) EternalBlade2.LOGGER.warn("The ore works' Interface at {} only had room for {} of {} entries", port.getBlockPos(), entries, wanted);
+        for (int slot = 0; slot < (entries + InterfaceLogic.COLUMNS - 1) / InterfaceLogic.COLUMNS - 1; slot++) {
+            logic.upgrades().setItem(slot, item("ironvault:stack_upgrade"));
+        }
+        int entry = 0;
+        for (ItemStack target : push) {
+            if (entry >= entries) break;
+            logic.setTarget(entry, target);
+            logic.cycleMode(entry++);
+        }
+        for (ItemStack target : pull) {
+            if (entry >= entries) break;
+            logic.setTarget(entry, target);
+            logic.cycleMode(entry);
+            logic.cycleMode(entry++);
+        }
+        port.setChanged();
+    }
+
+    /**
+     * One metal line switched on: each machine taking what it needs from the Interfaces under and over it and from the
+     * machine before it, and giving to the one after; the smelting factory's ingots down into its Interface.
+     */
     private static void line(Canvas c, int y) {
         ServerLevel level = c.level;
+        Direction up = Direction.UP, down = Direction.DOWN, facing = c.front;
         for (int i = 0; i < METAL_LINE.length; i++) {
-            if (!(level.getBlockEntity(c.pos(START + 1 + i, y, FACE)) instanceof TileEntityConfigurableMachine machine)) continue;
-            Direction facing = c.front;
+            if (!(level.getBlockEntity(c.pos(START + i, y, FACE)) instanceof TileEntityConfigurableMachine machine)) continue;
             TileComponentConfig config = machine.getConfig();
-            set(config, TransmissionType.ITEM, facing, c.left, DataType.INPUT);
-            set(config, TransmissionType.ITEM, facing, c.right, DataType.OUTPUT);
             switch (i) {
-                case 0 -> {
-                    set(config, TransmissionType.CHEMICAL, facing, Direction.UP, DataType.INPUT);
-                    set(config, TransmissionType.CHEMICAL, facing, Direction.DOWN, DataType.INPUT);
+                case DISSOLVE -> {
+                    for (Direction side : new Direction[] {up, down}) {
+                        set(config, TransmissionType.ITEM, facing, side, DataType.INPUT);
+                        set(config, TransmissionType.CHEMICAL, facing, side, DataType.INPUT);
+                    }
                     set(config, TransmissionType.CHEMICAL, facing, c.right, DataType.OUTPUT);
                 }
-                case 1 -> {
-                    set(config, TransmissionType.FLUID, facing, Direction.UP, DataType.INPUT);
+                case WASH -> {
+                    for (Direction side : new Direction[] {up, down}) set(config, TransmissionType.FLUID, facing, side, DataType.INPUT);
                     set(config, TransmissionType.CHEMICAL, facing, c.left, DataType.INPUT);
                     set(config, TransmissionType.CHEMICAL, facing, c.right, DataType.OUTPUT);
                 }
-                case 2 -> set(config, TransmissionType.CHEMICAL, facing, c.left, DataType.INPUT);
-                case 3, 4 -> {
-                    set(config, TransmissionType.CHEMICAL, facing, Direction.UP, DataType.INPUT);
-                    set(config, TransmissionType.CHEMICAL, facing, Direction.DOWN, DataType.INPUT);
+                case 2 -> {
+                    set(config, TransmissionType.CHEMICAL, facing, c.left, DataType.INPUT);
+                    set(config, TransmissionType.ITEM, facing, c.right, DataType.OUTPUT);
                 }
-                default -> { }
+                default -> {
+                    set(config, TransmissionType.ITEM, facing, c.left, DataType.INPUT);
+                    set(config, TransmissionType.ITEM, facing, i == SMELT ? down : c.right, DataType.OUTPUT);
+                    if (i == INJECT || i == PURIFY) {
+                        for (Direction side : new Direction[] {up, down}) set(config, TransmissionType.CHEMICAL, facing, side, DataType.INPUT);
+                    }
+                }
             }
             switchOn(level, machine, config);
         }
@@ -255,45 +311,43 @@ public final class OreWorks {
         machine.setChanged();
     }
 
-    private static void set(TileComponentConfig config, TransmissionType type, Direction facing, Direction side, DataType data) {
+    private static boolean set(TileComponentConfig config, TransmissionType type, Direction facing, Direction side, DataType data) {
         ConfigInfo info = config.getConfig(type);
-        if (info != null && info.supports(data)) info.setDataType(data, RelativeSide.fromDirections(facing, side));
+        return info != null && info.supports(data) && info.setDataType(data, RelativeSide.fromDirections(facing, side));
     }
 
-    /** An exporter or importer on a cable, facing a machine: filtered by tags, by an item, or (importer) taking all. */
-    private static void bus(Canvas c, int x, int y, Direction side, PartType type, String tags, String[] items) {
-        if (!(c.level.getBlockEntity(c.pos(x, y, FACE)) instanceof CableBusBlockEntity bus)) return;
-        if (bus.getPart(side) == null && bus.canAddPart(side)) bus.addPart(side, type);
-        Part part = bus.getPart(side);
-        if (!(part instanceof TransferPart transfer)) {
-            EternalBlade2.LOGGER.warn("The ore works' {} at {} wouldn't go on", type, bus.getBlockPos());
-            return;
+    /**
+     * The disks the works run on, for the server room's first drive (home/ServerRoom): an FE disk (a network on
+     * creative power keeps its FE disks full) and full cosmic disks of sulfuric acid, hydrogen chloride, oxygen and water.
+     */
+    static List<ItemStack> disks(MinecraftServer server) {
+        List<ItemStack> disks = new ArrayList<>();
+        if (item("ironvault:cosmic_energy_disk").getItem() instanceof EnergyDiskItem power) {
+            disks.add(disk(power, id -> EnergyDiskSavedData.get(server).set(id, power.capacity())));
         }
-        // Iron Vault reads a tag in a filter as "#" and its name.
-        if (tags != null) transfer.setTags(java.util.Arrays.stream(tags.split(" ")).map(tag -> "#" + tag).collect(java.util.stream.Collectors.joining(" ")));
-        if (items != null) {
-            int slot = 0;
-            for (String item : items) {
-                Identifier key = Identifier.parse(item);
-                if (BuiltInRegistries.ITEM.containsKey(key) && slot < transfer.getFilter().getContainerSize()) transfer.setFilter(slot++, new ItemStack(BuiltInRegistries.ITEM.getValue(key)));
+        if (item("ironvault:cosmic_chemical_disk").getItem() instanceof ChemicalDiskItem chemicals) {
+            ChemicalDiskSavedData files = ChemicalDiskSavedData.get(server);
+            for (String chemical : new String[] {ACID, CHLORIDE, OXYGEN}) {
+                disks.add(disk(chemicals, id -> files.getOrCreate(id).insert(ChemicalResource.of(Identifier.parse(chemical)),
+                        chemicals.capacity(), chemicals.capacity(), chemicals.maxTypes(), false)));
             }
+            files.setDirty();
         }
-        if (tags != null || items != null) transfer.setWhitelist(true);
-        if (tags != null && !transfer.tags().text().equals(transfer.tags().text().trim()) || tags != null && transfer.tags().isEmpty()) {
-            EternalBlade2.LOGGER.warn("The ore works' {} at {} didn't take its tags", type, bus.getBlockPos());
+        if (item("ironvault:cosmic_fluid_disk").getItem() instanceof FluidDiskItem fluids) {
+            FluidDiskSavedData files = FluidDiskSavedData.get(server);
+            disks.add(disk(fluids, id -> files.getOrCreate(id).insert(FluidResource.of(Fluids.WATER), fluids.capacity(), fluids.capacity(),
+                    fluids.maxTypes(), false)));
+            files.setDirty();
         }
-        Container upgrades = transfer.getUpgrades();
-        for (int slot = 0; slot < upgrades.getContainerSize(); slot++) {
-            String upgrade = slot % 2 == 0 ? "ironvault:speed_upgrade" : "ironvault:stack_upgrade";
-            upgrades.setItem(slot, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(upgrade))));
-        }
-        bus.setChanged();
+        if (disks.size() < 5) EternalBlade2.LOGGER.warn("Only {} of the ore works' 5 disks could be made", disks.size());
+        return disks;
     }
 
-    /** The metal line's machines, for checking on them. */
-    static List<BlockPos> machines(Canvas c) {
-        List<BlockPos> machines = new java.util.ArrayList<>();
-        for (int y : TIERS) for (int i = 0; i < METAL_LINE.length; i++) machines.add(c.pos(START + 1 + i, y, FACE));
-        return machines;
+    private static ItemStack disk(Item item, java.util.function.Consumer<UUID> fill) {
+        ItemStack stack = new ItemStack(item);
+        UUID id = UUID.randomUUID();
+        stack.set(ModComponents.DISK_ID.get(), id);
+        fill.accept(id);
+        return stack;
     }
 }

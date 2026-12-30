@@ -140,6 +140,11 @@ hash = "d877a38e98a5d34b3be50206f0ac2a6ace78ebbade06596646af036e31d723bf"
 metafile = true
 
 [[files]]
+file = "mods/guideme.pw.toml"
+hash = "98ab44d98234279f1b054067ea3ea7dc665658f3945c8c2174a7f178e9f2f0c3"
+metafile = true
+
+[[files]]
 file = "mods/hostile-neural-networks.pw.toml"
 hash = "36a41e8d3ade88986a0a5a10d0fe127192b25b6bb642839749c87afc9fd47352"
 metafile = true
@@ -151,7 +156,7 @@ metafile = true
 
 [[files]]
 file = "mods/iron-vault.pw.toml"
-hash = "9139eab6caac5c6460f615a27886e73fbd4007295425c3c174c7aa8c2156a8d6"
+hash = "58b30dc0267931b85c3065ef8d9b3f810fd469ddab2173e50d4bf5abcef51414"
 metafile = true
 
 [[files]]

@@ -914,23 +914,29 @@ hotbar as the player walks in. What's there now:
   pair of rows carries the power, fed from the Flux network at both ends. At the back, the infusion altar on its ring
   of pedestals, a chest of crystals by it (a master infusion crystal, supremium and insanium essence; drafts). The
   hand-tended beds stay along the sides, every crop ripe on inferium farmland.
-- **The ore works** *(built)*: its machines built into a wall along the back of the room, the rest of the room a
-  workshop (a workbench island with stools, barrels, shelves, a lectern, a cauldron, a runner before the wall). Set into
-  the wall's face of steel casing, three metal lines one above another run Mekanism's processing at its full five
-  times, each from an Iron Vault exporter port to an interface: the exporter feeds it every ore, raw ore and raw block
-  of the metals Mekanism knows (iron, gold, copper, osmium, tin, lead, uranium) from the network; a chemical
-  dissolution chamber, washer and crystallizer, then ultimate injecting, purifying, crushing, enriching and smelting
-  factories, each pushing into the next; and the ingots go back through the interface. In the bands between the lines,
-  creative tanks give the sulfuric acid, hydrogen chloride and oxygen to the machines above and below them and the
-  water to the washer below. Beside them, a gem line (an ultimate enriching factory doubling diamond, emerald,
-  redstone, lapis, coal, quartz and fluorite ores), the Remaker (fed the network's ash, its makings taken back), and a
-  crafting terminal at the height of a hand. Behind the face, inside the wall, Mekanism cables bring the power from
-  the Flux network to every machine, and Iron Vault cables join the ports to the room's wireless client; the rest of
-  the wall is solid. Every machine carries eight speed and eight energy upgrades. Iron Vault has no card to carry
-  power through a provider or an interface; one added to Iron Vault itself, so the wall's machines could take their
-  power from the ports beneath them, is **(to confirm)**. In game: 64 raw iron and 32 iron ore came back as 370 iron
-  ingots, 4 raw gold blocks as 120 gold, 16 diamond ore as 32 diamonds; `/eternalblade2 home count <item>` reads the
-  network's count of anything.
+- **The ore works** *(built)*: its machines built into a wall along the back of the room, each standing on an Iron
+  Vault Advanced Interface that joins it to the network, and the rest of the room a workshop (a workbench island with
+  stools, barrels, shelves, a lectern, a cauldron, a runner before the wall). Each Interface carries an FE Card,
+  powering the machine over it from the network's FE disk, and pushes in what that machine needs from the network's
+  disks; whatever a machine makes for the network it hands back down into its Interface. Three metal lines, one above
+  another, run Mekanism's processing at its full five times: a chemical dissolution chamber, its Interface pushing in
+  every ore, raw ore and raw block of the metals Mekanism knows (iron, gold, copper, osmium, tin, lead, uranium; read
+  from their tags) and sulfuric acid; a washer (water); a crystallizer; then ultimate injecting (hydrogen chloride),
+  purifying (oxygen), crushing, enriching and smelting factories, each machine pushing into the next, and the ingots
+  down into the smelting factory's Interface. Beside them, three ultimate enriching factories, one above another,
+  double the gem ores (diamond, emerald, redstone, lapis, coal, quartz, fluorite), taking the ores in and giving the
+  gems back through the Interfaces under and over each; the Remaker, its Interface pushing in the network's ash and
+  pulling out everything it makes; and a crafting terminal at the height of a hand. The chemicals and the water are
+  on Iron Vault disks in the server room, stocked full: one cosmic chemical disk each of sulfuric acid, hydrogen
+  chloride and oxygen and a cosmic fluid disk of water, about 16.7 million buckets apiece, years of running. The
+  cables joining the Interfaces to the room's wireless client run inside the wall behind the face, the rest of which
+  is solid, so no cable shows (a cable that had to show beside a device would take a facade). Every machine carries
+  eight speed and eight energy upgrades. Placed in code, Mekanism's machines start with every side switched off, so
+  the build sets each one's sides (in from the one before and from its Interfaces, out to the one after). This needs
+  Iron Vault 0.8.0 (chemical disks and buses; the FE Card is from 0.7.0), a test build from Iron Vault's downloads,
+  until it's released. In game: 64 raw iron and 32 iron ore came back as 370 iron ingots, 4 raw gold blocks as 120
+  gold, 16 diamond ore as 32 diamonds, and 32 ash as the Remaker's nuggets, in about six minutes; `/eternalblade2 home
+  count <item>` reads the network's count of anything.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   The lawns aren't warded yet: that's the MFFS field.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
@@ -944,65 +950,41 @@ hotbar as the player walks in. What's there now:
   waits for one of its blocks to change); the log says why if one won't form.
 - **The server room** *(built)*: a data center under the courtyard, on a full Iron Vault network run by a Creative
   Power Cell, bright and white (concrete walls, a pale tiled floor, a ceiling of lights). The cellar under the back
-  range is its operations floor: a console of terminals (plain, crafting, pattern, universal, crafting status,
-  pattern access) and an advanced wireless hub, facing a glass wall; an iron security door in the glass, a button
-  either side, opens on the data hall, 39 by 31, where rows of racks three high stand either side of a central aisle,
-  capped in iron with lights on top. On one side, six rows of advanced disk drives, 360 of them, every bay holding a
-  cosmic disk, Iron Vault's largest: 7,200 disks, about 120 billion items. Iron Vault has no creative disk, so this is
-  room without end near enough; a creative disk added to Iron Vault itself is still **(to confirm)**. On the other,
-  six rows of advanced autocrafters, 360 of them, carrying 57 patterns, each worked out from the game's own recipe so
-  it crafts, with all the room in the world for the player's own: Mystical Agriculture's essences turned back into
-  what they grew (iron, gold, diamond, osmium, tin, steel, uranium and the rest: the glasshouse's harvest, once it's
-  piped in), the house's own stone, wood and fittings, and its machines' parts. The network starts stocked: plenty of
-  every pattern's ingredients, and the stores a player home from the Fold would have laid by (metals, gems, stone,
-  wood, food; amounts drafts). It costs the server nothing to speak of standing idle. It's all one network,
-  cabled under the floor (a cable under every rack, a trunk across the rows and up the aisle to the console and the
-  power cell), so nothing shows; `/eternalblade2 home network` reports it as the console sees it, and whether every
-  row and every room is on it. At the end of the main aisle, facing the door, stands a wall of 21 advanced wireless
-  hubs, and each room that will want the network has an advanced wireless client beside its Flux Point, linked to a
-  hub of its own: the ore works, the factory floor, the lab, the armory, the glasshouse and the four spare rooms (the
-  other twelve hubs wait for the player's own). That's how each room's machines will join: their pattern providers,
-  interfaces and importers set against the room's client, power from the Flux Point beside it. Advanced wireless keeps
-  the chunks round each hub and client loaded, so the house keeps running while the player is away in the Fold, as
-  intended (John's call).
-
-Still to come, room by room: each room's machines (the factory floor, the lab, the armory, the travel hall's
-waystones, the wards and the observatory), the trophies, the stables and pens, the two new mods, and Ada at her desk
-with a word for each room.
-
-## Living in the Fold
-
-### Eternal animals
-
-Creatures the unmaking couldn't finish, each feeding a resource loop.
-
-| Animal | Where | What it gives |
-|---|---|---|
-| Ashgrazer | Ashen Reach | Meat and ashwool |
-| Glassback | Ashen Reach, the Glow | Crystal shell shards: glass and silicon |
-| Lanternmoth | The Lightless | Glowstone dust; fed, it lights your way |
-| Tideskate | The Static Sea | A ray you can ride across the sea |
-| Cinder goat | The Cinderfields | Fireproof hide and milk |
-| Stormfinch | The Endless Gale | Feathers; flocks flee before storms, an early warning |
-
-### Salvage instead of mining
-
-There's no overworld to mine. Each biome has some ore, and ruins and enemies give unmade ash, which the Drowned
-Foundry's Remaker turns back into materials: Entropy's unmaking, run backwards. Each fortress's stored goods are a head
-start, not the whole economy.
-
-### Food
-
-The player arrives with nothing to eat. Early food is hunting the Fold's animals. Once power is back, the Eternal
-Crown's MekaSuit Nutritional Infusion Unit can feed them from nutritional paste.
-
-## How it's built
-
-### The companion mod
-
-`mod/` holds the companion mod, *Eternal Blade 2 Core* (mod ID `eternalblade2`). It starts from the first pack's
-companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and leaving the rest:
-
+  range is its operations floor: a console of terminals (plain, crafting, pattern, universal, crafting status, pattern
+  access) and an advanced wireless hub, facing a glass wall; an iron security door in the glass, a button either side,
+  opens on the data hall, 39 by 31, where rows of racks three high stand either side of a central aisle, capped in
+  iron with lights on top. On one side, six rows of advanced disk drives, 360 of them, every bay holding a cosmic
+  disk, Iron Vault's largest: 7,200 disks, about 120 billion items (the first drive's first five bays hold the ore
+  works' FE disk, chemical disks and water instead). Iron Vault has no creative disk, so this is room without end near
+  enough; a creative disk added to Iron Vault itself is still **(to confirm)**. On the other, six rows of advanced
+  autocrafters, 360 of them, carrying 57 patterns, each worked out from the game's own recipe so it crafts, with all
+  the room in the world for the player's own: Mystical Agriculture's essences turned back into what they grew (iron,
+  gold, diamond, osmium, tin, steel, uranium and the rest: the glasshouse's harvest, once it's piped in), the house's
+  own stone, wood and fittings, and its machines' parts. The network starts stocked: plenty of every pattern's
+  ingredients, and the stores a player home from the Fold would have laid by (metals, gems, stone, wood, food; amounts
+  drafts). It costs the server nothing to speak of standing idle. It's all one network, cabled under the floor (a
+  cable under every rack, a trunk across the rows and up the aisle to the console and the power cell), so nothing
+  shows; `/eternalblade2 home network` reports it as the console sees it, and whether every row and every room is on
+  it. At the end of the main aisle, facing the door, stands a wall of 21 advanced wireless hubs, and each room that
+  will want the network has an advanced wireless client beside its Flux Point, linked to a hub of its own: the ore
+  works, the factory floor, the lab, the armory, the glasshouse and the four spare rooms (the other twelve hubs wait
+  for the player's own). That's how each room's machines will join: their pattern providers, interfaces and importers
+  set against the room's client, power from the Flux Point beside it. Advanced wireless keeps the chunks round each
+  hub and client loaded, so the house keeps running while the player is away in the Fold, as intended (John's call).
+  Still to come, room by room: each room's machines (the factory floor, the lab, the armory, the travel hall's
+  waystones, the wards and the observatory), the trophies, the stables and pens, the two new mods, and Ada at her desk
+  with a word for each room. ## Living in the Fold ### Eternal animals Creatures the unmaking couldn't finish, each
+  feeding a resource loop. | Animal | Where | What it gives | |---|---|---| | Ashgrazer | Ashen Reach | Meat and
+  ashwool | | Glassback | Ashen Reach, the Glow | Crystal shell shards: glass and silicon | | Lanternmoth | The
+  Lightless | Glowstone dust; fed, it lights your way | | Tideskate | The Static Sea | A ray you can ride across the
+  sea | | Cinder goat | The Cinderfields | Fireproof hide and milk | | Stormfinch | The Endless Gale | Feathers;
+  flocks flee before storms, an early warning | ### Salvage instead of mining There's no overworld to mine. Each biome
+  has some ore, and ruins and enemies give unmade ash, which the Drowned Foundry's Remaker turns back into materials:
+  Entropy's unmaking, run backwards. Each fortress's stored goods are a head start, not the whole economy. ### Food
+  The player arrives with nothing to eat. Early food is hunting the Fold's animals. Once power is back, the Eternal
+  Crown's MekaSuit Nutritional Infusion Unit can feed them from nutritional paste. ## How it's built ### The companion
+  mod `mod/` holds the companion mod, *Eternal Blade 2 Core* (mod ID `eternalblade2`). It starts from the first pack's
+  companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and leaving the rest:
 - Kept: the Eternal Armor, the Eternal Blade and the Eternium Paxel, the Relics (through the Crown), gear power, the
   telling screen, the music and stings, and the quest and text tools. Entropy's constructs come later, as the
   rank-and-file enemies.

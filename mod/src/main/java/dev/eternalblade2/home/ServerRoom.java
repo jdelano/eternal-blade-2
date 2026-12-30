@@ -250,10 +250,16 @@ public final class ServerRoom {
         }
         List<Map.Entry<Item, Long>> left = new ArrayList<>(stores.entrySet());
         DiskSavedData files = DiskSavedData.get(server);
+        // The first drive's first bays hold the ore works' power, chemicals and water (home/OreWorks).
+        List<ItemStack> works = new ArrayList<>(OreWorks.disks(server));
         for (BlockPos at : machines(c, DRIVE_ROWS)) {
             if (!(level.getBlockEntity(at) instanceof DiskDriveBlockEntity drive)) continue;
             Container bays = drive.getDisks();
             for (int slot = 0; slot < bays.getContainerSize(); slot++) {
+                if (!works.isEmpty()) {
+                    bays.setItem(slot, works.remove(0));
+                    continue;
+                }
                 ItemStack stack = new ItemStack(diskItem);
                 if (!left.isEmpty()) {
                     // The stores go on the first disks; the rest are left empty, for whatever comes home next.

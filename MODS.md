@@ -10,7 +10,7 @@ ships, so they're known to work together on 26.1.2.
 |---|---|
 | Modern Mekanism: Generators | The Stokehold: the power plant |
 | Flux Network Recreated | The Stokehold: power carried to the Hoard, and on to every fortress |
-| Iron Vault | The Hoard: a storage network stocked with salvage; the Crucible: autocrafting |
+| Iron Vault (0.8.0, a test build from Iron Vault's downloads; and GuideME, its in-game guide) | The Hoard: a storage network stocked with salvage; the Crucible: autocrafting; Eternal Hall's data center and its machines' Interfaces |
 | Modern Mekanism | The Drowned Foundry: ore processing; also the gear itself (below) |
 | Super Factory Manager | The Crucible: its smelting line, run from a program disk the Crucible Lord carries |
 | Mystical Agriculture (and Cucumber Library) | The Sealed Garden: its farms under glass and the infusion altar |

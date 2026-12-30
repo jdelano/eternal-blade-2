@@ -220,7 +220,6 @@ public final class PowerHall {
         devices.add(CORE);
         devices.add(TURBINE_PLUG);
         devices.addAll(Glasshouse.FEEDS);
-        devices.addAll(OreWorks.FEEDS);
         for (int[] at : devices) {
             if (level.getBlockEntity(c.pos(at[0], at[1], at[2])) instanceof TileFluxDevice device) {
                 device.setOwnerUUID(ADA);

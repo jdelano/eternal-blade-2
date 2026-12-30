@@ -27,6 +27,8 @@ sourceSets.main.resources {
 abstract class PackModJar extends DefaultTask {
     @Input abstract Property<String> getFileName()
     @Input abstract Property<Long> getFileId()
+    /** Where a jar that isn't on CurseForge comes from (its .pw.toml's download url), or empty. */
+    @Input abstract Property<String> getUrl()
     @Input abstract Property<String> getSha1()
     @OutputFile abstract RegularFileProperty getJar()
 
@@ -35,7 +37,7 @@ abstract class PackModJar extends DefaultTask {
         File out = jar.get().asFile
         if (out.exists() && sha1Of(out) == sha1.get()) return
         long id = fileId.get()
-        String url = "https://edge.forgecdn.net/files/${id.intdiv(1000)}/${id % 1000}/" +
+        String url = !getUrl().get().isEmpty() ? getUrl().get() : "https://edge.forgecdn.net/files/${id.intdiv(1000)}/${id % 1000}/" +
                 URLEncoder.encode(fileName.get(), 'UTF-8').replace('+', '%20')
         out.parentFile.mkdirs()
         new URI(url).toURL().withInputStream { input -> out.withOutputStream { it << input } }
@@ -54,10 +56,13 @@ abstract class PackModJar extends DefaultTask {
 def packModJar(String pwToml) {
     String toml = file("../mods/${pwToml}").text
     def field = { String key -> (toml =~ /(?m)^${key} = "?([^"\n]+)"?$/)[0][1] }
+    def optional = { String key -> def m = (toml =~ /(?m)^${key} = "?([^"\n]+)"?$/); m.find() ? m.group(1) : '' }
     String name = field('filename')
     var task = tasks.register("download_${pwToml.replace('.pw.toml', '').replace('-', '_')}", PackModJar) {
         fileName = name
-        fileId = field('file-id') as long
+        String direct = optional('url')
+        fileId = direct.isEmpty() ? field('file-id') as long : 0L
+        url = direct
         sha1 = field('hash')
         jar = layout.buildDirectory.file("packMods/${name}")
     }
@@ -104,6 +109,8 @@ dependencies {
     compileOnly agritech
     localRuntime agritech
     localRuntime packModJar('mystical-agradditions.pw.toml')
+    // GuideME: Iron Vault's in-game guide, which Iron Vault 0.8 needs.
+    localRuntime packModJar('guideme.pw.toml')
     // Storms: the Endless Gale's storms (fold/Gale), driven by its commands, so only run here.
     localRuntime packModJar('storms.pw.toml')
     // Hostile Neural Networks (and Placebo, which it needs): the Menagerie's machines (fold/Menagerie); placed by name,

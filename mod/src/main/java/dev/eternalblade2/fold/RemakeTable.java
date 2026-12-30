@@ -34,6 +34,17 @@ public final class RemakeTable {
 
     private RemakeTable() {}
 
+    /** Every item a Remaker can make, for taking them back out of one (home/OreWorks). */
+    public static List<net.minecraft.world.item.Item> makes() {
+        List<net.minecraft.world.item.Item> items = new java.util.ArrayList<>();
+        for (Entry entry : ENTRIES) {
+            if (entry.item().isEmpty()) continue;
+            Identifier key = Identifier.parse(entry.item());
+            if (BuiltInRegistries.ITEM.containsKey(key)) items.add(BuiltInRegistries.ITEM.getValue(key));
+        }
+        return items;
+    }
+
     /** What one ash remakes into; empty for nothing. */
     public static ItemStack roll(RandomSource random) {
         int total = 0;
