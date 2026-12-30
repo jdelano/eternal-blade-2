@@ -181,6 +181,14 @@ public final class Home {
                             context.getSource().sendSuccess(() -> Component.literal("Rebuilt Eternal Hall at " + c.origin.toShortString()), true);
                             return 1;
                         }))
+                        .then(Commands.literal("network").executes(context -> {
+                            ServerLevel home = context.getSource().getServer().getLevel(SteppingOut.HOME);
+                            Canvas c = home == null ? null : built(home);
+                            if (c == null) return 0;
+                            String report = ServerRoom.report(c);
+                            context.getSource().sendSuccess(() -> Component.literal(report), false);
+                            return 1;
+                        }))
                         .then(Commands.literal("dark").executes(context -> {
                             ServerLevel home = context.getSource().getServer().getLevel(SteppingOut.HOME);
                             Canvas c = home == null ? null : built(home);

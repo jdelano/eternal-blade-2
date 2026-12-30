@@ -7,6 +7,7 @@ import dev.ironvault.crafting.AutocrafterBlockEntity;
 import dev.ironvault.crafting.PatternData;
 import dev.ironvault.item.StorageDiskItem;
 import dev.ironvault.network.NetworkManager;
+import dev.ironvault.network.StorageNetwork;
 import dev.ironvault.setup.ModComponents;
 import dev.ironvault.storage.DiskInventory;
 import dev.ironvault.storage.DiskSavedData;
@@ -259,6 +260,29 @@ public final class ServerRoom {
         }
         if (next < patterns.size()) EternalBlade2.LOGGER.warn("The server room's autocrafters only had room for {} of {} patterns", next, patterns.size());
         NetworkManager.invalidate(level);
+    }
+
+    /**
+     * The network as the console sees it (/eternalblade2 home network): its size, its power, its storages, autocrafters
+     * and patterns, and whether the far end of every row of racks is on it.
+     */
+    static String report(Canvas c) {
+        StorageNetwork network = NetworkManager.get(c.level, c.pos(0, Y, CONSOLE));
+        if (network == null) return "The console isn't on a network";
+        List<String> off = new ArrayList<>();
+        int rows = 0;
+        for (int[][] rowSet : new int[][][] {DRIVE_ROWS, CRAFTER_ROWS}) {
+            for (int[] row : rowSet) {
+                for (int x : row) {
+                    rows++;
+                    BlockPos far = c.pos(x, Y + RACK - 1, ROW_Z0);
+                    if (!network.contains(c.level, far)) off.add(far.toShortString());
+                }
+            }
+        }
+        return network.size() + " blocks on the console's network, " + (network.hasCreativePower() ? "on creative power" : network.isPowered() ? "powered" : "unpowered")
+                + "; " + network.storages().size() + " storages, " + network.autocrafters().size() + " autocrafters, " + network.patterns().size()
+                + " patterned items; " + (off.isEmpty() ? "all " + rows + " rows of racks on it" : "rows off it at " + String.join(", ", off));
     }
 
     /** Every machine in some rows, nearest the glass first and from the bottom up. */

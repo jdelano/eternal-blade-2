@@ -926,12 +926,15 @@ hotbar as the player walks in. What's there now:
   capped in iron with lights on top. On one side, six rows of advanced disk drives, 360 of them, every bay holding a
   cosmic disk, Iron Vault's largest: 7,200 disks, about 120 billion items. Iron Vault has no creative disk, so this is
   room without end near enough; a creative disk added to Iron Vault itself is still **(to confirm)**. On the other,
-  six rows of advanced autocrafters, 360 of them, carrying 63 patterns, each worked out from the game's own recipe so
+  six rows of advanced autocrafters, 360 of them, carrying 57 patterns, each worked out from the game's own recipe so
   it crafts, with all the room in the world for the player's own: Mystical Agriculture's essences turned back into
   what they grew (iron, gold, diamond, osmium, tin, steel, uranium and the rest: the glasshouse's harvest, once it's
   piped in), the house's own stone, wood and fittings, and its machines' parts. The network starts stocked: plenty of
   every pattern's ingredients, and the stores a player home from the Fold would have laid by (metals, gems, stone,
-  wood, food; amounts drafts). It costs the server nothing to speak of standing idle.
+  wood, food; amounts drafts). It costs the server nothing to speak of standing idle. It's all one network,
+  cabled under the floor (a cable under every rack, a trunk across the rows and up the aisle to the console and the
+  power cell), so nothing shows; `/eternalblade2 home network` reports it as the console sees it, and whether every
+  row is on it.
 
 Still to come, room by room: each room's machines (the ore works, the factory floor, the lab, the armory, the travel
 hall's waystones, the wards and the observatory), the trophies, the stables and pens, the two new mods, and Ada at her
