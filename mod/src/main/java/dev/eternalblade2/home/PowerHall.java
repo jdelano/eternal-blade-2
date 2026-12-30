@@ -219,6 +219,7 @@ public final class PowerHall {
         List<int[]> devices = new java.util.ArrayList<>(OUTLETS);
         devices.add(CORE);
         devices.add(TURBINE_PLUG);
+        devices.addAll(Glasshouse.FEEDS);
         for (int[] at : devices) {
             if (level.getBlockEntity(c.pos(at[0], at[1], at[2])) instanceof TileFluxDevice device) {
                 device.setOwnerUUID(ADA);

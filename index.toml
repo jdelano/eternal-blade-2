@@ -65,6 +65,11 @@ file = "config/fml/theme-default.json"
 hash = "80fa16ab6125bb1ea7a7bd6188d54324363f73de8b2ed134da5fa65831635629"
 
 [[files]]
+file = "mods/agritech-evolved.pw.toml"
+hash = "3244df8e923b700984ab34065e05d67b0a3513a4201755ed5438cd17c1f14676"
+metafile = true
+
+[[files]]
 file = "mods/appleskin.pw.toml"
 hash = "de7c7b5b18ca4d989b40dc3a2d2f6508af2af418558ae4f08af2c2b4635648b1"
 metafile = true
@@ -207,6 +212,11 @@ metafile = true
 [[files]]
 file = "mods/mouse-tweaks.pw.toml"
 hash = "81d8d5d155a09efd87fcf2f06ef76c650313af0a9848175333df78b573782c58"
+metafile = true
+
+[[files]]
+file = "mods/mystical-agradditions.pw.toml"
+hash = "3d16138bcc4b6bff620fa80246fc54e1e06c52c54e63c8a813af031eb6cca2fd"
 metafile = true
 
 [[files]]

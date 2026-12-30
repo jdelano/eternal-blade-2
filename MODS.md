@@ -18,6 +18,7 @@ ships, so they're known to work together on 26.1.2.
 | Modular Force Field Systems (MFFS) | The Bastion: its ward room of force field machines, and the ID card the Siegebreaker carries; force fields against the waves |
 | Waystones (and Balm, Shogi) | The Waystation: the network of waystones that rises at every held fortress when the Wayfinder falls, and the warp stone it carries |
 | Storms | The Endless Gale's storms: rain storms and tornado-making supercells pinned over it near players, and the wind resistance the Stormeye Anchor gives |
+| AgriTech: Evolved and Mystical Agradditions | Home: Eternal Hall's glasshouse, its self-harvesting planters and the top tier of crops (the nether star and the dragon egg) |
 
 ## The gear
 

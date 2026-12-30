@@ -1,0 +1,13 @@
+name = "Agritech: Evolved (ATE)"
+filename = "agritechevolved-2.2.0.9-neoforge-mc26.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "85c663da59b3bffc24b46a5a0aa0afc2f1c09f96"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10132889
+project-id = 1287394

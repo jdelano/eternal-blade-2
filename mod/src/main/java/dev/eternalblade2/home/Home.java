@@ -101,6 +101,7 @@ public final class Home {
         Hall.build(c);
         site.flux = PowerHall.power(c, site.flux);
         ServerRoom.stock(c);
+        Glasshouse.plant(c);
         formAt = c;
         formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);

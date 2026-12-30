@@ -881,7 +881,7 @@ whole first pack: huge, finished, everything running.
     about each room the first time the player walks into it.
   - **The library, the kitchen and dining hall, the map room, and bedrooms** for four.
 - **New mods** it brings: AgriTech: Evolved and Mystical Agradditions, both in the first pack, so known to work on
-  26.1.2 **(to confirm)**.
+  26.1.2. *Added, for the glasshouse.*
 
 *Started: the house.* Eternal Hall stands at the middle of home, built in code (home/Hall) once the gate has opened
 wide: home's grounds load a few chunks at a time while the player is still in the Fold, and the hall goes up in one
@@ -904,9 +904,16 @@ hotbar as the player walks in. What's there now:
   pack's trophies). The server room is the cellar, under the back range, in the middle of everything the network
   reaches. A stair hall at the back of each wing climbs from the cellar to the top floor.
 - **The courtyard:** lawns, paths, flowers, lamps and a fountain.
-- **The glasshouse:** behind the house, joined to it by a glazed passage: a vault of glass between brick ribs, 49
-  wide and 45 deep, its beds planted with every Mystical Agriculture crop this pack can grow (62), ripe, on inferium
-  farmland with water between. The self-harvesting planters come with AgriTech: Evolved.
+- **The glasshouse** *(planted)*: behind the house, joined to it by a glazed passage: a vault of glass between brick
+  ribs, 49 wide and 45 deep. Down the middle, four long rows of AgriTech: Evolved's advanced planters, 128 of them, two
+  of each of 64 crops: every Mystical Agriculture crop this pack can grow (62) and Mystical Agradditions' nether star
+  and dragon egg, each on the soil it wants (insanium farmland, or the star's and the egg's crux), with speed and
+  yield modules (Mk3). Each planter grows and harvests by itself and drops its harvest into the Iron Vault interface
+  under it, so the essences go straight into the network, where the server room's patterns turn them back into what
+  they grew; the interfaces join it through the glasshouse's wireless client. A Mekanism ultimate cable between each
+  pair of rows carries the power, fed from the Flux network at both ends. At the back, the infusion altar on its ring
+  of pedestals, a chest of crystals by it (a master infusion crystal, supremium and insanium essence; drafts). The
+  hand-tended beds stay along the sides, every crop ripe on inferium farmland.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   The lawns aren't warded yet: that's the MFFS field.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam

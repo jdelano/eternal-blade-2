@@ -112,6 +112,7 @@ public final class Hall {
         glasshouse(c);
         PowerHall.build(c);
         ServerRoom.build(c);
+        Glasshouse.build(c);
         lights(c);
         EternalBlade2.LOGGER.info("Built Eternal Hall at {} in {} ms", c.origin, (System.nanoTime() - start) / 1_000_000);
     }
@@ -479,7 +480,7 @@ public final class Hall {
     }
 
     /** Every seed Mystical Agriculture has that this pack can grow, in the glasshouse's beds (Mekanism's metals too). */
-    private static final List<String> CROPS = List.of("inferium", "air", "earth", "water", "fire", "dirt", "wood", "stone",
+    static final List<String> CROPS = List.of("inferium", "air", "earth", "water", "fire", "dirt", "wood", "stone",
             "ice", "deepslate", "nature", "dye", "nether", "coal", "coral", "honey", "amethyst", "iron", "copper", "gold",
             "lapis_lazuli", "redstone", "glowstone", "nether_quartz", "obsidian", "end", "experience", "prismarine",
             "diamond", "emerald", "netherite", "sculk", "basalt", "zombie", "pig", "chicken", "cow", "sheep", "squid",
@@ -517,7 +518,10 @@ public final class Hall {
         for (int x = -GLASS_HALF + 4; x <= GLASS_HALF - 4; x++) {
             int lane = Math.floorMod(x + GLASS_HALF, 6);
             for (int z = GLASS_Z0 + 2; z <= GLASS_Z1 - 2; z++) {
-                if (lane == 0) {
+                if (Math.abs(x) <= Glasshouse.CLEAR) {
+                    // The middle is the planters' (home/Glasshouse): a brick floor, lit down the walk.
+                    c.set(x, 0, z, x == 0 && Math.floorMod(z - GLASS_Z0, 8) == 4 ? Blocks.GLOWSTONE.defaultBlockState() : BRICK);
+                } else if (lane == 0) {
                     c.set(x, 0, z, Math.floorMod(z - GLASS_Z0, 8) == 4 ? Blocks.GLOWSTONE.defaultBlockState() : BRICK);
                 } else if (lane == 3) {
                     c.set(x, 0, z, Blocks.WATER.defaultBlockState());

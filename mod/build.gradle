@@ -98,6 +98,12 @@ dependencies {
     // name, so only run here.
     localRuntime packModJar('mystical-agriculture.pw.toml')
     localRuntime packModJar('cucumber.pw.toml')
+    // AgriTech: Evolved and Mystical Agradditions: Eternal Hall's glasshouse, its self-harvesting planters and the top
+    // tier of crops (home/Glasshouse). AgriTech is compiled against, to plant the planters.
+    var agritech = packModJar('agritech-evolved.pw.toml')
+    compileOnly agritech
+    localRuntime agritech
+    localRuntime packModJar('mystical-agradditions.pw.toml')
     // Storms: the Endless Gale's storms (fold/Gale), driven by its commands, so only run here.
     localRuntime packModJar('storms.pw.toml')
     // Hostile Neural Networks (and Placebo, which it needs): the Menagerie's machines (fold/Menagerie); placed by name,
