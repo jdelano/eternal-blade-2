@@ -104,6 +104,7 @@ public final class Home {
         Glasshouse.plant(c);
         OreWorks.run(c);
         FactoryFloor.run(c);
+        Lab.run(c);
         formAt = c;
         formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);

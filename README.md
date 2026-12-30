@@ -36,8 +36,8 @@ center under the courtyard: behind a glass wall and a security door, rows of rac
 rows of autocrafters, on an Iron Vault network that starts stocked; its ore works, a workshop with a wall of machines,
 each on an Iron Vault Interface that powers and feeds it, running every ore in the network through Mekanism's five-
 times chain and back; its factory floor, three lines of machines in a wall run by Super Factory Manager programs,
-keeping the house stocked with stone, glass, planks and Mekanism's alloys and circuits; its other rooms waiting for
-their machines.
+keeping the house stocked with stone, glass, planks and Mekanism's alloys and circuits; its lab, two Hostile Neural
+Networks Data Centers running every data model at the top tier; its other rooms waiting for their machines.
 
 ## How this repo works
 

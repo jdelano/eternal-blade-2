@@ -113,10 +113,14 @@ dependencies {
     localRuntime packModJar('guideme.pw.toml')
     // Storms: the Endless Gale's storms (fold/Gale), driven by its commands, so only run here.
     localRuntime packModJar('storms.pw.toml')
-    // Hostile Neural Networks (and Placebo, which it needs): the Menagerie's machines (fold/Menagerie); placed by name,
-    // so only run here.
-    localRuntime packModJar('hostile-neural-networks.pw.toml')
-    localRuntime packModJar('placebo.pw.toml')
+    // Hostile Neural Networks (and Placebo, which it needs): the Menagerie's machines (fold/Menagerie), and Eternal Hall's
+    // Data Centers (home/Lab), compiled against to fill them with data models.
+    var hnn = packModJar('hostile-neural-networks.pw.toml')
+    compileOnly hnn
+    localRuntime hnn
+    var placebo = packModJar('placebo.pw.toml')
+    compileOnly placebo
+    localRuntime placebo
     // Modular Force Field Systems: the Bastion's force fields (fold/Bastion); placed by name, so only run here.
     localRuntime packModJar('mffs.pw.toml')
     // Waystones (and Balm and Shogi, its libraries): the Waystation's network (compat/WaystoneNetwork), built against its API.

@@ -79,8 +79,7 @@ public final class ServerRoom {
      * Each room that will want the network, and where its advanced wireless client stands, beside its Flux Point
      * (home/PowerHall): the room's machines join the network through it, each client linked to a hub of its own.
      */
-    private static final Map<String, int[]> CLIENTS = clients("ore_works", OreWorks.CLIENT[0], OreWorks.CLIENT[1], OreWorks.CLIENT[2], "factory_floor", FactoryFloor.CLIENT[0], FactoryFloor.CLIENT[1], FactoryFloor.CLIENT[2], "lab", 31, 1, 25,
-            "armory", 31, 8, 25, "glasshouse", -5, 1, Hall.GLASS_Z0 + 1, "spare_room (back)", 21, 8, 55, "spare_room (front)", 1, 15, 1,
+    private static final Map<String, int[]> CLIENTS = clients("ore_works", OreWorks.CLIENT[0], OreWorks.CLIENT[1], OreWorks.CLIENT[2], "factory_floor", FactoryFloor.CLIENT[0], FactoryFloor.CLIENT[1], FactoryFloor.CLIENT[2], "armory", 31, 8, 25, "glasshouse", -5, 1, Hall.GLASS_Z0 + 1, "spare_room (back)", 21, 8, 55, "spare_room (front)", 1, 15, 1,
             "spare_room (west)", -31, 15, 25, "spare_room (east)", 31, 15, 25);
 
     /**
@@ -112,7 +111,9 @@ public final class ServerRoom {
             // Its machines' parts.
             "mekanism:steel_casing", "mekanism:advanced_control_circuit", "mekanism:elite_control_circuit", "mekanism:ultimate_control_circuit",
             "mekanism:basic_universal_cable", "mekanism:ultimate_universal_cable", "mekanism:energy_tablet",
-            "ironvault:cable", "ironvault:blank_pattern", "ironvault:cosmic_storage_disk", "fluxnetworks:flux_point", "fluxnetworks:flux_plug");
+            "ironvault:cable", "ironvault:blank_pattern", "ironvault:cosmic_storage_disk", "fluxnetworks:flux_point", "fluxnetworks:flux_plug",
+            // What the lab's Data Centers run on (home/Lab), down to the clay, from the glasshouse's water and dirt.
+            "hostilenetworks:prediction_matrix", "minecraft:glass_pane", "recipe:mysticalagriculture:essence/minecraft/clay_ball");
 
     /** The stores laid by, item to count, over and above the patterns' ingredients (drafts). */
     static final Map<String, Integer> STORES = stores(
@@ -127,7 +128,7 @@ public final class ServerRoom {
             "minecraft:oak_log", 4000, "minecraft:dark_oak_log", 4000, "minecraft:spruce_log", 4000, "minecraft:clay_ball", 2000,
             "minecraft:string", 1000, "minecraft:leather", 500, "minecraft:white_wool", 500, "minecraft:ender_pearl", 256,
             "minecraft:bread", 1000, "minecraft:cooked_beef", 1000, "minecraft:baked_potato", 1000, "minecraft:golden_carrot", 256,
-            "mysticalagriculture:inferium_essence", 20000);
+            "mysticalagriculture:inferium_essence", 20000, "hostilenetworks:prediction_matrix", 16384);
 
     private ServerRoom() {}
 
