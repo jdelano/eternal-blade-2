@@ -5,7 +5,9 @@ import dev.eternalblade2.fold.Canvas;
 import dev.eternalblade2.fold.RemakeTable;
 import dev.ironvault.crafting.GhostChemical;
 import dev.ironvault.crafting.GhostFluid;
-import dev.ironvault.iface.InterfaceBlockEntity;
+import dev.ironvault.bus.CableBusBlockEntity;
+import dev.ironvault.bus.InterfacePart;
+import dev.ironvault.bus.PartType;
 import dev.ironvault.iface.InterfaceLogic;
 import dev.ironvault.item.ChemicalDiskItem;
 import dev.ironvault.item.EnergyDiskItem;
@@ -53,7 +55,8 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
 /**
  * Eternal Hall's ore works (DESIGN.md, "Home"): its machines built into a wall along the back of the room, each standing
- * on an Iron Vault Advanced Interface that joins it to the network, and the rest of the room a workshop. Each Interface
+ * on an Iron Vault slim Advanced Interface that joins it to the network, and the rest of the room a workshop. Each
+ * Interface sits on a cable behind a steel facade, so the wall shows only steel panels and machines; each
  * carries an FE Card, powering the machine over it from the network's FE disk, and pushes in what that machine needs
  * from the network's disks; whatever a machine makes for the network it hands back down into its Interface.
  * <ul>
@@ -104,7 +107,7 @@ public final class OreWorks {
 
     /** The wall and the workshop, placed (home/Hall's one pass). */
     static void build(Canvas c) {
-        BlockState cable = block("ironvault:cable"), port = block("ironvault:advanced_interface");
+        BlockState cable = block("ironvault:cable");
         BlockState panel = block("mekanism:steel_casing"), wall = Blocks.QUARTZ_BRICKS.defaultBlockState();
         int x0 = -Hall.HALF + 1, x1 = -Hall.INNER - 1;
         // The wall: steel panels in its face, solid behind; the machines and their Interfaces go in after.
@@ -118,16 +121,16 @@ public final class OreWorks {
         for (int y : TIERS) {
             for (int i = 0; i < METAL_LINE.length; i++) {
                 c.set(START + i, y, FACE, Canvas.facing(block("mekanism:" + METAL_LINE[i]), c.front));
-                c.set(START + i, y - 1, FACE, port);
+                c.set(START + i, y - 1, FACE, cable);
             }
             c.set(GEMS_X, y, FACE, Canvas.facing(block("mekanism:ultimate_enriching_factory"), c.front));
-            c.set(GEMS_X, y - 1, FACE, port);
+            c.set(GEMS_X, y - 1, FACE, cable);
             // Inside the wall: each row of Interfaces joined to the riser.
             c.set(START + METAL_LINE.length - 1, y - 1, SERVICE, cable);
             c.set(GEMS_X, y - 1, SERVICE, cable);
         }
         c.set(REMAKER_X, HAND, FACE, Canvas.facing(block("eternalblade2:remaker"), c.front));
-        c.set(REMAKER_X, HAND - 1, FACE, port);
+        c.set(REMAKER_X, HAND - 1, FACE, cable);
         c.set(TERMINAL_X, HAND, FACE, Canvas.facing(block("ironvault:crafting_terminal"), c.front));
         c.fill(RISER, 1, SERVICE, RISER, 5, SERVICE, cable);
         c.fill(GEMS_X, 1, SERVICE, TERMINAL_X, 1, SERVICE, cable);
@@ -192,11 +195,9 @@ public final class OreWorks {
             port(c, GEMS_X, y - 1, gems, List.of());
             if (c.level.getBlockEntity(c.pos(GEMS_X, y, FACE)) instanceof TileEntityConfigurableMachine factory) {
                 TileComponentConfig config = factory.getConfig();
-                // Ores in from the Interfaces under and over it, gems back out into them.
-                for (Direction side : new Direction[] {Direction.DOWN, Direction.UP}) {
-                    if (!set(config, TransmissionType.ITEM, c.front, side, DataType.INPUT_OUTPUT)) {
-                        EternalBlade2.LOGGER.warn("The ore works' gem factory at {} won't both take and give through one side", factory.getBlockPos());
-                    }
+                // Ores in from the Interface under it, gems back out into it.
+                if (!set(config, TransmissionType.ITEM, c.front, Direction.DOWN, DataType.INPUT_OUTPUT)) {
+                    EternalBlade2.LOGGER.warn("The ore works' gem factory at {} won't both take and give through one side", factory.getBlockPos());
                 }
                 switchOn(c.level, factory, config);
             }
@@ -225,18 +226,25 @@ public final class OreWorks {
     }
 
     /**
-     * A machine's Interface: an FE Card to power it, Stack Upgrades for room, and its entries (what it pushes into the
-     * machine from the network, then what it pulls out of the machine into the network).
+     * A machine's Interface: a slim Advanced Interface on the cable under it, facing up into it, behind a steel facade;
+     * an FE Card to power the machine, Stack Upgrades for room, and its entries (what it pushes into the machine from
+     * the network, then what it pulls out of the machine into the network).
      */
     private static void port(Canvas c, int x, int y, List<ItemStack> push, List<ItemStack> pull) {
-        if (!(c.level.getBlockEntity(c.pos(x, y, FACE)) instanceof InterfaceBlockEntity port)) {
-            EternalBlade2.LOGGER.warn("The ore works' Interface at {} is missing", c.pos(x, y, FACE));
+        if (!(c.level.getBlockEntity(c.pos(x, y, FACE)) instanceof CableBusBlockEntity bus)) {
+            EternalBlade2.LOGGER.warn("The ore works' cable at {} is missing", c.pos(x, y, FACE));
             return;
         }
+        if (bus.getPart(Direction.UP) == null && bus.canAddPart(Direction.UP)) bus.addPart(Direction.UP, PartType.ADVANCED_INTERFACE);
+        if (!(bus.getPart(Direction.UP) instanceof InterfacePart port)) {
+            EternalBlade2.LOGGER.warn("The ore works' Interface at {} wouldn't go on", bus.getBlockPos());
+            return;
+        }
+        bus.setFacade(c.front, block("mekanism:steel_casing"));
         InterfaceLogic logic = port.logic();
         logic.energy().card().setItem(0, item("ironvault:energy_card"));
         int wanted = push.size() + pull.size(), entries = Math.min(wanted, InterfaceLogic.MAX_ENTRIES);
-        if (wanted > entries) EternalBlade2.LOGGER.warn("The ore works' Interface at {} only had room for {} of {} entries", port.getBlockPos(), entries, wanted);
+        if (wanted > entries) EternalBlade2.LOGGER.warn("The ore works' Interface at {} only had room for {} of {} entries", bus.getBlockPos(), entries, wanted);
         for (int slot = 0; slot < (entries + InterfaceLogic.COLUMNS - 1) / InterfaceLogic.COLUMNS - 1; slot++) {
             logic.upgrades().setItem(slot, item("ironvault:stack_upgrade"));
         }
@@ -252,29 +260,28 @@ public final class OreWorks {
             logic.cycleMode(entry);
             logic.cycleMode(entry++);
         }
-        port.setChanged();
+        bus.setChanged();
+        c.level.sendBlockUpdated(bus.getBlockPos(), bus.getBlockState(), bus.getBlockState(), 3);
     }
 
     /**
-     * One metal line switched on: each machine taking what it needs from the Interfaces under and over it and from the
-     * machine before it, and giving to the one after; the smelting factory's ingots down into its Interface.
+     * One metal line switched on: each machine taking what it needs from the Interface under it and from the machine
+     * before it, and giving to the one after; the smelting factory's ingots down into its Interface.
      */
     private static void line(Canvas c, int y) {
         ServerLevel level = c.level;
-        Direction up = Direction.UP, down = Direction.DOWN, facing = c.front;
+        Direction down = Direction.DOWN, facing = c.front;
         for (int i = 0; i < METAL_LINE.length; i++) {
             if (!(level.getBlockEntity(c.pos(START + i, y, FACE)) instanceof TileEntityConfigurableMachine machine)) continue;
             TileComponentConfig config = machine.getConfig();
             switch (i) {
                 case DISSOLVE -> {
-                    for (Direction side : new Direction[] {up, down}) {
-                        set(config, TransmissionType.ITEM, facing, side, DataType.INPUT);
-                        set(config, TransmissionType.CHEMICAL, facing, side, DataType.INPUT);
-                    }
+                    set(config, TransmissionType.ITEM, facing, down, DataType.INPUT);
+                    set(config, TransmissionType.CHEMICAL, facing, down, DataType.INPUT);
                     set(config, TransmissionType.CHEMICAL, facing, c.right, DataType.OUTPUT);
                 }
                 case WASH -> {
-                    for (Direction side : new Direction[] {up, down}) set(config, TransmissionType.FLUID, facing, side, DataType.INPUT);
+                    set(config, TransmissionType.FLUID, facing, down, DataType.INPUT);
                     set(config, TransmissionType.CHEMICAL, facing, c.left, DataType.INPUT);
                     set(config, TransmissionType.CHEMICAL, facing, c.right, DataType.OUTPUT);
                 }
@@ -286,7 +293,7 @@ public final class OreWorks {
                     set(config, TransmissionType.ITEM, facing, c.left, DataType.INPUT);
                     set(config, TransmissionType.ITEM, facing, i == SMELT ? down : c.right, DataType.OUTPUT);
                     if (i == INJECT || i == PURIFY) {
-                        for (Direction side : new Direction[] {up, down}) set(config, TransmissionType.CHEMICAL, facing, side, DataType.INPUT);
+                        set(config, TransmissionType.CHEMICAL, facing, down, DataType.INPUT);
                     }
                 }
             }

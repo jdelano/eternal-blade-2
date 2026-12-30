@@ -915,28 +915,28 @@ hotbar as the player walks in. What's there now:
   of pedestals, a chest of crystals by it (a master infusion crystal, supremium and insanium essence; drafts). The
   hand-tended beds stay along the sides, every crop ripe on inferium farmland.
 - **The ore works** *(built)*: its machines built into a wall along the back of the room, each standing on an Iron
-  Vault Advanced Interface that joins it to the network, and the rest of the room a workshop (a workbench island with
-  stools, barrels, shelves, a lectern, a cauldron, a runner before the wall). Each Interface carries an FE Card,
-  powering the machine over it from the network's FE disk, and pushes in what that machine needs from the network's
-  disks; whatever a machine makes for the network it hands back down into its Interface. Three metal lines, one above
-  another, run Mekanism's processing at its full five times: a chemical dissolution chamber, its Interface pushing in
-  every ore, raw ore and raw block of the metals Mekanism knows (iron, gold, copper, osmium, tin, lead, uranium; read
-  from their tags) and sulfuric acid; a washer (water); a crystallizer; then ultimate injecting (hydrogen chloride),
-  purifying (oxygen), crushing, enriching and smelting factories, each machine pushing into the next, and the ingots
-  down into the smelting factory's Interface. Beside them, three ultimate enriching factories, one above another,
-  double the gem ores (diamond, emerald, redstone, lapis, coal, quartz, fluorite), taking the ores in and giving the
-  gems back through the Interfaces under and over each; the Remaker, its Interface pushing in the network's ash and
-  pulling out everything it makes; and a crafting terminal at the height of a hand. The chemicals and the water are
-  on Iron Vault disks in the server room, stocked full: one cosmic chemical disk each of sulfuric acid, hydrogen
-  chloride and oxygen and a cosmic fluid disk of water, about 16.7 million buckets apiece, years of running. The
-  cables joining the Interfaces to the room's wireless client run inside the wall behind the face, the rest of which
-  is solid, so no cable shows (a cable that had to show beside a device would take a facade). Every machine carries
-  eight speed and eight energy upgrades. Placed in code, Mekanism's machines start with every side switched off, so
-  the build sets each one's sides (in from the one before and from its Interfaces, out to the one after). This needs
-  Iron Vault 0.8.0 (chemical disks and buses; the FE Card is from 0.7.0), a test build from Iron Vault's downloads,
-  until it's released. In game: 64 raw iron and 32 iron ore came back as 370 iron ingots, 4 raw gold blocks as 120
-  gold, 16 diamond ore as 32 diamonds, and 32 ash as the Remaker's nuggets, in about six minutes; `/eternalblade2 home
-  count <item>` reads the network's count of anything.
+  Vault slim Advanced Interface that joins it to the network, on a cable behind a steel facade so the wall shows only
+  steel panels and machines, and the rest of the room a workshop (a workbench island with stools, barrels, shelves, a
+  lectern, a cauldron, a runner before the wall). Each Interface carries an FE Card, powering the machine over it from
+  the network's FE disk, and pushes in what that machine needs from the network's disks; whatever a machine makes for
+  the network it hands back down into its Interface. Three metal lines, one above another, run Mekanism's processing
+  at its full five times: a chemical dissolution chamber, its Interface pushing in every ore, raw ore and raw block of
+  the metals Mekanism knows (iron, gold, copper, osmium, tin, lead, uranium; read from their tags) and sulfuric acid;
+  a washer (water); a crystallizer; then ultimate injecting (hydrogen chloride), purifying (oxygen), crushing,
+  enriching and smelting factories, each machine pushing into the next, and the ingots down into the smelting
+  factory's Interface. Beside them, three ultimate enriching factories, one above another, double the gem ores
+  (diamond, emerald, redstone, lapis, coal, quartz, fluorite), taking the ores in and giving the gems back through the
+  Interface under each; the Remaker, its Interface pushing in the network's ash and pulling out everything it makes;
+  and a crafting terminal at the height of a hand. The chemicals and the water are on Iron Vault disks in the server
+  room, stocked full: one cosmic chemical disk each of sulfuric acid, hydrogen chloride and oxygen and a cosmic fluid
+  disk of water, about 16.7 million buckets apiece, years of running. The cables joining the Interfaces to the room's
+  wireless client run inside the wall behind the face, the rest of which is solid, so no cable shows (a cable that had
+  to show beside a device would take a facade). Every machine carries eight speed and eight energy upgrades. Placed in
+  code, Mekanism's machines start with every side switched off, so the build sets each one's sides (in from the one
+  before and from its Interfaces, out to the one after). This needs Iron Vault 0.8.0 (chemical disks and buses; the FE
+  Card is from 0.7.0), a test build from Iron Vault's downloads, until it's released. In game: 64 raw iron and 32 iron
+  ore came back as 370 iron ingots, 4 raw gold blocks as 120 gold, 16 diamond ore as 32 diamonds, and 32 ash as the
+  Remaker's nuggets, in about six minutes; `/eternalblade2 home count <item>` reads the network's count of anything.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   The lawns aren't warded yet: that's the MFFS field.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
