@@ -95,12 +95,12 @@ public final class OreWorks {
 
     private OreWorks() {}
 
-    private static BlockState block(String id) {
+    static BlockState block(String id) {
         BlockState state = Canvas.modBlock(id);
         return state == null ? Blocks.AIR.defaultBlockState() : state;
     }
 
-    private static ItemStack item(String id) {
+    static ItemStack item(String id) {
         Identifier key = Identifier.parse(id);
         return BuiltInRegistries.ITEM.containsKey(key) ? new ItemStack(BuiltInRegistries.ITEM.getValue(key)) : ItemStack.EMPTY;
     }
@@ -303,11 +303,16 @@ public final class OreWorks {
 
     /** A machine's power taken from every side, its upgrades in, its outputs pushing. */
     private static void switchOn(ServerLevel level, TileEntityMekanism machine, TileComponentConfig config) {
+        switchOn(level, machine, config, true);
+    }
+
+    /** A machine's power taken from every side and its upgrades in; its outputs pushing, or left for something to take. */
+    static void switchOn(ServerLevel level, TileEntityMekanism machine, TileComponentConfig config, boolean eject) {
         ConfigInfo energy = config.getConfig(TransmissionType.ENERGY);
         if (energy != null) for (RelativeSide side : RelativeSide.values()) energy.setDataType(DataType.INPUT, side);
         for (TransmissionType type : new TransmissionType[] {TransmissionType.ITEM, TransmissionType.CHEMICAL}) {
             ConfigInfo info = config.getConfig(type);
-            if (info != null) info.setEjecting(true);
+            if (info != null) info.setEjecting(eject);
         }
         if (machine.supportsUpgrades()) {
             for (Upgrade upgrade : new Upgrade[] {Upgrade.SPEED, Upgrade.ENERGY}) {
@@ -318,7 +323,7 @@ public final class OreWorks {
         machine.setChanged();
     }
 
-    private static boolean set(TileComponentConfig config, TransmissionType type, Direction facing, Direction side, DataType data) {
+    static boolean set(TileComponentConfig config, TransmissionType type, Direction facing, Direction side, DataType data) {
         ConfigInfo info = config.getConfig(type);
         return info != null && info.supports(data) && info.setDataType(data, RelativeSide.fromDirections(facing, side));
     }

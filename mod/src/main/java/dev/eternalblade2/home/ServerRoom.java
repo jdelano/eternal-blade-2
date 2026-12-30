@@ -79,7 +79,7 @@ public final class ServerRoom {
      * Each room that will want the network, and where its advanced wireless client stands, beside its Flux Point
      * (home/PowerHall): the room's machines join the network through it, each client linked to a hub of its own.
      */
-    private static final Map<String, int[]> CLIENTS = clients("ore_works", OreWorks.CLIENT[0], OreWorks.CLIENT[1], OreWorks.CLIENT[2], "factory_floor", 21, 1, 55, "lab", 31, 1, 25,
+    private static final Map<String, int[]> CLIENTS = clients("ore_works", OreWorks.CLIENT[0], OreWorks.CLIENT[1], OreWorks.CLIENT[2], "factory_floor", FactoryFloor.CLIENT[0], FactoryFloor.CLIENT[1], FactoryFloor.CLIENT[2], "lab", 31, 1, 25,
             "armory", 31, 8, 25, "glasshouse", -5, 1, Hall.GLASS_Z0 + 1, "spare_room (back)", 21, 8, 55, "spare_room (front)", 1, 15, 1,
             "spare_room (west)", -31, 15, 25, "spare_room (east)", 31, 15, 25);
 

@@ -49,7 +49,7 @@ public final class SfmDisk {
         stack.addProperty("count", 1);
         stack.add("components", components);
         return ItemStack.CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, registries), stack)
-                .resultOrPartial(error -> EternalBlade2.LOGGER.warn("Couldn't make the Crucible's program disk: {}", error))
+                .resultOrPartial(error -> EternalBlade2.LOGGER.warn("Couldn't make an SFM program disk: {}", error))
                 .orElse(ItemStack.EMPTY);
     }
 }

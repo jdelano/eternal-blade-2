@@ -937,6 +937,25 @@ hotbar as the player walks in. What's there now:
   Card is from 0.7.0), a test build from Iron Vault's downloads, until it's released. In game: 64 raw iron and 32 iron
   ore came back as 370 iron ingots, 4 raw gold blocks as 120 gold, 16 diamond ore as 32 diamonds, and 32 ash as the
   Remaker's nuggets, in about six minutes; `/eternalblade2 home count <item>` reads the network's count of anything.
+- **The factory floor** *(built)*: Super Factory Manager running it all, its managers and programs moving goods
+  between the network and the machines. Three lines of machines are built into the back wall as in the ore works, each
+  machine on a slim Advanced Interface behind a steel facade. Each Interface carries an FE Card, powering its machine,
+  keeps a stack of what that machine takes from the network ready for it (leaving the network a reserve), and takes
+  back what it makes until the network has its limit of it; between the Interfaces and the machines, and from machine
+  to machine, nothing moves but by SFM. Three Factory Managers stand at a desk in the room, stools before them, one
+  for each line, each running its line's program from a disk (open one to read it: every step is commented); SFM cable
+  joins them to every Interface and machine, inside the wall and, from the desk to the wall, under the floor behind
+  facades of the floor's own planks. The stoneworks: cobblestone crushed to gravel, the gravel to sand, the sand
+  smelted to glass; cobblestone smelted to stone, the stone to smooth stone; clay fired to bricks; cobbled deepslate
+  to deepslate. The woodworks: oak, spruce and dark oak logs sawn to planks (the sawdust kept), oak planks to sticks,
+  oak logs charred to charcoal. The alloy works, Mekanism's parts: diamonds enriched and obsidian milled, a few at a
+  time and only while little is waiting; copper infused with redstone to infused alloy, that with enriched diamond to
+  reinforced alloy; obsidian dust refined with enriched diamond, and reinforced alloy made atomic with it; osmium
+  infused with redstone to basic control circuits. The network's limits (16,384 of each building material, 8,192 of
+  each part) and reserves (1,024 cobblestone, 1,000 diamonds, and so on) are drafts. Every machine carries eight speed
+  and eight energy upgrades. In game, in six minutes: about 4,000 to 5,000 more each of glass, smooth stone and
+  deepslate, 6,000 to 10,000 more planks of each kind until each stopped at its 16,384, infused alloy and circuits up
+  to their 8,192, reinforced and atomic alloy coming slowly, and cobblestone stopping at its reserve.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   The lawns aren't warded yet: that's the MFFS field.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
@@ -971,45 +990,41 @@ hotbar as the player walks in. What's there now:
   for the player's own). That's how each room's machines will join: their pattern providers, interfaces and importers
   set against the room's client, power from the Flux Point beside it. Advanced wireless keeps the chunks round each
   hub and client loaded, so the house keeps running while the player is away in the Fold, as intended (John's call).
-  Still to come, room by room: each room's machines (the factory floor, the lab, the armory, the travel hall's
-  waystones, the wards and the observatory), the trophies, the stables and pens, the two new mods, and Ada at her desk
-  with a word for each room. ## Living in the Fold ### Eternal animals Creatures the unmaking couldn't finish, each
-  feeding a resource loop. | Animal | Where | What it gives | |---|---|---| | Ashgrazer | Ashen Reach | Meat and
-  ashwool | | Glassback | Ashen Reach, the Glow | Crystal shell shards: glass and silicon | | Lanternmoth | The
-  Lightless | Glowstone dust; fed, it lights your way | | Tideskate | The Static Sea | A ray you can ride across the
-  sea | | Cinder goat | The Cinderfields | Fireproof hide and milk | | Stormfinch | The Endless Gale | Feathers;
-  flocks flee before storms, an early warning | ### Salvage instead of mining There's no overworld to mine. Each biome
-  has some ore, and ruins and enemies give unmade ash, which the Drowned Foundry's Remaker turns back into materials:
-  Entropy's unmaking, run backwards. Each fortress's stored goods are a head start, not the whole economy. ### Food
-  The player arrives with nothing to eat. Early food is hunting the Fold's animals. Once power is back, the Eternal
-  Crown's MekaSuit Nutritional Infusion Unit can feed them from nutritional paste. ## How it's built ### The companion
-  mod `mod/` holds the companion mod, *Eternal Blade 2 Core* (mod ID `eternalblade2`). It starts from the first pack's
-  companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and leaving the rest:
-- Kept: the Eternal Armor, the Eternal Blade and the Eternium Paxel, the Relics (through the Crown), gear power, the
-  telling screen, the music and stings, and the quest and text tools. Entropy's constructs come later, as the
-  rank-and-file enemies.
-- Left: the vaults, Halcyon, the Breach, the Eternal Forge, the dig sites and the chapter content.
-
-### Building it in order
-
-1. **Foundation:** this document, the pack skeleton and the companion mod skeleton. *Done.*
-2. **The starting kit:** the gear, ported, and the empty start (drained gear, cracked Relic Core). *Done.*
-3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
-   the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
-   Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
-   Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, the Sealed
-   Garden and its Gardener, the Endless Gale, the Menagerie and its Beastmaster, the Lightless, the Bastion and its
-   Siegebreaker, the Shattered Heights, the Waystation and its Wayfinder, the Seam, and the Signal Spire and its Herald
-   are built too: every biome and fortress of step 4.
-4. The remaining biomes, fortresses, generals and animals, in fortress order.
-5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
-   the scaling), then each general's trial, in fortress order. *Built: the pieces, and all nine generals' trials; still to try with a team.*
-6. **The Cores and the vaults.**
-7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
-8. **Home:** the dimension and Eternal Hall, room by room, and Ada. *Started: the dimension and the house.*
-
-### To check early
-
+  Still to come, room by room: each room's machines ( the lab, the armory, the travel hall's waystones, the wards and
+  the observatory), the trophies, the stables and pens, the two new mods, and Ada at her desk with a word for each
+  room. ## Living in the Fold ### Eternal animals Creatures the unmaking couldn't finish, each feeding a resource
+  loop. | Animal | Where | What it gives | |---|---|---| | Ashgrazer | Ashen Reach | Meat and ashwool | | Glassback |
+  Ashen Reach, the Glow | Crystal shell shards: glass and silicon | | Lanternmoth | The Lightless | Glowstone dust;
+  fed, it lights your way | | Tideskate | The Static Sea | A ray you can ride across the sea | | Cinder goat | The
+  Cinderfields | Fireproof hide and milk | | Stormfinch | The Endless Gale | Feathers; flocks flee before storms, an
+  early warning | ### Salvage instead of mining There's no overworld to mine. Each biome has some ore, and ruins and
+  enemies give unmade ash, which the Drowned Foundry's Remaker turns back into materials: Entropy's unmaking, run
+  backwards. Each fortress's stored goods are a head start, not the whole economy. ### Food The player arrives with
+  nothing to eat. Early food is hunting the Fold's animals. Once power is back, the Eternal Crown's MekaSuit
+  Nutritional Infusion Unit can feed them from nutritional paste. ## How it's built ### The companion mod `mod/` holds
+  the companion mod, *Eternal Blade 2 Core* (mod ID `eternalblade2`). It starts from the first pack's companion mod
+  (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and leaving the rest: - Kept: the Eternal Armor, the
+  Eternal Blade and the Eternium Paxel, the Relics (through the Crown), gear power, the telling screen, the music and
+  stings, and the quest and text tools. Entropy's constructs come later, as the rank-and-file enemies. - Left: the
+  vaults, Halcyon, the Breach, the Eternal Forge, the dig sites and the chapter content. ### Building it in order 1.
+  **Foundation:** this document, the pack skeleton and the companion mod skeleton. *Done.* 2. **The starting kit:**
+  the gear, ported, and the empty start (drained gear, cracked Relic Core). *Done.* 3. **A playable slice:** the
+  opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and the Hoard. If the empty-
+  gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen Reach and the Blight, the
+  Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the Drowned Foundry, with its
+  Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, the Sealed Garden and its Gardener,
+  the Endless Gale, the Menagerie and its Beastmaster, the Lightless, the Bastion and its Siegebreaker, the Shattered
+  Heights, the Waystation and its Wayfinder, the Seam, and the Signal Spire and its Herald are built too: every biome
+  and fortress of step 4. 4. The remaining biomes, fortresses, generals and animals, in fortress order. 5. **The
+  trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending, the
+  scaling), then each general's trial, in fortress order. *Built: the pieces, and all nine generals' trials; still to
+  try with a team.* 6. **The Cores and the vaults.** 7. **The way out:** the gate's pylons and battery, the Remnant
+  and the last stand, and the ending. 8. **Home:** the dimension and Eternal Hall, room by room, and Ada. *Started:
+  the dimension and the house.* ### To check early Iron Vault 0.8.0 works out a network's lists afresh each time it
+  wants one: its storages every time anything counts, stores or takes, its autocrafters every tick for every idle
+  autocrafter. On a network this size that held the server near half speed (ticks of half a second), so the companion
+  mod keeps the storage lists for half a second and the lists of blocks and autocrafters for the tick (a mixin); with
+  it the hall runs at full speed (P95 about 40 ms). A stopgap until Iron Vault keeps them itself **(to confirm)**.
 - ~~How Iron Vault stores what's on its drives.~~ In world data, so the companion mod fills each disk as it builds the
   Hoard.
 - Whether building the fortresses in creative and saving them as structure files beats building them in code (as the

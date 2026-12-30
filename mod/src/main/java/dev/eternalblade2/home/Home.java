@@ -103,6 +103,7 @@ public final class Home {
         ServerRoom.stock(c);
         Glasshouse.plant(c);
         OreWorks.run(c);
+        FactoryFloor.run(c);
         formAt = c;
         formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);
