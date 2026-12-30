@@ -939,8 +939,8 @@ hotbar as the player walks in. What's there now:
   hub of its own: the ore works, the factory floor, the lab, the armory, the glasshouse and the four spare rooms (the
   other twelve hubs wait for the player's own). That's how each room's machines will join: their pattern providers,
   interfaces and importers set against the room's client, power from the Flux Point beside it. Advanced wireless keeps
-  the chunks round each hub and client loaded, so the house keeps running while the player is away in the Fold
-  **(to confirm)**.
+  the chunks round each hub and client loaded, so the house keeps running while the player is away in the Fold, as
+  intended (John's call).
 
 Still to come, room by room: each room's machines (the ore works, the factory floor, the lab, the armory, the travel
 hall's waystones, the wards and the observatory), the trophies, the stables and pens, the two new mods, and Ada at her
