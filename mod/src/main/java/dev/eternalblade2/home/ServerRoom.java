@@ -37,28 +37,35 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.properties.AttachFace;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
 /**
- * Eternal Hall's server room, the cellar under the back range (DESIGN.md, "Home"): a full Iron Vault network. At the
- * back, thirty-six advanced disk drives racked either side of the Creative Power Cell, every bay holding a cosmic disk
- * (Iron Vault's largest: room without end, near enough); in the middle, a console of terminals and the wireless hub;
- * along the front, a wall of twenty-four advanced autocrafters carrying patterns for what the house uses ({@link #PATTERNS}),
- * with room for the player's own,
- * built from the game's own recipes so each one crafts. The network starts stocked: every pattern's ingredients, and
- * the stores a player home from the Fold would have laid by ({@link #STORES}); the amounts are drafts.
+ * Eternal Hall's server room (DESIGN.md, "Home"): a data center under the courtyard, on a full Iron Vault network.
+ * The cellar under the back range is its operations floor, a console of terminals facing a glass wall; an iron
+ * security door in the glass opens on the data hall, white and brightly lit, where rows of racks stand either side of
+ * a central aisle: advanced disk drives on one side, every bay holding a cosmic disk (Iron Vault's largest), and
+ * advanced autocrafters on the other, carrying patterns for what the house uses ({@link #PATTERNS}), built from the
+ * game's own recipes so each one crafts, with room for the player's own. A Creative Power Cell runs it all. The network
+ * starts stocked: every pattern's ingredients, and the stores a player home from the Fold would have laid by
+ * ({@link #STORES}); the amounts are drafts.
  */
 public final class ServerRoom {
-    /** The racks: drives three high in these columns of the back wall, either side of the power cell. */
-    private static final int[] DRIVE_X = {-14, -13, -12, -11, -10, -9, 9, 10, 11, 12, 13, 14};
-    private static final int RACK = 3;
-    /** The autocrafters: two high in these columns of the front wall. */
-    private static final int[] CRAFTER_X = {-14, -13, -12, -11, -10, -9, 9, 10, 11, 12, 13, 14};
-    private static final int FLOOR = Hall.CELLAR, Y = Hall.CELLAR + 1, BACK = Hall.DEPTH - 1, FRONT = Hall.DEPTH - Hall.RANGE + 1, CONSOLE = 50;
-    /** The console, left to right as a player faces it. */
-    private static final String[] CONSOLE_DEVICES = {"terminal", "crafting_terminal", "pattern_terminal", "universal_terminal",
-            "crafting_status_terminal", "pattern_access_terminal", "advanced_wireless_hub"};
+    /** The data hall, inside its walls (local): under the courtyard, the glass wall along its back. */
+    private static final int HALL_X = Hall.WING - 1, HALL_Z0 = Hall.RANGE + 1, GLASS = Hall.DEPTH - Hall.RANGE;
+    private static final int FLOOR = Hall.CELLAR, Y = Hall.CELLAR + 1, CEILING = -1, RACK = 3;
+    /** The rows of racks: each a pair of columns back to back, from {@link #ROW_Z0} to {@link #ROW_Z1}. */
+    private static final int[][] DRIVE_ROWS = {{4, 5}, {9, 10}, {14, 15}}, CRAFTER_ROWS = {{-5, -4}, {-10, -9}, {-15, -14}};
+    private static final int ROW_Z0 = 17, ROW_Z1 = 36, TRUNK_Z = 26;
+    /** The operations floor's console, facing the glass, and the power cell against its back wall. */
+    private static final int CONSOLE = GLASS + 3, BACK = Hall.DEPTH - 1;
+    /** The console, left to right as a player at it faces the glass. */
+    private static final String[] CONSOLE_DEVICES = {"advanced_wireless_hub", "pattern_access_terminal", "crafting_status_terminal",
+            "universal_terminal", "pattern_terminal", "crafting_terminal", "terminal"};
     private static final String DISK = "ironvault:cosmic_storage_disk";
 
     /**
@@ -114,32 +121,89 @@ public final class ServerRoom {
         return state == null ? Blocks.AIR.defaultBlockState() : state;
     }
 
-    /** The machines, placed (home/Hall's one pass): each on a cable sunk in the floor, the cables joined below it. */
+    private static final BlockState WHITE = Blocks.WHITE_CONCRETE.defaultBlockState(), GREY = Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState();
+    private static final BlockState LIGHT = Blocks.SEA_LANTERN.defaultBlockState(), CAP = Blocks.IRON_BLOCK.defaultBlockState();
+
+    /** The data center, built (home/Hall's one pass, after the cellar): the hall dug, the glass and door, the racks, the console. */
     static void build(Canvas c) {
         BlockState cable = block("ironvault:cable");
-        BlockState drive = Canvas.facing(block("ironvault:advanced_disk_drive"), c.front);
-        BlockState crafter = Canvas.facing(block("ironvault:advanced_autocrafter"), c.back);
-        for (int x : DRIVE_X) {
-            for (int y = Y; y < Y + RACK; y++) c.set(x, y, BACK, drive);
-            c.set(x, FLOOR, BACK, cable);
+        // The data hall, dug under the courtyard: white walls, a pale tiled floor, a ceiling of light.
+        for (int x = -HALL_X - 1; x <= HALL_X + 1; x++) {
+            for (int z = HALL_Z0 - 1; z <= GLASS; z++) {
+                boolean wall = Math.abs(x) == HALL_X + 1 || z == HALL_Z0 - 1;
+                for (int y = FLOOR; y <= CEILING; y++) {
+                    if (y == FLOOR) c.set(x, y, z, floor(x, z));
+                    else if (y == CEILING) c.set(x, y, z, wall ? WHITE : ceiling(x, z));
+                    else c.set(x, y, z, wall ? WHITE : Blocks.AIR.defaultBlockState());
+                }
+            }
+        }
+        // The operations floor (the cellar under the back range) made to match.
+        for (int x = -Hall.HALF + 1; x < Hall.HALF; x++) {
+            for (int z = GLASS + 1; z < Hall.DEPTH; z++) {
+                c.set(x, FLOOR, z, floor(x, z));
+                c.set(x, CEILING, z, ceiling(x, z));
+            }
+        }
+        // The glass wall, posts every four, and the security door in the middle: iron, with a button either side.
+        for (int x = -HALL_X; x <= HALL_X; x++) {
+            boolean post = Math.abs(x) == 1 || Math.abs(x) % 4 == 1;
+            for (int y = Y; y < CEILING; y++) c.set(x, y, GLASS, post ? GREY : Blocks.GLASS.defaultBlockState());
+        }
+        BlockState door = Blocks.IRON_DOOR.defaultBlockState().setValue(DoorBlock.FACING, c.front);
+        c.set(0, Y, GLASS, door.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
+        c.set(0, Y + 1, GLASS, door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
+        BlockState button = Blocks.POLISHED_BLACKSTONE_BUTTON.defaultBlockState().setValue(ButtonBlock.FACE, AttachFace.WALL);
+        c.set(1, Y + 1, GLASS - 1, button.setValue(ButtonBlock.FACING, c.front));
+        c.set(1, Y + 1, GLASS + 1, button.setValue(ButtonBlock.FACING, c.back));
+        c.set(0, Y + 2, GLASS, LIGHT);
+        // The racks: drives on the right of the aisle, autocrafters on the left, each row capped in iron at both ends
+        // with a light on top, and sunk on a cable.
+        BlockState drive = block("ironvault:advanced_disk_drive"), crafter = block("ironvault:advanced_autocrafter");
+        for (int[] row : DRIVE_ROWS) rack(c, row, drive, cable);
+        for (int[] row : CRAFTER_ROWS) rack(c, row, crafter, cable);
+        // The console, facing the glass, and the power cell against the back wall.
+        for (int i = 0; i < CONSOLE_DEVICES.length; i++) {
+            int x = i - CONSOLE_DEVICES.length / 2;
+            c.set(x, Y, CONSOLE, Canvas.facing(block("ironvault:" + CONSOLE_DEVICES[i]), c.back));
+            c.set(x, FLOOR, CONSOLE, cable);
         }
         c.set(0, Y, BACK, block("ironvault:creative_power_cell"));
         c.set(0, FLOOR, BACK, cable);
-        for (int x : CRAFTER_X) {
-            for (int y = Y; y < Y + 2; y++) c.set(x, y, FRONT, crafter);
-            c.set(x, FLOOR, FRONT, cable);
-        }
-        for (int i = 0; i < CONSOLE_DEVICES.length; i++) {
-            int x = i - CONSOLE_DEVICES.length / 2;
-            c.set(x, Y, CONSOLE, Canvas.facing(block("ironvault:" + CONSOLE_DEVICES[i]), c.front));
-            c.set(x, FLOOR, CONSOLE, cable);
-        }
-        // The runs under the floor: along the racks, the console and the autocrafters, and one down the middle joining them.
+        for (int x = -1; x <= 1; x += 2) for (int y = Y; y < CEILING; y++) c.set(x, y, BACK, LIGHT);
+        // The trunk under the floor: across the rows, up the aisle, under the console, to the power cell.
         int run = FLOOR - 1;
-        c.fill(-14, run, BACK, 14, run, BACK, cable);
-        c.fill(-14, run, FRONT, 14, run, FRONT, cable);
+        c.fill(-HALL_X, run, TRUNK_Z, HALL_X, run, TRUNK_Z, cable);
+        c.fill(0, run, TRUNK_Z, 0, run, BACK, cable);
         c.fill(-CONSOLE_DEVICES.length / 2, run, CONSOLE, CONSOLE_DEVICES.length / 2, run, CONSOLE, cable);
-        c.fill(0, run, FRONT, 0, run, BACK, cable);
+    }
+
+    /** A pair of rack rows back to back, each machine facing its aisle, a cable under each column, iron end caps. */
+    private static void rack(Canvas c, int[] row, BlockState machine, BlockState cable) {
+        for (int i = 0; i < 2; i++) {
+            int x = row[i];
+            BlockState facing = Canvas.facing(machine, i == 0 ? c.left : c.right);
+            for (int z = ROW_Z0; z <= ROW_Z1; z++) {
+                for (int y = Y; y < Y + RACK; y++) c.set(x, y, z, facing);
+                c.set(x, Y + RACK, z, GREY);
+                c.set(x, FLOOR, z, cable);
+            }
+            for (int z : new int[] {ROW_Z0 - 1, ROW_Z1 + 1}) {
+                for (int y = Y; y < Y + RACK; y++) c.set(x, y, z, CAP);
+                c.set(x, Y + RACK, z, LIGHT);
+            }
+        }
+    }
+
+    /** The floor: pale grey tiles, white down the aisles. */
+    private static BlockState floor(int x, int z) {
+        boolean aisle = Math.abs(x) <= 1 || z == GLASS - 3 || z == ROW_Z0 - 3 || z > GLASS && z == CONSOLE + 1;
+        return aisle ? WHITE : GREY;
+    }
+
+    /** The ceiling: white, a light every third block. */
+    private static BlockState ceiling(int x, int z) {
+        return Math.floorMod(x, 3) == 0 && Math.floorMod(z, 3) == 0 ? LIGHT : WHITE;
     }
 
     /** The network switched on and stocked, once placed: disks in every bay, patterns in the autocrafters. */
@@ -160,45 +224,50 @@ public final class ServerRoom {
         }
         List<Map.Entry<Item, Long>> left = new ArrayList<>(stores.entrySet());
         DiskSavedData files = DiskSavedData.get(server);
-        for (int x : DRIVE_X) {
-            for (int y = Y; y < Y + RACK; y++) {
-                if (!(level.getBlockEntity(c.pos(x, y, BACK)) instanceof DiskDriveBlockEntity drive)) continue;
-                Container bays = drive.getDisks();
-                for (int slot = 0; slot < bays.getContainerSize(); slot++) {
-                    ItemStack stack = new ItemStack(diskItem);
-                    if (!left.isEmpty()) {
-                        // The stores go on the first disks; the rest are left empty, for whatever comes home next.
-                        UUID id = UUID.randomUUID();
-                        stack.set(ModComponents.DISK_ID.get(), id);
-                        DiskInventory inventory = files.getOrCreate(id);
-                        while (!left.isEmpty()) {
-                            Map.Entry<Item, Long> next = left.get(0);
-                            long took = inventory.insert(ItemResource.of(next.getKey()), next.getValue(), disk.capacity(), disk.maxTypes(), false);
-                            if (took < next.getValue()) {
-                                next.setValue(next.getValue() - took);
-                                break;
-                            }
-                            left.remove(0);
+        for (BlockPos at : machines(c, DRIVE_ROWS)) {
+            if (!(level.getBlockEntity(at) instanceof DiskDriveBlockEntity drive)) continue;
+            Container bays = drive.getDisks();
+            for (int slot = 0; slot < bays.getContainerSize(); slot++) {
+                ItemStack stack = new ItemStack(diskItem);
+                if (!left.isEmpty()) {
+                    // The stores go on the first disks; the rest are left empty, for whatever comes home next.
+                    UUID id = UUID.randomUUID();
+                    stack.set(ModComponents.DISK_ID.get(), id);
+                    DiskInventory inventory = files.getOrCreate(id);
+                    while (!left.isEmpty()) {
+                        Map.Entry<Item, Long> next = left.get(0);
+                        long took = inventory.insert(ItemResource.of(next.getKey()), next.getValue(), disk.capacity(), disk.maxTypes(), false);
+                        if (took < next.getValue()) {
+                            next.setValue(next.getValue() - took);
+                            break;
                         }
+                        left.remove(0);
                     }
-                    bays.setItem(slot, stack);
                 }
-                drive.setChanged();
+                bays.setItem(slot, stack);
             }
+            drive.setChanged();
         }
         files.setDirty();
         int next = 0;
-        for (int x : CRAFTER_X) {
-            for (int y = Y; y < Y + 2; y++) {
-                if (!(level.getBlockEntity(c.pos(x, y, FRONT)) instanceof AutocrafterBlockEntity crafter)) continue;
-                Container slots = crafter.getPatterns();
-                int open = Math.min(crafter.unlockedPatterns(), slots.getContainerSize());
-                for (int slot = 0; slot < open && next < patterns.size(); slot++) slots.setItem(slot, encoded(patterns.get(next++)));
-                crafter.setChanged();
-            }
+        for (BlockPos at : machines(c, CRAFTER_ROWS)) {
+            if (!(level.getBlockEntity(at) instanceof AutocrafterBlockEntity crafter)) continue;
+            Container slots = crafter.getPatterns();
+            int open = Math.min(crafter.unlockedPatterns(), slots.getContainerSize());
+            for (int slot = 0; slot < open && next < patterns.size(); slot++) slots.setItem(slot, encoded(patterns.get(next++)));
+            crafter.setChanged();
         }
         if (next < patterns.size()) EternalBlade2.LOGGER.warn("The server room's autocrafters only had room for {} of {} patterns", next, patterns.size());
         NetworkManager.invalidate(level);
+    }
+
+    /** Every machine in some rows, nearest the glass first and from the bottom up. */
+    private static List<BlockPos> machines(Canvas c, int[][] rows) {
+        List<BlockPos> machines = new ArrayList<>();
+        for (int z = ROW_Z1; z >= ROW_Z0; z--) {
+            for (int[] row : rows) for (int x : row) for (int y = Y; y < Y + RACK; y++) machines.add(c.pos(x, y, z));
+        }
+        return machines;
     }
 
     private static Optional<Item> item(String id) {

@@ -918,19 +918,20 @@ hotbar as the player walks in. What's there now:
   Placed in code, Mekanism's machines start with every side switched off, so the build sets the cubes and the tank to
   push out of their fronts, and forms the turbine and the reactor a moment after building them (a multiblock otherwise
   waits for one of its blocks to change); the log says why if one won't form.
-- **The server room** *(built)*: the cellar holds a full Iron Vault network on a Creative Power Cell. Along the back
-  wall, thirty-six advanced disk drives racked three high, every bay holding a cosmic disk, Iron Vault's largest (720
-  disks, about twelve billion items): Iron Vault has no creative disk, so this is room without end near enough; a
-  creative disk added to Iron Vault itself is still **(to confirm)**. In the middle, a console: a terminal, crafting,
-  pattern, universal, crafting status and pattern access terminals, and an advanced wireless hub (for wireless
-  terminals anywhere in the house). Along the front wall, twenty-four advanced autocrafters carrying 63 patterns,
-  each worked out from the game's own recipe so it crafts, with room for the player's own: Mystical Agriculture's
-  essences turned back into what they grew (iron, gold, diamond, osmium, tin, steel, uranium and the rest: the
-  glasshouse's harvest, once it's piped in), the house's own stone, wood and fittings (quartz bricks, deepslate,
-  dark oak, glass panes, lanterns, chains), and its machines' parts (steel casings, control circuits, cables, Iron
-  Vault cable, disks and patterns, Flux plugs and points). The network starts stocked: plenty of every pattern's
-  ingredients, and the stores a player home from the Fold would have laid by (metals, gems, stone, wood, food;
-  amounts drafts).
+- **The server room** *(built)*: a data center under the courtyard, on a full Iron Vault network run by a Creative
+  Power Cell, bright and white (concrete walls, a pale tiled floor, a ceiling of lights). The cellar under the back
+  range is its operations floor: a console of terminals (plain, crafting, pattern, universal, crafting status,
+  pattern access) and an advanced wireless hub, facing a glass wall; an iron security door in the glass, a button
+  either side, opens on the data hall, 39 by 31, where rows of racks three high stand either side of a central aisle,
+  capped in iron with lights on top. On one side, six rows of advanced disk drives, 360 of them, every bay holding a
+  cosmic disk, Iron Vault's largest: 7,200 disks, about 120 billion items. Iron Vault has no creative disk, so this is
+  room without end near enough; a creative disk added to Iron Vault itself is still **(to confirm)**. On the other,
+  six rows of advanced autocrafters, 360 of them, carrying 63 patterns, each worked out from the game's own recipe so
+  it crafts, with all the room in the world for the player's own: Mystical Agriculture's essences turned back into
+  what they grew (iron, gold, diamond, osmium, tin, steel, uranium and the rest: the glasshouse's harvest, once it's
+  piped in), the house's own stone, wood and fittings, and its machines' parts. The network starts stocked: plenty of
+  every pattern's ingredients, and the stores a player home from the Fold would have laid by (metals, gems, stone,
+  wood, food; amounts drafts). It costs the server nothing to speak of standing idle.
 
 Still to come, room by room: each room's machines (the ore works, the factory floor, the lab, the armory, the travel
 hall's waystones, the wards and the observatory), the trophies, the stables and pens, the two new mods, and Ada at her

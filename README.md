@@ -31,8 +31,9 @@ Opening it starts the last stand against the Remnant, a patchwork of every gener
 gate's light, three stages of it. When it's gone, walking into the gate's light plays the ending and takes the player
 home, an ordinary overworld, to Eternal Hall: a great house round a courtyard with a glasshouse behind it, built and
 planted, its power hall running (a turbine and a fusion reactor before a bank of creative energy cubes, carried
-through the house by a Flux network), and its server room, an Iron Vault network of 720 cosmic disks and two dozen
-autocrafters, stocked; its other rooms waiting for their machines.
+through the house by a Flux network), and its server room, a data center under the courtyard: behind a glass wall and
+a security door, rows of racks of drives full of cosmic disks and rows of autocrafters, on an Iron Vault network that
+starts stocked; its other rooms waiting for their machines.
 
 ## How this repo works
 

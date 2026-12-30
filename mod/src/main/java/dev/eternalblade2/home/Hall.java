@@ -28,8 +28,9 @@ import net.minecraft.world.level.block.state.properties.Property;
  * bedrooms off a corridor on the top floor. The west wing is the power hall, two floors high; the east wing the lab,
  * with the armory over it. The back range holds the ore works, the kitchen and dining hall and the factory floor, then
  * the library, Ada's study and a spare room, then the long gallery the length of the top floor; the server room is the
- * cellar under it. A stair hall at the back of each wing climbs from the cellar to the top floor. This is the house;
- * each room's machines come in later steps (drafts, as is the plan of rooms).
+ * operations floor of the data center under the courtyard (home/ServerRoom). A stair hall at the back of each wing
+ * climbs from the cellar to the top floor. This is the house; each room's machines come in later steps (drafts, as is
+ * the plan of rooms).
  */
 public final class Hall {
     public static final int HALF = 32, DEPTH = 56, RANGE = 12, WING = 20, INNER = 12, STAIRS = 37;
@@ -45,7 +46,7 @@ public final class Hall {
     private static final BlockState TILES = Blocks.DEEPSLATE_TILES.defaultBlockState();
     private static final BlockState GROUND_FLOOR = Blocks.DARK_OAK_PLANKS.defaultBlockState();
     private static final BlockState UPPER_FLOOR = Blocks.SPRUCE_PLANKS.defaultBlockState();
-    private static final BlockState CELLAR_WALL = Blocks.DEEPSLATE_BRICKS.defaultBlockState();
+    private static final BlockState CELLAR_WALL = Blocks.WHITE_CONCRETE.defaultBlockState();
     private static final BlockState GLASS = Blocks.GLASS.defaultBlockState();
     private static final BlockState BRICK = Blocks.STONE_BRICKS.defaultBlockState();
     private static final BlockState AIR = Blocks.AIR.defaultBlockState();
@@ -63,7 +64,7 @@ public final class Hall {
     /** Every room; the first that holds a place names it. */
     public static final List<Room> ROOMS = List.of(
             new Room("stair_hall", -31, -21, -6, 20, 38, 43), new Room("stair_hall", 21, 31, -6, 20, 38, 43),
-            new Room("server_room", -31, 31, -6, -1, 45, 55),
+            new Room("server_room", -31, 31, -6, -1, 45, 55), new Room("data_hall", -19, 19, -6, -2, 13, 43),
             new Room("gate_room", -31, -13, 1, 13, 1, 11), new Room("great_hall", -11, 11, 1, 13, 1, 11),
             new Room("travel_hall", 13, 31, 1, 6, 1, 11), new Room("map_room", 13, 31, 8, 13, 1, 11),
             new Room("bedroom", -31, -23, 15, 20, 1, 7), new Room("bedroom", -21, -13, 15, 20, 1, 7),
@@ -205,7 +206,7 @@ public final class Hall {
                 boolean edge = !underground(x + 1, z) || !underground(x - 1, z) || !underground(x, z + 1) || !underground(x, z - 1)
                         || z == DEPTH - RANGE;
                 for (int y = CELLAR; y < 0; y++) {
-                    c.set(x, y, z, y == CELLAR ? Blocks.POLISHED_DEEPSLATE.defaultBlockState() : edge ? CELLAR_WALL : AIR);
+                    c.set(x, y, z, y == CELLAR ? Blocks.LIGHT_GRAY_CONCRETE.defaultBlockState() : edge ? CELLAR_WALL : AIR);
                 }
             }
         }
