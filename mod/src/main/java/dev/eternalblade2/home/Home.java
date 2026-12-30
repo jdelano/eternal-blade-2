@@ -100,6 +100,7 @@ public final class Home {
         for (Entity entity : home.getEntitiesOfClass(Entity.class, AABB.encapsulatingFullBlocks(a, b), e -> !(e instanceof Player))) entity.discard();
         Hall.build(c);
         site.flux = PowerHall.power(c, site.flux);
+        ServerRoom.stock(c);
         formAt = c;
         formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);
