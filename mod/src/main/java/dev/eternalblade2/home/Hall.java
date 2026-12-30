@@ -113,6 +113,7 @@ public final class Hall {
         PowerHall.build(c);
         ServerRoom.build(c);
         Glasshouse.build(c);
+        OreWorks.build(c);
         lights(c);
         EternalBlade2.LOGGER.info("Built Eternal Hall at {} in {} ms", c.origin, (System.nanoTime() - start) / 1_000_000);
     }

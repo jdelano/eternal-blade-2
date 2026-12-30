@@ -33,7 +33,8 @@ home, an ordinary overworld, to Eternal Hall: a great house round a courtyard wi
 self-harvesting planters grow every crop into the network, its power hall running (a turbine and a fusion reactor
 before a bank of creative energy cubes, carried through the house by a Flux network), and its server room, a data
 center under the courtyard: behind a glass wall and a security door, rows of racks of drives full of cosmic disks and
-rows of autocrafters, on an Iron Vault network that starts stocked; its other rooms waiting for their machines.
+rows of autocrafters, on an Iron Vault network that starts stocked; its ore works running every ore in the network
+through Mekanism's five-times chain and back; its other rooms waiting for their machines.
 
 ## How this repo works
 

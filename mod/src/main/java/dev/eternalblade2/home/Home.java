@@ -102,6 +102,7 @@ public final class Home {
         site.flux = PowerHall.power(c, site.flux);
         ServerRoom.stock(c);
         Glasshouse.plant(c);
+        OreWorks.run(c);
         formAt = c;
         formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);
@@ -190,6 +191,16 @@ public final class Home {
                             context.getSource().sendSuccess(() -> Component.literal(report), false);
                             return 1;
                         }))
+                        .then(Commands.literal("count").then(Commands.argument("item", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(context -> {
+                            ServerLevel home = context.getSource().getServer().getLevel(SteppingOut.HOME);
+                            Canvas c = home == null ? null : built(home);
+                            String id = com.mojang.brigadier.arguments.StringArgumentType.getString(context, "item");
+                            net.minecraft.resources.Identifier key = net.minecraft.resources.Identifier.tryParse(id);
+                            if (c == null || key == null || !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(key)) return 0;
+                            long count = ServerRoom.count(c, net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(key));
+                            context.getSource().sendSuccess(() -> Component.literal(count + " " + id + " in the network"), false);
+                            return (int) Math.min(Integer.MAX_VALUE, count);
+                        })))
                         .then(Commands.literal("dark").executes(context -> {
                             ServerLevel home = context.getSource().getServer().getLevel(SteppingOut.HOME);
                             Canvas c = home == null ? null : built(home);

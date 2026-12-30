@@ -914,6 +914,19 @@ hotbar as the player walks in. What's there now:
   pair of rows carries the power, fed from the Flux network at both ends. At the back, the infusion altar on its ring
   of pedestals, a chest of crystals by it (a master infusion crystal, supremium and insanium essence; drafts). The
   hand-tended beds stay along the sides, every crop ripe on inferium farmland.
+- **The ore works** *(built)*: fed from the network and back into it, on an industrial floor. Three metal lines side
+  by side run Mekanism's processing at its full five times: an Iron Vault exporter feeds each one every ore, raw ore
+  and raw block of the metals Mekanism knows (iron, gold, copper, osmium, tin, lead, uranium) from the network; a
+  chemical dissolution chamber, washer and crystallizer, then ultimate injecting, purifying, crushing, enriching and
+  smelting factories, each machine pushing into the next; and the ingots go back into the network through an
+  interface. Creative tanks over each line give the sulfuric acid, water, hydrogen chloride and oxygen. At the east
+  end, a gem line (an ultimate enriching factory doubling diamond, emerald, redstone, lapis, coal, quartz and fluorite
+  ores) and the Remaker, fed the network's ash and its makings taken back. Every machine carries eight speed and eight
+  energy upgrades; power comes from the Flux network, and the lines join the Iron Vault network through the room's
+  wireless client. Placed in code, Mekanism's machines start with every side switched off and a fluid tank won't pour,
+  so the build sets each machine's sides (in from the one before, out to the one after, gases and water from above)
+  and switches the tanks on. In game: 64 raw iron and 32 iron ore came back as 370 iron ingots, 4 raw gold blocks as
+  120 gold, 16 diamond ore as 32 diamonds; `/eternalblade2 home count <item>` reads the network's count of anything.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   The lawns aren't warded yet: that's the MFFS field.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
@@ -949,9 +962,9 @@ hotbar as the player walks in. What's there now:
   the chunks round each hub and client loaded, so the house keeps running while the player is away in the Fold, as
   intended (John's call).
 
-Still to come, room by room: each room's machines (the ore works, the factory floor, the lab, the armory, the travel
-hall's waystones, the wards and the observatory), the trophies, the stables and pens, the two new mods, and Ada at her
-desk with a word for each room.
+Still to come, room by room: each room's machines (the factory floor, the lab, the armory, the travel hall's
+waystones, the wards and the observatory), the trophies, the stables and pens, the two new mods, and Ada at her desk
+with a word for each room.
 
 ## Living in the Fold
 
