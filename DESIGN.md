@@ -934,7 +934,13 @@ hotbar as the player walks in. What's there now:
   wood, food; amounts drafts). It costs the server nothing to speak of standing idle. It's all one network,
   cabled under the floor (a cable under every rack, a trunk across the rows and up the aisle to the console and the
   power cell), so nothing shows; `/eternalblade2 home network` reports it as the console sees it, and whether every
-  row is on it.
+  row and every room is on it. At the end of the main aisle, facing the door, stands a wall of 21 advanced wireless
+  hubs, and each room that will want the network has an advanced wireless client beside its Flux Point, linked to a
+  hub of its own: the ore works, the factory floor, the lab, the armory, the glasshouse and the four spare rooms (the
+  other twelve hubs wait for the player's own). That's how each room's machines will join: their pattern providers,
+  interfaces and importers set against the room's client, power from the Flux Point beside it. Advanced wireless keeps
+  the chunks round each hub and client loaded, so the house keeps running while the player is away in the Fold
+  **(to confirm)**.
 
 Still to come, room by room: each room's machines (the ore works, the factory floor, the lab, the armory, the travel
 hall's waystones, the wards and the observatory), the trophies, the stables and pens, the two new mods, and Ada at her

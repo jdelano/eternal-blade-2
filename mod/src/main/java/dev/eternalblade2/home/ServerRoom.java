@@ -11,6 +11,8 @@ import dev.ironvault.network.StorageNetwork;
 import dev.ironvault.setup.ModComponents;
 import dev.ironvault.storage.DiskInventory;
 import dev.ironvault.storage.DiskSavedData;
+import dev.ironvault.wireless.WirelessClientBlockEntity;
+import dev.ironvault.wireless.WirelessHubBlockEntity;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -51,7 +53,10 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
  * security door in the glass opens on the data hall, white and brightly lit, where rows of racks stand either side of
  * a central aisle: advanced disk drives on one side, every bay holding a cosmic disk (Iron Vault's largest), and
  * advanced autocrafters on the other, carrying patterns for what the house uses ({@link #PATTERNS}), built from the
- * game's own recipes so each one crafts, with room for the player's own. A Creative Power Cell runs it all. The network
+ * game's own recipes so each one crafts, with room for the player's own. At the end of the aisle stands a wall of
+ * advanced wireless hubs: each room that will want the network has an advanced wireless client beside its Flux Point,
+ * linked to a hub of its own ({@link #CLIENTS}), which its machines join the network through. A Creative Power Cell
+ * runs it all. The network
  * starts stocked: every pattern's ingredients, and the stores a player home from the Fold would have laid by
  * ({@link #STORES}); the amounts are drafts.
  */
@@ -68,6 +73,15 @@ public final class ServerRoom {
     private static final String[] CONSOLE_DEVICES = {"advanced_wireless_hub", "pattern_access_terminal", "crafting_status_terminal",
             "universal_terminal", "pattern_terminal", "crafting_terminal", "terminal"};
     private static final String DISK = "ironvault:cosmic_storage_disk";
+    /** The hub wall: advanced wireless hubs across the far end of the main aisle, three high, these columns wide. */
+    private static final int HUB_HALF = 3;
+    /**
+     * Each room that will want the network, and where its advanced wireless client stands, beside its Flux Point
+     * (home/PowerHall): the room's machines join the network through it, each client linked to a hub of its own.
+     */
+    private static final Map<String, int[]> CLIENTS = clients("ore_works", -21, 1, 55, "factory_floor", 21, 1, 55, "lab", 31, 1, 25,
+            "armory", 31, 8, 25, "glasshouse", -5, 1, Hall.GLASS_Z0 + 1, "spare_room (back)", 21, 8, 55, "spare_room (front)", 1, 15, 1,
+            "spare_room (west)", -31, 15, 25, "spare_room (east)", 31, 15, 25);
 
     /**
      * What the autocrafters craft: "recipe:" an exact recipe (Mystical Agriculture's essences, the glasshouse's harvest
@@ -163,6 +177,16 @@ public final class ServerRoom {
         BlockState drive = block("ironvault:advanced_disk_drive"), crafter = block("ironvault:advanced_autocrafter");
         for (int[] row : DRIVE_ROWS) rack(c, row, drive, cable);
         for (int[] row : CRAFTER_ROWS) rack(c, row, crafter, cable);
+        // The hub wall at the end of the aisle, framed like the racks, and each room's client.
+        BlockState hub = Canvas.facing(block("ironvault:advanced_wireless_hub"), c.back);
+        for (int x = -HUB_HALF - 1; x <= HUB_HALF + 1; x++) {
+            boolean frame = Math.abs(x) > HUB_HALF;
+            for (int y = Y; y < Y + RACK; y++) c.set(x, y, HALL_Z0, frame ? CAP : hub);
+            c.set(x, Y + RACK, HALL_Z0, frame ? LIGHT : GREY);
+            if (!frame) c.set(x, FLOOR, HALL_Z0, cable);
+        }
+        BlockState client = block("ironvault:advanced_wireless_client");
+        for (int[] at : CLIENTS.values()) c.set(at[0], at[1], at[2], client);
         // The console, facing the glass, and the power cell against the back wall.
         for (int i = 0; i < CONSOLE_DEVICES.length; i++) {
             int x = i - CONSOLE_DEVICES.length / 2;
@@ -175,7 +199,8 @@ public final class ServerRoom {
         // The trunk under the floor: across the rows, up the aisle, under the console, to the power cell.
         int run = FLOOR - 1;
         c.fill(-HALL_X, run, TRUNK_Z, HALL_X, run, TRUNK_Z, cable);
-        c.fill(0, run, TRUNK_Z, 0, run, BACK, cable);
+        c.fill(0, run, HALL_Z0, 0, run, BACK, cable);
+        c.fill(-HUB_HALF, run, HALL_Z0, HUB_HALF, run, HALL_Z0, cable);
         c.fill(-CONSOLE_DEVICES.length / 2, run, CONSOLE, CONSOLE_DEVICES.length / 2, run, CONSOLE, cable);
     }
 
@@ -259,7 +284,37 @@ public final class ServerRoom {
             crafter.setChanged();
         }
         if (next < patterns.size()) EternalBlade2.LOGGER.warn("The server room's autocrafters only had room for {} of {} patterns", next, patterns.size());
+        // Each room's client linked to a hub of its own, from the middle of the wall outward; the rest wait for the player's.
+        List<BlockPos> hubs = hubs(c);
+        int i = 0;
+        for (int[] at : CLIENTS.values()) {
+            if (i >= hubs.size()) break;
+            if (level.getBlockEntity(c.pos(at[0], at[1], at[2])) instanceof WirelessClientBlockEntity linked
+                    && level.getBlockEntity(hubs.get(i++)) instanceof WirelessHubBlockEntity hub) {
+                linked.setHub(hub.globalPos());
+            }
+        }
         NetworkManager.invalidate(level);
+    }
+
+    /** The hub wall's hubs, the middle row first, from the aisle outward. */
+    private static List<BlockPos> hubs(Canvas c) {
+        List<BlockPos> hubs = new ArrayList<>();
+        for (int y : new int[] {Y + 1, Y, Y + 2}) {
+            for (int d = 0; d <= HUB_HALF; d++) {
+                hubs.add(c.pos(d, y, HALL_Z0));
+                if (d > 0) hubs.add(c.pos(-d, y, HALL_Z0));
+            }
+        }
+        return hubs;
+    }
+
+    private static Map<String, int[]> clients(Object... entries) {
+        Map<String, int[]> clients = new LinkedHashMap<>();
+        for (int i = 0; i < entries.length; i += 4) {
+            clients.put((String) entries[i], new int[] {(Integer) entries[i + 1], (Integer) entries[i + 2], (Integer) entries[i + 3]});
+        }
+        return clients;
     }
 
     /**
@@ -280,9 +335,14 @@ public final class ServerRoom {
                 }
             }
         }
+        List<String> unlinked = new ArrayList<>();
+        CLIENTS.forEach((room, at) -> {
+            if (!network.contains(c.level, c.pos(at[0], at[1], at[2]))) unlinked.add(room);
+        });
+        String rooms = unlinked.isEmpty() ? "all " + CLIENTS.size() + " rooms' clients on it" : "not yet on it: " + String.join(", ", unlinked);
         return network.size() + " blocks on the console's network, " + (network.hasCreativePower() ? "on creative power" : network.isPowered() ? "powered" : "unpowered")
                 + "; " + network.storages().size() + " storages, " + network.autocrafters().size() + " autocrafters, " + network.patterns().size()
-                + " patterned items; " + (off.isEmpty() ? "all " + rows + " rows of racks on it" : "rows off it at " + String.join(", ", off));
+                + " patterned items; " + (off.isEmpty() ? "all " + rows + " rows of racks on it" : "rows off it at " + String.join(", ", off)) + "; " + rooms;
     }
 
     /** Every machine in some rows, nearest the glass first and from the bottom up. */
