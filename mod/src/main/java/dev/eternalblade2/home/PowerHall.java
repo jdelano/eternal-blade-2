@@ -49,7 +49,7 @@ public final class PowerHall {
     private static final int[] TANK = {-27, 2, TZ + TW}, TURBINE_PLUG = {-25, 2, TZ + TW};
     /** The Flux Points: one in each room that will want power, on its floor against a wall. */
     static final List<int[]> OUTLETS = List.of(
-            new int[] {4, -6, 55}, new int[] {-22, 1, 55}, new int[] {22, 1, 55}, new int[] {31, 1, 24}, new int[] {31, 8, 24},
+            new int[] {4, -6, 55}, new int[] {22, 1, 55}, new int[] {31, 1, 24}, new int[] {31, 8, 24},
             new int[] {0, 15, 1}, new int[] {-31, 15, 24}, new int[] {31, 15, 24}, new int[] {22, 8, 55}, new int[] {-4, 1, Hall.GLASS_Z0 + 1});
     /** Ada, who owns the network. */
     private static final UUID ADA = UUID.nameUUIDFromBytes("eternalblade2:ada".getBytes());
