@@ -20,6 +20,9 @@ public final class ModEffects {
 
     /** The Glow's light burning through whoever stands in it (fold/GlowSicknessEffect). */
     public static final DeferredHolder<MobEffect, GlowSicknessEffect> GLOW_SICKNESS = EFFECTS.register("glow_sickness", GlowSicknessEffect::new);
+    /** From a Resonator's or an Entropy Blaze's arc: nothing moves (construct/Paralysis). */
+    public static final DeferredHolder<MobEffect, dev.eternalblade2.construct.Paralysis> PARALYSIS = EFFECTS.register("paralysis",
+            dev.eternalblade2.construct.Paralysis::new);
 
     private ModEffects() {}
 }

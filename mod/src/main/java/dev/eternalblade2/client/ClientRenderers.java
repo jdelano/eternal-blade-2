@@ -51,6 +51,14 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.LANTERNMOTH.get(), AnimalRenderers.LanternmothRenderer::new);
         event.registerEntityRenderer(ModEntities.TIDESKATE.get(), AnimalRenderers.TideskateRenderer::new);
         event.registerEntityRenderer(ModEntities.STORMFINCH.get(), AnimalRenderers.StormfinchRenderer::new);
+        event.registerEntityRenderer(ModEntities.ENTROPY_ZOMBIE.get(), dev.eternalblade2.client.construct.EntropyZombieRenderer::new);
+        event.registerEntityRenderer(ModEntities.ENTROPY_SKELETON.get(), dev.eternalblade2.client.construct.EntropySkeletonRenderer::new);
+        event.registerEntityRenderer(ModEntities.ENTROPY_BLAZE.get(), dev.eternalblade2.client.construct.EntropyBlazeRenderer::new);
+        event.registerEntityRenderer(ModEntities.RESONATOR.get(), dev.eternalblade2.client.construct.ResonatorRenderer::new);
+        event.registerEntityRenderer(ModEntities.ENTROPY_BOLT.get(), context -> new SpinningGlowRenderer<>(context,
+                dev.eternalblade2.client.construct.ConstructModels.texture("entropy_bolt"), 0.6F, 20.0F));
+        event.registerEntityRenderer(ModEntities.RESONANT_ARC.get(), context -> new SpinningGlowRenderer<>(context,
+                dev.eternalblade2.client.construct.ConstructModels.texture("resonant_arc"), 1.3F, 50.0F));
         // A seed pod is drawn as the pitcher pod it is, as a thrown item is.
         event.registerEntityRenderer(ModEntities.SEED_POD.get(), context -> new ThrownItemRenderer<>(context, 1.4F, false));
         // Slag is drawn as a small block of magma, as a thrown item is.
@@ -74,6 +82,7 @@ public final class ClientRenderers {
         event.registerLayerDefinition(LanternmothModel.LAYER, LanternmothModel::createLayer);
         event.registerLayerDefinition(TideskateModel.LAYER, TideskateModel::createLayer);
         event.registerLayerDefinition(StormfinchModel.LAYER, StormfinchModel::createLayer);
+        dev.eternalblade2.client.construct.ConstructModels.register(event);
         event.registerLayerDefinition(StokerModel.LAYER, StokerModel::createLayer);
         event.registerLayerDefinition(QuartermasterModel.LAYER, QuartermasterModel::createLayer);
         event.registerLayerDefinition(DrownedSmithModel.LAYER, DrownedSmithModel::createLayer);

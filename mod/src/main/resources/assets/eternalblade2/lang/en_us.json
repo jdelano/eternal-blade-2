@@ -745,5 +745,16 @@
   "item.eternalblade2.cinder_goat_spawn_egg": "Cinder Goat Spawn Egg",
   "item.eternalblade2.stormfinch_spawn_egg": "Stormfinch Spawn Egg",
   "ada.eternalblade2.menagerie.pens": "It was keeping them. Every kind of animal the Fold has left, a pair of each, shut away behind its pens. They're in the pens now. Look after them: they're all there is.",
-  "ada.eternalblade2.fragment.menagerie.pens": "...it was keeping them... the Fold's animals... a pair of each... look after them..."
+  "ada.eternalblade2.fragment.menagerie.pens": "...it was keeping them... the Fold's animals... a pair of each... look after them...",
+  "entity.eternalblade2.entropy_zombie": "Entropy Zombie",
+  "entity.eternalblade2.entropy_skeleton": "Entropy Skeleton",
+  "entity.eternalblade2.entropy_blaze": "Entropy Blaze",
+  "entity.eternalblade2.resonator": "Entropy Resonator",
+  "entity.eternalblade2.entropy_bolt": "Entropy Bolt",
+  "entity.eternalblade2.resonant_arc": "Resonant Arc",
+  "effect.eternalblade2.paralysis": "Paralysis",
+  "item.eternalblade2.entropy_zombie_spawn_egg": "Entropy Zombie Spawn Egg",
+  "item.eternalblade2.entropy_skeleton_spawn_egg": "Entropy Skeleton Spawn Egg",
+  "item.eternalblade2.entropy_blaze_spawn_egg": "Entropy Blaze Spawn Egg",
+  "item.eternalblade2.resonator_spawn_egg": "Entropy Resonator Spawn Egg"
 }

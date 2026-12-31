@@ -15,7 +15,8 @@
   "client": [
     "compat.mekanism.RenderTickHandlerMixin",
     "client.ScreenPanoramaMixin",
-    "compat.trophies.TrophyRendererMixin"
+    "compat.trophies.TrophyRendererMixin",
+    "client.ClientInputAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

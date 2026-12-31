@@ -19,36 +19,39 @@ farms under glass and the Gardener; the Menagerie in the Gale, with its Hostile 
 with the Fold's animals once it falls) and the Beastmaster; the Bastion in the Lightless, with its force field
 machines, its wall sentries and the Siegebreaker; the Waystation hung over the Heights' void, with the Wayfinder and
 the Waystones network it opens between the fortresses; and the Signal Spire in the Seam, with the Herald and the
-transmitter that sends Ada the plans for the way out. The Fold has its eternal animals: Ashgrazers to shear for
-ashwool, Glassbacks that shed crystal shards, Lanternmoths that light your way once fed, Tideskates to ride across the
-Static Sea, fireproof Cinder goats to milk, and Stormfinches whose flocks fly up before a storm's lightning. The
-trials the generals' fights are built round have their shared pieces (wards and their clock, charges and the bank,
-hiders, wanderers, burdens, mending) and a sandbox to try them in, and every general has its trial: the Stoker's
-vents, the Quartermaster's books, the Drowned Smith's rivets, the Crucible Lord's called order, the Gardener's sun
-lamp, the Beastmaster's branded stags, the Siegebreaker's barrage, the Wayfinder's stops and the Herald's broadcast.
-Each general's Core goes to everyone who fought it, and opens its fortress's vault, which wakes the fortress's Relic
-and holds its spoils. A player who missed a fight can call up an echo of its general at the vault, for a Core of their
-own. The way out has begun: once the plans are sent, the gate is laid out in the Signal Spire's hall, nine pylons, one
-from each fortress's work and each lit with its general's Core, and an arch whose battery wants 100,000,000 FE.
-Opening it starts the last stand against the Remnant, a patchwork of every general, held fast and hurt only in the
-gate's light, three stages of it. When it's gone, walking into the gate's light plays the ending and takes the player
-home, an ordinary overworld, to Eternal Hall: a great house round a courtyard with a glasshouse behind it, where 128
-self-harvesting planters grow every crop into the network, its power hall running (a turbine and a fusion reactor
-before a bank of creative energy cubes, carried through the house by a Flux network), and its server room, a data
-center under the courtyard: behind a glass wall and a security door, rows of racks of drives full of cosmic disks and
-rows of autocrafters, on an Iron Vault network that starts stocked; its ore works, a workshop with a wall of machines,
-each on an Iron Vault Interface that powers and feeds it, running every ore in the network through Mekanism's five-
-times chain and back; its factory floor, three lines of machines in a wall run by Super Factory Manager programs,
-keeping the house stocked with stone, glass, planks and Mekanism's alloys and circuits; its lab, two Hostile Neural
-Networks Data Centers running every data model at the top tier; its armory, gear bays with chargepads and a board of
-every MekaSuit module over the Modification Station; its travel hall, a warp plate to every fortress round a waystone
-that brings the player home; its wards, a force field over the house and grounds that lets its people through and
-kills any monster under it; its observatory, a weather station on a tower where storms called up with a weather
-controller can be watched passing by, the dome keeping them off the house; its stables and pens beside the glasshouse,
-a barn of stalls, a pond, an aviary and a moth house for the Fold's eternal animals; its great hall's trophies, a
-figure of each general with the Relic its fall woke, and a long gallery hung with the first pack's story in eleven
-paintings; a library, a kitchen and dining hall, four bedrooms and a map room whose table is a map of your own Fold;
-and Ada, home at last, at her desk in her study, with a word for each room the first time you walk into it.
+transmitter that sends Ada the plans for the way out. Once Ada's relay is lit, Entropy's constructs come out of the
+dark, zombies and skeletons of stone and copper, blazes and jet-packed Resonators whose arcs paralyze, only the
+charged Blade breaking them, and tougher with every general that falls. The Fold has its eternal animals: Ashgrazers
+to shear for ashwool, Glassbacks that shed crystal shards, Lanternmoths that light your way once fed, Tideskates to
+ride across the Static Sea, fireproof Cinder goats to milk, and Stormfinches whose flocks fly up before a storm's
+lightning. The trials the generals' fights are built round have their shared pieces (wards and their clock, charges
+and the bank, hiders, wanderers, burdens, mending) and a sandbox to try them in, and every general has its trial: the
+Stoker's vents, the Quartermaster's books, the Drowned Smith's rivets, the Crucible Lord's called order, the
+Gardener's sun lamp, the Beastmaster's branded stags, the Siegebreaker's barrage, the Wayfinder's stops and the
+Herald's broadcast. Each general's Core goes to everyone who fought it, and opens its fortress's vault, which wakes
+the fortress's Relic and holds its spoils. A player who missed a fight can call up an echo of its general at the
+vault, for a Core of their own. The way out has begun: once the plans are sent, the gate is laid out in the Signal
+Spire's hall, nine pylons, one from each fortress's work and each lit with its general's Core, and an arch whose
+battery wants 100,000,000 FE. Opening it starts the last stand against the Remnant, a patchwork of every general, held
+fast and hurt only in the gate's light, three stages of it. When it's gone, walking into the gate's light plays the
+ending and takes the player home, an ordinary overworld, to Eternal Hall: a great house round a courtyard with a
+glasshouse behind it, where 128 self-harvesting planters grow every crop into the network, its power hall running (a
+turbine and a fusion reactor before a bank of creative energy cubes, carried through the house by a Flux network), and
+its server room, a data center under the courtyard: behind a glass wall and a security door, rows of racks of drives
+full of cosmic disks and rows of autocrafters, on an Iron Vault network that starts stocked; its ore works, a workshop
+with a wall of machines, each on an Iron Vault Interface that powers and feeds it, running every ore in the network
+through Mekanism's five- times chain and back; its factory floor, three lines of machines in a wall run by Super
+Factory Manager programs, keeping the house stocked with stone, glass, planks and Mekanism's alloys and circuits; its
+lab, two Hostile Neural Networks Data Centers running every data model at the top tier; its armory, gear bays with
+chargepads and a board of every MekaSuit module over the Modification Station; its travel hall, a warp plate to every
+fortress round a waystone that brings the player home; its wards, a force field over the house and grounds that lets
+its people through and kills any monster under it; its observatory, a weather station on a tower where storms called
+up with a weather controller can be watched passing by, the dome keeping them off the house; its stables and pens
+beside the glasshouse, a barn of stalls, a pond, an aviary and a moth house for the Fold's eternal animals; its great
+hall's trophies, a figure of each general with the Relic its fall woke, and a long gallery hung with the first pack's
+story in eleven paintings; a library, a kitchen and dining hall, four bedrooms and a map room whose table is a map of
+your own Fold; and Ada, home at last, at her desk in her study, with a word for each room the first time you walk into
+it.
 
 ## How this repo works
 

@@ -128,6 +128,26 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.animal.Stormfinch>> STORMFINCH = ENTITIES.registerEntityType("stormfinch",
             dev.eternalblade2.animal.Stormfinch::new, MobCategory.CREATURE, builder -> builder.sized(0.4F, 0.45F).eyeHeight(0.35F).clientTrackingRange(10));
 
+    /** Entropy's constructs (construct/), DESIGN.md "Entropy's constructs", and what they throw. */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.construct.EntropyZombie>> ENTROPY_ZOMBIE = ENTITIES.registerEntityType(
+            "entropy_zombie", dev.eternalblade2.construct.EntropyZombie::new, MobCategory.MONSTER, builder -> builder.sized(0.6F, 1.95F)
+                    .eyeHeight(1.74F).clientTrackingRange(8));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.construct.EntropySkeleton>> ENTROPY_SKELETON = ENTITIES.registerEntityType(
+            "entropy_skeleton", dev.eternalblade2.construct.EntropySkeleton::new, MobCategory.MONSTER, builder -> builder.sized(0.6F, 1.99F)
+                    .eyeHeight(1.74F).clientTrackingRange(8));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.construct.EntropyBlaze>> ENTROPY_BLAZE = ENTITIES.registerEntityType(
+            "entropy_blaze", dev.eternalblade2.construct.EntropyBlaze::new, MobCategory.MONSTER, builder -> builder.sized(0.6F, 1.8F).fireImmune()
+                    .clientTrackingRange(8));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.construct.Resonator>> RESONATOR = ENTITIES.registerEntityType(
+            "resonator", dev.eternalblade2.construct.Resonator::new, MobCategory.MONSTER, builder -> builder.sized(0.9F, 2.7F).eyeHeight(2.25F)
+                    .fireImmune().clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.construct.EntropyBolt>> ENTROPY_BOLT = ENTITIES.registerEntityType(
+            "entropy_bolt", dev.eternalblade2.construct.EntropyBolt::new, MobCategory.MISC, builder -> builder.sized(0.3125F, 0.3125F).noLootTable()
+                    .clientTrackingRange(4).updateInterval(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.construct.ResonantArc>> RESONANT_ARC = ENTITIES.registerEntityType(
+            "resonant_arc", dev.eternalblade2.construct.ResonantArc::new, MobCategory.MISC, builder -> builder.sized(0.75F, 0.75F).noLootTable()
+                    .fireImmune().clientTrackingRange(8).updateInterval(10));
+
     private ModEntities() {}
 
     public static void register(IEventBus modBus) {
@@ -155,6 +175,10 @@ public final class ModEntities {
             event.put(TIDESKATE.get(), dev.eternalblade2.animal.Tideskate.createAttributes().build());
             event.put(CINDER_GOAT.get(), dev.eternalblade2.animal.CinderGoat.createAttributes().build());
             event.put(STORMFINCH.get(), dev.eternalblade2.animal.Stormfinch.createAttributes().build());
+            event.put(ENTROPY_ZOMBIE.get(), dev.eternalblade2.construct.EntropyZombie.createAttributes().build());
+            event.put(ENTROPY_SKELETON.get(), dev.eternalblade2.construct.EntropySkeleton.createAttributes().build());
+            event.put(ENTROPY_BLAZE.get(), dev.eternalblade2.construct.EntropyBlaze.createAttributes().build());
+            event.put(RESONATOR.get(), dev.eternalblade2.construct.Resonator.createAttributes().build());
         });
     }
 }

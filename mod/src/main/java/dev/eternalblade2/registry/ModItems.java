@@ -128,6 +128,10 @@ public final class ModItems {
     public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> TIDESKATE_SPAWN_EGG = spawnEgg("tideskate", ModEntities.TIDESKATE);
     public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> CINDER_GOAT_SPAWN_EGG = spawnEgg("cinder_goat", ModEntities.CINDER_GOAT);
     public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> STORMFINCH_SPAWN_EGG = spawnEgg("stormfinch", ModEntities.STORMFINCH);
+    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> ENTROPY_ZOMBIE_SPAWN_EGG = spawnEgg("entropy_zombie", ModEntities.ENTROPY_ZOMBIE);
+    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> ENTROPY_SKELETON_SPAWN_EGG = spawnEgg("entropy_skeleton", ModEntities.ENTROPY_SKELETON);
+    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> ENTROPY_BLAZE_SPAWN_EGG = spawnEgg("entropy_blaze", ModEntities.ENTROPY_BLAZE);
+    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> RESONATOR_SPAWN_EGG = spawnEgg("resonator", ModEntities.RESONATOR);
 
     public static final DeferredItem<Item> CHARGE = ITEMS.registerSimpleItem("charge");
     public static final DeferredItem<dev.eternalblade2.trial.BurdenItem> SUN_LAMP = ITEMS.registerItem("sun_lamp",

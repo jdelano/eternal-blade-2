@@ -60,7 +60,26 @@
       }
     ],
     "misc": [],
-    "monster": [],
+    "monster": [
+      {
+        "type": "eternalblade2:entropy_zombie",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 80
+      },
+      {
+        "type": "eternalblade2:entropy_skeleton",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 80
+      },
+      {
+        "type": "eternalblade2:resonator",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 20
+      }
+    ],
     "underground_water_creature": [],
     "water_ambient": [],
     "water_creature": []

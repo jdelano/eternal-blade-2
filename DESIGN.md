@@ -1190,6 +1190,39 @@ tools/gen/animal_art.py).*
   sounds are vanilla ones, pitched to suit. They're kept in the Menagerie's pens once the Beastmaster falls, and at
   home in the stables and pens. The numbers are drafts.
 
+### Entropy's constructs
+
+The Fold's rank-and-file enemies, brought over from The Eternal Blade, where they were built for the Fold but never
+let out: creatures Entropy made out of what it unmade, stone split with its violet light, and copper. *Built
+(construct/; their models and textures from tools/gen/construct_art.py, which draws exactly what the first pack's
+entropy_art.py drew, from John's concept art).*
+
+**They grow with the player's progress** (John's call). Each is made at a **stage**, the number of generals fallen
+when it came (0 to 9), and keeps it: its body runs from half its first-pack body to five-quarters of it, and its hit
+from about a vanilla zombie's to a little under a general's, since this pack's fights are on vanilla's scale, not the
+first pack's (drafts).
+
+| Construct | Out from stage | Body (charged Blade hits), stage 0 to 9 | Hit, stage 0 to 9 | What it does | Drops |
+|---|---|---|---|---|---|
+| Entropy Zombie | 0 | 10,000 to 25,000 (1 to 3) | 5 to 9 | A zombie half turned to stone; fights like one, and the sun doesn't burn it. | Rotten flesh, ash |
+| Entropy Skeleton | 1 | 12,500 to 31,250 (2 to 4) | 6 to 10 | Stone and copper, its right arm a stone blade, so it fights up close. | Bones, copper nuggets, ash |
+| Entropy Blaze | 3 | 15,000 to 37,500 (2 to 4) | 5 to 9 up close, 4 to 8 a bolt, 3 to 6 an arc | Hovers; volleys of four violet bolts that don't burn, and now and then a Resonant Arc. | Copper nuggets, ash |
+| Entropy Resonator | 5 | 25,000 to 62,500 (3 to 7) | 6 to 11 a punch, 3 to 6 an arc | Flies on a jet pack at 16 blocks a second and punches; its forks hum before it throws an arc. | Copper ingots, ash |
+
+- **Only the charged Blade breaks them:** each has a body, as the generals do, and any other hit does at most 20 (an
+  empty Blade's brings Ada's word to charge it). Nothing heals them. Their armour takes a little off a Blade hit, as
+  in the first pack. Their bolts and arcs pass through one another, and none turns on another.
+- **Paralysis:** a Resonant Arc's hit paralyzes for three seconds: nothing moves, jumps, flies, attacks, mines or uses
+  an item, and the player's own keys and clicks are dropped. A shield that blocks the arc blocks it too; another can't
+  take hold while one lasts or for two seconds after.
+- **Where and when:** none comes until Ada's relay is lit (before that the Blade can't be charged, and nothing else
+  breaks them). After that they come out of the dark as monsters do, across the Fold's land (the Ashen Reach, the
+  Blight, the Cinderfields, the Glow, the Gale, the Lightless, the Heights and the Seam; never the Static Sea, nor
+  home), each kind only from its stage, and rarer than the overworld's: one spawn in four that would come does, never
+  more than four within 64 blocks, in ones and twos. Blazes favour the Cinderfields and the Seam, Resonators the
+  Heights and the Seam. Their drops include ash, for the Remaker. In game, at stage 4 with the relay lit, 22 had come
+  within 128 blocks after a minute and a half of midnight; before the limits, 64. The numbers are drafts.
+
 ### Salvage instead of mining
 
 There's no overworld to mine. Each biome has some ore, and ruins and enemies give unmade ash, which the Drowned
@@ -1209,8 +1242,8 @@ Crown's MekaSuit Nutritional Infusion Unit can feed them from nutritional paste.
 companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and leaving the rest:
 
 - Kept: the Eternal Armor, the Eternal Blade and the Eternium Paxel, the Relics (through the Crown), gear power, the
-  telling screen, the music and stings, and the quest and text tools. Entropy's constructs come later, as the
-  rank-and-file enemies.
+  telling screen, the music and stings, and the quest and text tools. Entropy's constructs, as the rank-and-file
+  enemies ([Entropy's constructs](#entropys-constructs)).
 - Left: the vaults, Halcyon, the Breach, the Eternal Forge, the dig sites and the chapter content.
 
 ### Building it in order
