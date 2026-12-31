@@ -934,9 +934,9 @@ hotbar as the player walks in. What's there now:
   to show beside a device would take a facade). Every machine carries eight speed and eight energy upgrades. Placed in
   code, Mekanism's machines start with every side switched off, so the build sets each one's sides (in from the one
   before and from its Interfaces, out to the one after). This needs Iron Vault 0.8.0 (chemical disks and buses; the FE
-  Card is from 0.7.0), a test build from Iron Vault's downloads, until it's released. In game: 64 raw iron and 32 iron
-  ore came back as 370 iron ingots, 4 raw gold blocks as 120 gold, 16 diamond ore as 32 diamonds, and 32 ash as the
-  Remaker's nuggets, in about six minutes; `/eternalblade2 home count <item>` reads the network's count of anything.
+  Card is from 0.7.0). In game: 64 raw iron and 32 iron ore came back as 370 iron ingots, 4 raw gold blocks as 120
+  gold, 16 diamond ore as 32 diamonds, and 32 ash as the Remaker's nuggets, in about six minutes; `/eternalblade2 home
+  count <item>` reads the network's count of anything.
 - **The factory floor** *(built)*: Super Factory Manager running it all, its managers and programs moving goods
   between the network and the machines. Three lines of machines are built into the back wall as in the ore works, each
   machine on a slim Advanced Interface behind a steel facade. Each Interface carries an FE Card, powering its machine,
@@ -981,6 +981,16 @@ hotbar as the player walks in. What's there now:
   Cards in the floor under them, faced as the floor's planks above and below; the station, which only takes power from
   behind, from one in the board behind it, faced as the board. Those cables join the lab's under the floor, and so the
   network.
+- **The travel hall** *(built)*: a way to every fortress back in the Fold. In the middle, a Waystones waystone of
+  sandstone on a square of chiseled quartz, "Eternal Hall", open to everyone, so any waystone in the Fold can bring a
+  player home. Round it, on an ellipse, a warp plate for each of the nine fortresses, each on a square of its
+  fortress's stone (polished blackstone bricks for the Stokehold, prismarine for the Drowned Foundry, end stone for
+  the Waystation, seamstone for the Signal Spire, and so on), a glowing sign naming it, and a shard attuned to the
+  fortress's waystone on the Waystation's network: stand on the plate and you're there, with no XP to pay (Waystones
+  charges only for warps from waystones and warp stones). The plates aren't waystones of their own, so the waystone
+  list stays as it was, with Eternal Hall added. A fortress whose waystone isn't up yet gets its plate unbound (the
+  log says which); by the time the home is reached, every fortress's is. Rebuilding the hall clears Waystones' records
+  of what stood there first, so Eternal Hall is never listed twice.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   The lawns aren't warded yet: that's the MFFS field.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
@@ -1016,14 +1026,13 @@ hotbar as the player walks in. What's there now:
   wait for the player's own). That's how each room's machines join: their interfaces and importers set against the
   room's client, power from the network's FE disk through FE Cards or from a Flux Point. Advanced wireless keeps the
   chunks round each hub and client loaded, so the house keeps running while the player is away in the Fold, as
-  intended (John's call). Iron Vault 0.8.0 works out a network's lists afresh each time it wants one: its storages
-  every time anything counts, stores or takes, its autocrafters every tick for every idle autocrafter. On a network
-  this size that held the server near half speed (ticks of half a second), so the companion mod keeps the storage
-  lists for half a second and the lists of blocks and autocrafters for the tick (a mixin); with it the hall runs at
-  full speed (P95 about 40 to 50 ms). A stopgap until Iron Vault keeps them itself **(to confirm)**.
+  intended (John's call). Iron Vault keeps a network's lists (its storages, its blocks, its autocrafters) until
+  something changes; before its 0.8.0 release it worked them out afresh each time, which on a network this size held
+  the server near half speed, and the companion mod kept them for it in the meantime. On 0.8.0 the hall runs at full
+  speed with every room working (P50 about 13 to 17 ms, P95 about 25 to 29 ms).
 
-Still to come, room by room: each room's machines (the travel hall's waystones, the wards and the observatory), the
-trophies, the stables and pens, and Ada at her desk with a word for each room.
+Still to come, room by room: each room's machines (the wards and the observatory), the trophies, the stables and pens,
+and Ada at her desk with a word for each room.
 
 ## Living in the Fold
 

@@ -10,13 +10,13 @@ ships, so they're known to work together on 26.1.2.
 |---|---|
 | Modern Mekanism: Generators | The Stokehold: the power plant |
 | Flux Network Recreated | The Stokehold: power carried to the Hoard, and on to every fortress |
-| Iron Vault (0.8.0, a test build from Iron Vault's downloads; and GuideME, its in-game guide) | The Hoard: a storage network stocked with salvage; the Crucible: autocrafting; Eternal Hall's data center and its machines' Interfaces |
+| Iron Vault (and GuideME, its in-game guide) | The Hoard: a storage network stocked with salvage; the Crucible: autocrafting; Eternal Hall's data center and its machines' Interfaces |
 | Modern Mekanism | The Drowned Foundry: ore processing; also the gear itself (below) |
 | Super Factory Manager | The Crucible: its smelting line, run from a program disk the Crucible Lord carries |
 | Mystical Agriculture (and Cucumber Library) | The Sealed Garden: its farms under glass and the infusion altar |
 | Hostile Neural Networks (and Placebo) | The Menagerie: its lab of simulation chambers and loot fabricators, and the deep learner the Beastmaster carries; Eternal Hall's lab: two Data Centers running every data model |
 | Modular Force Field Systems (MFFS) | The Bastion: its ward room of force field machines, and the ID card the Siegebreaker carries; force fields against the waves |
-| Waystones (and Balm, Shogi) | The Waystation: the network of waystones that rises at every held fortress when the Wayfinder falls, and the warp stone it carries |
+| Waystones (and Balm, Shogi) | The Waystation: the network of waystones that rises at every held fortress when the Wayfinder falls, and the warp stone it carries; Eternal Hall's travel hall: a warp plate to every fortress, and the waystone home |
 | Storms | The Endless Gale's storms: rain storms and tornado-making supercells pinned over it near players, and the wind resistance the Stormeye Anchor gives |
 | AgriTech: Evolved and Mystical Agradditions | Home: Eternal Hall's glasshouse, its self-harvesting planters and the top tier of crops (the nether star and the dragon egg) |
 

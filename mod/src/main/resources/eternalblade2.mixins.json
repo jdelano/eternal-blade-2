@@ -4,7 +4,6 @@
   "package": "dev.eternalblade2.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "compat.ironvault.StorageNetworkMixin",
     "compat.mekanism.HeatGeneratorMixin",
     "compat.mekanism.ItemMekaSuitArmorAccessor",
     "compat.mekanism.ModuleHelperMixin",

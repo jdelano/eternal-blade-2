@@ -156,7 +156,7 @@ metafile = true
 
 [[files]]
 file = "mods/iron-vault.pw.toml"
-hash = "58b30dc0267931b85c3065ef8d9b3f810fd469ddab2173e50d4bf5abcef51414"
+hash = "7a29c9ff0f5ab19137536f59ee7858d570eb1949b20be32545a20393494a32dc"
 metafile = true
 
 [[files]]
