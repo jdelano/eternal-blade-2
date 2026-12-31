@@ -292,23 +292,27 @@ public final class FortressSites extends SavedData {
                 BlockPos.CODEC.optionalFieldOf("gate").forGetter(site -> site.gate),
                 Direction.CODEC.optionalFieldOf("back", Direction.NORTH).forGetter(site -> site.back),
                 Codec.BOOL.optionalFieldOf("built", false).forGetter(site -> site.built),
-                Codec.BOOL.optionalFieldOf("beastmaster_defeated", false).forGetter(site -> site.beastmasterDefeated)
+                Codec.BOOL.optionalFieldOf("beastmaster_defeated", false).forGetter(site -> site.beastmasterDefeated),
+                Codec.BOOL.optionalFieldOf("pens_stocked", false).forGetter(site -> site.pensStocked)
         ).apply(instance, MenagerieSite::new));
 
         Optional<BlockPos> gate;
         Direction back;
         boolean built;
         boolean beastmasterDefeated;
+        /** The eternal animals put in its pens (Menagerie.stock), once it fell. */
+        boolean pensStocked;
 
         MenagerieSite() {
-            this(Optional.empty(), Direction.NORTH, false, false);
+            this(Optional.empty(), Direction.NORTH, false, false, false);
         }
 
-        MenagerieSite(Optional<BlockPos> gate, Direction back, boolean built, boolean beastmasterDefeated) {
+        MenagerieSite(Optional<BlockPos> gate, Direction back, boolean built, boolean beastmasterDefeated, boolean pensStocked) {
             this.gate = gate;
             this.back = back;
             this.built = built;
             this.beastmasterDefeated = beastmasterDefeated;
+            this.pensStocked = pensStocked;
         }
     }
 
@@ -1004,6 +1008,7 @@ public final class FortressSites extends SavedData {
         sites.clearGarden(level);
         sites.buildMenagerie(level);
         sites.wakeBeastmaster(level);
+        sites.stockMenagerie(level);
         sites.buildBastion(level);
         sites.wakeSiegebreaker(level);
         sites.buildWaystation(level);
@@ -1440,6 +1445,34 @@ public final class FortressSites extends SavedData {
         setDirty();
     }
 
+    /** When the Menagerie's pens are stocked (game time, not saved), and how long after it falls (or loads) that is. */
+    private long menagerieStockAt = -1;
+    private static final int MENAGERIE_STOCK_DELAY = 100;
+
+    /**
+     * Once the Beastmaster has fallen, the Fold's eternal animals it kept are let into its pens (Menagerie.stock), as soon
+     * as the Menagerie's chunks are loaded, five seconds on (straight after the fight, or the next visit in a world where
+     * it fell before there were any); Ada tells anyone there.
+     */
+    private void stockMenagerie(ServerLevel level) {
+        if (!menagerie.beastmasterDefeated || menagerie.pensStocked || !menagerie.built || menagerie.gate.isEmpty()) return;
+        Canvas c = new Canvas(level, menagerie.gate.get(), menagerie.back);
+        if (!loaded(level, c, Menagerie.HALF_WIDTH + 2, -2, Menagerie.DEPTH + 1)) return;
+        // A few seconds after it falls (or after the Menagerie loads), once the dust has settled.
+        if (menagerieStockAt < 0) menagerieStockAt = level.getGameTime() + MENAGERIE_STOCK_DELAY;
+        if (level.getGameTime() < menagerieStockAt) return;
+        int put = Menagerie.stock(c);
+        menagerie.pensStocked = true;
+        setDirty();
+        EternalBlade2.LOGGER.info("The Menagerie's pens stocked: {} animals", put);
+        AABB box = new AABB(Vec3.atLowerCornerOf(c.pos(-Menagerie.HALF_WIDTH - 1, -2, -1)),
+                Vec3.atLowerCornerOf(c.pos(Menagerie.HALF_WIDTH + 1, Menagerie.HEIGHT + 3, Menagerie.DEPTH + 1)));
+        boolean clear = relayLit();
+        for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, box, ServerPlayer::isAlive)) {
+            dev.eternalblade2.story.Ada.say(player, clear ? "ada.eternalblade2.menagerie.pens" : "ada.eternalblade2.fragment.menagerie.pens", !clear);
+        }
+    }
+
     /**
      * Brings the Beastmaster down off its dais the first time a player walks into the Menagerie, and again if it's been
      * lost before it was beaten; the pens are shut as it wakes.
@@ -1467,7 +1500,7 @@ public final class FortressSites extends SavedData {
         BlockPos at = c.pos(0, 2, Menagerie.BEASTMASTER_SPAWN);
         beastmaster.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.front.toYRot(), 0.0F);
         beastmaster.setHome(at);
-        List<Menagerie.Pen> pens = Menagerie.pens(c);
+        List<Menagerie.Pen> pens = Menagerie.pens(c, menagerie.pensStocked);
         for (Menagerie.Pen pen : pens) {
             BlockState gate = level.getBlockState(pen.gate());
             if (gate.getBlock() instanceof net.minecraft.world.level.block.FenceGateBlock) {

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "wool",
+  "ingredients": [
+    "eternalblade2:ashwool"
+  ],
+  "result": {
+    "id": "minecraft:light_gray_wool",
+    "count": 1
+  }
+}

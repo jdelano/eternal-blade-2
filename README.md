@@ -15,10 +15,13 @@ Glow, the Endless Gale, the Lightless, the Shattered Heights and the Seam, and a
 Stokehold, with Ada's relay and the Stoker; the Hoard, with its stocked storage network and the Quartermaster; the
 Drowned Foundry under the sea, with its ore works, the Remaker and the Drowned Smith; the Crucible in the
 Cinderfields, with its smelting line, its autocrafting and the Crucible Lord; the Sealed Garden in the Glow, with its
-farms under glass and the Gardener; the Menagerie in the Gale, with its Hostile Neural Networks lab, its pens and the
-Beastmaster; the Bastion in the Lightless, with its force field machines, its wall sentries and the Siegebreaker; the
-Waystation hung over the Heights' void, with the Wayfinder and the Waystones network it opens between the fortresses;
-and the Signal Spire in the Seam, with the Herald and the transmitter that sends Ada the plans for the way out. The
+farms under glass and the Gardener; the Menagerie in the Gale, with its Hostile Neural Networks lab, its pens (stocked
+with the Fold's animals once it falls) and the Beastmaster; the Bastion in the Lightless, with its force field
+machines, its wall sentries and the Siegebreaker; the Waystation hung over the Heights' void, with the Wayfinder and
+the Waystones network it opens between the fortresses; and the Signal Spire in the Seam, with the Herald and the
+transmitter that sends Ada the plans for the way out. The Fold has its eternal animals: Ashgrazers to shear for
+ashwool, Glassbacks that shed crystal shards, Lanternmoths that light your way once fed, Tideskates to ride across the
+Static Sea, fireproof Cinder goats to milk, and Stormfinches whose flocks fly up before a storm's lightning. The
 trials the generals' fights are built round have their shared pieces (wards and their clock, charges and the bank,
 hiders, wanderers, burdens, mending) and a sandbox to try them in, and every general has its trial: the Stoker's
 vents, the Quartermaster's books, the Drowned Smith's rivets, the Crucible Lord's called order, the Gardener's sun
@@ -42,11 +45,10 @@ every MekaSuit module over the Modification Station; its travel hall, a warp pla
 that brings the player home; its wards, a force field over the house and grounds that lets its people through and
 kills any monster under it; its observatory, a weather station on a tower where storms called up with a weather
 controller can be watched passing by, the dome keeping them off the house; its stables and pens beside the glasshouse,
-a barn of stalls, a pond, an aviary and a moth house for the Fold's eternal animals (vanilla animals stand in for them
-until they're made); its great hall's trophies, a figure of each general with the Relic its fall woke, and a long
-gallery hung with the first pack's story in eleven paintings; a library, a kitchen and dining hall, four bedrooms and
-a map room whose table is a map of your own Fold; and Ada, home at last, at her desk in her study, with a word for
-each room the first time you walk into it.
+a barn of stalls, a pond, an aviary and a moth house for the Fold's eternal animals; its great hall's trophies, a
+figure of each general with the Relic its fall woke, and a long gallery hung with the first pack's story in eleven
+paintings; a library, a kitchen and dining hall, four bedrooms and a map room whose table is a map of your own Fold;
+and Ada, home at last, at her desk in her study, with a word for each room the first time you walk into it.
 
 ## How this repo works
 

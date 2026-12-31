@@ -117,6 +117,18 @@ public final class ModItems {
     public static final DeferredItem<Item> QUILL = ITEMS.registerSimpleItem("quill");
     /** A Wayfinder's rune as it burns over its lantern (fold/Wayfinder's trial): drawn, never held; its custom model data picks the rune. */
     public static final DeferredItem<Item> WAY_RUNE = ITEMS.registerSimpleItem("way_rune");
+    /** What the eternal animals give (animal/). */
+    public static final DeferredItem<Item> ASHWOOL = ITEMS.registerSimpleItem("ashwool");
+    public static final DeferredItem<Item> SHELL_SHARD = ITEMS.registerSimpleItem("shell_shard");
+    public static final DeferredItem<Item> CINDER_HIDE = ITEMS.registerItem("cinder_hide", Item::new, () -> new Item.Properties().fireResistant());
+    public static final DeferredItem<Item> SILICON = ITEMS.registerSimpleItem("silicon");
+    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> ASHGRAZER_SPAWN_EGG = spawnEgg("ashgrazer", ModEntities.ASHGRAZER);
+    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> GLASSBACK_SPAWN_EGG = spawnEgg("glassback", ModEntities.GLASSBACK);
+    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> LANTERNMOTH_SPAWN_EGG = spawnEgg("lanternmoth", ModEntities.LANTERNMOTH);
+    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> TIDESKATE_SPAWN_EGG = spawnEgg("tideskate", ModEntities.TIDESKATE);
+    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> CINDER_GOAT_SPAWN_EGG = spawnEgg("cinder_goat", ModEntities.CINDER_GOAT);
+    public static final DeferredItem<net.minecraft.world.item.SpawnEggItem> STORMFINCH_SPAWN_EGG = spawnEgg("stormfinch", ModEntities.STORMFINCH);
+
     public static final DeferredItem<Item> CHARGE = ITEMS.registerSimpleItem("charge");
     public static final DeferredItem<dev.eternalblade2.trial.BurdenItem> SUN_LAMP = ITEMS.registerItem("sun_lamp",
             dev.eternalblade2.trial.BurdenItem::new, () -> new Item.Properties().stacksTo(1).rarity(Rarity.RARE).fireResistant());
@@ -144,4 +156,9 @@ public final class ModItems {
     }
 
     private ModItems() {}
+
+    private static DeferredItem<net.minecraft.world.item.SpawnEggItem> spawnEgg(String animal,
+            net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.entity.EntityType<?>, ? extends net.minecraft.world.entity.EntityType<?>> type) {
+        return ITEMS.registerItem(animal + "_spawn_egg", net.minecraft.world.item.SpawnEggItem::new, () -> new Item.Properties().spawnEgg(type.get()));
+    }
 }

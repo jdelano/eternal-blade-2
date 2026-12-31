@@ -26,8 +26,8 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * The Static Sea (DESIGN.md, "The Fold, unfolded"): a sunken sea of dead-still water, its waves frozen mid-break
  * ({@link StillWaveFeature}), drowned Meridian towers on its floor ({@link DrownedTowerFeature}). Its danger is the water
  * itself. Anyone in it without the Tidewalker's Astrolabe is held by {@link StillwaterEffect}, which sinks them, for as
- * long as they're in it; the first time, Ada warns them off. The still water won't bear a boat: one that floats on it
- * breaks up and throws its riders in.
+ * long as they're in it; the first time, Ada warns them off. A Tideskate's rider sits above it, out of its hold. The
+ * still water won't bear a boat: one that floats on it breaks up and throws its riders in.
  */
 public final class StaticSea {
     public static final ResourceKey<Biome> BIOME = ResourceKey.create(Registries.BIOME, EternalBlade2.id("static_sea"));
@@ -44,7 +44,8 @@ public final class StaticSea {
     private static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         boolean held = !player.isCreative() && !player.isSpectator() && player.isInWater()
-                && player.level().getBiome(player.blockPosition()).is(BIOME) && !Relics.isWearing(player, Relic.TIDEWALKERS_ASTROLABE);
+                && player.level().getBiome(player.blockPosition()).is(BIOME) && !Relics.isWearing(player, Relic.TIDEWALKERS_ASTROLABE)
+                && !(player.getVehicle() instanceof dev.eternalblade2.animal.Tideskate);
         MobEffectInstance current = player.getEffect(ModEffects.STILLWATER);
         if (!held) {
             if (current != null) player.removeEffect(ModEffects.STILLWATER);

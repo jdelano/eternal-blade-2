@@ -112,6 +112,22 @@ public final class ModEntities {
             dev.eternalblade2.trial.SetBurden::new, MobCategory.MISC, builder -> builder.sized(0.6F, 0.8F).noLootTable()
                     .clientTrackingRange(8).updateInterval(4));
 
+    /** The Fold's eternal animals (animal/), DESIGN.md "Eternal animals". */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.animal.Ashgrazer>> ASHGRAZER = ENTITIES.registerEntityType("ashgrazer",
+            dev.eternalblade2.animal.Ashgrazer::new, MobCategory.CREATURE, builder -> builder.sized(0.9F, 1.3F).eyeHeight(1.0F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.animal.Glassback>> GLASSBACK = ENTITIES.registerEntityType("glassback",
+            dev.eternalblade2.animal.Glassback::new, MobCategory.CREATURE, builder -> builder.sized(0.8F, 0.65F).eyeHeight(0.4F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.animal.Lanternmoth>> LANTERNMOTH = ENTITIES.registerEntityType("lanternmoth",
+            dev.eternalblade2.animal.Lanternmoth::new, MobCategory.CREATURE, builder -> builder.sized(0.6F, 0.5F).eyeHeight(0.3F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.animal.Tideskate>> TIDESKATE = ENTITIES.registerEntityType("tideskate",
+            dev.eternalblade2.animal.Tideskate::new, MobCategory.CREATURE, builder -> builder.sized(1.4F, 0.5F).eyeHeight(0.3F)
+                    .passengerAttachments(0.45F).clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.animal.CinderGoat>> CINDER_GOAT = ENTITIES.registerEntityType("cinder_goat",
+            dev.eternalblade2.animal.CinderGoat::new, MobCategory.CREATURE, builder -> builder.sized(0.9F, 1.3F).eyeHeight(1.1F).fireImmune()
+                    .clientTrackingRange(10));
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.animal.Stormfinch>> STORMFINCH = ENTITIES.registerEntityType("stormfinch",
+            dev.eternalblade2.animal.Stormfinch::new, MobCategory.CREATURE, builder -> builder.sized(0.4F, 0.45F).eyeHeight(0.35F).clientTrackingRange(10));
+
     private ModEntities() {}
 
     public static void register(IEventBus modBus) {
@@ -133,6 +149,12 @@ public final class ModEntities {
             event.put(BRANDED_STAG.get(), dev.eternalblade2.trial.Stray.createAttributes().build());
             event.put(REMNANT.get(), dev.eternalblade2.gate.Remnant.createAttributes().build());
             event.put(ADA.get(), dev.eternalblade2.home.AdaAtHome.createAttributes().build());
+            event.put(ASHGRAZER.get(), dev.eternalblade2.animal.Ashgrazer.createAttributes().build());
+            event.put(GLASSBACK.get(), dev.eternalblade2.animal.Glassback.createAttributes().build());
+            event.put(LANTERNMOTH.get(), dev.eternalblade2.animal.Lanternmoth.createAttributes().build());
+            event.put(TIDESKATE.get(), dev.eternalblade2.animal.Tideskate.createAttributes().build());
+            event.put(CINDER_GOAT.get(), dev.eternalblade2.animal.CinderGoat.createAttributes().build());
+            event.put(STORMFINCH.get(), dev.eternalblade2.animal.Stormfinch.createAttributes().build());
         });
     }
 }

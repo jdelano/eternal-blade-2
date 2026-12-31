@@ -45,6 +45,12 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.CLERK.get(), ClerkRenderer::new);
         event.registerEntityRenderer(ModEntities.BRANDED_STAG.get(), StrayRenderer::stag);
         event.registerEntityRenderer(ModEntities.ADA.get(), AdaRenderer::new);
+        event.registerEntityRenderer(ModEntities.ASHGRAZER.get(), AnimalRenderers.AshgrazerRenderer::new);
+        event.registerEntityRenderer(ModEntities.CINDER_GOAT.get(), AnimalRenderers.CinderGoatRenderer::new);
+        event.registerEntityRenderer(ModEntities.GLASSBACK.get(), AnimalRenderers.GlassbackRenderer::new);
+        event.registerEntityRenderer(ModEntities.LANTERNMOTH.get(), AnimalRenderers.LanternmothRenderer::new);
+        event.registerEntityRenderer(ModEntities.TIDESKATE.get(), AnimalRenderers.TideskateRenderer::new);
+        event.registerEntityRenderer(ModEntities.STORMFINCH.get(), AnimalRenderers.StormfinchRenderer::new);
         // A seed pod is drawn as the pitcher pod it is, as a thrown item is.
         event.registerEntityRenderer(ModEntities.SEED_POD.get(), context -> new ThrownItemRenderer<>(context, 1.4F, false));
         // Slag is drawn as a small block of magma, as a thrown item is.
@@ -62,6 +68,12 @@ public final class ClientRenderers {
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CrownModel.LAYER, CrownModel::createLayer);
         event.registerLayerDefinition(AdaModel.LAYER, AdaModel::createLayer);
+        event.registerLayerDefinition(AshgrazerModel.LAYER, AshgrazerModel::createLayer);
+        event.registerLayerDefinition(CinderGoatModel.LAYER, CinderGoatModel::createLayer);
+        event.registerLayerDefinition(GlassbackModel.LAYER, GlassbackModel::createLayer);
+        event.registerLayerDefinition(LanternmothModel.LAYER, LanternmothModel::createLayer);
+        event.registerLayerDefinition(TideskateModel.LAYER, TideskateModel::createLayer);
+        event.registerLayerDefinition(StormfinchModel.LAYER, StormfinchModel::createLayer);
         event.registerLayerDefinition(StokerModel.LAYER, StokerModel::createLayer);
         event.registerLayerDefinition(QuartermasterModel.LAYER, QuartermasterModel::createLayer);
         event.registerLayerDefinition(DrownedSmithModel.LAYER, DrownedSmithModel::createLayer);

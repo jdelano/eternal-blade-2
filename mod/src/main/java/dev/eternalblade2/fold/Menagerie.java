@@ -220,13 +220,167 @@ public final class Menagerie {
 
     /** The pens, in world terms: each one's gate onto the hall and a spot inside it. */
     public static List<Pen> pens(Canvas c) {
+        return pens(c, false);
+    }
+
+    /**
+     * The pens the Beastmaster (or an echo of it) can throw open: all of them, or once the eternal animals are in
+     * ({@link #stock}), only the four left empty.
+     */
+    public static List<Pen> pens(Canvas c, boolean stocked) {
         List<Pen> pens = new ArrayList<>();
         for (int side = -1; side <= 1; side += 2) {
-            for (int z0 : PEN_Z) {
+            for (int i = 0; i < PEN_Z.length; i++) {
+                if (stocked && stockedPen(side, i) != null) continue;
+                int z0 = PEN_Z[i];
                 pens.add(new Pen(c.pos(side * PEN_FENCE, 1, z0 + 2), c.pos(side * (PEN_FENCE + 4), 1, z0 + 2)));
             }
         }
         return pens;
+    }
+
+    /**
+     * What the pens hold once the Beastmaster has fallen: the Fold's eternal animals it kept, a pair of each (three of
+     * the birds and the moths), the beasts of the field down the west side, the rest down the east. Drafts.
+     */
+    private record Stocked(int side, int pen, String animal, int count) {}
+
+    private static final List<Stocked> STOCKED = List.of(
+            new Stocked(-1, 0, "ashgrazer", 2), new Stocked(-1, 1, "cinder_goat", 2), new Stocked(-1, 2, "glassback", 2),
+            new Stocked(1, 0, "tideskate", 2), new Stocked(1, 1, "stormfinch", 3), new Stocked(1, 2, "lanternmoth", 3));
+
+    private static @org.jspecify.annotations.Nullable Stocked stockedPen(int side, int pen) {
+        for (Stocked stocked : STOCKED) {
+            if (stocked.side() == side && stocked.pen() == pen) return stocked;
+        }
+        return null;
+    }
+
+    /**
+     * Puts the eternal animals in their pens: the Tideskates' dug out into a pool, the Stormfinches' and the
+     * Lanternmoths' caged with iron bars to the roof and given a door (the moths' strewn with flowers), a sign at each
+     * gate. Gives how many went in.
+     */
+    public static int stock(Canvas c) {
+        int put = 0;
+        for (Stocked stocked : STOCKED) {
+            int side = stocked.side(), z0 = PEN_Z[stocked.pen()];
+            switch (stocked.animal()) {
+                case "tideskate" -> pool(c, side, z0);
+                case "stormfinch" -> cage(c, side, z0);
+                case "lanternmoth" -> {
+                    cage(c, side, z0);
+                    flowers(c, side, z0);
+                }
+                default -> {}
+            }
+            sign(c, side, z0, stocked.animal());
+            put += release(c, stocked, side, z0);
+        }
+        // Bars and fences set one by one don't join the ones set before them: join them all up.
+        for (Stocked stocked : STOCKED) {
+            int z0 = PEN_Z[stocked.pen()];
+            for (int ax = PEN_FENCE - 1; ax <= HALF_WIDTH; ax++) {
+                for (int z = z0 - 1; z <= z0 + 6; z++) {
+                    for (int y = 1; y <= HEIGHT; y++) {
+                        BlockPos pos = c.pos(stocked.side() * ax, y, z);
+                        BlockState state = c.level.getBlockState(pos);
+                        BlockState joined = net.minecraft.world.level.block.Block.updateFromNeighbourShapes(state, c.level, pos);
+                        if (joined != state) c.level.setBlock(pos, joined, 2);
+                    }
+                }
+            }
+        }
+        return put;
+    }
+
+    /** The Tideskates' pen dug into a pool two deep, a strip of floor left inside the gate, weed on its bed. */
+    private static void pool(Canvas c, int side, int z0) {
+        for (int ax = PEN_FENCE + 2; ax <= HALF_WIDTH - 2; ax++) {
+            for (int z = z0; z <= z0 + 5; z++) {
+                c.set(side * ax, -2, z, Blocks.CLAY.defaultBlockState());
+                boolean weed = Math.floorMod(ax * 5 + z * 3, 7) == 0;
+                c.set(side * ax, -1, z, weed ? Blocks.SEAGRASS.defaultBlockState() : Blocks.WATER.defaultBlockState());
+                c.set(side * ax, 0, z, Blocks.WATER.defaultBlockState());
+            }
+        }
+    }
+
+    /** A pen closed in with iron bars from its fences to the roof, and a door in place of its gate. */
+    private static void cage(Canvas c, int side, int z0) {
+        BlockState bars = Blocks.IRON_BARS.defaultBlockState();
+        for (int y = 2; y <= HEIGHT; y++) {
+            for (int z = z0 - 1; z <= z0 + 6; z++) {
+                if (z == z0 + 2 && y == 2) continue;
+                c.set(side * PEN_FENCE, y, z, bars);
+            }
+            for (int ax = PEN_FENCE + 1; ax < HALF_WIDTH; ax++) {
+                c.set(side * ax, y, z0 - 1, bars);
+                c.set(side * ax, y, z0 + 6, bars);
+            }
+        }
+        Direction toHall = side < 0 ? c.right : c.left;
+        BlockState door = Blocks.DARK_OAK_DOOR.defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.FACING, toHall);
+        c.set(side * PEN_FENCE, 1, z0 + 2, door.setValue(net.minecraft.world.level.block.DoorBlock.HALF,
+                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER));
+        c.set(side * PEN_FENCE, 2, z0 + 2, door.setValue(net.minecraft.world.level.block.DoorBlock.HALF,
+                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+    }
+
+    /** Flowers for the moths, on the earth between the hay. */
+    private static void flowers(Canvas c, int side, int z0) {
+        BlockState[] kinds = {Blocks.POPPY.defaultBlockState(), Blocks.CORNFLOWER.defaultBlockState(), Blocks.OXEYE_DAISY.defaultBlockState(),
+                Blocks.ALLIUM.defaultBlockState(), Blocks.AZURE_BLUET.defaultBlockState()};
+        for (int ax = PEN_FENCE + 2; ax < HALF_WIDTH - 1; ax++) {
+            for (int z = z0; z <= z0 + 5; z++) {
+                if (Math.floorMod(ax + z, 4) == 0 || Math.floorMod(ax * 3 + z * 5, 3) != 0) continue;
+                c.set(side * ax, 1, z, kinds[Math.floorMod(ax * 7 + z, kinds.length)]);
+            }
+        }
+    }
+
+    /** A standing sign on the hall side of the pen's gate, facing the hall, naming what's in it. */
+    private static void sign(Canvas c, int side, int z0, String animal) {
+        Direction toHall = side < 0 ? c.right : c.left;
+        BlockPos pos = c.pos(side * (PEN_FENCE - 1), 1, z0 + 1);
+        c.level.setBlock(pos, Blocks.DARK_OAK_SIGN.defaultBlockState().setValue(net.minecraft.world.level.block.StandingSignBlock.ROTATION,
+                net.minecraft.world.level.block.state.properties.RotationSegment.convertToSegment(toHall)), 2);
+        if (!(c.level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity entity)) return;
+        String name = "sign.eternalblade2." + animal;
+        boolean twoLines = animal.equals("cinder_goat");
+        var text = new net.minecraft.world.level.block.entity.SignText().setColor(net.minecraft.world.item.DyeColor.WHITE).setHasGlowingText(true);
+        text = twoLines ? text.setMessage(1, net.minecraft.network.chat.Component.translatable(name + ".1"))
+                .setMessage(2, net.minecraft.network.chat.Component.translatable(name + ".2"))
+                : text.setMessage(1, net.minecraft.network.chat.Component.translatable(name));
+        entity.setText(text, true);
+        entity.setText(text, false);
+        entity.setWaxed(true);
+        entity.setChanged();
+    }
+
+    /** The pen's animals, let in: on its floor, in its pool, or on the wing in its cage. */
+    private static int release(Canvas c, Stocked stocked, int side, int z0) {
+        Identifier id = EternalBlade2.id(stocked.animal());
+        if (!BuiltInRegistries.ENTITY_TYPE.containsKey(id)) return 0;
+        net.minecraft.world.entity.EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.getValue(id);
+        int y = switch (stocked.animal()) {
+            case "tideskate" -> -1;
+            case "stormfinch", "lanternmoth" -> 3;
+            default -> 1;
+        };
+        int made = 0;
+        for (int n = 0; n < stocked.count(); n++) {
+            net.minecraft.world.entity.Entity entity = type.create(c.level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
+            if (entity == null) continue;
+            BlockPos at = c.pos(side * (PEN_FENCE + 3 + (n % 2) * 2), y, z0 + 1 + n * 2 % 5);
+            entity.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, c.level.getRandom().nextFloat() * 360.0F, 0.0F);
+            if (entity instanceof net.minecraft.world.entity.Mob mob) {
+                mob.finalizeSpawn(c.level, c.level.getCurrentDifficultyAt(at), net.minecraft.world.entity.EntitySpawnReason.EVENT, null);
+                mob.setPersistenceRequired();
+            }
+            if (c.level.addFreshEntity(entity)) made++;
+        }
+        return made;
     }
 
     private static void stock(Container chest, Map<String, Integer> contents) {

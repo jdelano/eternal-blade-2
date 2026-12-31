@@ -51,7 +51,14 @@
   "spawners": {
     "ambient": [],
     "axolotls": [],
-    "creature": [],
+    "creature": [
+      {
+        "type": "eternalblade2:stormfinch",
+        "maxCount": 6,
+        "minCount": 4,
+        "weight": 12
+      }
+    ],
     "misc": [],
     "monster": [],
     "underground_water_creature": [],

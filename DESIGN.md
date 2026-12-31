@@ -104,7 +104,8 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
   world is the Fold and the player starts in it. There's no Nether or End to reach: no Nether portal lights.
 - **The Ashen Reach** is most of the Fold so far, and where every world's spawn is. Grey ash a few blocks deep over
   ashstone, in rolling hills crossed by sharp-crested dunes, under a pale grey sky with drifting ash. Dry grass and
-  dead bushes, and coal, iron, copper and a little gold in the ashstone. No creatures yet.
+  dead bushes, and coal, iron, copper and a little gold in the ashstone. Herds of Ashgrazers graze the ash, and
+  Glassbacks plod among them ([Eternal animals](#eternal-animals)).
 - **The Blight** lies in patches beyond it, the nearest usually a few hundred blocks from spawn. One slow noise across
   the Fold decides where; the same noise sinks the dunes into marsh as they near it, so the ground runs down into the
   Blight rather than meeting it at a seam. Mycelium, podzol and mud, murky pools, huge brown and red mushrooms, a
@@ -112,38 +113,38 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
   of damage a second through armor that can kill; Ada's broken voice warns a player off the first time. No creatures
   yet. Each further biome gets a noise of its own.
 - **The Static Sea** lies in great basins, a quarter of the Fold or so, the nearest often in sight of spawn (which is
-  kept off its shores): a second slow noise
-  sinks the ground from the ash down to a sea floor around y 24, and the Fold's sea level (y 48) floods it, about
-  twenty-five blocks deep, so the sea sits sunk below the Ashen Reach with long ash slopes running down to it. The
-  water is dead still under a pale steel sky. Its waves stand frozen mid-break: ridges of **stilled water**, clear and
-  glassy, capped with **stilled foam**, every one rolling east, the great ones curled over a tube a player can walk
-  through, spray hanging frozen before their lips, with small frozen swells between, and open still water round
-  them. On its floor of gravel, clay,
-  tuff and dead coral stand **drowned Meridian towers**, their broken tops anywhere from deep under the water to
-  breaking its surface, most of them cut through by the unmaking. Without the Tidewalker's Astrolabe its water holds a
-  swimmer with **Stillwater**: four times the weight and a fifth of the stroke, so even swimming up they sink, and
-  digging slowed to a tenth; it lasts only while they're in the water, so they can climb out at a shore or a wave.
-  Ada warns them off the first time. A boat breaks up on it. No creatures yet. The numbers are drafts.
+  kept off its shores): a second slow noise sinks the ground from the ash down to a sea floor around y 24, and the
+  Fold's sea level (y 48) floods it, about twenty-five blocks deep, so the sea sits sunk below the Ashen Reach with
+  long ash slopes running down to it. The water is dead still under a pale steel sky. Its waves stand frozen
+  mid-break: ridges of **stilled water**, clear and glassy, capped with **stilled foam**, every one rolling east, the
+  great ones curled over a tube a player can walk through, spray hanging frozen before their lips, with small frozen
+  swells between, and open still water round them. On its floor of gravel, clay, tuff and dead coral stand **drowned
+  Meridian towers**, their broken tops anywhere from deep under the water to breaking its surface, most of them cut
+  through by the unmaking. Without the Tidewalker's Astrolabe its water holds a swimmer with **Stillwater**: four
+  times the weight and a fifth of the stroke, so even swimming up they sink, and digging slowed to a tenth; it lasts
+  only while they're in the water, so they can climb out at a shore or a wave. Ada warns them off the first time. A
+  boat breaks up on it, but its own creature, the Tideskate, a broad ray, carries a rider over it, saddled, out of the
+  water's hold. The numbers are drafts.
 - **The Cinderfields** lie in patches a little higher than the Ashen Reach, on a third slow noise of their own: a
   plain of dark **cinders** (a new block that falls like gravel), basalt, blackstone and smooth basalt, with magma
   showing through, under a smouldering brown sky with ash falling. Rivers of lava wind across them, a few blocks to a
   dozen wide, in gorges cut down to y 63 between walls of columnar basalt, the lava two blocks deep and level, so it
-  lies still; any hollow that low fills with lava too. Clusters of basalt spires and smoking vents (a blackstone cone ringed with magma round a fire) stand across the
-  plain. Their danger is the heat: without the Ember Core a player is set alight there and kept burning while they
-  stay, a point of damage a second through armor; Ada warns them off the first time. Water evaporates there, as in
-  the Nether, so a bucket is no way across. They cover a seventh of the Fold or so. No creatures yet. The numbers are
-  drafts.
-- **The Glow** lies in patches on a fourth slow noise of its own, flattened into still flats a little above the
-  Ashen Reach: **fused ash** (ash melted to a pale greenish glass by the light) patched with calcite, a streak of
-  crystal showing through here and there, under a sickly pale green sky with bright motes drifting. Its **glow
-  crystal**, which glows and lets light through, grows up out of the flats in leaning clusters of prisms, the tallest
-  two blocks thick, and **glow shards** stand about like grass; at night the crystal lights the flats round it.
-  Mekanism's uranium ore lies in its ashstone. Its danger is **Glow sickness**: without the Leadheart Filter, the
-  light burns through armor and the Eternal shield alike, a point of damage every two seconds and a point more for
-  each level, and it tires the player as hunger does. It worsens a level every fifteen seconds they stay, up to three,
-  and the screen washes pale green, stronger at each level. Out of the Glow it wears off in a few seconds, and what
-  they'd built up ebbs at twice the rate it came. Ada warns them off the first time. An unprotected player lasts about
-  half a minute there. The numbers are drafts.
+  lies still; any hollow that low fills with lava too. Clusters of basalt spires and smoking vents (a blackstone cone
+  ringed with magma round a fire) stand across the plain. Their danger is the heat: without the Ember Core a player is
+  set alight there and kept burning while they stay, a point of damage a second through armor; Ada warns them off the
+  first time. Water evaporates there, as in the Nether, so a bucket is no way across. They cover a seventh of the Fold
+  or so. Cinder goats wander them, the fire nothing to them. The numbers are drafts.
+- **The Glow** lies in patches on a fourth slow noise of its own, flattened into still flats a little above the Ashen
+  Reach: **fused ash** (ash melted to a pale greenish glass by the light) patched with calcite, a streak of crystal
+  showing through here and there, under a sickly pale green sky with bright motes drifting. Its **glow crystal**,
+  which glows and lets light through, grows up out of the flats in leaning clusters of prisms, the tallest two blocks
+  thick, and **glow shards** stand about like grass; at night the crystal lights the flats round it. Mekanism's
+  uranium ore lies in its ashstone. Its danger is **Glow sickness**: without the Leadheart Filter, the light burns
+  through armor and the Eternal shield alike, a point of damage every two seconds and a point more for each level, and
+  it tires the player as hunger does. It worsens a level every fifteen seconds they stay, up to three, and the screen
+  washes pale green, stronger at each level. Out of the Glow it wears off in a few seconds, and what they'd built up
+  ebbs at twice the rate it came. Ada warns them off the first time. An unprotected player lasts about half a minute
+  there. Glassbacks graze its flats. The numbers are drafts.
 - **The Endless Gale** lies in patches on a fifth slow noise of its own, raised into a rugged moor of wet grass,
   scoured through to gravel, coarse earth and tuff, its steep faces bare tuff, with tors of stacked tuff and stone and
   dead trees bent flat (of Storms' twisted wood, with Storms), all leaning north-east, the way the wind blows. It rains
@@ -159,7 +160,8 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
     die away, so only the Gale's storms near players are kept. Storms' tornadoes, hail and debris can't touch the
     Anchor's wearer, and its rain doesn't blind them.
 
-  Ada warns them off the first time. The numbers are drafts.
+  Ada warns them off the first time. Flocks of Stormfinches flit across the moor and fly up before its lightning.
+  The numbers are drafts.
 - **The Lightless** lies in patches on a sixth slow noise of its own, sunk into a basin a few blocks under the Ashen
   Reach: deepslate patched with sculk and cobbled deepslate, thin spires of polished deepslate, sculk sensors that
   click at whoever passes, and sinkholes a dozen or two blocks deep with sculk at the bottom. No light comes from the
@@ -167,6 +169,7 @@ One dimension, made of half-unmade pieces of Halcyon and stranger things. Each b
   only what a torch or a lamp lights can be seen. Its danger is the dark: without the Lumen Lens, Blindness is kept on
   a player there, so they see a few blocks at most, can't sprint, and the pits drop away unseen. The Lens blocks
   Blindness and gives night vision, which is what lets anyone see the basin at all. Ada warns them off the first time.
+  Its only light is the Lanternmoths', fluttering in the dark.
 - **The Shattered Heights** lie at the other end of the Lightless's noise (the six slow noises a world can have are all
   in use), so the two never meet: where the land sinks into the dark at one end, it breaks up into the sky at the other.
   A few blocks inside the Heights the ground breaks off at a ragged, sheer cliff, and beyond it there's nothing, down
@@ -397,9 +400,9 @@ tune.
 - **What's there:** a beast-house of Fold brick, buttressed. The lab has Hostile Neural Networks' machines, four
   simulation chambers down one wall and four loot fabricators down the other, each on a Mekanism cable under the floor
   running to a stub by the door, where a Flux Point brings power; and a chest of blank data models and prediction
-  matrices (drafts). The pens hall behind has five pens down each side behind fences, each with a gate onto the hall, a
-  hay bale and a trough, waiting for the Fold's animals; an open floor of trampled earth down the middle with pillars of
-  Fold stone; and the Beastmaster's dais at the back.
+  matrices (drafts). The pens hall behind has five pens down each side behind fences, each with a gate onto the hall,
+  a hay bale and a trough, waiting for the Fold's animals (see When it falls); an open floor of trampled earth down
+  the middle with pillars of Fold stone; and the Beastmaster's dais at the back.
 - **The Beastmaster:** a huge hunched keeper in furs and leather, a wolf's skull for a helm with horns curling from
   it, a long whip in its fist. It steps down from its dais the first time a player walks into the Menagerie and keeps to
   it. It's on the Eternal scale: a body of 140,000, fourteen charged Blade hits. It lashes its whip at anyone close.
@@ -419,7 +422,13 @@ tune.
   bursts into another hound and the Beastmaster rages, fighting stoked for ten seconds. These numbers are drafts.
 - **When it falls:** it drops Entropy's orders to it, which point to the Siegebreaker in the Lightless; its Core goes
   to everyone who fought it, for the Menagerie's vault, which wakes the Lumen Lens and holds Hostile Neural Networks'
-  **deep learner** it carried, which trains the data models the lab's chambers run on.
+  **deep learner** it carried, which trains the data models the lab's chambers run on. Five seconds on, the Fold's
+  eternal animals it kept are let into six of its pens, a pair of each (three of the Stormfinches and the
+  Lanternmoths): Ashgrazers, Cinder goats and Glassbacks down the west side; down the east, the Tideskates' pen dug
+  out into a pool two deep, and the Stormfinches' and the Lanternmoths' caged with iron bars to the roof, each with a
+  door (the moths' strewn with flowers); a sign at each gate. Ada says they're all there is, and to look after them
+  (in a fragment if the relay isn't lit). The other four pens are left empty, the only ones an echo of the Beastmaster
+  opens. In a world where it fell before there were animals, they're let in the next time the Menagerie loads.
 
 *Built: the Bastion.*
 
@@ -1037,16 +1046,14 @@ there now:
   water trough, a lantern and a hanging sign: the Ashgrazers, the Cinder Goats and the Glassbacks. Across the aisle,
   the feed store (hay, barrels, a trough). On the west lawn, the pens along a walk lit by lantern posts: a pond three
   deep for the Tideskates; an aviary of iron bars round an oak for the Stormfinches; and a moth house of glass, with
-  flowers, firefly bushes and a hive, for the Lanternmoths. The cages are roofed with glass. The eternal animals
-  aren't made yet, so each is stood in for by a vanilla one, two or three of each: sheep for the Ashgrazers, goats for
-  the cinder goats, armadillos for the Glassbacks, nautiluses for the Tideskates, parrots for the Stormfinches and
-  bees for the Lanternmoths (John's call). Each place takes its eternal animal by id (`eternalblade2:ashgrazer` and so
-  on) the moment one is registered. The wards let nothing spawn on the grounds, so the animals are put in by hand each
-  time the hall is built. The stalls are closed in with a two-fence-high front under a beam and the hayloft over them,
-  and the hay and water stand clear of the fences between stalls: at first the animals climbed onto them and stepped
-  over the fences, and the goats leapt the stall fronts and left the barn. In game: after three minutes every animal
-  was in its own stall or pen; 0 dark places. The Menagerie's pens in the Fold are still empty, waiting for the
-  eternal animals themselves.
+  flowers, firefly bushes and a hive, for the Lanternmoths. The cages are roofed with glass. Two or three of each
+  eternal animal live there. (Until they were made, vanilla animals stood in: sheep, goats, armadillos, nautiluses,
+  parrots and bees; each place takes its animal by id, and would fall back to its stand-in.) The wards let nothing
+  spawn on the grounds, so the animals are put in by hand each time the hall is built. The stalls are closed in with a
+  two-fence-high front under a beam and the hayloft over them, and the hay and water stand clear of the fences between
+  stalls: at first the animals climbed onto them and stepped over the fences, and the goats leapt the stall fronts and
+  left the barn. In game: after three minutes every animal was in its own stall or pen; 0 dark places. With the
+  animals themselves: 14 put in, the same.
 - **The trophies** *(built)*: in the great hall, a bay for each of the nine generals, its figure on a plinth of
   chiseled quartz (a Jonn's Trophies trophy of it: its own model, a block and a half tall, on a slab of polished
   blackstone) and, on a stand in front, the Relic its fall woke, hovering and lit, with a sign naming the two. Down
@@ -1136,16 +1143,52 @@ Every room of the plan is built and furnished.
 
 ### Eternal animals
 
-Creatures the unmaking couldn't finish, each feeding a resource loop.
+Creatures the unmaking couldn't finish, each feeding a resource loop. *Built (animal/, models in client/, art from
+tools/gen/animal_art.py).*
 
 | Animal | Where | What it gives |
 |---|---|---|
-| Ashgrazer | Ashen Reach | Meat and ashwool |
-| Glassback | Ashen Reach, the Glow | Crystal shell shards: glass and silicon |
-| Lanternmoth | The Lightless | Glowstone dust; fed, it lights your way |
+| Ashgrazer | Ashen Reach | Mutton, and ashwool shorn from it |
+| Glassback | Ashen Reach, the Glow | Crystal shell shards, shed now and then: glass and silicon |
+| Lanternmoth | The Lightless | Glowstone dust, shed now and then; fed, it lights your way |
 | Tideskate | The Static Sea | A ray you can ride across the sea |
 | Cinder goat | The Cinderfields | Fireproof hide and milk |
 | Stormfinch | The Endless Gale | Feathers; flocks flee before storms, an early warning |
+
+- **The Ashgrazer:** a low, heavy grazer under a shaggy ash-grey fleece with a hump over its shoulders, a soot-dark
+  long face and short horns curling back. Shorn (by hand or from a dispenser) it gives one to three ashwool, which
+  makes light grey wool; the fleece grows back as it grazes, which it does wherever it stands, taking nothing (there's
+  no end of ash). Mutton when hunted. Bred on wheat. Herds of two to four.
+- **The Glassback:** a slow, stocky creature under a domed shell of glassy plates, a ridge of crystals along its back
+  that faintly glow. It eats ash or sand and sheds a crystal shell shard every five to ten minutes, as a chicken lays,
+  and drops one to three when killed. A shard smelts to glass, or in a blast furnace to silicon (**to confirm:**
+  nothing in the pack uses silicon yet; it's in the `c:silicon` tag, so Mystical Agriculture's silicon crop can make
+  it too). Its shell is armour 6.
+- **The Lanternmoth:** a soft grey moth as broad as a hand, its wings marked with pale eyes that glow and its body
+  glowing like a lantern's flame. It hovers and flutters; it sheds glowstone dust every five to ten minutes and drops
+  one or two when killed. Fed a flower or sugar, it follows whoever fed it for five minutes, keeping by their
+  shoulder, and lights their way: the air where it flutters is lit as by a torch (an invisible light block that moves
+  with it), and it catches up if they get far ahead. Bred on flowers. Its spawning needs no light, since the Lightless
+  has none.
+- **The Tideskate:** a broad slate-blue ray speckled with points that flicker like the sea's static, swimming on slow
+  wingbeats. A saddle puts it under a rider: it skims the surface with its back just out of the water, steered by
+  where the rider looks, at about nine blocks a second, and won't go ashore. A Tideskate's rider is out of the
+  Stillwater's hold, so it's the way across the Static Sea before the Tidewalker's Astrolabe (fold/StaticSea). It
+  drops its saddle when killed, and nothing else. Bred on fish or kelp. Shoals of one or two; like the Lanternmoth, it
+  spawns in the dim depths.
+- **The Cinder goat:** a rangy goat with a soot-black coat cracked with glowing embers, a shaggy mane, a beard, and
+  long horns sweeping back with tips that burn like coals; embers lift off it. Fire and lava's heat are nothing to it,
+  so it walks the canyons' edges. A bucket milks it. Hunted, it gives mutton and up to two cinder hides, which can't
+  burn and make leather. Bred on wheat.
+- **The Stormfinch:** a small slate-blue finch with a pale breast, a yellow flash like lightning down each wing and a
+  ragged crest, in flocks of four to six that flit and settle across the moor and keep together. Whenever lightning
+  strikes within 96 blocks (a storm's, not a trident's), every finch rises shrieking and flies hard away from it for
+  half a minute, the flock all one way: watch them and you know a storm is coming. Feathers when hunted; bred on
+  seeds.
+- **In general:** they breed as any animal does, on their own food, and spawn in their own biomes, on the Fold's own
+  ground, in daylight (the Lightless's and the sea's in the dark), with the world as it's made and slowly after. Their
+  sounds are vanilla ones, pitched to suit. They're kept in the Menagerie's pens once the Beastmaster falls, and at
+  home in the stables and pens. The numbers are drafts.
 
 ### Salvage instead of mining
 
@@ -1181,7 +1224,7 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    Garden and its Gardener, the Endless Gale, the Menagerie and its Beastmaster, the Lightless, the Bastion and its
    Siegebreaker, the Shattered Heights, the Waystation and its Wayfinder, the Seam, and the Signal Spire and its Herald
    are built too: every biome and fortress of step 4.
-4. The remaining biomes, fortresses, generals and animals, in fortress order.
+4. The remaining biomes, fortresses, generals and animals, in fortress order. *Built: the six eternal animals.*
 5. **The trials:** the shared pieces (wards and clocks, wipes, charges and banks, hiders, wanderers, burdens, mending,
    the scaling), then each general's trial, in fortress order. *Built: the pieces, and all nine generals' trials; still to try with a team.*
 6. **The Cores and the vaults.**
