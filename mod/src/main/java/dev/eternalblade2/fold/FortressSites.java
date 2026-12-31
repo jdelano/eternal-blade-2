@@ -437,6 +437,16 @@ public final class FortressSites extends SavedData {
         return ready && gate.isPresent() ? new Canvas(level, gate.get(), facing) : null;
     }
 
+    /** {@code general}'s fortress, laid out from its gate, once built; null before. */
+    public @org.jspecify.annotations.Nullable Canvas fortressCanvas(ServerLevel level, dev.eternalblade2.vault.General general) {
+        return vaultCanvas(level, general);
+    }
+
+    /** {@code general}'s fortress's half width and depth. */
+    public static int[] fortressSize(dev.eternalblade2.vault.General general) {
+        return vaultSize(general);
+    }
+
     private static int[] vaultSize(dev.eternalblade2.vault.General general) {
         return switch (general) {
             case STOKER -> new int[] {Stokehold.HALF_WIDTH, Stokehold.DEPTH};
@@ -1205,7 +1215,7 @@ public final class FortressSites extends SavedData {
      * Whether every chunk {@code box} touches has its entities loaded: until then a search there can't see a general
      * already woken, and a wake would wake another.
      */
-    private static boolean entitiesLoaded(ServerLevel level, AABB box) {
+    static boolean entitiesLoaded(ServerLevel level, AABB box) {
         for (int cx = Mth.floor(box.minX) >> 4; cx <= Mth.floor(box.maxX) >> 4; cx++) {
             for (int cz = Mth.floor(box.minZ) >> 4; cz <= Mth.floor(box.maxZ) >> 4; cz++) {
                 if (!level.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.pack(cx, cz))) return false;

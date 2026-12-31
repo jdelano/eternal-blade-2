@@ -743,8 +743,36 @@ trial for a minute fades, and only one general, echo or not, can be in a fortres
 
 ### Waves
 
-The failsafe keeps sending waves at fortresses the player has retaken, like raids. That's what makes the Bastion matter,
-and it gives the late game a reason to automate defence.
+The failsafe keeps sending waves at fortresses the player has retaken, like raids. That's what makes the Bastion
+matter, and it gives the late game a reason to automate defence. *Built (fold/Waves); the shape is John's call, the
+numbers drafts.*
+
+- **When:** on a night with a player (not in creative or spectating) within 96 blocks of a retaken fortress whose
+  vault is built, one chance in three that night that the failsafe strikes it. Nothing happens to fortresses no one is
+  at, and a wave doesn't come into a general's fight or an echo's.
+- **The wave:** Entropy's constructs ([Entropy's constructs](#entropys-constructs)) at the world's stage, of the kinds
+  that stage lets out: three, and one more for each general fallen, two more for each more player, at most sixteen.
+  They come through two rifts out beyond the walls (before the gate, for the Waystation over the void), make for the
+  vault and turn on a player only for ten seconds after that player hits them; Resonators hunt players, as everywhere.
+  A boss bar at the fortress counts what's left and how the vault holds.
+- **Its work stops:** while the wave lasts, the failsafe has cut the fortress's power: nothing in it that works by
+  itself runs (generators, machines, crafters, hoppers, the relay; every ticking block entity inside its walls and
+  under its floor). It all picks up where it left off when the wave ends.
+- **Its Relic sleeps:** each construct within four blocks of the vault's lock wears its seal down, half a point of a
+  hundred a second (eight at it take a little under half a minute). Once it breaks, the fortress's Relic sleeps for
+  everyone until the wave ends, and Ada says so.
+- **Defences:** the Bastion's turned sentries are Entropy's own make, so their bolts bite constructs as the Blade
+  does, 2,500 a bolt (any other defence still does 20 a hit), and they keep shooting through a power cut. A broken
+  wave gives each player there sentries salvaged from it, one and one more for every three generals fallen, to set up
+  at their other fortresses: placed by a player, a sentry is theirs from the start, faces away from them, and comes
+  down and drops itself as a dispenser would.
+- **The end:** the wave is broken with its last construct; the power and the Relic come back. If no one's been there
+  for two minutes, it crumbles away instead, and nothing is given. `/eternalblade2 wave <general> start|end` calls one
+  up or ends one, for operators.
+- **In game:** at the Stokehold at stage 5 a wave was eight constructs; a hopper inside stalled while it lasted and
+  moved its ten stones once it ended; eight constructs at the vault broke its seal and Ada named the Purity Censer;
+  breaking them all ended the wave with two sentries given; a placed sentry's bolts broke a construct; standing there
+  in survival, a wave came by itself on the second night.
 
 ## The way out
 

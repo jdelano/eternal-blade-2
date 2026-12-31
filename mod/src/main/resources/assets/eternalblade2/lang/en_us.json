@@ -756,5 +756,11 @@
   "item.eternalblade2.entropy_zombie_spawn_egg": "Entropy Zombie Spawn Egg",
   "item.eternalblade2.entropy_skeleton_spawn_egg": "Entropy Skeleton Spawn Egg",
   "item.eternalblade2.entropy_blaze_spawn_egg": "Entropy Blaze Spawn Egg",
-  "item.eternalblade2.resonator_spawn_egg": "Entropy Resonator Spawn Egg"
+  "item.eternalblade2.resonator_spawn_egg": "Entropy Resonator Spawn Egg",
+  "ada.eternalblade2.wave.start": "The failsafe's found %s. It's cut the power there and it's sending them in. Keep them off the vault!",
+  "ada.eternalblade2.wave.vault": "They've broken the vault's seal at %s. Your %s has gone quiet. Drive them off and it'll wake again.",
+  "ada.eternalblade2.wave.beaten": "That's the last of them. The power's back at %s.",
+  "message.eternalblade2.wave.sentries": "%s sentries salvaged from the wave's wreckage: set them up to defend your fortresses.",
+  "wave.eternalblade2.bar": "The failsafe at %s: %s left, the vault holding at %s%%",
+  "wave.eternalblade2.bar.broken": "The failsafe at %s: %s left, the vault broken"
 }

@@ -96,6 +96,12 @@ public class Resonator extends Construct {
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    /** It hunts players in a wave too, as everywhere. */
+    @Override
+    protected boolean huntsInWave() {
+        return true;
+    }
+
     @Override
     public void travel(Vec3 input) {
         travelFlying(input, 0.02F);

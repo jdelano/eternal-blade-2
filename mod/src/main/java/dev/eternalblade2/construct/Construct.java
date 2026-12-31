@@ -2,6 +2,7 @@ package dev.eternalblade2.construct;
 
 import dev.eternalblade2.item.EternalBladeItem;
 import dev.eternalblade2.story.Ada;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -15,6 +16,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -39,10 +41,18 @@ import org.jspecify.annotations.Nullable;
  * <p>They grow with the player's progress: each is made at a <b>stage</b>, the number of generals fallen when it came
  * (0 to 9), and its body and its hits scale with it ({@link #share}), from half its first-pack body and about a
  * zombie's hit to five-quarters of that body and a little under a general's hit (drafts). The stage is kept with it.
+ *
+ * <p>In the failsafe's waves (fold/Waves) they make for the struck fortress's vault rather than for players, unless a
+ * player hits them (then that player, for {@link #PROVOKED} ticks); Resonators hunt players there as everywhere. One
+ * whose wave is over falls to dust. A turned sentry's bolt, Entropy's own weapon, does {@link #SENTRY_HIT}.
  */
 public abstract class Construct extends Monster {
     /** The most any hit but the charged Blade's does. */
     public static final float OTHER_HIT = 20.0F;
+    /** What a turned sentry's bolt does to one: a quarter of a charged Blade hit (draft). */
+    public static final float SENTRY_HIT = 2_500.0F;
+    /** How long one in a wave goes after a player who hit it before it goes back for the vault, in ticks. */
+    public static final int PROVOKED = 200;
     /** The last stage: every general fallen. */
     public static final int LAST_STAGE = 9;
     private static final DustParticleOptions DUST = new DustParticleOptions(0xA664EC, 1.6F);
@@ -54,6 +64,12 @@ public abstract class Construct extends Monster {
     private int stage;
     private float maxBody;
     private float body;
+    /** The failsafe's wave it came in (fold/Waves): its fortress's general, the wave, and its vault; null outside one. */
+    private @Nullable String waveOf;
+    private long waveId;
+    private @Nullable BlockPos vault;
+    /** Game time until which one in a wave goes after the player who last hit it. */
+    private long provokedUntil;
 
     protected Construct(EntityType<? extends Construct> type, Level level, float fullBody, float firstHit, float lastHit) {
         super(type, level);
@@ -105,6 +121,15 @@ public abstract class Construct extends Monster {
 
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+        // In a wave, a player's blow turns it on them for a while; set before the blow lands, so the hurt goal takes them.
+        if (waveOf != null && source.getEntity() instanceof net.minecraft.world.entity.player.Player player && !player.isCreative()
+                && !player.isSpectator()) {
+            provokedUntil = level.getGameTime() + PROVOKED;
+        }
+        // A turned sentry's bolt: Entropy's own weapon, so it bites as the Blade does.
+        if (source.getDirectEntity() instanceof dev.eternalblade2.fold.SentryBolt bolt && bolt.turned()) {
+            return super.hurtServer(level, source, SENTRY_HIT);
+        }
         if (!source.is(EternalBladeItem.DAMAGE_TYPE) && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             damage = Math.min(damage, OTHER_HIT);
             if (source.getEntity() instanceof ServerPlayer player && player.getMainHandItem().getItem() instanceof EternalBladeItem) {
@@ -112,6 +137,109 @@ public abstract class Construct extends Monster {
             }
         }
         return super.hurtServer(level, source, damage);
+    }
+
+    // --- In a wave
+
+    /** It came in the failsafe's wave {@code id} at {@code general}'s fortress, to wear down the vault at {@code vault}. */
+    public void joinWave(String general, long id, net.minecraft.core.BlockPos vault) {
+        this.waveOf = general;
+        this.waveId = id;
+        this.vault = vault.immutable();
+        setPersistenceRequired();
+    }
+
+    public @Nullable String waveOf() {
+        return waveOf;
+    }
+
+    public long waveId() {
+        return waveId;
+    }
+
+    public @Nullable BlockPos vault() {
+        return vault;
+    }
+
+    /** Whether it hunts players even in a wave, as Resonators do. */
+    protected boolean huntsInWave() {
+        return false;
+    }
+
+    /** Whether it's in a wave and making for the vault: not a hunter, and not after a player who hit it. */
+    public boolean goesForVault() {
+        return waveOf != null && vault != null && !huntsInWave() && level().getGameTime() >= provokedUntil;
+    }
+
+    /** In a wave, a player is a target only for a hunter, or for one that player has just hit. */
+    @Override
+    public void setTarget(@Nullable LivingEntity target) {
+        if (target instanceof net.minecraft.world.entity.player.Player && goesForVault()) return;
+        super.setTarget(target);
+    }
+
+    @Override
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
+        if (waveOf == null || tickCount % 20 != 0) return;
+        // Its wave is over (broken, or gone while it lay unloaded): it falls to dust.
+        if (!dev.eternalblade2.fold.Waves.holds(level, waveOf, waveId)) {
+            crumble(level);
+            return;
+        }
+        if (getTarget() instanceof net.minecraft.world.entity.player.Player && goesForVault()) super.setTarget(null);
+    }
+
+    @Override
+    public boolean requiresCustomPersistence() {
+        return waveOf != null || super.requiresCustomPersistence();
+    }
+
+    /** For walkers in a wave: make for the vault while no one they're after is in the way. */
+    protected static final class VaultGoal extends net.minecraft.world.entity.ai.goal.Goal {
+        private final Construct mob;
+        private int recalc;
+
+        public VaultGoal(Construct mob) {
+            this.mob = mob;
+            setFlags(java.util.EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        private boolean far() {
+            net.minecraft.core.BlockPos at = mob.vault;
+            return at != null && mob.distanceToSqr(at.getX() + 0.5, at.getY(), at.getZ() + 0.5) > 2.5 * 2.5;
+        }
+
+        @Override
+        public boolean canUse() {
+            return mob.goesForVault() && mob.getTarget() == null && far();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return canUse();
+        }
+
+        @Override
+        public void start() {
+            recalc = 0;
+        }
+
+        @Override
+        public void stop() {
+            mob.getNavigation().stop();
+        }
+
+        @Override
+        public void tick() {
+            net.minecraft.core.BlockPos at = mob.vault;
+            if (at == null) return;
+            mob.getLookControl().setLookAt(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5);
+            if (--recalc <= 0) {
+                recalc = 20;
+                mob.getNavigation().moveTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 1.0);
+            }
+        }
     }
 
     /** Falls to dust, as when what sent it is gone. */
@@ -167,6 +295,11 @@ public abstract class Construct extends Monster {
         super.addAdditionalSaveData(output);
         output.putInt("stage", stage);
         output.putFloat("body", body);
+        if (waveOf != null && vault != null) {
+            output.putString("wave_of", waveOf);
+            output.putLong("wave_id", waveId);
+            output.store("vault", net.minecraft.core.BlockPos.CODEC, vault);
+        }
     }
 
     @Override
@@ -177,5 +310,8 @@ public abstract class Construct extends Monster {
         float kept = input.getFloatOr("body", -1.0F);
         setStage(saved);
         setBody(kept >= 0.0F ? kept : maxBody * share);
+        waveOf = input.getString("wave_of").orElse(null);
+        waveId = input.getLongOr("wave_id", 0L);
+        vault = input.read("vault", net.minecraft.core.BlockPos.CODEC).orElse(null);
     }
 }

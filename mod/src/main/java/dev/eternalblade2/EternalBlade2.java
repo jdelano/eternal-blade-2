@@ -83,6 +83,7 @@ public final class EternalBlade2 {
         StaticSea.register(NeoForge.EVENT_BUS);
         dev.eternalblade2.animal.EternalAnimals.register(modBus, NeoForge.EVENT_BUS);
         dev.eternalblade2.construct.Constructs.register(modBus);
+        dev.eternalblade2.fold.Waves.register(NeoForge.EVENT_BUS);
         Cinderfields.register(NeoForge.EVENT_BUS);
         Glow.register(NeoForge.EVENT_BUS);
         Gale.register(NeoForge.EVENT_BUS);

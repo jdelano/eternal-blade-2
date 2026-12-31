@@ -16,7 +16,8 @@ public final class Relics {
     private Relics() {}
 
     public static boolean isWearing(LivingEntity entity, Relic relic) {
-        return entity != null && (crownGives(entity, relic) || inCurioSlot(entity, relic));
+        // A wave that has broken its fortress's vault puts it to sleep for everyone until the wave ends (fold/Waves).
+        return entity != null && (crownGives(entity, relic) || inCurioSlot(entity, relic)) && !dev.eternalblade2.fold.Waves.silenced(entity, relic);
     }
 
     /** A player wearing the Eternal Crown with {@code relic} awake in it. */

@@ -38,11 +38,17 @@ import org.jspecify.annotations.Nullable;
  * or braving its bolts: turned, it shoots at the Siegebreaker instead, each bolt that lands breaking its guard for a few
  * seconds, until a siege shell knocks it back into Entropy's hand ({@link SiegeShell}). Once the Siegebreaker has
  * fallen, every sentry is the player's for good and shoots at any monster that comes in sight: the Bastion's defences.
- * Like the Fold's stone, it can't be broken.
+ * Like the Fold's stone, it can't be broken. Sentries salvaged from the failsafe's broken waves (fold/Waves) are
+ * placed by players: theirs from the start, and taken down as a dispenser is. A turned sentry's bolt bites Entropy's
+ * constructs as the Blade does (construct/Construct).
  */
 public class SentryBlock extends HorizontalDirectionalBlock {
     public static final MapCodec<SentryBlock> CODEC = simpleCodec(SentryBlock::new);
     public static final BooleanProperty TURNED = BooleanProperty.create("turned");
+    /** Set by a player (salvaged from a broken wave, fold/Waves): theirs from the start, and it can be taken down. */
+    public static final BooleanProperty PLACED = BooleanProperty.create("placed");
+    /** How hard a placed one is to take down, as a dispenser. */
+    private static final float PLACED_HARDNESS = 3.5F;
     /** How far it sees, and how often it shoots (drafts). */
     public static final double RANGE = 28.0;
     private static final int GAP = 40;
@@ -50,7 +56,7 @@ public class SentryBlock extends HorizontalDirectionalBlock {
 
     public SentryBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TURNED, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(TURNED, false).setValue(PLACED, false));
     }
 
     @Override
@@ -60,12 +66,30 @@ public class SentryBlock extends HorizontalDirectionalBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, TURNED);
+        builder.add(FACING, TURNED, PLACED);
     }
 
+    /** A player's own: turned to their side, facing away from them. */
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(TURNED, true).setValue(PLACED, true);
+    }
+
+    /** The Bastion's can't be broken, like the Fold's stone; a player's own comes down as a dispenser would. */
+    @Override
+    protected float getDestroyProgress(BlockState state, Player player, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        if (!state.getValue(PLACED)) return 0.0F;
+        float speed = player.getDestroySpeed(state);
+        return player.hasCorrectToolForDrops(state) || speed > 1.0F ? speed / PLACED_HARDNESS / 30.0F : speed / PLACED_HARDNESS / 100.0F;
+    }
+
+    /** A player's own, taken down, drops itself. */
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (state.getValue(PLACED) && level instanceof ServerLevel server && !player.isCreative()) {
+            popResource(server, pos, new net.minecraft.world.item.ItemStack(this));
+        }
+        return super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override

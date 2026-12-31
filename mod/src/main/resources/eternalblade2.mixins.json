@@ -10,7 +10,8 @@
     "compat.mffs.FortronCapacitorMixin",
     "entity.LivingEntityLavaMixin",
     "entity.LivingEntityShieldMixin",
-    "entity.LivingEntityTotemMixin"
+    "entity.LivingEntityTotemMixin",
+    "LevelChunkWaveMixin"
   ],
   "client": [
     "compat.mekanism.RenderTickHandlerMixin",

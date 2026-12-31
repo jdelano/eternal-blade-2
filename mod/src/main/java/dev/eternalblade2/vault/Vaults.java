@@ -60,6 +60,11 @@ public final class Vaults {
             return locks.containsKey(general.id());
         }
 
+        /** Where {@code general}'s vault's lock is, once built. */
+        public java.util.Optional<BlockPos> lock(General general) {
+            return java.util.Optional.ofNullable(locks.get(general.id()));
+        }
+
         void set(General general, BlockPos lock) {
             locks.put(general.id(), lock);
             setDirty();
