@@ -44,6 +44,7 @@ public final class ClientRenderers {
         event.registerEntityRenderer(ModEntities.STRAY.get(), StrayRenderer::new);
         event.registerEntityRenderer(ModEntities.CLERK.get(), ClerkRenderer::new);
         event.registerEntityRenderer(ModEntities.BRANDED_STAG.get(), StrayRenderer::stag);
+        event.registerEntityRenderer(ModEntities.ADA.get(), AdaRenderer::new);
         // A seed pod is drawn as the pitcher pod it is, as a thrown item is.
         event.registerEntityRenderer(ModEntities.SEED_POD.get(), context -> new ThrownItemRenderer<>(context, 1.4F, false));
         // Slag is drawn as a small block of magma, as a thrown item is.
@@ -60,6 +61,7 @@ public final class ClientRenderers {
     @SubscribeEvent
     public static void onRegisterLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(CrownModel.LAYER, CrownModel::createLayer);
+        event.registerLayerDefinition(AdaModel.LAYER, AdaModel::createLayer);
         event.registerLayerDefinition(StokerModel.LAYER, StokerModel::createLayer);
         event.registerLayerDefinition(QuartermasterModel.LAYER, QuartermasterModel::createLayer);
         event.registerLayerDefinition(DrownedSmithModel.LAYER, DrownedSmithModel::createLayer);

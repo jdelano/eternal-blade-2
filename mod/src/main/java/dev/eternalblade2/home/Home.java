@@ -112,6 +112,7 @@ public final class Home {
         Observatory.run(c);
         Stables.run(c);
         Trophies.run(c);
+        Study.run(c);
         formAt = c;
         formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);
@@ -180,6 +181,8 @@ public final class Home {
         String id = room == null ? "" : room.id();
         if (id.equals(ROOM.put(player.getUUID(), id)) || id.isEmpty()) return;
         player.sendOverlayMessage(Component.translatable("room.eternalblade2." + id).withStyle(ChatFormatting.GOLD));
+        // And Ada's word about it, the first time (home/Study).
+        Study.greet(player, id);
     }
 
     @SubscribeEvent

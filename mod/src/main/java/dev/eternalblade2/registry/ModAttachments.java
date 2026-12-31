@@ -49,6 +49,10 @@ public final class ModAttachments {
     /** Which of Ada's one-off hints a player has had (fold/Blight): bit 0 her warning off the Blight. */
     public static final Supplier<AttachmentType<Integer>> ADA_HINTS = ATTACHMENTS.register("ada_hints",
             () -> AttachmentType.builder(() -> 0).serialize(Codec.INT.fieldOf("hints")).copyOnDeath().build());
+    /** The rooms of Eternal Hall Ada has had her word about to a player (home/Study), by room id. */
+    public static final Supplier<AttachmentType<java.util.List<String>>> ADA_ROOMS = ATTACHMENTS.register("ada_rooms",
+            () -> AttachmentType.<java.util.List<String>>builder(() -> java.util.List.of()).serialize(Codec.STRING.listOf().fieldOf("rooms"))
+                    .copyOnDeath().build());
 
     /** The charges a player carries in a trial (trial/Charges): when each was picked up. Lost on death; their game is told. */
     public static final Supplier<AttachmentType<List<Long>>> CHARGES = ATTACHMENTS.register("charges",

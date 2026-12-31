@@ -1065,6 +1065,17 @@ hotbar as the player walks in. What's there now:
   Wither), Halcyon (the Maelstrom), Beyond the Sky (the Moon, the Earth over it), The Deep Archive (the Warden in the
   Ancient City) and The Fold (Entropy breaking apart before the Forge's light). They're painting variants of their
   own, not among those a placed painting picks from.
+- **Ada's study** *(built)*: on the first floor of the back range, between the library and the spare room, and Ada in
+  it, home at last, in the first pack's likeness (its model and texture brought over: tools/gen/ada_art.py,
+  client/AdaModel). She sits at her desk before the window wall (drawers either side of its kneehole, a lantern and a
+  lit candle on it, her notebook open on the top), the Meridian's violet banner on the wall at her back; her head
+  follows whoever comes near, she blinks now and then, and nothing moves or hurts her. Spoken to, she has a word (four
+  lines). Round her: bookshelves by both doors, a drafting corner (a cartography table and a lectern), two chairs at a
+  little table, a pale blue rug, plants in the corners. She has something to say about each room the first time each
+  player walks into it, as its name shows over the hotbar: a line for every one of the hall's 25 rooms, from the gate
+  room to the pens, each said once (kept on the player). Her lines are drafts in the lang file
+  (`ada.eternalblade2.room.<room>`, `ada.eternalblade2.home.chat.<n>`), for John to rewrite. In game: she sat at her
+  desk and stayed put; each room's line came once, however often its room was walked into; 0 dark places.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   Outdoors, the wards keep monsters off the lawns.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
@@ -1105,7 +1116,7 @@ hotbar as the player walks in. What's there now:
   the server near half speed, and the companion mod kept them for it in the meantime. On 0.8.0 the hall runs at full
   speed with every room working (P50 about 13 to 17 ms, P95 about 25 to 29 ms).
 
-Still to come, room by room: Ada at her desk with a word for each room.
+Still to come: furnishing the plainer rooms, the library, the kitchen and dining hall, the map room and the bedrooms.
 
 ## Living in the Fold
 
@@ -1161,7 +1172,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    the scaling), then each general's trial, in fortress order. *Built: the pieces, and all nine generals' trials; still to try with a team.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
-8. **Home:** the dimension and Eternal Hall, room by room, and Ada. *Started: the dimension and the house.*
+8. **Home:** the dimension and Eternal Hall, room by room, and Ada. *Built: the dimension, the house, its rooms and
+   Ada; the library, the kitchen and dining hall, the map room and the bedrooms still to furnish.*
 
 ### To check early
 

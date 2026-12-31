@@ -102,6 +102,10 @@ public final class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.gate.Remnant>> REMNANT = ENTITIES.registerEntityType("remnant",
             dev.eternalblade2.gate.Remnant::new, MobCategory.MONSTER, builder -> builder.sized(1.8F, 4.2F).fireImmune().clientTrackingRange(10));
     /** The Beastmaster's branded stags (fold/BrandedStag), the wanderers of its trial. */
+    /** Ada Vane at home, at her desk (home/AdaAtHome). */
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.home.AdaAtHome>> ADA = ENTITIES.registerEntityType("ada",
+            dev.eternalblade2.home.AdaAtHome::new, MobCategory.MISC, builder -> builder.sized(0.6F, 1.8F).eyeHeight(1.62F).noLootTable()
+                    .fireImmune().clientTrackingRange(10));
     public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.fold.BrandedStag>> BRANDED_STAG = ENTITIES.registerEntityType("branded_stag",
             dev.eternalblade2.fold.BrandedStag::new, MobCategory.CREATURE, builder -> builder.sized(0.9F, 1.4F).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<dev.eternalblade2.trial.SetBurden>> SET_BURDEN = ENTITIES.registerEntityType("set_burden",
@@ -128,6 +132,7 @@ public final class ModEntities {
             event.put(CLERK.get(), dev.eternalblade2.fold.Clerk.createAttributes().build());
             event.put(BRANDED_STAG.get(), dev.eternalblade2.trial.Stray.createAttributes().build());
             event.put(REMNANT.get(), dev.eternalblade2.gate.Remnant.createAttributes().build());
+            event.put(ADA.get(), dev.eternalblade2.home.AdaAtHome.createAttributes().build());
         });
     }
 }
