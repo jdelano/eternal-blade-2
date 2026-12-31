@@ -34,7 +34,16 @@
 						id: "minecraft:bread",
 						count: 1
 					},
-					count: 8
+					count: 6
+				},
+				{
+					id: "7A083912D7DB0CAE",
+					type: "item",
+					item: {
+						id: "minecraft:torch",
+						count: 1
+					},
+					count: 16
 				}
 			]
 		},
@@ -70,6 +79,15 @@
 			rewards: [
 				{
 					id: "6DCCFBCDC1F47C97",
+					type: "item",
+					item: {
+						id: "minecraft:oak_log",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "43FDFB42769ED5D6",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -94,6 +112,15 @@
 			rewards: [
 				{
 					id: "152467AA511C8849",
+					type: "item",
+					item: {
+						id: "minecraft:cooked_mutton",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "11A8C7EEEAAEF3A8",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -118,6 +145,15 @@
 			rewards: [
 				{
 					id: "07A6103E34637994",
+					type: "item",
+					item: {
+						id: "minecraft:lantern",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "7F0A6A31FEBB7386",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -138,6 +174,17 @@
 					id: "50DADF506D54C0F6",
 					type: "checkmark"
 				}
+			],
+			rewards: [
+				{
+					id: "0AC2F01BD35E71DB",
+					type: "item",
+					item: {
+						id: "minecraft:apple",
+						count: 1
+					},
+					count: 3
+				}
 			]
 		},
 		{
@@ -154,6 +201,16 @@
 				{
 					id: "20AAF6D20BBED918",
 					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "4109493EB0D3B744",
+					type: "item",
+					item: {
+						id: "minecraft:compass",
+						count: 1
+					}
 				}
 			]
 		}

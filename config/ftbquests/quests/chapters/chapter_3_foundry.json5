@@ -29,6 +29,15 @@
 			rewards: [
 				{
 					id: "14DAF5AA4CBE50A6",
+					type: "item",
+					item: {
+						id: "minecraft:dried_kelp",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "298238BCDD4B70BE",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -52,6 +61,15 @@
 			rewards: [
 				{
 					id: "4FFDA225D93F6FB9",
+					type: "item",
+					item: {
+						id: "mekanism:basic_universal_cable",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "16B2D9043E66290F",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -82,6 +100,15 @@
 			rewards: [
 				{
 					id: "1581C52F9E8829BC",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "67149DEC89FE7016",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -105,6 +132,15 @@
 			rewards: [
 				{
 					id: "2B2090AF6F943C68",
+					type: "item",
+					item: {
+						id: "minecraft:raw_iron",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "100E1420C4D6C51D",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -136,6 +172,15 @@
 			rewards: [
 				{
 					id: "7E1BCF9FD076C51E",
+					type: "item",
+					item: {
+						id: "minecraft:iron_block",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "4BA91E7D39A96960",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -165,6 +210,15 @@
 			rewards: [
 				{
 					id: "377C2B2D60744246",
+					type: "item",
+					item: {
+						id: "minecraft:diamond",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "6EDE488A4EE748C5",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -193,6 +247,15 @@
 			rewards: [
 				{
 					id: "7E228F0831363200",
+					type: "item",
+					item: {
+						id: "minecraft:baked_potato",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "715C8F9C56C1E010",
 					type: "xp_levels",
 					xp_levels: 3
 				}

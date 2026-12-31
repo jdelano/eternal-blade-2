@@ -70,55 +70,55 @@ hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_10_way_out.json5"
-hash = "90dc420e4a035536ea6927b0baebadf060a6ff1128862e07686c0d3542550dee"
+hash = "6fb8f64baaf2054ef9f5694dae2af1e5ae90d3f23c0cdabb17e8a669e5d0a8ab"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_11_eternal_hall.json5"
-hash = "0ecc79946de9771e08db92bd896e9c5b4be441f71714e569ff08dac9e1184cfa"
+hash = "ad9131975a24fecfb26a992390c18504077e0e94c0e33aabe70bd459a8bc6641"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_1_stokehold.json5"
-hash = "8bbfc6f863a8035d8bc19656105756d9cf108588431627cc2f654b854d8becf0"
+hash = "352c22b4750fe1921645a3d704bcee1798428d8a4f05c3df4826530aabc901f4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_2_hoard.json5"
-hash = "9636ee6510c93d2124d17be2b66779b7abf5259ca53b93e9fa13f9def0d92dd4"
+hash = "3d6ae7b3276d20112ba8047b4bbe7d2a2f2e8c7d03c8e87f97f4d3dc0945e370"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_3_foundry.json5"
-hash = "7ffb0cb249cfb46707a1f4a3e17a0ec1fca679a7c26966177d0b965dc0f7cdff"
+hash = "538070bf69ff35b4b507e2bcaa7f9e6bf4738a7b8f5ca6de8febb14b72bf3148"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_4_crucible.json5"
-hash = "6bb06e5c39917130b656e1650c75ee49fb9d38d7d7f0170ceebcfff6ae44c5c8"
+hash = "80b1f49a24788608faf137fc685d2ac7034ec522eb390d3f5256c8f3ec9d21cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_5_garden.json5"
-hash = "b87d665d084ed7b15086c8b4458e190942d7e4f33702e4db3e52a626387f362c"
+hash = "c57ac1d62890a7b82af474430726809699bebc2b8f1a0c3042c10783cdfe05e3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_6_menagerie.json5"
-hash = "a72942db08a854d0e6ac358ea23cb4777ba2ab42c4d55308d98b94296dae792f"
+hash = "b68324d24a05489e07d82b61d2dc8acc3bc421314223f0403baeff81bebcae21"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_7_bastion.json5"
-hash = "9f6088f76adf143271f04b1d2241c7663b8777c04d1dfb50e949709c4a4463df"
+hash = "85077af2955d1dbe516d0c12727a5e404c595adb9069fbaca4b27982ee74e34f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_8_waystation.json5"
-hash = "b5ba43f722f311c158040be5251a151e28ca5680dcdd578f0d820bcdb5e69a67"
+hash = "c150b948c531ec214269ab3302ca403a144917334b553711d0d42f3d4fc26a5e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/chapter_9_spire.json5"
-hash = "cb000c1565ddd0074c419e71001258ef5d17f90d4f41f81500704a7dea48b8e0"
+hash = "1cacbc13d9223714f99584b891c601e937b8b4efece01ccc6c95c47a0f7caad3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/living_in_the_fold.json5"
-hash = "e69aae24a2262dbb06d0e48f275c3b4e10768ef4af369518a354b680a42ae741"
+hash = "28a4e1e9f4a3c2eb644153d1efcbdd92babbb2290dfea70d24463a5a996c059b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/prologue.json5"
-hash = "5599870421cf49d5923a469ba6253484756fbdd2cd6e40ee38f81dc9b4d2eebf"
+hash = "76b20124d68aa6935251bbdd073649253a4d87d7a5924fe6a3cea587c5f8d06e"
 
 [[files]]
 file = "config/ftbquests/quests/data.json5"

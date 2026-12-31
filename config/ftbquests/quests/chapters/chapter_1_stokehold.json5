@@ -28,6 +28,15 @@
 			rewards: [
 				{
 					id: "4D7CA388C512C85F",
+					type: "item",
+					item: {
+						id: "minecraft:coal",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "636CC51315A59867",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -58,6 +67,15 @@
 			rewards: [
 				{
 					id: "451BEDD7C08F8EDF",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "251CCF32737F03CD",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -89,6 +107,15 @@
 			rewards: [
 				{
 					id: "69AE4557D43C8985",
+					type: "item",
+					item: {
+						id: "mekanism:basic_universal_cable",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "3123F6D473BD6669",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -120,6 +147,15 @@
 			rewards: [
 				{
 					id: "4593210457867405",
+					type: "item",
+					item: {
+						id: "minecraft:coal_block",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "2FFC00A860B637CC",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -148,6 +184,15 @@
 			rewards: [
 				{
 					id: "6EDF057C8644F8E0",
+					type: "item",
+					item: {
+						id: "minecraft:cooked_mutton",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "790599E27D7B012D",
 					type: "xp_levels",
 					xp_levels: 3
 				}

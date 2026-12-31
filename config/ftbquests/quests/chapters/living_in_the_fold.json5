@@ -30,6 +30,15 @@
 			rewards: [
 				{
 					id: "242E8F1BA6719696",
+					type: "item",
+					item: {
+						id: "minecraft:bread",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "307658663A7CA171",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -53,6 +62,22 @@
 			rewards: [
 				{
 					id: "7D0B509169567D62",
+					type: "item",
+					item: {
+						id: "minecraft:shears",
+						count: 1
+					}
+				},
+				{
+					id: "39BE2BC1E2B375AA",
+					type: "item",
+					item: {
+						id: "minecraft:bucket",
+						count: 1
+					}
+				},
+				{
+					id: "43DD372E8E1145A2",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -81,6 +106,15 @@
 			rewards: [
 				{
 					id: "5FCB7B054712B9B8",
+					type: "item",
+					item: {
+						id: "minecraft:wheat",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "33F804BC22BDCE2C",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -109,6 +143,15 @@
 			rewards: [
 				{
 					id: "5779455EE6DB2811",
+					type: "item",
+					item: {
+						id: "minecraft:sand",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "331D0E316D34E7FB",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -137,6 +180,15 @@
 			rewards: [
 				{
 					id: "0F7A597BAAC9F5C0",
+					type: "item",
+					item: {
+						id: "minecraft:wheat",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "3F4617AE47422E83",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -160,6 +212,15 @@
 			rewards: [
 				{
 					id: "0532F983EEE0DDD3",
+					type: "item",
+					item: {
+						id: "minecraft:sugar",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "60846486173B00F4",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -183,6 +244,15 @@
 			rewards: [
 				{
 					id: "3EBB6024A10DCA58",
+					type: "item",
+					item: {
+						id: "minecraft:cod",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "5AF244D154F971CE",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -206,6 +276,15 @@
 			rewards: [
 				{
 					id: "56DE5E5D9C542B81",
+					type: "item",
+					item: {
+						id: "minecraft:wheat_seeds",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "295DF725C8BB5AC6",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -229,6 +308,15 @@
 			rewards: [
 				{
 					id: "31E2CCE0E6433E80",
+					type: "item",
+					item: {
+						id: "minecraft:iron_ingot",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "20B32971E4B9851B",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -258,6 +346,15 @@
 			rewards: [
 				{
 					id: "1639661445DF9C18",
+					type: "item",
+					item: {
+						id: "minecraft:copper_ingot",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "03C153E914528BCB",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -287,6 +384,15 @@
 			rewards: [
 				{
 					id: "025159659CC1C40E",
+					type: "item",
+					item: {
+						id: "minecraft:copper_ingot",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "1E6F79908BC93C4D",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -316,6 +422,14 @@
 			rewards: [
 				{
 					id: "0E40FF645CD767C6",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					}
+				},
+				{
+					id: "4CA6FBFDFEF2FB9C",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -345,6 +459,15 @@
 			rewards: [
 				{
 					id: "55646A8FEBEEE591",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "364F3FF9A0182FC6",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -373,6 +496,14 @@
 			rewards: [
 				{
 					id: "72F2E1DB342325C8",
+					type: "item",
+					item: {
+						id: "eternalblade2:sentry",
+						count: 1
+					}
+				},
+				{
+					id: "186D21EE383B955C",
 					type: "xp_levels",
 					xp_levels: 5
 				}

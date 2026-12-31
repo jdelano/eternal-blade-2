@@ -29,6 +29,15 @@
 			rewards: [
 				{
 					id: "0992F2FBC2F6F85F",
+					type: "item",
+					item: {
+						id: "minecraft:golden_carrot",
+						count: 1
+					},
+					count: 6
+				},
+				{
+					id: "03BFB3CA92070166",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -52,6 +61,15 @@
 			rewards: [
 				{
 					id: "50691C6CF55E65EA",
+					type: "item",
+					item: {
+						id: "waystones:return_scroll",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1119C363DC1E893C",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -82,6 +100,15 @@
 			rewards: [
 				{
 					id: "43A7BE9E2C6250AA",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "0DAC961D4E369E72",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -113,6 +140,14 @@
 			rewards: [
 				{
 					id: "246753A92097A9EC",
+					type: "item",
+					item: {
+						id: "waystones:warp_plate",
+						count: 1
+					}
+				},
+				{
+					id: "18C464F0AF74A4A2",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -141,6 +176,15 @@
 			rewards: [
 				{
 					id: "284F7043514DA28A",
+					type: "item",
+					item: {
+						id: "minecraft:golden_carrot",
+						count: 1
+					},
+					count: 6
+				},
+				{
+					id: "32C0FEEE2F96A76F",
 					type: "xp_levels",
 					xp_levels: 3
 				}

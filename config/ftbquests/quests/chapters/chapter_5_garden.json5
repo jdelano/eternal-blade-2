@@ -29,6 +29,15 @@
 			rewards: [
 				{
 					id: "7CEB5D32539E952F",
+					type: "item",
+					item: {
+						id: "minecraft:glowstone_dust",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "582E466068049D5C",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -52,6 +61,15 @@
 			rewards: [
 				{
 					id: "1283463A66FF7846",
+					type: "item",
+					item: {
+						id: "minecraft:bone_meal",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "4C94AC098EAD8FFE",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -82,6 +100,15 @@
 			rewards: [
 				{
 					id: "450BF7A74C134CB0",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1C74505E95BEC3F6",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -113,6 +140,15 @@
 			rewards: [
 				{
 					id: "3BC331762049202F",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:prosperity_shard",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "78B7827C82485C9A",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -142,6 +178,33 @@
 			rewards: [
 				{
 					id: "302F17FB96B643AF",
+					type: "item",
+					item: {
+						id: "minecraft:wheat_seeds",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "4336D3B0D2D832E4",
+					type: "item",
+					item: {
+						id: "minecraft:carrot",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "41A35F9CBEA9242D",
+					type: "item",
+					item: {
+						id: "minecraft:potato",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "4A48F4A68ACA06A5",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -170,6 +233,15 @@
 			rewards: [
 				{
 					id: "4E1621FE5FD0D3C0",
+					type: "item",
+					item: {
+						id: "minecraft:pumpkin_pie",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "6314C548FA8F308A",
 					type: "xp_levels",
 					xp_levels: 3
 				}

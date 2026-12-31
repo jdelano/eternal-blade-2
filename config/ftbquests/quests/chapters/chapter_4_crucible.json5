@@ -29,6 +29,15 @@
 			rewards: [
 				{
 					id: "3005B2B7B5E1C121",
+					type: "item",
+					item: {
+						id: "minecraft:cooked_mutton",
+						count: 1
+					},
+					count: 6
+				},
+				{
+					id: "20FD7C8488E6FD1B",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -52,6 +61,15 @@
 			rewards: [
 				{
 					id: "20FED5929D8C48E6",
+					type: "item",
+					item: {
+						id: "minecraft:coal",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "74B0FA626250D2FB",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -82,6 +100,15 @@
 			rewards: [
 				{
 					id: "0C6969B29CD05E1E",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "7E025F8D85CDEC41",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -113,6 +140,15 @@
 			rewards: [
 				{
 					id: "54830AA0DE2D873C",
+					type: "item",
+					item: {
+						id: "ironvault:blank_pattern",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "2C708D617C75FFC4",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -141,6 +177,24 @@
 			rewards: [
 				{
 					id: "6AC8688D07A2E1F7",
+					type: "item",
+					item: {
+						id: "minecraft:raw_copper",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "08E4A5A081CB5B16",
+					type: "item",
+					item: {
+						id: "minecraft:raw_gold",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "7CD7C7F018D5AD52",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -164,6 +218,15 @@
 			rewards: [
 				{
 					id: "0A18D59CA1AB87CC",
+					type: "item",
+					item: {
+						id: "ironvault:blank_pattern",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "510699A3D7B697FB",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -192,6 +255,15 @@
 			rewards: [
 				{
 					id: "07EDF65C9B1D2B4F",
+					type: "item",
+					item: {
+						id: "minecraft:bread",
+						count: 1
+					},
+					count: 6
+				},
+				{
+					id: "095FF37A86C1C48C",
 					type: "xp_levels",
 					xp_levels: 3
 				}

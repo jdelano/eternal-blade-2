@@ -49,7 +49,7 @@ p.q("welcome", 0, 0, "The Eternal Blade 2", [
     "You have the Eternal Armor, the Eternal Blade and the Eternium Paxel, and every joule in them is gone. Somewhere outside, Ada Vane is trying to reach you.",
     "",
     "This book follows the way home: nine fortresses held by Entropy's generals, nine Relics to wake, and a gate to build."],
-    [check("Begin")], shape="gear", size=1.5, subtitle="Drained, and a long way from home.", rewards=[give("minecraft:bread", 8)],
+    [check("Begin")], shape="gear", size=1.5, subtitle="Drained, and a long way from home.",
     icon=EB + "eternal_blade")
 p.q("gear", 2, 0, "Drained", [
     "Empty, the Blade hits like a good sword and the armor is only armor. Charged, the Blade's hits land for 10,000, enough to break Entropy's generals and its constructs, and nothing else can. Every fortress you bring back online makes your gear more itself.",
@@ -103,7 +103,7 @@ s.q("charge", 4, -2, "Charged", [
     "Stand by the relay with the Blade in your hand and watch its charge climb. Every charged hit takes 10,000 FE of it, so keep the generators fed and come back to top it up.",
     "",
     "What you wear charges too, the chestplate's shield with it, a little at a time."],
-    [check("Charge the Blade")], deps=["relay"], rewards=[give("minecraft:coal", 16)], optional=True, icon="minecraft:redstone")
+    [check("Charge the Blade")], deps=["relay"], optional=True, icon="minecraft:redstone")
 
 # ---------------------------------------------------------------- 2. The Hoard
 h = Chapter("hoard", "chapter_2_hoard", "2. The Hoard", "Entropy's stores, deep in the Blight.", "ironvault:terminal", 2)
@@ -387,6 +387,90 @@ l.q("waves", *spots[-1], "The Failsafe's Waves", [
     "",
     "The Bastion's turned sentries bite constructs as the Blade does. Break a wave, and you salvage sentries from it to defend your other fortresses."],
     [item(EB + "sentry", title="A salvaged sentry")], deps=["constructs"], rewards=[levels(5)], icon=EB + "sentry")
+
+# ---------------------------------------------------------------- Item rewards
+# Every quest's items, beside its levels (drafts, to confirm). What a stretch of the story is short of (the Fold grows
+# almost no wood, and food is scarce on purpose), and what the next one needs: a saddle before the Static Sea, sugar for
+# the Lightless's moths, cobblestone to bridge the Heights, seamstone for the Spire's pylon, the lattice's netherite and
+# nether star. A Core's quest gives golden apples for the fight ahead; a vault's adds to its spoils, never repeats them.
+GA = "minecraft:golden_apple"
+REWARDS = {
+    "prologue": {
+        "welcome": [("minecraft:bread", 6), ("minecraft:torch", 16)], "gear": [("minecraft:oak_log", 8)],
+        "fold": [("minecraft:cooked_mutton", 4)], "signal": [("minecraft:lantern", 2)],
+        "jei": [("minecraft:apple", 3)], "map": [("minecraft:compass", 1)],
+    },
+    "stokehold": {
+        "arrive": [("minecraft:coal", 16)], "fall": [(GA, 2)], "relay": [("mekanism:basic_universal_cable", 16)],
+        "vault": [("minecraft:coal_block", 4)], "orders": [("minecraft:cooked_mutton", 8)], "charge": [("minecraft:coal", 16)],
+    },
+    "hoard": {
+        "blight": [("minecraft:bread", 4)], "arrive": [("ironvault:cable", 16)], "flux": [("fluxnetworks:flux_point", 1)],
+        "fall": [(GA, 2)], "vault": [("ironvault:iron_storage_disk", 2)], "orders": [("minecraft:saddle", 1)],
+    },
+    "foundry": {
+        "sea": [("minecraft:dried_kelp", 16)], "veil": [("mekanism:basic_universal_cable", 16)], "fall": [(GA, 2)],
+        "drained": [("minecraft:raw_iron", 16)], "vault": [("minecraft:iron_block", 2)], "remaker": [("minecraft:diamond", 2)],
+        "orders": [("minecraft:baked_potato", 8)],
+    },
+    "crucible": {
+        "cinders": [("minecraft:cooked_mutton", 6)], "arrive": [("minecraft:coal", 32)], "fall": [(GA, 2)],
+        "vault": [("ironvault:blank_pattern", 16)], "line": [("minecraft:raw_copper", 16), ("minecraft:raw_gold", 16)],
+        "autocraft": [("ironvault:blank_pattern", 16)], "orders": [("minecraft:bread", 6)],
+    },
+    "garden": {
+        "glow": [("minecraft:glowstone_dust", 8)], "arrive": [("minecraft:bone_meal", 16)], "fall": [(GA, 2)],
+        "vault": [("mysticalagriculture:prosperity_shard", 8)],
+        "tend": [("minecraft:wheat_seeds", 16), ("minecraft:carrot", 8), ("minecraft:potato", 8)],
+        "orders": [("minecraft:pumpkin_pie", 2)],
+    },
+    "menagerie": {
+        "gale": [("minecraft:cooked_chicken", 4)], "arrive": [("minecraft:wheat", 16)], "fall": [(GA, 2)],
+        "vault": [("hostilenetworks:blank_data_model", 2)], "lab": [("hostilenetworks:prediction_matrix", 16)],
+        "orders": [("minecraft:sugar", 8)],
+    },
+    "bastion": {
+        "lightless": [("minecraft:lantern", 4)], "arrive": [("minecraft:shield", 1)], "fall": [(GA, 2)],
+        "vault": [("mffs:focus_matrix", 4)], "wards": [("mffs:fortron_capacitor", 1)], "orders": [("minecraft:cobblestone", 64)],
+    },
+    "waystation": {
+        "heights": [("minecraft:golden_carrot", 6)], "arrive": [("waystones:return_scroll", 2)], "fall": [(GA, 2)],
+        "vault": [("waystones:warp_plate", 1)], "orders": [("minecraft:golden_carrot", 6)],
+    },
+    "spire": {
+        "seam": [("minecraft:golden_carrot", 6)], "arrive": [("mekanism:ultimate_universal_cable", 16)],
+        "fall": [("minecraft:enchanted_golden_apple", 1)], "vault": [("mekanism:elite_energy_cube", 1)],
+        "last_order": [(EB + "seamstone", 8)], "plans": [("minecraft:nether_star", 1)],
+    },
+    "way_out": {
+        "gate": [("minecraft:netherite_ingot", 4)], "lattice": [("minecraft:experience_bottle", 16)],
+        **{"pylon_" + g: [("minecraft:experience_bottle", 8)] for g, _, _ in PYLONS},
+        "battery": [("minecraft:enchanted_golden_apple", 1)], "last_stand": [(GA, 4)],
+        "remnant": [("minecraft:beacon", 1)], "home": [("minecraft:cake", 1), ("minecraft:firework_rocket", 16)],
+    },
+    "home": {
+        "hall": [("minecraft:firework_rocket", 16)], "ada": [("minecraft:cookie", 8)], "power": [("fluxnetworks:flux_point", 2)],
+        "servers": [("ironvault:speed_upgrade", 2)], "glasshouse": [("minecraft:bone_meal", 32)],
+        "ore": [("minecraft:raw_iron", 32)], "factory": [("sfm:disk", 2)], "lab": [("hostilenetworks:prediction_matrix", 16)],
+        "armory": [(GA, 2)], "travel": [("waystones:warp_scroll", 4)], "wards": [("mffs:id_card", 1)],
+        "observatory": [("minecraft:firework_rocket", 8)], "stables": [("minecraft:lead", 2)],
+        "trophies": [("minecraft:item_frame", 4)],
+    },
+    "living": {
+        "start": [("minecraft:bread", 2)], "animals": [("minecraft:shears", 1), ("minecraft:bucket", 1)],
+        "ashgrazer": [("minecraft:wheat", 8)], "glassback": [("minecraft:sand", 16)], "cinder_goat": [("minecraft:wheat", 8)],
+        "lanternmoth": [("minecraft:sugar", 8)], "tideskate": [("minecraft:cod", 4)], "stormfinch": [("minecraft:wheat_seeds", 8)],
+        "constructs": [("minecraft:iron_ingot", 4)], "entropy_zombie": [("minecraft:copper_ingot", 8)],
+        "entropy_skeleton": [("minecraft:copper_ingot", 8)], "entropy_blaze": [(GA, 1)], "resonator": [(GA, 2)],
+        "waves": [(EB + "sentry", 1)],
+    },
+}
+for c in ch:
+    table = REWARDS[c.key]
+    assert set(table) == {q["key"] for q in c.quests}, (c.key, set(table) ^ {q["key"] for q in c.quests})
+    for q in c.quests:
+        # Items first, then the levels.
+        q["rewards"] = [give(i, n) for i, n in table[q["key"]]] + q["rewards"]
 
 # ---------------------------------------------------------------- Writing it out
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")

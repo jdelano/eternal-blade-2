@@ -1295,8 +1295,13 @@ follows the story, every chapter reading left to right:
 What a task can't see for itself, the companion mod marks with hidden advancements, one criterion each, which only it
 grants (`story/Milestones`): `story/relay_lit` for everyone when the relay lights, `story/vault_<general>` as each
 player opens each vault, `story/last_stand` and `story/gate_open` for the players there; a player who logs in late is
-caught up on the relay and the vaults. The rest are item, biome, dimension, kill and checkmark tasks. Rewards are
-levels, more for a Core and most for a vault and the end (drafts, **to confirm**). The book loads in a dev run (FTB
+caught up on the relay and the vaults. The rest are item, biome, dimension, kill and checkmark tasks. Every quest gives
+items and levels, more levels for a Core and most for a vault and the end; the items come from one table in the
+script, which every quest must be in (drafts, **to confirm**). They're what a stretch of the story is short of and what
+the next one needs: wood and food early, since the Fold grows almost none; coal and cable at the Stokehold; a saddle
+before the Static Sea, for a Tideskate; seeds and crops once the Garden grows; sugar for the Lightless's moths;
+cobblestone to bridge the Heights; seamstone for the Spire's pylon; the lattice's netherite and nether star; golden
+apples before each general and a beacon for the Remnant. A vault's quest adds to its spoils, never repeats them. The book loads in a dev run (FTB
 Quests, Teams and Library are on its runtime); link `mod/run/config/ftbquests` to the repo's `config/ftbquests` to
 read it there, and run the script again before committing, since FTB Quests rewrites the files in its own layout when
 it saves or reloads.

@@ -28,6 +28,15 @@
 			rewards: [
 				{
 					id: "31D220D73A21A7D7",
+					type: "item",
+					item: {
+						id: "minecraft:netherite_ingot",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "325AF91B252AB191",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -56,6 +65,15 @@
 			rewards: [
 				{
 					id: "0813F7546786A6AE",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "31B712E796113FBF",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -84,6 +102,15 @@
 			rewards: [
 				{
 					id: "54089FBEF24BFB8E",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "16C193BC643F8C8C",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -112,6 +139,15 @@
 			rewards: [
 				{
 					id: "14F633B72D0D71DF",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "23862E047449DE84",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -140,6 +176,15 @@
 			rewards: [
 				{
 					id: "1B635A68349D2A74",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "2A154D7DE2C87C10",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -168,6 +213,15 @@
 			rewards: [
 				{
 					id: "1512F2B1E003ECA2",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "7F5FEE4C6C4970C6",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -196,6 +250,15 @@
 			rewards: [
 				{
 					id: "3F90FA14F7BA9F48",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "294B3A59147863FC",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -224,6 +287,15 @@
 			rewards: [
 				{
 					id: "2D48D90D67A9E9B5",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "7B66DE194F717C71",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -252,6 +324,15 @@
 			rewards: [
 				{
 					id: "3C87CD24EB825844",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "0FCE8AA88160F1D9",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -280,6 +361,15 @@
 			rewards: [
 				{
 					id: "0A0635873A1584CA",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "78D8A1B30AB93CC6",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -309,6 +399,15 @@
 			rewards: [
 				{
 					id: "0982E6316407CD75",
+					type: "item",
+					item: {
+						id: "minecraft:experience_bottle",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "6E980E6135CA427D",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -332,6 +431,14 @@
 			rewards: [
 				{
 					id: "01BE4CFFA39F293A",
+					type: "item",
+					item: {
+						id: "minecraft:enchanted_golden_apple",
+						count: 1
+					}
+				},
+				{
+					id: "3323A8330FD6B0FB",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -363,6 +470,15 @@
 			rewards: [
 				{
 					id: "6342C17F2472DC48",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "5223BD075541779C",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -394,6 +510,14 @@
 			rewards: [
 				{
 					id: "545BD53983FA60CD",
+					type: "item",
+					item: {
+						id: "minecraft:beacon",
+						count: 1
+					}
+				},
+				{
+					id: "457C227EE0E9C727",
 					type: "xp_levels",
 					xp_levels: 20
 				}
@@ -420,6 +544,23 @@
 			rewards: [
 				{
 					id: "3DB844FB0DF1DA29",
+					type: "item",
+					item: {
+						id: "minecraft:cake",
+						count: 1
+					}
+				},
+				{
+					id: "0295FB397087BBA8",
+					type: "item",
+					item: {
+						id: "minecraft:firework_rocket",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "5F26DAE783547A71",
 					type: "xp_levels",
 					xp_levels: 10
 				}

@@ -29,6 +29,15 @@
 			rewards: [
 				{
 					id: "5BE16D6CBAD14F1F",
+					type: "item",
+					item: {
+						id: "minecraft:bread",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "5C516540B8E86B3E",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -52,6 +61,15 @@
 			rewards: [
 				{
 					id: "0A9DCB0E4A2E5A53",
+					type: "item",
+					item: {
+						id: "ironvault:cable",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "207821DF9D5F2809",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -89,6 +107,14 @@
 			rewards: [
 				{
 					id: "0B8D05057BC993A7",
+					type: "item",
+					item: {
+						id: "fluxnetworks:flux_point",
+						count: 1
+					}
+				},
+				{
+					id: "3301564AA88142AE",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -119,6 +145,15 @@
 			rewards: [
 				{
 					id: "19848DADDBF3A3CC",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "771A08A787F69F47",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -150,6 +185,15 @@
 			rewards: [
 				{
 					id: "12BB6329F62CA30A",
+					type: "item",
+					item: {
+						id: "ironvault:iron_storage_disk",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "16C18D6CCE8EDCAF",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -178,6 +222,14 @@
 			rewards: [
 				{
 					id: "5160C5AD3A982590",
+					type: "item",
+					item: {
+						id: "minecraft:saddle",
+						count: 1
+					}
+				},
+				{
+					id: "180A28CCEE0FCF59",
 					type: "xp_levels",
 					xp_levels: 3
 				}

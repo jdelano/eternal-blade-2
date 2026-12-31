@@ -29,6 +29,15 @@
 			rewards: [
 				{
 					id: "7167B3B2D93D5916",
+					type: "item",
+					item: {
+						id: "minecraft:lantern",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "42409C308026F3F1",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -52,6 +61,14 @@
 			rewards: [
 				{
 					id: "66604552B2222FCF",
+					type: "item",
+					item: {
+						id: "minecraft:shield",
+						count: 1
+					}
+				},
+				{
+					id: "5741D11302EFB4A7",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -82,6 +99,15 @@
 			rewards: [
 				{
 					id: "36AD6A241EFCF3B6",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "37D62B2602E978B1",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -113,6 +139,15 @@
 			rewards: [
 				{
 					id: "558E00C872CB4B08",
+					type: "item",
+					item: {
+						id: "mffs:focus_matrix",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "1A6B67FF915537A4",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -141,6 +176,14 @@
 			rewards: [
 				{
 					id: "5A6D94E4CD17E37E",
+					type: "item",
+					item: {
+						id: "mffs:fortron_capacitor",
+						count: 1
+					}
+				},
+				{
+					id: "6B38A688BBD0AD02",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -169,6 +212,15 @@
 			rewards: [
 				{
 					id: "5F822B6609D8A870",
+					type: "item",
+					item: {
+						id: "minecraft:cobblestone",
+						count: 1
+					},
+					count: 64
+				},
+				{
+					id: "6E3FFA8ABBF76DB8",
 					type: "xp_levels",
 					xp_levels: 3
 				}

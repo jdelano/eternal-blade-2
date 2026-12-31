@@ -30,6 +30,15 @@
 			rewards: [
 				{
 					id: "50C0EF06395F3B87",
+					type: "item",
+					item: {
+						id: "minecraft:firework_rocket",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "343F97607B39C14E",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -53,6 +62,15 @@
 			rewards: [
 				{
 					id: "32E2144C0A6DC1B5",
+					type: "item",
+					item: {
+						id: "minecraft:cookie",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "35996E47B4951EF0",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -76,6 +94,15 @@
 			rewards: [
 				{
 					id: "5E2443966BA7763B",
+					type: "item",
+					item: {
+						id: "fluxnetworks:flux_point",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "0886016F89BC0037",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -99,6 +126,15 @@
 			rewards: [
 				{
 					id: "00DA2C27E03B73FD",
+					type: "item",
+					item: {
+						id: "ironvault:speed_upgrade",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "4D7550FB9FCC8322",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -122,6 +158,15 @@
 			rewards: [
 				{
 					id: "7F26DAC565C83448",
+					type: "item",
+					item: {
+						id: "minecraft:bone_meal",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "5F7B42753B102E1D",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -145,6 +190,15 @@
 			rewards: [
 				{
 					id: "75A4581D159F9C31",
+					type: "item",
+					item: {
+						id: "minecraft:raw_iron",
+						count: 1
+					},
+					count: 32
+				},
+				{
+					id: "0C8C2D928C37574E",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -168,6 +222,15 @@
 			rewards: [
 				{
 					id: "0D9167F64496F65C",
+					type: "item",
+					item: {
+						id: "sfm:disk",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "5DED078AB154ECA8",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -191,6 +254,15 @@
 			rewards: [
 				{
 					id: "121DAAC12CB8DFAC",
+					type: "item",
+					item: {
+						id: "hostilenetworks:prediction_matrix",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "73DD91171BB9C7A4",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -214,6 +286,15 @@
 			rewards: [
 				{
 					id: "2DD3B7675D32AF74",
+					type: "item",
+					item: {
+						id: "minecraft:golden_apple",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "101A7197551ED793",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -237,6 +318,15 @@
 			rewards: [
 				{
 					id: "64FFFBA9A87A9D77",
+					type: "item",
+					item: {
+						id: "waystones:warp_scroll",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "3B2FEBD61BB770B4",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -260,6 +350,14 @@
 			rewards: [
 				{
 					id: "487EDBDF0FF8DA6B",
+					type: "item",
+					item: {
+						id: "mffs:id_card",
+						count: 1
+					}
+				},
+				{
+					id: "51911CD1E4B084B3",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -283,6 +381,15 @@
 			rewards: [
 				{
 					id: "0522935C8D11FEC4",
+					type: "item",
+					item: {
+						id: "minecraft:firework_rocket",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "0DC5CB504014F81D",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -306,6 +413,15 @@
 			rewards: [
 				{
 					id: "0ED8CA65FBEE98D2",
+					type: "item",
+					item: {
+						id: "minecraft:lead",
+						count: 1
+					},
+					count: 2
+				},
+				{
+					id: "1DAC533650532DCC",
 					type: "xp_levels",
 					xp_levels: 1
 				}
@@ -329,6 +445,15 @@
 			rewards: [
 				{
 					id: "58440FC4AA0E1A76",
+					type: "item",
+					item: {
+						id: "minecraft:item_frame",
+						count: 1
+					},
+					count: 4
+				},
+				{
+					id: "13F3514AB1825E97",
 					type: "xp_levels",
 					xp_levels: 1
 				}

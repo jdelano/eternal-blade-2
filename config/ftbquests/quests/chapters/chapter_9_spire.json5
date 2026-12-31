@@ -29,6 +29,15 @@
 			rewards: [
 				{
 					id: "1961482E4B352AC3",
+					type: "item",
+					item: {
+						id: "minecraft:golden_carrot",
+						count: 1
+					},
+					count: 6
+				},
+				{
+					id: "6580CF4FA5D8DFCE",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -52,6 +61,15 @@
 			rewards: [
 				{
 					id: "24D448FBF19F8110",
+					type: "item",
+					item: {
+						id: "mekanism:ultimate_universal_cable",
+						count: 1
+					},
+					count: 16
+				},
+				{
+					id: "4DAB5A1C9BEF44D6",
 					type: "xp_levels",
 					xp_levels: 2
 				}
@@ -82,6 +100,14 @@
 			rewards: [
 				{
 					id: "00D9FF336BD91D99",
+					type: "item",
+					item: {
+						id: "minecraft:enchanted_golden_apple",
+						count: 1
+					}
+				},
+				{
+					id: "699023A3AF8515CB",
 					type: "xp_levels",
 					xp_levels: 5
 				}
@@ -113,6 +139,14 @@
 			rewards: [
 				{
 					id: "1E31C3C5FE11B9A9",
+					type: "item",
+					item: {
+						id: "mekanism:elite_energy_cube",
+						count: 1
+					}
+				},
+				{
+					id: "39889A6AFD0B81EF",
 					type: "xp_levels",
 					xp_levels: 10
 				}
@@ -141,6 +175,15 @@
 			rewards: [
 				{
 					id: "3F71B22F1EEB5D63",
+					type: "item",
+					item: {
+						id: "eternalblade2:seamstone",
+						count: 1
+					},
+					count: 8
+				},
+				{
+					id: "66771EEAE33DB797",
 					type: "xp_levels",
 					xp_levels: 3
 				}
@@ -171,6 +214,14 @@
 			rewards: [
 				{
 					id: "05A816C734646839",
+					type: "item",
+					item: {
+						id: "minecraft:nether_star",
+						count: 1
+					}
+				},
+				{
+					id: "72729D76F3DDEB30",
 					type: "xp_levels",
 					xp_levels: 10
 				}
