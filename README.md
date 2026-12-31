@@ -44,8 +44,9 @@ kills any monster under it; its observatory, a weather station on a tower where 
 controller can be watched passing by, the dome keeping them off the house; its stables and pens beside the glasshouse,
 a barn of stalls, a pond, an aviary and a moth house for the Fold's eternal animals (vanilla animals stand in for them
 until they're made); its great hall's trophies, a figure of each general with the Relic its fall woke, and a long
-gallery hung with the first pack's story in eleven paintings; and Ada, home at last, at her desk in her study, with a
-word for each room the first time you walk into it.
+gallery hung with the first pack's story in eleven paintings; a library, a kitchen and dining hall, four bedrooms and
+a map room whose table is a map of your own Fold; and Ada, home at last, at her desk in her study, with a word for
+each room the first time you walk into it.
 
 ## How this repo works
 

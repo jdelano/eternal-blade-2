@@ -23,6 +23,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -100,6 +101,9 @@ public final class Home {
         for (Entity entity : home.getEntitiesOfClass(Entity.class, AABB.encapsulatingFullBlocks(a, b), e -> !(e instanceof Player))) entity.discard();
         Wards.takeDown(c);
         Hall.build(c);
+        // Clearing the old hall breaks what hung on its walls before the walls themselves (a ladder, a sign), and those
+        // drop: sweep them up too.
+        for (ItemEntity item : home.getEntitiesOfClass(ItemEntity.class, AABB.encapsulatingFullBlocks(a, b))) item.discard();
         site.flux = PowerHall.power(c, site.flux);
         ServerRoom.stock(c);
         Glasshouse.plant(c);
@@ -113,6 +117,7 @@ public final class Home {
         Stables.run(c);
         Trophies.run(c);
         Study.run(c);
+        Furnishings.run(c);
         formAt = c;
         formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);

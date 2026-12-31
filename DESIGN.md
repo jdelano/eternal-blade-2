@@ -883,11 +883,12 @@ whole first pack: huge, finished, everything running.
 - **New mods** it brings: AgriTech: Evolved and Mystical Agradditions, both in the first pack, so known to work on
   26.1.2. *Added, for the glasshouse.*
 
-*Started: the house.* Eternal Hall stands at the middle of home, built in code (home/Hall) once the gate has opened
+*Built: the house.* Eternal Hall stands at the middle of home, built in code (home/Hall) once the gate has opened
 wide: home's grounds load a few chunks at a time while the player is still in the Fold, and the hall goes up in one
 pass of about two seconds when they're ready (or at the first crossing, if someone is quicker). `/eternalblade2 home
-rebuild` puts it back; anyone on the grounds is brought in through the gate room. Each room's name shows over the
-hotbar as the player walks in. What's there now:
+rebuild` puts it back; anyone on the grounds is brought in through the gate room, and whatever clearing the old hall
+knocked loose (a ladder, a sign) is swept up. Each room's name shows over the hotbar as the player walks in. What's
+there now:
 
 - **The house:** four ranges round a courtyard, 65 blocks wide and 57 deep, three floors under pitched roofs of
   deepslate tile, walls of quartz brick banded with polished deepslate at each floor; a tower at each outer corner
@@ -1076,6 +1077,19 @@ hotbar as the player walks in. What's there now:
   room to the pens, each said once (kept on the player). Her lines are drafts in the lang file
   (`ada.eternalblade2.room.<room>`, `ada.eternalblade2.home.chat.<n>`), for John to rewrite. In game: she sat at her
   desk and stayed put; each room's line came once, however often its room was walked into; 0 dark places.
+- **The plainer rooms** *(furnished)* (home/Furnishings). **The library**, on the first floor of the back range:
+  bookshelves lining every wall (down to one high under the windows, clear of the doors), an enchanting table in the
+  middle in its ring of shelves (enough for the top enchantments), a reading table with chairs, lecterns, and a red
+  runner to Ada's study. **The kitchen and dining hall**, on the ground floor, the aisle from the courtyard to the
+  glasshouse left clear: a long table with chairs, candles and flowers to the west; to the east the kitchen, a counter
+  along the back (smoker, furnace, a sink, a crafting table, cupboards), a pantry and an island with a cake on it.
+  **The map room**, over the travel hall: a table that's a map of this world's Fold, 13 blocks by 7, each block in the
+  colour of the biome most of its stretch of the Fold is (sampled from the Fold's own biome source, 64 times a block,
+  so no chunk is loaded), scaled to take in every fortress the world has chosen (in the test world a block for every
+  448), north toward the back of the house as in the Fold, and each general's Core lying on its fortress; the biomes'
+  colours are named on the wall beside it. **The four bedrooms** off the top floor's corridor, red, blue, green and
+  yellow: a bed under the window, nightstands with a candle and a plant, a rug, a wardrobe and a desk with a lamp, the
+  towers' ladders left clear. The spare rooms are left empty, for what the house hasn't thought of yet.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   Outdoors, the wards keep monsters off the lawns.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
@@ -1116,7 +1130,7 @@ hotbar as the player walks in. What's there now:
   the server near half speed, and the companion mod kept them for it in the meantime. On 0.8.0 the hall runs at full
   speed with every room working (P50 about 13 to 17 ms, P95 about 25 to 29 ms).
 
-Still to come: furnishing the plainer rooms, the library, the kitchen and dining hall, the map room and the bedrooms.
+Every room of the plan is built and furnished.
 
 ## Living in the Fold
 
@@ -1172,8 +1186,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
    the scaling), then each general's trial, in fortress order. *Built: the pieces, and all nine generals' trials; still to try with a team.*
 6. **The Cores and the vaults.**
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
-8. **Home:** the dimension and Eternal Hall, room by room, and Ada. *Built: the dimension, the house, its rooms and
-   Ada; the library, the kitchen and dining hall, the map room and the bedrooms still to furnish.*
+8. **Home:** the dimension and Eternal Hall, room by room, and Ada. *Built: the dimension, the house, every room and
+   Ada.*
 
 ### To check early
 

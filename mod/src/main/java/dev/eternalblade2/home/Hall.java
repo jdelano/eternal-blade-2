@@ -129,6 +129,7 @@ public final class Hall {
         Stables.build(c);
         Trophies.build(c);
         Study.build(c);
+        Furnishings.build(c);
         lights(c);
         EternalBlade2.LOGGER.info("Built Eternal Hall at {} in {} ms", c.origin, (System.nanoTime() - start) / 1_000_000);
     }
