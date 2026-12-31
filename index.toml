@@ -65,6 +65,10 @@ file = "config/fml/theme-default.json"
 hash = "80fa16ab6125bb1ea7a7bd6188d54324363f73de8b2ed134da5fa65831635629"
 
 [[files]]
+file = "config/storms-server.toml"
+hash = "cb186c3ff0f334c10ca042cb56a7e5e69347ee868dea43fb3f59e5f528c0b705"
+
+[[files]]
 file = "mods/agritech-evolved.pw.toml"
 hash = "3244df8e923b700984ab34065e05d67b0a3513a4201755ed5438cd17c1f14676"
 metafile = true

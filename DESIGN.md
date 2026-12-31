@@ -891,8 +891,8 @@ hotbar as the player walks in. What's there now:
 
 - **The house:** four ranges round a courtyard, 65 blocks wide and 57 deep, three floors under pitched roofs of
   deepslate tile, walls of quartz brick banded with polished deepslate at each floor; a tower at each outer corner
-  rising past the ridge to an open lookout under a pyramid cap (the ward room is up the front right one, and the
-  observatory will be up another), a pillared portico at the front door, and chimneys smoking on the ridges. The lawns
+  rising past the ridge to an open lookout under a pyramid cap (the ward room is up the front right one, the
+  observatory up the front left), a pillared portico at the front door, and chimneys smoking on the ridges. The lawns
   are levelled round it and slope away into the land.
 - **The plan of rooms** **(to confirm)**: on the ground floor, the front range holds the gate room (two floors high,
   with home's gate, where the player arrives and respawns), the great hall (two floors high: a checkered floor,
@@ -994,21 +994,41 @@ hotbar as the player walks in. What's there now:
 - **The wards** *(built)*: Modular Force Field Systems' field over the whole of the house and grounds. The ward room
   is the front right tower's lookout, up a ladder from the bedroom under it: a fortron capacitor running on an
   infinite power card, the projector, the interdiction matrix and the biometric identifier, all on one frequency. The
-  projector makes a sphere of radius 72, its middle moved by translation modules from the tower down to the ground in
-  the middle of the grounds, so the half above ground is a dome that clears the towers' caps and takes in the
-  glasshouse; the buried half is nothing, since a field is raised only in air, water and plants. Speed modules raise
-  it in under half a minute, a silence module keeps the room quiet, and skylight comes through, so the lawns and the
-  glasshouse keep their light. The interdiction matrix, with an anti-hostile module, kills any monster within reach of
-  the whole dome (116 blocks out from the tower, a cube), so nothing hostile walks the lawns at night; it follows that
-  the stables and pens, when they come, can hold only animals **(to confirm)**. The field lets through only those the
-  identifier holds a card for (and a server's operators): whoever comes home is given one, with every permission,
-  within a few seconds, for up to ten players. Animals and loose items stay on their side. A capacitor on the infinite
-  power card still passes its fortron on at a capacitor's usual rate, 250 each half second, and the dome's upkeep is
-  over twenty times that (about 570 fortron a tick, for its 400-odd modules), so the companion mod lets one on that
-  card pass on as much as its machines want. Rebuilding the hall takes the old field down first. (MFFS's dome module
-  wasn't used: it cuts a field at the projector's own height, which from up the tower would leave only a cap over the
-  roofs.) In game: 37,948 field blocks, up within 30 seconds; a player walked out through it and back; a husk summoned
-  on the lawn was gone within a second, while one beyond the matrix's reach lived; 0 dark places.
+  projector makes a sphere of radius 77, its middle moved by translation modules from the tower down to the ground in
+  the middle of the grounds, so the half above ground is a dome over the house and the glasshouse, 13 blocks clear of
+  the towers' caps at its lowest (a tornado tears at no more than 12 blocks under the top of whatever it crosses, and
+  the top here is the field, which nothing breaks: see the observatory); the buried half is nothing, since a field is
+  raised only in air, water and plants. Speed modules raise it in under half a minute, a silence module keeps the room
+  quiet, and skylight comes through, so the lawns and the glasshouse keep their light. The interdiction matrix reaches
+  the whole dome (121 blocks out from the tower, a cube): with an anti-spawn module nothing spawns in its reach,
+  animals included, and with an anti-hostile module any monster that gets in some other way is killed, so nothing
+  hostile walks the lawns at night, and the stables and pens, when they come, are stocked by hand and can hold only
+  animals **(to confirm)**. (Killing alone, at first, left hundreds of drops lying in the caves under the grounds,
+  from monsters spawning there.) The field lets through only those the identifier holds a card for (and a server's
+  operators): whoever comes home is given one, with every permission, within a few seconds, for up to ten players.
+  Animals and loose items stay on their side. A capacitor on the infinite power card still passes its fortron on at a
+  capacitor's usual rate, 250 each half second, and the dome's upkeep is over twenty times that (about 570 fortron a
+  tick, for its 400-odd modules), so the companion mod lets one on that card pass on as much as its machines want.
+  Rebuilding the hall takes the old field down first. (MFFS's dome module wasn't used: it cuts a field at the
+  projector's own height, which from up the tower would leave only a cap over the roofs.) In game: 43,797 field
+  blocks, up within 30 seconds; a player walked out through it and back; a husk summoned on the lawn was gone within a
+  second, while one beyond the matrix's reach lived; 0 dark places.
+- **The observatory** *(built)*: a weather station on the front left tower's lookout, the ward room's twin, up a
+  ladder from the bedroom under it. Storms' weather radar stands against the outer parapet with its screen to the
+  room, showing the storms round home as a weather service would (rain and hail, hook echoes, tornado markers, each
+  storm's heading), with a redstone lamp on it that its warning lights; Storms' tornado siren is on the cap's peak; a
+  copper telescope on a stand looks out over the front parapet; and Storms' weather controller stands in the outer
+  front corner, so whoever uses it faces out over the land. Home has Storms' weather, but none comes on its own: the
+  pack's Storms config adds home to its dimensions at a frequency of nothing, so what the observatory watches is what
+  the controller calls up: a tornado of any rating passing by, a supercell, a rain storm, or an earthquake whose fault
+  is laid across the view beyond the controller, away from the house (a blizzard, a sand storm, a hurricane or a
+  tsunami can't happen there). The dome keeps the weather off the house: a tornado tears only at what's within 12
+  blocks under the top of a column, which under the dome is the field; the wind reaches no one under it; debris can't
+  pass it. In game: an EF5 put down in the courtyard and an EF4 on the observatory's own tower left the house and
+  lawns untouched (no debris or dropped items under the dome, the same from the air before and after), while the EF5's
+  track was torn through the woods from the dome's edge out; the radar showed it and raised its warning, the lamp lit
+  and the siren wailed. The dome doesn't stop an earthquake, so one called up badly aimed could still crack the
+  grounds **(to confirm: leave earthquakes on the controller?)**.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   Outdoors, the wards keep monsters off the lawns.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
@@ -1049,8 +1069,7 @@ hotbar as the player walks in. What's there now:
   the server near half speed, and the companion mod kept them for it in the meantime. On 0.8.0 the hall runs at full
   speed with every room working (P50 about 13 to 17 ms, P95 about 25 to 29 ms).
 
-Still to come, room by room: each room's machines (the observatory), the trophies, the stables and pens, and Ada at
-her desk with a word for each room.
+Still to come, room by room: the trophies, the stables and pens, and Ada at her desk with a word for each room.
 
 ## Living in the Fold
 

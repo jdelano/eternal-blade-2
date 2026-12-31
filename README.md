@@ -40,7 +40,8 @@ keeping the house stocked with stone, glass, planks and Mekanism's alloys and ci
 Networks Data Centers running every data model at the top tier; its armory, gear bays with chargepads and a board of
 every MekaSuit module over the Modification Station; its travel hall, a warp plate to every fortress round a waystone
 that brings the player home; its wards, a force field over the house and grounds that lets its people through and
-kills any monster under it; its other rooms waiting for their machines.
+kills any monster under it; its observatory, a weather station on a tower where storms called up with a weather
+controller can be watched passing by, the dome keeping them off the house; its other rooms waiting for their machines.
 
 ## How this repo works
 

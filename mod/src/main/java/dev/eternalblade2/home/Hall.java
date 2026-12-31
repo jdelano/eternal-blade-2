@@ -75,8 +75,10 @@ public final class Hall {
             new Room("ore_works", -31, -13, 1, 6, 45, 55), new Room("dining_hall", -11, 11, 1, 6, 45, 55), new Room("factory_floor", 13, 31, 1, 6, 45, 55),
             new Room("library", -31, -13, 8, 13, 45, 55), new Room("study", -11, 11, 8, 13, 45, 55), new Room("spare_room", 13, 31, 8, 13, 45, 55),
             new Room("long_gallery", -31, 31, 15, 20, 45, 55),
-            // The front right tower's lookout (home/Wards).
+            // The front towers' lookouts: the right one's (home/Wards).
             new Room("ward_room", HALF - TOWER + 1, HALF + TOWER - 1, LOOKOUT, CAP - 2, -TOWER + 1, TOWER - 1),
+            // The front left tower's (home/Observatory).
+            new Room("observatory", -HALF - TOWER + 1, -HALF + TOWER - 1, LOOKOUT, CAP - 2, -TOWER + 1, TOWER - 1),
             new Room("courtyard", -19, 19, 1, 24, 13, 43),
             new Room("glasshouse", -23, 23, 1, 20, GLASS_Z0 + 1, GLASS_Z1 - 1));
 
@@ -121,6 +123,7 @@ public final class Hall {
         Armory.build(c);
         TravelHall.build(c);
         Wards.build(c);
+        Observatory.build(c);
         lights(c);
         EternalBlade2.LOGGER.info("Built Eternal Hall at {} in {} ms", c.origin, (System.nanoTime() - start) / 1_000_000);
     }

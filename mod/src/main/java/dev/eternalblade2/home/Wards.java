@@ -29,17 +29,18 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
 
 /**
  * Eternal Hall's wards (DESIGN.md, "Home"): a Modular Force Field Systems dome over the house and its grounds, and an
- * interdiction matrix against monsters, run from a ward room on the lookout of the front-right tower, reached by a
- * ladder up from the bedroom under it. On the lookout: a fortron capacitor running on an infinite power card; the
- * projector, in sphere mode, its translation modules moving the sphere's middle from the tower down to the ground in
- * the middle of the grounds and its scale modules giving it a radius of {@link #RADIUS}, so the half above ground is a
- * dome over the house, the towers and the glasshouse (a field is only raised where there's air, water or a plant, so
- * the buried half is nothing); a silence module, so the room is quiet, and speed modules, so the dome rises in half a
- * minute; the interdiction matrix, with an anti-hostile
- * module and the scale modules to reach the whole dome; and the biometric identifier. (MFFS's dome module cuts a
- * field at the projector's own height, which up here would leave only a cap over the roofs.) They share one frequency card each. A force field lets through only those the identifier
- * holds a card for (and a server's operators), so whoever comes home is given one, with every permission, the first in
- * its master slot; it holds ten.
+ * interdiction matrix, run from a ward room on the lookout of the front-right tower, reached by a ladder up from the
+ * bedroom under it. On the lookout: a fortron capacitor running on an infinite power card; the projector, in sphere
+ * mode, its translation modules moving the sphere's middle from the tower down to the ground in the middle of the
+ * grounds and its scale modules giving it a radius of {@link #RADIUS}, so the half above ground is a dome over the
+ * house, the towers and the glasshouse (a field is only raised where there's air, water or a plant, so the buried half
+ * is nothing); a silence module, so the room is quiet, and speed modules, so the dome rises in half a minute; the
+ * interdiction matrix, with an anti-spawn module (nothing spawns in its reach, animals included: the stables and pens
+ * are stocked by hand), an anti-hostile module for any monster that gets in otherwise, and the scale modules to reach
+ * the whole dome; and the biometric identifier. They share one frequency. (MFFS's dome module cuts a field at the
+ * projector's own height, which up here would leave only a cap over the roofs.) A force field lets through only those
+ * the identifier holds a card for (and a server's operators), so whoever comes home is given one, with every
+ * permission, the first in its master slot; it holds ten.
  */
 public final class Wards {
     /** The tower (local x, z of its middle) and the ward room's floor (the lookout's). */
@@ -49,11 +50,12 @@ public final class Wards {
     /** The ladder up from the bedroom under the tower (local x, z), and where it starts. */
     private static final int LADDER_X = Hall.HALF - 1, LADDER_Z = 2, LADDER_Y0 = 2 * Hall.STOREY + 1;
     /**
-     * The dome: its middle (local x, z, on the ground) and radius, wide enough to keep the front towers' caps (55 blocks
-     * out, 42 up) and the glasshouse's far corners inside; the interdiction matrix's reach, a cube round it, enough to
-     * take in the whole dome from the tower.
+     * The dome: its middle (local x, z, on the ground) and radius, wide enough to keep the front towers' caps (54 blocks
+     * out, 42 up) and the glasshouse's far corners inside, with 13 blocks to spare over the caps: a tornado passing over
+     * (home/Observatory) tears at no more than 12 blocks under the top of whatever it crosses, here the field, which
+     * nothing breaks. The interdiction matrix's reach, a cube round it, enough to take in the whole dome from the tower.
      */
-    private static final int CENTRE_X = 0, CENTRE_Z = 44, RADIUS = 72, REACH = 116;
+    private static final int CENTRE_X = 0, CENTRE_Z = 44, RADIUS = 77, REACH = 121;
     /** The projector's speed modules: 28 field blocks a half second, and 28 more for each. */
     private static final int SPEED = 32;
     /** The wards' frequency, on every machine's card. */
@@ -111,9 +113,11 @@ public final class Wards {
         }
         int scale = (int) Math.ceil(RADIUS * 4.2), left = fill(free, "mffs:scale_module", scale);
         if (left > 0) EternalBlade2.LOGGER.warn("The wards' projector had no room for {} of its scale modules", left);
-        // The interdiction matrix: no monsters anywhere under the dome.
-        matrix.upgradeSlots.get(0).setItem(OreWorks.item("mffs:anti_hostile_module"));
-        fill(matrix.upgradeSlots.subList(1, matrix.upgradeSlots.size()), "mffs:scale_module", REACH);
+        // The interdiction matrix: nothing spawns in its reach (the caves under the grounds included, where killing what
+        // spawned left hundreds of drops lying about), and any monster that gets in some other way is killed.
+        matrix.upgradeSlots.get(0).setItem(OreWorks.item("mffs:anti_spawn_module"));
+        matrix.upgradeSlots.get(1).setItem(OreWorks.item("mffs:anti_hostile_module"));
+        fill(matrix.upgradeSlots.subList(2, matrix.upgradeSlots.size()), "mffs:scale_module", REACH);
         for (FortronBlockEntity machine : List.of(capacitor, projector, matrix, identifier)) {
             machine.setActive(true);
             machine.setChanged();

@@ -1,0 +1,5 @@
+# Eternal Blade 2: Storms' weather in the Fold (the overworld) and at home, Eternal Hall's dimension. None comes to
+# home on its own: there it's only what the observatory's weather controller calls up (DESIGN.md, "Home"). Every
+# other setting is Storms' own default, filled in when the game first loads this file.
+dimensions = ["minecraft:overworld", "eternalblade2:home"]
+dimensionFrequencies = ["eternalblade2:home 0"]
