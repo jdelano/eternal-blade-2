@@ -1,0 +1,54 @@
+{
+  "values": {
+    "eternalblade2:stoker": {
+      "offset": 0.5,
+      "rot": 0.0,
+      "scale": 0.385
+    },
+    "eternalblade2:quartermaster": {
+      "offset": 0.5,
+      "rot": 0.0,
+      "scale": 0.441
+    },
+    "eternalblade2:drowned_smith": {
+      "offset": 0.5,
+      "rot": 0.0,
+      "scale": 0.441
+    },
+    "eternalblade2:crucible_lord": {
+      "offset": 0.5,
+      "rot": 0.0,
+      "scale": 0.417
+    },
+    "eternalblade2:gardener": {
+      "offset": 0.5,
+      "rot": 0.0,
+      "scale": 0.455
+    },
+    "eternalblade2:beastmaster": {
+      "offset": 0.5,
+      "rot": 0.0,
+      "scale": 0.469
+    },
+    "eternalblade2:siegebreaker": {
+      "offset": 0.5,
+      "rot": 0.0,
+      "scale": 0.417
+    },
+    "eternalblade2:wayfinder": {
+      "offset": 0.5,
+      "rot": 0.0,
+      "scale": 0.484
+    },
+    "eternalblade2:herald": {
+      "offset": 0.5,
+      "rot": 0.0,
+      "scale": 0.441
+    },
+    "eternalblade2:remnant": {
+      "offset": 0.5,
+      "rot": 0.0,
+      "scale": 0.357
+    }
+  }
+}

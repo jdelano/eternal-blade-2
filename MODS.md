@@ -36,6 +36,7 @@ ships, so they're known to work together on 26.1.2.
 | Patchouli | Books in game |
 | Just Enough Items (and MezzConfig) | Recipes |
 | Jade | What you're looking at |
+| Jonn's Trophies | Eternal Hall's great hall: a figure of each general on its trophy stand; and mobs' trophies, now and then, as in the first pack |
 | JourneyMap | The map of the Fold |
 | FancyMenu (and Konkrete, Melody), Drippy Loading Screen | The pack's own title and loading screens: its key art behind the title screen (with the pack's version, in place of Minecraft's logo), the world and server menus and the world-loading screens |
 | KubeGroovy | Recipe and data changes |

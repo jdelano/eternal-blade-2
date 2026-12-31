@@ -174,6 +174,11 @@ hash = "650b1e46ce675227538d1cad3c756ff1c05d2a5255ac58958d1406141e645426"
 metafile = true
 
 [[files]]
+file = "mods/jonns-trophies.pw.toml"
+hash = "7bbaa3aa4f56cd6f287a0e5efcc919cfe23045d59bd494b013650dc9e46cb7ce"
+metafile = true
+
+[[files]]
 file = "mods/journeymap.pw.toml"
 hash = "222071eabfdf95cbc0ca143402ca15ce1b02cf1719a90184feaf809380554192"
 metafile = true

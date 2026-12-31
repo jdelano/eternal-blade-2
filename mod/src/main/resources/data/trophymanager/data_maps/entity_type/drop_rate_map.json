@@ -1,0 +1,34 @@
+{
+  "values": {
+    "eternalblade2:stoker": {
+      "dropRate": 0.0
+    },
+    "eternalblade2:quartermaster": {
+      "dropRate": 0.0
+    },
+    "eternalblade2:drowned_smith": {
+      "dropRate": 0.0
+    },
+    "eternalblade2:crucible_lord": {
+      "dropRate": 0.0
+    },
+    "eternalblade2:gardener": {
+      "dropRate": 0.0
+    },
+    "eternalblade2:beastmaster": {
+      "dropRate": 0.0
+    },
+    "eternalblade2:siegebreaker": {
+      "dropRate": 0.0
+    },
+    "eternalblade2:wayfinder": {
+      "dropRate": 0.0
+    },
+    "eternalblade2:herald": {
+      "dropRate": 0.0
+    },
+    "eternalblade2:remnant": {
+      "dropRate": 0.0
+    }
+  }
+}

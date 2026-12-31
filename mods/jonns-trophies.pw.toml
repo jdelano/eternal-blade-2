@@ -1,0 +1,13 @@
+name = "Jonn's Trophies"
+filename = "trophymanager-26.1.2-3.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "616ca91edb7383a6c9e355933efc0d4be0308b93"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9734886
+project-id = 510170

@@ -111,6 +111,7 @@ public final class Home {
         Wards.run(c);
         Observatory.run(c);
         Stables.run(c);
+        Trophies.run(c);
         formAt = c;
         formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);

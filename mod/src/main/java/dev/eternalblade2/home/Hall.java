@@ -127,6 +127,7 @@ public final class Hall {
         Wards.build(c);
         Observatory.build(c);
         Stables.build(c);
+        Trophies.build(c);
         lights(c);
         EternalBlade2.LOGGER.info("Built Eternal Hall at {} in {} ms", c.origin, (System.nanoTime() - start) / 1_000_000);
     }
@@ -475,7 +476,8 @@ public final class Hall {
         for (int y = 2 * STOREY - 1; y >= 10; y--) c.set(0, y, 6, Blocks.IRON_CHAIN.defaultBlockState());
         c.set(0, 9, 6, Blocks.GOLD_BLOCK.defaultBlockState());
         c.set(0, 8, 6, HANGING);
-        for (int z = 1; z < RANGE; z++) for (int x = -1; x <= 1; x++) c.set(x, 1, z, Blocks.RED_CARPET.defaultBlockState());
+        // The carpet up the middle, round the Herald's bay under the chandelier (home/Trophies).
+        for (int z = 1; z < RANGE; z++) for (int x = -1; x <= 1; x++) if (x != 0 || z < 5 || z > 7) c.set(x, 1, z, Blocks.RED_CARPET.defaultBlockState());
     }
 
     /** The gate room: home's gate at its west end, its light leading back into the Fold, a runner up to it. */

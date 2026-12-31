@@ -99,6 +99,11 @@ dependencies {
     localRuntime flux
     // Super Factory Manager: the Crucible's automation (fold/Crucible); placed by name, so only run here.
     localRuntime packModJar('super-factory-manager.pw.toml')
+    // Jonn's Trophies: the generals' figures in the great hall (home/Trophies), placed by name; compiled against for its
+    // renderer's fix (mixin/compat/trophies).
+    var trophies = packModJar('jonns-trophies.pw.toml')
+    compileOnly trophies
+    localRuntime trophies
     // Mystical Agriculture (and Cucumber Library, which it needs): the Sealed Garden's farms (fold/Garden); placed by
     // name, so only run here.
     localRuntime packModJar('mystical-agriculture.pw.toml')

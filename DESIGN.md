@@ -1046,6 +1046,19 @@ hotbar as the player walks in. What's there now:
   over the fences, and the goats leapt the stall fronts and left the barn. In game: after three minutes every animal
   was in its own stall or pen; 0 dark places. The Menagerie's pens in the Fold are still empty, waiting for the
   eternal animals themselves.
+- **The trophies** *(built: the great hall's)*: in the great hall, a bay for each of the nine generals, its figure on
+  a plinth of chiseled quartz (a Jonn's Trophies trophy of it: its own model, a block and a half tall, on a slab of
+  polished blackstone) and, on a stand in front, the Relic its fall woke, hovering and lit, with a sign naming the
+  two. Down the west aisle from the door the first four in fortress order (the Stoker and the Purity Censer, the
+  Quartermaster and the Tidewalker's Astrolabe, the Drowned Smith and the Ember Core, the Crucible Lord and the
+  Leadheart Filter), back up the east aisle the next four (the Gardener and the Stormeye Anchor, the Beastmaster and
+  the Lumen Lens, the Siegebreaker and the Skyward Gyroscope, the Wayfinder and the Dynamo Heart), the side doors left
+  clear, and the Herald and the Last Breath Locket in the middle of the hall under the chandelier, the carpet parting
+  round them. The generals' trophies never drop by chance (Jonn's Trophies' drop rate map), so these are the only
+  ones; other mobs' trophies drop as the mod has them, as in the first pack. Jonn's Trophies lit a mob's figure as the
+  world is at its origin, deep underground at home, so most of the generals came out black: the companion mod lights
+  each as its trophy block is. Still to come: the first pack's trophies, as paintings of its story in the long
+  gallery.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   Outdoors, the wards keep monsters off the lawns.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
@@ -1086,7 +1099,8 @@ hotbar as the player walks in. What's there now:
   the server near half speed, and the companion mod kept them for it in the meantime. On 0.8.0 the hall runs at full
   speed with every room working (P50 about 13 to 17 ms, P95 about 25 to 29 ms).
 
-Still to come, room by room: the trophies, and Ada at her desk with a word for each room.
+Still to come, room by room: the first pack's trophies (paintings of its story in the long gallery), and Ada at her
+desk with a word for each room.
 
 ## Living in the Fold
 
