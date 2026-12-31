@@ -1,0 +1,21 @@
+{
+	"quest.08A7222FA2E41AA1.quest_desc": ["The Hoard's vault stands where the Quartermaster's strongbox was. Touch its lock with the Core.", "", "The Tidewalker's Astrolabe keeps the Static Sea's still water from holding you."],
+	"quest.08A7222FA2E41AA1.title": "The Vault: Tidewalker's Astrolabe",
+	"quest.25E75BF58ECE6874.quest_desc": ["The Quartermaster keeps the Hoard's books from its counting room. It throws crates, and its clerks scuttle about flicking quills.", "", "Its trial is its books: break its clerks for the pages they carry and enter them in the ledger stands, and it slumps over its torn ledger, dazed. That's when your Blade lands."],
+	"quest.25E75BF58ECE6874.title": "The Quartermaster's Core",
+	"quest.2E36ACDDFAE49F43.quest_desc": ["Its orders name the Drowned Smith, in a fortress sunk in the Static Sea."],
+	"quest.2E36ACDDFAE49F43.title": "Entropy's Orders",
+	"quest.40921C7EB6F915A4.quest_desc": ["Take the Stokehold's power to the Hoard. Put the Flux Plug on the Stokehold's cable, the Flux Point on the Hoard's, and set them to the same network: the Hoard's terminal comes alive, and with it everything Entropy hoarded."],
+	"quest.40921C7EB6F915A4.title": "A Flux Link",
+	"quest.526F5F50069D70C5.quest_desc": ["A walled warehouse on a plinth above the marsh. The front office's requisition chest holds a Flux Plug and a Flux Point; the vault hall has an Iron Vault network against its back wall, four drives of salvage, a terminal and a power cell, all dead."],
+	"quest.526F5F50069D70C5.title": "The Hoard",
+	"quest.60649185A785CF83.quest_desc": ["Mycelium and mud, huge mushrooms, murky pools and a sickly green sky. Without the Purity Censer its spores give you Blight, a point of damage a second through armor that can kill. With it, you breathe easy."],
+	"quest.60649185A785CF83.title": "The Blight",
+	"task.2B9A4504DEE29CA8.title": "Open the vault with the Core",
+	"task.2F1E8EDFE3FD9D9A.title": "The Quartermaster's Core",
+	"task.4D396E8D38A52E0E.title": "Enter the Blight",
+	"task.5082EE72201C1162.title": "Entropy's orders",
+	"task.5FC73A0EA538946F.title": "A Flux Plug",
+	"task.6A0CB50E6E9BE7DA.title": "A Flux Point",
+	"task.7B6D793C19FFFFC2.title": "Find the Hoard"
+}

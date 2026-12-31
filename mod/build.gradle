@@ -116,6 +116,10 @@ dependencies {
     localRuntime packModJar('mystical-agradditions.pw.toml')
     // GuideME: Iron Vault's in-game guide, which Iron Vault 0.8 needs.
     localRuntime packModJar('guideme.pw.toml')
+    // The quest book (config/ftbquests, from tools/gen/quests.py), so it can be read in a dev run.
+    localRuntime packModJar('ftb-library-forge.pw.toml')
+    localRuntime packModJar('ftb-teams-forge.pw.toml')
+    localRuntime packModJar('ftb-quests-forge.pw.toml')
     // Storms: the Endless Gale's storms (fold/Gale), driven by its commands, so only run here.
     localRuntime packModJar('storms.pw.toml')
     // Hostile Neural Networks (and Placebo, which it needs): the Menagerie's machines (fold/Menagerie), and Eternal Hall's

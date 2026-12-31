@@ -1,0 +1,182 @@
+{
+	id: "6FCAA0380DEBBC63",
+	group: "",
+	order_index: 9,
+	filename: "chapter_9_spire",
+	icon: {
+		id: "eternalblade2:transmitter",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	quests: [
+		{
+			id: "32C8FDF914EBC0F0",
+			x: 0,
+			y: 0,
+			dependencies: ["6BBECD1AACC7E6F7"],
+			icon: {
+				id: "eternalblade2:seamstone",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "1EFFF2063A57CFC8",
+					type: "biome",
+					biome: "eternalblade2:seam"
+				}
+			],
+			rewards: [
+				{
+					id: "1961482E4B352AC3",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "5E7C86F80CA00DF8",
+			x: 2,
+			y: 0,
+			dependencies: ["32C8FDF914EBC0F0"],
+			icon: {
+				id: "eternalblade2:transmitter",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "173C6412F142E743",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "24D448FBF19F8110",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "07F1F12C1A212884",
+			x: 4,
+			y: 0,
+			shape: "hexagon",
+			size: 1.25,
+			dependencies: ["5E7C86F80CA00DF8"],
+			icon: {
+				id: "eternalblade2:herald_core",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "5132D7F5EE6C63F7",
+					type: "item",
+					item: {
+						id: "eternalblade2:herald_core",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "00D9FF336BD91D99",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "4CCD912B62A6720D",
+			x: 6,
+			y: 0,
+			shape: "gear",
+			size: 1.5,
+			dependencies: ["07F1F12C1A212884"],
+			icon: {
+				id: "eternalblade2:last_breath_locket",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "78B0C89D8396F356",
+					type: "advancement",
+					advancement: "eternalblade2:story/vault_herald",
+					criterion: "",
+					icon: {
+						id: "eternalblade2:herald_core",
+						count: 1
+					}
+				}
+			],
+			rewards: [
+				{
+					id: "1E31C3C5FE11B9A9",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "39667CBFF64CDF17",
+			x: 6,
+			y: -2,
+			dependencies: ["07F1F12C1A212884"],
+			icon: {
+				id: "eternalblade2:last_order",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "58DFAC0631731EF0",
+					type: "item",
+					item: {
+						id: "eternalblade2:last_order",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3F71B22F1EEB5D63",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "7BFBF32B72105D30",
+			x: 8,
+			y: 0,
+			shape: "gear",
+			size: 1.5,
+			dependencies: ["4CCD912B62A6720D"],
+			icon: {
+				id: "eternalblade2:the_way_out",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "7499744DC2877E6A",
+					type: "item",
+					item: {
+						id: "eternalblade2:the_way_out",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "05A816C734646839",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

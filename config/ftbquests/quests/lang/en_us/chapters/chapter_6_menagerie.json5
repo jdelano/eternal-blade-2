@@ -1,0 +1,20 @@
+{
+	"quest.17A21B4B59C0DDCE.quest_desc": ["The Beastmaster cracks its whip and throws open its pens, letting out Gale hounds and ravagers, and charges whoever keeps their distance. Its hide turns every blow unless it's dazed.", "", "Its trial is its brands: herd its branded stags into the pens. A stag killed in a pen breaks its brand clean and the Beastmaster reels, dazed. One killed out in the hall makes it rage."],
+	"quest.17A21B4B59C0DDCE.title": "The Beastmaster's Core",
+	"quest.21034D0E049DE1A0.quest_desc": ["Train data models with the deep learner by fighting with it, then run them in the simulation chambers for predictions, and the loot fabricators turn predictions into drops."],
+	"quest.21034D0E049DE1A0.title": "The Lab",
+	"quest.30BAE1E58CDABC83.quest_desc": ["A beast-house of Fold brick: a lab of Hostile Neural Networks' machines, and a hall of pens, empty, where the Beastmaster keeps its dais."],
+	"quest.30BAE1E58CDABC83.title": "The Menagerie",
+	"quest.3518DF953CF284FE.quest_desc": ["A rugged moor under storms that never stop: wind that throws you about, lightning and tornadoes. The Stormeye Anchor keeps you on your feet, and the storms can't touch you."],
+	"quest.3518DF953CF284FE.title": "The Endless Gale",
+	"quest.47C52A054660D6C8.quest_desc": ["Open the Menagerie's vault with the Beastmaster's Core: it holds the deep learner. The Lumen Lens lets you see in the Lightless.", "", "When the Beastmaster falls the Fold's animals it kept are let into its pens, a pair of each."],
+	"quest.47C52A054660D6C8.title": "The Vault: Lumen Lens",
+	"quest.7414C6D8F4CC3230.quest_desc": ["Its orders name the Siegebreaker, holding the Bastion in the Lightless."],
+	"quest.7414C6D8F4CC3230.title": "Entropy's Orders",
+	"task.22A2F69C00F95044.title": "The deep learner",
+	"task.310BB8AACFE45751.title": "Find the Menagerie",
+	"task.3A30F5493670B1AE.title": "Enter the Endless Gale",
+	"task.3F60D283C48CAF1B.title": "The Beastmaster's Core",
+	"task.4146D41F39807A2F.title": "Entropy's orders",
+	"task.5F63C6259924CD02.title": "Open the vault with the Core"
+}

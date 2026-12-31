@@ -71,6 +71,7 @@ public class RelayBlockEntity extends BlockEntity {
         level.setBlock(pos, state.setValue(RelayBlock.LIT, true), Block.UPDATE_ALL);
         level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 2.0F, 1.2F);
         FortressSites.get(server.getServer()).markRelayLit();
+        dev.eternalblade2.story.Milestones.awardAll(server.getServer(), "relay_lit");
     }
 
     /**

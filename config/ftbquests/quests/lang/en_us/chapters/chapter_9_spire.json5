@@ -1,0 +1,20 @@
+{
+	"quest.07F1F12C1A212884.quest_desc": ["The Herald hovers over the hall behind its broadcast shield, casting glyphs and tearing the Seam open to call the Unmade.", "", "Its trial is its broadcast: a bar fills while it speaks. Knock its glyphs back at it to set the bar back; let it fill and everyone is wiped."],
+	"quest.07F1F12C1A212884.title": "The Herald's Core",
+	"quest.32C8FDF914EBC0F0.quest_desc": ["Where the Fold was stitched shut: ridges of shard, cracks of rift, and tears that unmake what's near them. Nothing keeps you safe there but care."],
+	"quest.32C8FDF914EBC0F0.title": "The Seam",
+	"quest.39667CBFF64CDF17.quest_desc": ["The Herald dropped Entropy's last order: the failsafe's own words. Keep it; the Spire's pylon is built round it."],
+	"quest.39667CBFF64CDF17.title": "The Last Order",
+	"quest.4CCD912B62A6720D.quest_desc": ["Open the Spire's vault with the Herald's Core. The Last Breath Locket wakes, and the Crown is whole."],
+	"quest.4CCD912B62A6720D.title": "The Vault: Last Breath Locket",
+	"quest.5E7C86F80CA00DF8.quest_desc": ["A round broadcast hall open to the Seam's violet sky, a ring of rift in its floor, and the spire rising sixty blocks from its middle. At its foot stands the transmitter."],
+	"quest.5E7C86F80CA00DF8.title": "The Signal Spire",
+	"quest.7BFBF32B72105D30.quest_desc": ["Feed the transmitter 500,000 FE. It lights and sends Ada what it held: Entropy's own design for a gate, and she sends back the plans. She builds her half on the other side."],
+	"quest.7BFBF32B72105D30.title": "The Way Out",
+	"task.173C6412F142E743.title": "Find the Signal Spire",
+	"task.1EFFF2063A57CFC8.title": "Enter the Seam",
+	"task.5132D7F5EE6C63F7.title": "The Herald's Core",
+	"task.58DFAC0631731EF0.title": "Entropy's last order",
+	"task.7499744DC2877E6A.title": "The plans",
+	"task.78B0C89D8396F356.title": "Open the vault with the Core"
+}

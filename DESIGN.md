@@ -1274,6 +1274,33 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
   enemies ([Entropy's constructs](#entropys-constructs)).
 - Left: the vaults, Halcyon, the Breach, the Eternal Forge, the dig sites and the chapter content.
 
+### The quest book
+
+FTB Quests' book, written by `tools/gen/quests.py` (on the first pack's `quests_lib.py`) into `config/ftbquests/quests`,
+follows the story, every chapter reading left to right:
+
+- **Prologue: Empty-Handed:** what happened, the drained gear, the Ashen Reach, Ada's broken signal; and two side
+  quests on Just Enough Items and JourneyMap.
+- **1–9, a chapter a fortress,** in the order they fall, each the same shape: the biome (a biome task) and the fortress
+  found, the general's Core (its trial in a line or two: what to hold, break or herd, and when the Blade lands), the
+  vault opened, the system it hands over (the relay lit, the Flux link, the ore hall and the Remaker, the program
+  disk and autocrafting, the garden, the deep learner, the ID card and the ward room, the network of waystones, the
+  plans), and the orders that point to the next.
+- **10. The Way Out:** the gate laid out, its nine pylons in a column between the gate and its battery (the
+  Crucible's after the gate lattice), the battery charged, the last stand, the Remnant, and home.
+- **11. Eternal Hall:** the house, and its rooms fanned round it, one quest a room.
+- **Living in the Fold,** open from the start: the eternal animals (one quest each, fanned from a hub), Entropy's
+  constructs (one kill each) and the failsafe's waves (a salvaged sentry).
+
+What a task can't see for itself, the companion mod marks with hidden advancements, one criterion each, which only it
+grants (`story/Milestones`): `story/relay_lit` for everyone when the relay lights, `story/vault_<general>` as each
+player opens each vault, `story/last_stand` and `story/gate_open` for the players there; a player who logs in late is
+caught up on the relay and the vaults. The rest are item, biome, dimension, kill and checkmark tasks. Rewards are
+levels, more for a Core and most for a vault and the end (drafts, **to confirm**). The book loads in a dev run (FTB
+Quests, Teams and Library are on its runtime); link `mod/run/config/ftbquests` to the repo's `config/ftbquests` to
+read it there, and run the script again before committing, since FTB Quests rewrites the files in its own layout when
+it saves or reloads.
+
 ### Building it in order
 
 1. **Foundation:** this document, the pack skeleton and the companion mod skeleton. *Done.*
@@ -1292,6 +1319,8 @@ companion mod (jdelano/eternal-blade, `mod/`), keeping what the sequel needs and
 7. **The way out:** the gate's pylons and battery, the Remnant and the last stand, and the ending.
 8. **Home:** the dimension and Eternal Hall, room by room, and Ada. *Built: the dimension, the house, every room and
    Ada.*
+9. **The quest book.** *Built: a chapter for the prologue, each fortress, the way out and home, and one on living in
+   the Fold.*
 
 ### To check early
 

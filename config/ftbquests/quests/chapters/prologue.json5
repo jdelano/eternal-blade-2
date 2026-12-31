@@ -1,0 +1,163 @@
+{
+	id: "2E585A49FFEBE2E6",
+	group: "",
+	order_index: 0,
+	filename: "prologue",
+	icon: {
+		id: "eternalblade2:eternal_blade",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	quests: [
+		{
+			id: "1F4428D635FC1DB1",
+			x: 0,
+			y: 0,
+			shape: "gear",
+			size: 1.5,
+			icon: {
+				id: "eternalblade2:eternal_blade",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "21E9A2E014D9994A",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "054D8E67C0F19599",
+					type: "item",
+					item: {
+						id: "minecraft:bread",
+						count: 1
+					},
+					count: 8
+				}
+			]
+		},
+		{
+			id: "6EF61D5D52D4A252",
+			x: 2,
+			y: 0,
+			dependencies: ["1F4428D635FC1DB1"],
+			icon: {
+				id: "eternalblade2:eternal_crown",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "1D5CC0D66D71DE9A",
+					type: "item",
+					item: {
+						id: "eternalblade2:eternal_blade",
+						count: 1
+					},
+					consume_items: false
+				},
+				{
+					id: "24F935B6B17EA6E8",
+					type: "item",
+					item: {
+						id: "eternalblade2:eternium_paxel",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6DCCFBCDC1F47C97",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "53376B889AF11CDA",
+			x: 4,
+			y: 0,
+			dependencies: ["6EF61D5D52D4A252"],
+			icon: {
+				id: "eternalblade2:ash",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "0062530F06C68841",
+					type: "biome",
+					biome: "eternalblade2:ashen_reach"
+				}
+			],
+			rewards: [
+				{
+					id: "152467AA511C8849",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "4EA0C8DFFD68C8FA",
+			x: 6,
+			y: 0,
+			shape: "diamond",
+			dependencies: ["53376B889AF11CDA"],
+			icon: {
+				id: "minecraft:compass",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "30F36EFAC2893B30",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "07A6103E34637994",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "3C6DB5D9326AB5F4",
+			x: 2,
+			y: -2,
+			dependencies: ["1F4428D635FC1DB1"],
+			optional: true,
+			icon: {
+				id: "minecraft:knowledge_book",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "50DADF506D54C0F6",
+					type: "checkmark"
+				}
+			]
+		},
+		{
+			id: "7060A7F67E634838",
+			x: 2,
+			y: 2,
+			dependencies: ["1F4428D635FC1DB1"],
+			optional: true,
+			icon: {
+				id: "minecraft:filled_map",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "20AAF6D20BBED918",
+					type: "checkmark"
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

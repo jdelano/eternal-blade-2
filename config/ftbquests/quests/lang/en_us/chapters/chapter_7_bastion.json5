@@ -1,0 +1,20 @@
+{
+	"quest.1EDF3BFAD3AEB660.quest_desc": ["A walled keep lit by soul lanterns. Eight sentries stand on its wall walks looking into the courtyard, and the keep holds a ward room of Modular Force Field Systems' machines."],
+	"quest.1EDF3BFAD3AEB660.title": "The Bastion",
+	"quest.2B81B7DC627AA27A.quest_desc": ["The Siegebreaker is a walking siege engine behind a tower shield that turns every blow from in front, and it fires shells from its mortar. You can turn its sentries by hand: turned, their bolts break its guard.", "", "Its trial is its barrage: when the countdown runs out it shells the whole Bastion. Get something solid between you and it, a breastwork, a wall, or take the hit."],
+	"quest.2B81B7DC627AA27A.title": "The Siegebreaker's Core",
+	"quest.33A9D81B16D7ADC5.quest_desc": ["Its orders name the Wayfinder, at the Waystation over the Shattered Heights."],
+	"quest.33A9D81B16D7ADC5.title": "Entropy's Orders",
+	"quest.697F5DAD4DB37C5B.quest_desc": ["Use the ID card with the ward room's biometric identifier and raise the Bastion's force fields: your defences, against the waves to come."],
+	"quest.697F5DAD4DB37C5B.title": "The Ward Room",
+	"quest.73E9CAE5AC2C1843.quest_desc": ["A basin no light comes into, day or night: black sky, black fog, pits that drop away unseen. Without the Lumen Lens you're blind there. Its only light is the Lanternmoths'."],
+	"quest.73E9CAE5AC2C1843.title": "The Lightless",
+	"quest.7F20F18404713888.quest_desc": ["Open the Bastion's vault with the Siegebreaker's Core: it holds the ward room's ID card. Every sentry turns to your side for good. The Skyward Gyroscope keeps you from falling into the void of the Shattered Heights."],
+	"quest.7F20F18404713888.title": "The Vault: Skyward Gyroscope",
+	"task.07585E71B1F98E4B.title": "Open the vault with the Core",
+	"task.1BC3453B88623209.title": "Find the Bastion",
+	"task.246734ADB626058F.title": "Enter the Lightless",
+	"task.31E3A4DFDB65183F.title": "Entropy's orders",
+	"task.4B6A88241BCEB02D.title": "The Siegebreaker's Core",
+	"task.6D79C8F67667A341.title": "The ID card"
+}

@@ -1,0 +1,340 @@
+{
+	id: "53DEB5955982B045",
+	group: "",
+	order_index: 11,
+	filename: "chapter_11_eternal_hall",
+	icon: {
+		id: "minecraft:red_bed",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	quests: [
+		{
+			id: "7C0A580111C39074",
+			x: 0,
+			y: 0,
+			shape: "gear",
+			size: 1.5,
+			dependencies: ["1748A4B0981BDB80"],
+			icon: {
+				id: "minecraft:red_bed",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "1E5C1F9C62991FA5",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "50C0EF06395F3B87",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "46A0084139BA8094",
+			x: 0.0,
+			y: -6.0,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "minecraft:writable_book",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "219FC4B8C6972254",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "32E2144C0A6DC1B5",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "1A5E843CECB6DD04",
+			x: 1.55,
+			y: -5.8,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "mekanism:creative_energy_cube",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "25DAC5D4AAF1E879",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "5E2443966BA7763B",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "70BBD87BAF39C0A9",
+			x: 3.0,
+			y: -5.2,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "ironvault:terminal",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "645BB3E7EF88A8D5",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "00DA2C27E03B73FD",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "11B922CD1181792B",
+			x: 4.24,
+			y: -4.24,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "minecraft:wheat",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "4CE9072C1D7FC129",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "7F26DAC565C83448",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "384FEF8BFD476AD2",
+			x: 5.2,
+			y: -3.0,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "mekanism:enrichment_chamber",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "70C390002DFEDE41",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "75A4581D159F9C31",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "4B773C67FD2EF77D",
+			x: 5.8,
+			y: -1.55,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "sfm:manager",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "3FEFBC44DF930282",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "0D9167F64496F65C",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "7746685B1129A6C2",
+			x: 6.0,
+			y: 0.0,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "hostilenetworks:sim_chamber",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "180CC13682CB68AB",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "121DAAC12CB8DFAC",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "468FC52ACA8B07E6",
+			x: 5.8,
+			y: 1.55,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "mekanism:modification_station",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "758AF22FF8523974",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "2DD3B7675D32AF74",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "01936B76188731D9",
+			x: 5.2,
+			y: 3.0,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "waystones:warp_plate",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "612EF66DF4FD6B8B",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "64FFFBA9A87A9D77",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "444F27A41FD44C59",
+			x: 4.24,
+			y: 4.24,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "mffs:projector",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "5EEAE4B5D4CFFB0D",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "487EDBDF0FF8DA6B",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "3EDF41E78D1D200E",
+			x: 3.0,
+			y: 5.2,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "minecraft:spyglass",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "3C21F6B0C87F29E4",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "0522935C8D11FEC4",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "42266E5CC033CD3F",
+			x: 1.55,
+			y: 5.8,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "minecraft:hay_block",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "3CCF851040444DDD",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "0ED8CA65FBEE98D2",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "7503C6FEFD2E45EA",
+			x: 0.0,
+			y: 6.0,
+			dependencies: ["7C0A580111C39074"],
+			icon: {
+				id: "eternalblade2:stoker_core",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "2878B318E90876C4",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "58440FC4AA0E1A76",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

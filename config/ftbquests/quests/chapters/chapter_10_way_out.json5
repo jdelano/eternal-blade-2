@@ -1,0 +1,431 @@
+{
+	id: "557A0C27D7F83631",
+	group: "",
+	order_index: 10,
+	filename: "chapter_10_way_out",
+	icon: {
+		id: "eternalblade2:the_way_out",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	quests: [
+		{
+			id: "6DE3D1D68EBE78D1",
+			x: 0,
+			y: 0,
+			dependencies: ["7BFBF32B72105D30"],
+			icon: {
+				id: "eternalblade2:the_way_out",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "602F0F4E840D26A4",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "31D220D73A21A7D7",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "7F5B9D9A69F985D2",
+			x: 3,
+			y: -6.0,
+			dependencies: ["6DE3D1D68EBE78D1"],
+			icon: {
+				id: "eternalblade2:stoker_pylon",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "17B9F89DAAACF51D",
+					type: "item",
+					item: {
+						id: "eternalblade2:stoker_pylon",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0813F7546786A6AE",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "6AF9AF91206E9C75",
+			x: 3,
+			y: -4.5,
+			dependencies: ["6DE3D1D68EBE78D1"],
+			icon: {
+				id: "eternalblade2:quartermaster_pylon",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "2970C7FDFEE8F9F4",
+					type: "item",
+					item: {
+						id: "eternalblade2:quartermaster_pylon",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "54089FBEF24BFB8E",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "0B4A33281C8DD0C2",
+			x: 3,
+			y: -3.0,
+			dependencies: ["6DE3D1D68EBE78D1"],
+			icon: {
+				id: "eternalblade2:smith_pylon",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "3467346EAA584431",
+					type: "item",
+					item: {
+						id: "eternalblade2:smith_pylon",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "14F633B72D0D71DF",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "6A114148B29D7ACB",
+			x: 3,
+			y: -1.5,
+			dependencies: ["7E658840A54D8E87"],
+			icon: {
+				id: "eternalblade2:crucible_lord_pylon",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "596201F90BE48EB7",
+					type: "item",
+					item: {
+						id: "eternalblade2:crucible_lord_pylon",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1B635A68349D2A74",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "51289B7610C1AA53",
+			x: 3,
+			y: 0.0,
+			dependencies: ["6DE3D1D68EBE78D1"],
+			icon: {
+				id: "eternalblade2:gardener_pylon",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "619D965ADF3E1838",
+					type: "item",
+					item: {
+						id: "eternalblade2:gardener_pylon",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "1512F2B1E003ECA2",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "13920F99D60C614F",
+			x: 3,
+			y: 1.5,
+			dependencies: ["6DE3D1D68EBE78D1"],
+			icon: {
+				id: "eternalblade2:beastmaster_pylon",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "55DD59D78B758441",
+					type: "item",
+					item: {
+						id: "eternalblade2:beastmaster_pylon",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3F90FA14F7BA9F48",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "34360B294E8F008E",
+			x: 3,
+			y: 3.0,
+			dependencies: ["6DE3D1D68EBE78D1"],
+			icon: {
+				id: "eternalblade2:siegebreaker_pylon",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "29A722EA79DE157F",
+					type: "item",
+					item: {
+						id: "eternalblade2:siegebreaker_pylon",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "2D48D90D67A9E9B5",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "0D97A0E0F892DDB1",
+			x: 3,
+			y: 4.5,
+			dependencies: ["6DE3D1D68EBE78D1"],
+			icon: {
+				id: "eternalblade2:wayfinder_pylon",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "1EEF179EA6DC7C7F",
+					type: "item",
+					item: {
+						id: "eternalblade2:wayfinder_pylon",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "3C87CD24EB825844",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "0EDA64D3AB7980A7",
+			x: 3,
+			y: 6.0,
+			dependencies: ["6DE3D1D68EBE78D1"],
+			icon: {
+				id: "eternalblade2:herald_pylon",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "00E4CD2050878AB5",
+					type: "item",
+					item: {
+						id: "eternalblade2:herald_pylon",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0A0635873A1584CA",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "7E658840A54D8E87",
+			x: 1.5,
+			y: -4.5,
+			size: 0.75,
+			dependencies: ["6DE3D1D68EBE78D1"],
+			icon: {
+				id: "eternalblade2:gate_lattice",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "1EEEB7A8217CE15A",
+					type: "item",
+					item: {
+						id: "eternalblade2:gate_lattice",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0982E6316407CD75",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "439945BC2865C913",
+			x: 6,
+			y: 0,
+			dependencies: ["7F5B9D9A69F985D2", "6AF9AF91206E9C75", "0B4A33281C8DD0C2", "6A114148B29D7ACB", "51289B7610C1AA53", "13920F99D60C614F", "34360B294E8F008E", "0D97A0E0F892DDB1", "0EDA64D3AB7980A7"],
+			icon: {
+				id: "mekanism:ultimate_energy_cube",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "7EF58162F6163B58",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "01BE4CFFA39F293A",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "457E3130927A8EAB",
+			x: 7.5,
+			y: 0,
+			shape: "diamond",
+			size: 1.25,
+			dependencies: ["439945BC2865C913"],
+			icon: {
+				id: "eternalblade2:charge",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "702CEF4BC98D68E2",
+					type: "advancement",
+					advancement: "eternalblade2:story/last_stand",
+					criterion: "",
+					icon: {
+						id: "eternalblade2:the_way_out",
+						count: 1
+					}
+				}
+			],
+			rewards: [
+				{
+					id: "6342C17F2472DC48",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "70BE25D5E281624D",
+			x: 9.25,
+			y: 0,
+			shape: "gear",
+			size: 2,
+			dependencies: ["457E3130927A8EAB"],
+			icon: {
+				id: "eternalblade2:herald_core",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "50049F07C09A0F4F",
+					type: "advancement",
+					advancement: "eternalblade2:story/gate_open",
+					criterion: "",
+					icon: {
+						id: "eternalblade2:herald_core",
+						count: 1
+					}
+				}
+			],
+			rewards: [
+				{
+					id: "545BD53983FA60CD",
+					type: "xp_levels",
+					xp_levels: 20
+				}
+			]
+		},
+		{
+			id: "1748A4B0981BDB80",
+			x: 11,
+			y: 0,
+			shape: "heart",
+			size: 1.5,
+			dependencies: ["70BE25D5E281624D"],
+			icon: {
+				id: "minecraft:red_bed",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "2D82D71CBA89BE4E",
+					type: "dimension",
+					dimension: "eternalblade2:home"
+				}
+			],
+			rewards: [
+				{
+					id: "3DB844FB0DF1DA29",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

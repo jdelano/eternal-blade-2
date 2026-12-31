@@ -1,0 +1,181 @@
+{
+	id: "08D34DBA184A7A9B",
+	group: "",
+	order_index: 5,
+	filename: "chapter_5_garden",
+	icon: {
+		id: "mysticalagriculture:inferium_essence",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	quests: [
+		{
+			id: "62830CC2141DDE8A",
+			x: 0,
+			y: 0,
+			dependencies: ["0871683B432B50C5"],
+			icon: {
+				id: "eternalblade2:leadheart_filter",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "2BBAF02178444BDB",
+					type: "biome",
+					biome: "eternalblade2:glow"
+				}
+			],
+			rewards: [
+				{
+					id: "7CEB5D32539E952F",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "4E425429BC983DEC",
+			x: 2,
+			y: 0,
+			dependencies: ["62830CC2141DDE8A"],
+			icon: {
+				id: "mysticalagriculture:infusion_altar",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "005AD54EB450C2D4",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "1283463A66FF7846",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "2350E287E8FC9A51",
+			x: 4,
+			y: 0,
+			shape: "hexagon",
+			size: 1.25,
+			dependencies: ["4E425429BC983DEC"],
+			icon: {
+				id: "eternalblade2:gardener_core",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "7A597CFAF8B0C305",
+					type: "item",
+					item: {
+						id: "eternalblade2:gardener_core",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "450BF7A74C134CB0",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "5C91CFDFF61887B8",
+			x: 6,
+			y: 0,
+			shape: "gear",
+			size: 1.5,
+			dependencies: ["2350E287E8FC9A51"],
+			icon: {
+				id: "eternalblade2:stormeye_anchor",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "5227A7FFE1C85059",
+					type: "advancement",
+					advancement: "eternalblade2:story/vault_gardener",
+					criterion: "",
+					icon: {
+						id: "eternalblade2:gardener_core",
+						count: 1
+					}
+				}
+			],
+			rewards: [
+				{
+					id: "3BC331762049202F",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "3E78F191C82CE1AD",
+			x: 8,
+			y: -1.5,
+			dependencies: ["5C91CFDFF61887B8"],
+			icon: {
+				id: "mysticalagriculture:inferium_essence",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "5A485745BCACC732",
+					type: "item",
+					item: {
+						id: "mysticalagriculture:inferium_essence",
+						count: 1
+					},
+					count: 32,
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "302F17FB96B643AF",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "3DEC17DA8A9933AD",
+			x: 10,
+			y: 0,
+			dependencies: ["5C91CFDFF61887B8"],
+			icon: {
+				id: "eternalblade2:gardener_orders",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "36DCAB102EBD69F3",
+					type: "item",
+					item: {
+						id: "eternalblade2:gardener_orders",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "4E1621FE5FD0D3C0",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

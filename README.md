@@ -53,7 +53,8 @@ and pens beside the glasshouse, a barn of stalls, a pond, an aviary and a moth h
 its great hall's trophies, a figure of each general with the Relic its fall woke, and a long gallery hung with the
 first pack's story in eleven paintings; a library, a kitchen and dining hall, four bedrooms and a map room whose table
 is a map of your own Fold; and Ada, home at last, at her desk in her study, with a word for each room the first time
-you walk into it.
+you walk into it. The quest book follows all of it: a prologue, a chapter for each fortress in the order they fall,
+the way out, Eternal Hall room by room, and a chapter on living in the Fold, open from the start.
 
 ## How this repo works
 

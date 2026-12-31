@@ -1,0 +1,180 @@
+{
+	id: "27BB8A7BA4A0E601",
+	group: "",
+	order_index: 7,
+	filename: "chapter_7_bastion",
+	icon: {
+		id: "eternalblade2:sentry",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	quests: [
+		{
+			id: "73E9CAE5AC2C1843",
+			x: 0,
+			y: 0,
+			dependencies: ["7414C6D8F4CC3230"],
+			icon: {
+				id: "eternalblade2:lumen_lens",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "246734ADB626058F",
+					type: "biome",
+					biome: "eternalblade2:lightless"
+				}
+			],
+			rewards: [
+				{
+					id: "7167B3B2D93D5916",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "1EDF3BFAD3AEB660",
+			x: 2,
+			y: 0,
+			dependencies: ["73E9CAE5AC2C1843"],
+			icon: {
+				id: "eternalblade2:sentry",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "1BC3453B88623209",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "66604552B2222FCF",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "2B81B7DC627AA27A",
+			x: 4,
+			y: 0,
+			shape: "hexagon",
+			size: 1.25,
+			dependencies: ["1EDF3BFAD3AEB660"],
+			icon: {
+				id: "eternalblade2:siegebreaker_core",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "4B6A88241BCEB02D",
+					type: "item",
+					item: {
+						id: "eternalblade2:siegebreaker_core",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "36AD6A241EFCF3B6",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "7F20F18404713888",
+			x: 6,
+			y: 0,
+			shape: "gear",
+			size: 1.5,
+			dependencies: ["2B81B7DC627AA27A"],
+			icon: {
+				id: "eternalblade2:skyward_gyroscope",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "07585E71B1F98E4B",
+					type: "advancement",
+					advancement: "eternalblade2:story/vault_siegebreaker",
+					criterion: "",
+					icon: {
+						id: "eternalblade2:siegebreaker_core",
+						count: 1
+					}
+				}
+			],
+			rewards: [
+				{
+					id: "558E00C872CB4B08",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "697F5DAD4DB37C5B",
+			x: 8,
+			y: -1.5,
+			dependencies: ["7F20F18404713888"],
+			icon: {
+				id: "mffs:id_card",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "6D79C8F67667A341",
+					type: "item",
+					item: {
+						id: "mffs:id_card",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5A6D94E4CD17E37E",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "33A9D81B16D7ADC5",
+			x: 10,
+			y: 0,
+			dependencies: ["7F20F18404713888"],
+			icon: {
+				id: "eternalblade2:siegebreaker_orders",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "31E3A4DFDB65183F",
+					type: "item",
+					item: {
+						id: "eternalblade2:siegebreaker_orders",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5F822B6609D8A870",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

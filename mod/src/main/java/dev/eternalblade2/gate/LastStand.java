@@ -84,6 +84,7 @@ public final class LastStand {
         for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, SignalSpire.arena(c))) {
             player.sendSystemMessage(Component.translatable("gate.eternalblade2.begins").withStyle(ChatFormatting.DARK_PURPLE));
             Ada.say(player, clear ? "ada.eternalblade2.last_stand" : "ada.eternalblade2.fragment.last_stand", !clear);
+            dev.eternalblade2.story.Milestones.award(player, "last_stand");
         }
     }
 
@@ -113,6 +114,7 @@ public final class LastStand {
         for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
             player.sendSystemMessage(Component.translatable("gate.eternalblade2.opens").withStyle(ChatFormatting.LIGHT_PURPLE));
             Ada.say(player, "ada.eternalblade2.gate_open", false);
+            dev.eternalblade2.story.Milestones.award(player, "gate_open");
         }
     }
 }

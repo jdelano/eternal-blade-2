@@ -1,0 +1,187 @@
+{
+	id: "19A439DA9902934C",
+	group: "",
+	order_index: 1,
+	filename: "chapter_1_stokehold",
+	icon: {
+		id: "eternalblade2:relay",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	quests: [
+		{
+			id: "125915BECDC5668E",
+			x: 0,
+			y: 0,
+			dependencies: ["4EA0C8DFFD68C8FA"],
+			icon: {
+				id: "eternalblade2:relay",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "0249AC7B19765786",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "4D7CA388C512C85F",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "2180CC1D75887C1E",
+			x: 2,
+			y: 0,
+			shape: "hexagon",
+			size: 1.25,
+			dependencies: ["125915BECDC5668E"],
+			icon: {
+				id: "eternalblade2:stoker_core",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "0841B7EAF35A7AA0",
+					type: "item",
+					item: {
+						id: "eternalblade2:stoker_core",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "451BEDD7C08F8EDF",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "5F8E62D32D9CAD34",
+			x: 4,
+			y: 0,
+			shape: "diamond",
+			size: 1.25,
+			dependencies: ["2180CC1D75887C1E"],
+			icon: {
+				id: "eternalblade2:relay",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "365B7B29C31EE144",
+					type: "advancement",
+					advancement: "eternalblade2:story/relay_lit",
+					criterion: "",
+					icon: {
+						id: "eternalblade2:relay",
+						count: 1
+					}
+				}
+			],
+			rewards: [
+				{
+					id: "69AE4557D43C8985",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		},
+		{
+			id: "1CE81042215C84C2",
+			x: 6,
+			y: 0,
+			shape: "gear",
+			size: 1.5,
+			dependencies: ["5F8E62D32D9CAD34"],
+			icon: {
+				id: "eternalblade2:purity_censer",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "0309A1976CF4410B",
+					type: "advancement",
+					advancement: "eternalblade2:story/vault_stoker",
+					criterion: "",
+					icon: {
+						id: "eternalblade2:stoker_core",
+						count: 1
+					}
+				}
+			],
+			rewards: [
+				{
+					id: "4593210457867405",
+					type: "xp_levels",
+					xp_levels: 10
+				}
+			]
+		},
+		{
+			id: "4D7F3C32173CCB2A",
+			x: 8,
+			y: 0,
+			dependencies: ["1CE81042215C84C2"],
+			icon: {
+				id: "eternalblade2:stoker_orders",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "4AB8559A29A89F15",
+					type: "item",
+					item: {
+						id: "eternalblade2:stoker_orders",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "6EDF057C8644F8E0",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "79246477CA4ED776",
+			x: 4,
+			y: -2,
+			dependencies: ["5F8E62D32D9CAD34"],
+			optional: true,
+			icon: {
+				id: "minecraft:redstone",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "1E2A9848ED33E6BA",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "1C9D80111D1169D5",
+					type: "item",
+					item: {
+						id: "minecraft:coal",
+						count: 1
+					},
+					count: 16
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

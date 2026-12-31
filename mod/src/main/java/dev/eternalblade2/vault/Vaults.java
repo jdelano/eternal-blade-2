@@ -127,6 +127,7 @@ public final class Vaults {
             return;
         }
         player.setData(ModAttachments.VAULTS, player.getData(ModAttachments.VAULTS) | general.bit());
+        dev.eternalblade2.story.Milestones.award(player, "vault_" + general.id());
         // The lock takes the Core in, reads it, and gives it back: it never leaves the player's hand.
         level.playSound(null, pos, SoundEvents.VAULT_INSERT_ITEM, SoundSource.BLOCKS, 1.5F, 0.8F);
         level.playSound(null, pos, SoundEvents.VAULT_OPEN_SHUTTER, SoundSource.BLOCKS, 1.5F, 0.7F);

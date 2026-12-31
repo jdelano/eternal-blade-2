@@ -15,6 +15,9 @@ with what's built, and mark anything decided without John as **(to confirm)**.
   changed in the script, not the PNG files; run it from the repo's root. The menus' copy of the key art
   (`textures/gui/menu_art.png`) is made by it from `config/fml/eternal-blade-2-loading.png`, which the loading screen
   and the FancyMenu layouts also show: change that picture, then run the script.
+- The quest book (`config/ftbquests/quests`) is written by `tools/gen/quests.py`: change the script, not those files,
+  and run it from anywhere. Run it again after testing the book in game, since FTB Quests rewrites the files when it
+  reloads.
 - Set the pack's version with `tools/set_version.py`: the title screen shows it too.
 - Write player-facing text in the lang file (`assets/eternalblade2/lang/en_us.json`), not in code.
 - Keep the pack small: a mod comes in because a fortress hands its system to the player, the gear needs it, or it makes

@@ -1,0 +1,23 @@
+{
+	"quest.0634EF2FEA43DCE4.quest_desc": ["When the Smith falls the Foundry's pumps wake and drain it a layer a second from the roof down; the tide veil keeps it dry after. Bring the Stokehold's power here over another Flux Point, and the ore hall runs: Enrichment Chambers, Energized Smelters, a Crusher and a Metallurgic Infuser."],
+	"quest.0634EF2FEA43DCE4.title": "Pumped Dry",
+	"quest.15702F4F9A69111E.quest_desc": ["Its orders name the Crucible Lord, in the Cinderfields."],
+	"quest.15702F4F9A69111E.title": "Entropy's Orders",
+	"quest.31F1E16B5B9E9A78.quest_desc": ["A sunken sea of dead-still water, its waves frozen mid-break, drowned towers on its floor. Without the Tidewalker's Astrolabe the water holds you: four times the weight and a fifth of the stroke, so you sink even swimming up. A boat breaks up on it.", "", "A saddled Tideskate, the sea's own ray, will carry you over it out of the water's hold (see Living in the Fold)."],
+	"quest.31F1E16B5B9E9A78.title": "The Static Sea",
+	"quest.4222BE859CA2BEA0.quest_desc": ["Open the Foundry's vault with the Smith's Core. The Ember Core keeps the Cinderfields' heat from setting you alight."],
+	"quest.4222BE859CA2BEA0.title": "The Vault: Ember Core",
+	"quest.482256BFCDD28544.quest_desc": ["The Remaker is Entropy's unmaking run backwards. Feed it ash, the Fold's unmade ground, and power, and it remakes each ash into a little of what it was. There's no end of ash, so there's no end of what it makes."],
+	"quest.482256BFCDD28544.title": "The Remaker",
+	"quest.4CD51809B27ACC3E.quest_desc": ["The Drowned Smith slams its hammer and drives rivets into the floor that heat from dull red to white.", "", "Its trial is its rivets: stand in one as it sets and you shatter it; leave it and it turns into a magma vent. Shatter its rivets to crack its plating."],
+	"quest.4CD51809B27ACC3E.title": "The Drowned Smith's Core",
+	"quest.6ED9A5F90EE994AF.quest_desc": ["The Foundry's gate is hung with a tide veil, a shimmer you walk straight through but the sea can't. Inside it's flooded: the sluice's ore bins, the ore hall's Mekanism machines, the Remaker at the back, and the forge hall where the Drowned Smith works."],
+	"quest.6ED9A5F90EE994AF.title": "Through the Tide Veil",
+	"task.093509AC6F2198E4.title": "The Drowned Smith's Core",
+	"task.190E1CEA6F6BA106.title": "Find the Drowned Foundry",
+	"task.1BAC6766F48EF47E.title": "Run the ore hall",
+	"task.25F94242DD8615E4.title": "Entropy's orders",
+	"task.267E26B8D2615085.title": "Open the vault with the Core",
+	"task.2B82027EEE396C39.title": "Gather ash",
+	"task.68192D10CAE0F2B6.title": "Reach the Static Sea"
+}

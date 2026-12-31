@@ -1,0 +1,22 @@
+{
+	"quest.1F4428D635FC1DB1.quest_desc": ["Entropy is gone, but it left a failsafe. Its last wave of unmaking caught you crossing home and threw you into the Fold, the pocket of the world Entropy was sealed in, and stripped everything you carried that wasn't Eternium.", "", "You have the Eternal Armor, the Eternal Blade and the Eternium Paxel, and every joule in them is gone. Somewhere outside, Ada Vane is trying to reach you.", "", "This book follows the way home: nine fortresses held by Entropy's generals, nine Relics to wake, and a gate to build."],
+	"quest.1F4428D635FC1DB1.quest_subtitle": "Drained, and a long way from home.",
+	"quest.1F4428D635FC1DB1.title": "The Eternal Blade 2",
+	"quest.3C6DB5D9326AB5F4.quest_desc": ["Just Enough Items lists every item beside your inventory. Hover over one and press R to see how it's made, or U to see what it's used in."],
+	"quest.3C6DB5D9326AB5F4.title": "Look It Up",
+	"quest.4EA0C8DFFD68C8FA.quest_desc": ["Ada's voice comes through in pieces. Listen: she's found a relay of hers in a fortress nearby, the Stokehold, and her fragments tell you which way it lies.", "", "Biomes beyond the Ashen Reach will kill you without the right Relic. Each Relic you wake opens one."],
+	"quest.4EA0C8DFFD68C8FA.title": "A Broken Signal",
+	"quest.53376B889AF11CDA.quest_desc": ["Most of the Fold is grey ash over ashstone, rolling hills and sharp dunes under a pale sky. There's coal, iron, copper and a little gold in the stone, and dry grass and dead bushes on it.", "", "The Fold has no overworld to mine, and nothing to eat until you hunt it: the Fold's own animals, the ones the unmaking couldn't finish. The rest you take back from Entropy."],
+	"quest.53376B889AF11CDA.title": "The Ashen Reach",
+	"quest.6EF61D5D52D4A252.quest_desc": ["Empty, the Blade hits like a good sword and the armor is only armor. Charged, the Blade's hits land for 10,000, enough to break Entropy's generals and its constructs, and nothing else can. Every fortress you bring back online makes your gear more itself.", "", "The Eternal Crown's core is cracked, too: its nine Relics are asleep. Each general that falls wakes one."],
+	"quest.6EF61D5D52D4A252.title": "Drained",
+	"quest.7060A7F67E634838.quest_desc": ["JourneyMap maps the Fold as you go. Press J for the full map, and mark each fortress you find."],
+	"quest.7060A7F67E634838.title": "Never Get Lost",
+	"task.0062530F06C68841.title": "Stand in the Ashen Reach",
+	"task.1D5CC0D66D71DE9A.title": "The Eternal Blade",
+	"task.20AAF6D20BBED918.title": "Got it",
+	"task.21E9A2E014D9994A.title": "Begin",
+	"task.24F935B6B17EA6E8.title": "The Eternium Paxel",
+	"task.30F36EFAC2893B30.title": "Head for the Stokehold",
+	"task.50DADF506D54C0F6.title": "Got it"
+}

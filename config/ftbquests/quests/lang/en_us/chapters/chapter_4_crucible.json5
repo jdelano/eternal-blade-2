@@ -1,0 +1,23 @@
+{
+	"quest.0871683B432B50C5.quest_desc": ["Its orders name the Gardener, in the Glow."],
+	"quest.0871683B432B50C5.title": "Entropy's Orders",
+	"quest.22CEC762961D1EBA.quest_desc": ["Open the Crucible's vault with the Lord's Core. It holds the smelting line's program disk. The Leadheart Filter keeps the Glow's sickness off you."],
+	"quest.22CEC762961D1EBA.title": "The Vault: Leadheart Filter",
+	"quest.511C5BE7C8A66D4D.quest_desc": ["Put the program disk in the line's manager. It shares the ore out among the blast furnaces, keeps them in fuel and takes the metal to the store."],
+	"quest.511C5BE7C8A66D4D.title": "The Smelting Line",
+	"quest.526FD58070DCD8C7.quest_desc": ["A works of Fold brick banded with glowing magma. Down one wall, a smelting line run by an empty Super Factory Manager; down the other, Iron Vault's autocrafting; in the casting hall, the Crucible Lord and its feed valves."],
+	"quest.526FD58070DCD8C7.title": "The Crucible",
+	"quest.6283BA25DF54B4A6.quest_desc": ["The Crucible Lord is fed molten metal by its valves, and while any feed runs, it mends.", "", "Its trial is the order it calls: the valves show numerals, and closing them in the order it called shuts its feeds and opens a window to hurt it. Get the order wrong and the floor floods."],
+	"quest.6283BA25DF54B4A6.title": "The Crucible Lord's Core",
+	"quest.711B88B848C2202F.quest_desc": ["Power the autocrafting wall, write patterns at the pattern terminal and let the autocrafters work. The gate's hardest part, its lattice, is hundreds of steps deep: this is how you'll make it."],
+	"quest.711B88B848C2202F.title": "Autocrafting",
+	"quest.7D6E437D752CE26A.quest_desc": ["A plain of dark cinders, basalt and blackstone, cut by canyons of lava. Without the Ember Core you're set alight there and kept burning, and water boils away, as in the Nether."],
+	"quest.7D6E437D752CE26A.title": "The Cinderfields",
+	"task.06DB982514854716.title": "Set up an autocrafting pattern",
+	"task.07EA8DA4B5FB4C19.title": "Enter the Cinderfields",
+	"task.0ACBFF407A8437A7.title": "Find the Crucible",
+	"task.2BE6F12B2358EC8E.title": "Open the vault with the Core",
+	"task.48A82C9BAB31D8F1.title": "The Crucible Lord's Core",
+	"task.5573D91A8B482DAE.title": "The program disk",
+	"task.7EB15E453C6CBBE5.title": "Entropy's orders"
+}

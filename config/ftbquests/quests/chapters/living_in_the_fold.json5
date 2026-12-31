@@ -1,0 +1,384 @@
+{
+	id: "3C08062A6AB3A60B",
+	group: "",
+	order_index: 12,
+	filename: "living_in_the_fold",
+	icon: {
+		id: "eternalblade2:ashwool",
+		count: 1
+	},
+	default_quest_shape: "",
+	default_hide_dependency_lines: false,
+	quests: [
+		{
+			id: "68B30DD3B15A74FE",
+			x: 0,
+			y: 0,
+			shape: "gear",
+			size: 1.25,
+			dependencies: ["1F4428D635FC1DB1"],
+			icon: {
+				id: "eternalblade2:ashwool",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "68D3CA932FF5654F",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "242E8F1BA6719696",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "2547011327262EEC",
+			x: 2,
+			y: -2.5,
+			dependencies: ["68B30DD3B15A74FE"],
+			icon: {
+				id: "eternalblade2:ashgrazer_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "3EE6E38F07933CE4",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "7D0B509169567D62",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "20A3009DC020DF47",
+			x: 2.39,
+			y: -6.98,
+			dependencies: ["2547011327262EEC"],
+			icon: {
+				id: "eternalblade2:ashgrazer_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "1B83C42CD0DEC9F9",
+					type: "item",
+					item: {
+						id: "eternalblade2:ashwool",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5FCB7B054712B9B8",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "59D8D9D4D7CFF1AA",
+			x: 3.9,
+			y: -6.58,
+			dependencies: ["2547011327262EEC"],
+			icon: {
+				id: "eternalblade2:glassback_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "2E026BE85EDCE43F",
+					type: "item",
+					item: {
+						id: "eternalblade2:shell_shard",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "5779455EE6DB2811",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "41559562D8D7CDCA",
+			x: 5.18,
+			y: -5.68,
+			dependencies: ["2547011327262EEC"],
+			icon: {
+				id: "eternalblade2:cinder_goat_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "34042C0E2D78772E",
+					type: "item",
+					item: {
+						id: "eternalblade2:cinder_hide",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "0F7A597BAAC9F5C0",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "6D99B6AF7447475B",
+			x: 6.08,
+			y: -4.4,
+			dependencies: ["2547011327262EEC"],
+			icon: {
+				id: "eternalblade2:lanternmoth_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "2C5F03449EA410AF",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "0532F983EEE0DDD3",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "0E685D717FBC5B75",
+			x: 6.48,
+			y: -2.89,
+			dependencies: ["2547011327262EEC"],
+			icon: {
+				id: "eternalblade2:tideskate_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "69B2038B3417102A",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "3EBB6024A10DCA58",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "751F8DBE2BDC506B",
+			x: 6.35,
+			y: -1.34,
+			dependencies: ["2547011327262EEC"],
+			icon: {
+				id: "eternalblade2:stormfinch_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "0C4B0FB766811A90",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "56DE5E5D9C542B81",
+					type: "xp_levels",
+					xp_levels: 2
+				}
+			]
+		},
+		{
+			id: "20827FD99E31D112",
+			x: 2,
+			y: 2.5,
+			dependencies: ["68B30DD3B15A74FE"],
+			icon: {
+				id: "eternalblade2:entropy_zombie_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "467DBFA4DE2E1CF9",
+					type: "checkmark"
+				}
+			],
+			rewards: [
+				{
+					id: "31E2CCE0E6433E80",
+					type: "xp_levels",
+					xp_levels: 1
+				}
+			]
+		},
+		{
+			id: "6FB4D7377E88E358",
+			x: 6.35,
+			y: 1.34,
+			dependencies: ["20827FD99E31D112"],
+			icon: {
+				id: "eternalblade2:entropy_zombie_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "203521DC0D228C4D",
+					type: "kill",
+					entity: "eternalblade2:entropy_zombie",
+					value: 1,
+					icon: {
+						id: "eternalblade2:entropy_zombie_spawn_egg",
+						count: 1
+					}
+				}
+			],
+			rewards: [
+				{
+					id: "1639661445DF9C18",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "379A6452F0C35D4D",
+			x: 6.43,
+			y: 3.28,
+			dependencies: ["20827FD99E31D112"],
+			icon: {
+				id: "eternalblade2:entropy_skeleton_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "207E22010099B3A2",
+					type: "kill",
+					entity: "eternalblade2:entropy_skeleton",
+					value: 1,
+					icon: {
+						id: "eternalblade2:entropy_skeleton_spawn_egg",
+						count: 1
+					}
+				}
+			],
+			rewards: [
+				{
+					id: "025159659CC1C40E",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "330FB42977109580",
+			x: 5.69,
+			y: 5.08,
+			dependencies: ["20827FD99E31D112"],
+			icon: {
+				id: "eternalblade2:entropy_blaze_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "330A6B522F0CD2AB",
+					type: "kill",
+					entity: "eternalblade2:entropy_blaze",
+					value: 1,
+					icon: {
+						id: "eternalblade2:entropy_blaze_spawn_egg",
+						count: 1
+					}
+				}
+			],
+			rewards: [
+				{
+					id: "0E40FF645CD767C6",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "65F8C9D269E5C325",
+			x: 4.25,
+			y: 6.4,
+			dependencies: ["20827FD99E31D112"],
+			icon: {
+				id: "eternalblade2:resonator_spawn_egg",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "0480256CF86CA150",
+					type: "kill",
+					entity: "eternalblade2:resonator",
+					value: 1,
+					icon: {
+						id: "eternalblade2:resonator_spawn_egg",
+						count: 1
+					}
+				}
+			],
+			rewards: [
+				{
+					id: "55646A8FEBEEE591",
+					type: "xp_levels",
+					xp_levels: 3
+				}
+			]
+		},
+		{
+			id: "584B3B19ABEDEF2D",
+			x: 2.39,
+			y: 6.98,
+			dependencies: ["20827FD99E31D112"],
+			icon: {
+				id: "eternalblade2:sentry",
+				count: 1
+			},
+			tasks: [
+				{
+					id: "13462D9833CFEF57",
+					type: "item",
+					item: {
+						id: "eternalblade2:sentry",
+						count: 1
+					},
+					consume_items: false
+				}
+			],
+			rewards: [
+				{
+					id: "72F2E1DB342325C8",
+					type: "xp_levels",
+					xp_levels: 5
+				}
+			]
+		}
+	],
+	quest_links: [ ],
+	images: [ ]
+}

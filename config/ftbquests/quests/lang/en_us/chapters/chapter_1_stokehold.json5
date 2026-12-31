@@ -1,0 +1,20 @@
+{
+	"quest.125915BECDC5668E.quest_desc": ["A walled forecourt, a boiler hall of cold Mekanism Heat Generators cabled to Ada's relay, and behind it the furnace core. The walls are Fold brick, which can't be broken; the machines and chests are yours.", "", "The Stoker lives in the furnace core. It comes out the first time you walk in."],
+	"quest.125915BECDC5668E.title": "The Stokehold",
+	"quest.1CE81042215C84C2.quest_desc": ["A vault has stood up somewhere in the Stokehold: a cube of Fold brick with a Core lock for a door. Touch the lock with the Stoker's Core. It reads the Core and gives it back, wakes the Purity Censer in your Crown and hands you the vault's spoils.", "", "The Purity Censer shields you from the Blight's spores. That's where the next fortress is."],
+	"quest.1CE81042215C84C2.title": "The Vault: Purity Censer",
+	"quest.2180CC1D75887C1E.quest_desc": ["The Stoker is a walking furnace, and only your Blade can hurt it, and only charged: an empty Blade barely dents it.", "", "Its trial is the heat. Four vent grates are set in the core's floor, and the heat runs out unless someone holds a grate; it goes for whoever does. When the heat's gone, everyone in the core is unmade, and the Stoker goes back into its furnace, whole.", "", "Beat it and everyone who fought it gets its Core."],
+	"quest.2180CC1D75887C1E.title": "The Stoker's Core",
+	"quest.4D7F3C32173CCB2A.quest_desc": ["The Stoker dropped Entropy's orders to it. Read them: they name the Quartermaster, holding Entropy's stores in the Blight, and Ada can tell you which way."],
+	"quest.4D7F3C32173CCB2A.title": "Entropy's Orders",
+	"quest.5F8E62D32D9CAD34.quest_desc": ["Feed the Heat Generators coal from the bunkers by the door: each burns about 340 FE from a coal. Once the relay has held 20,000 FE (about sixty coal), and the Stoker has fallen, it lights, and Ada comes through clearly.", "", "Lit, the relay charges the Eternal gear of anyone standing within four blocks of it, from what the generators send: what you hold first, then what you wear, then the rest. A charged hit costs 10,000 FE."],
+	"quest.5F8E62D32D9CAD34.title": "Light the Relay",
+	"quest.79246477CA4ED776.quest_desc": ["Stand by the relay with the Blade in your hand and watch its charge climb. Every charged hit takes 10,000 FE of it, so keep the generators fed and come back to top it up.", "", "What you wear charges too, the chestplate's shield with it, a little at a time."],
+	"quest.79246477CA4ED776.title": "Charged",
+	"task.0249AC7B19765786.title": "Walk into the Stokehold",
+	"task.0309A1976CF4410B.title": "Open the vault with the Core",
+	"task.0841B7EAF35A7AA0.title": "The Stoker's Core",
+	"task.1E2A9848ED33E6BA.title": "Charge the Blade",
+	"task.365B7B29C31EE144.title": "Light Ada's relay",
+	"task.4AB8559A29A89F15.title": "Entropy's orders"
+}
