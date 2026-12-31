@@ -1,0 +1,13 @@
+{
+  "asset_id": "eternalblade2:half_life",
+  "width": 2,
+  "height": 3,
+  "title": {
+    "translate": "painting.eternalblade2.half_life.title",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.eternalblade2.half_life.author",
+    "color": "gray"
+  }
+}

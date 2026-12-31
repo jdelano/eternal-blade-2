@@ -1,0 +1,13 @@
+{
+  "asset_id": "eternalblade2:beyond_the_sky",
+  "width": 2,
+  "height": 3,
+  "title": {
+    "translate": "painting.eternalblade2.beyond_the_sky.title",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.eternalblade2.beyond_the_sky.author",
+    "color": "gray"
+  }
+}

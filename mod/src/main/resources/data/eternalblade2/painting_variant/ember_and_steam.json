@@ -1,0 +1,13 @@
+{
+  "asset_id": "eternalblade2:ember_and_steam",
+  "width": 2,
+  "height": 3,
+  "title": {
+    "translate": "painting.eternalblade2.ember_and_steam.title",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.eternalblade2.ember_and_steam.author",
+    "color": "gray"
+  }
+}

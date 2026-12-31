@@ -1,0 +1,13 @@
+{
+  "asset_id": "eternalblade2:halcyon",
+  "width": 2,
+  "height": 3,
+  "title": {
+    "translate": "painting.eternalblade2.halcyon.title",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.eternalblade2.halcyon.author",
+    "color": "gray"
+  }
+}

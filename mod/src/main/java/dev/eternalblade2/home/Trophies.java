@@ -4,17 +4,20 @@ import dev.eternalblade2.EternalBlade2;
 import dev.eternalblade2.fold.Canvas;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.FloatTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.decoration.painting.Painting;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.WallSignBlock;
@@ -33,6 +36,10 @@ import net.minecraft.world.phys.AABB;
  * Herald, the last, in the middle of the hall under the chandelier. Jonn's Trophies is placed by name, so only run
  * here; without it the plinths stand empty. The generals' trophies never drop by chance (the mod's drop rate map), so
  * these are the only ones.
+ *
+ * <p>And the first pack's trophies, in the long gallery along the top floor of the back range: its story in eleven
+ * paintings (tools/gen/painting_art.py), the prologue, the nine chapters and the finale, along the courtyard wall
+ * between its windows, reading left to right.
  */
 public final class Trophies {
     /** A bay: the general, the Relic it woke, where (local x, z of the figure), and how many lines its sign takes. */
@@ -48,6 +55,16 @@ public final class Trophies {
     private static final double FIGURE = 1.5;
     /** A tag on the Relics' displays, so they're found again. */
     private static final String RELIC_TAG = "eternalblade2_relic";
+
+    /**
+     * The long gallery's paintings in the story's order, each with the west of the two blocks of wall it hangs on (local
+     * x): east to west, so they read left to right to someone in the gallery facing them.
+     */
+    private static final String[] PAINTINGS = {"first_page", "salt_and_iron", "root_and_rot", "shrouded_manor", "ember_and_steam",
+            "wyrms_hoard", "half_life", "halcyon", "beyond_the_sky", "deep_archive", "the_fold"};
+    private static final int[] PAINTING_X = {27, 23, 15, 7, 3, -1, -5, -9, -17, -25, -29};
+    /** The gallery's courtyard wall (local z) and the paintings' middle height (local y: the top floor's windows). */
+    private static final int GALLERY_WALL = Hall.DEPTH - Hall.RANGE, PAINTING_Y = 2 * Hall.STOREY + 3;
 
     private Trophies() {}
 
@@ -156,6 +173,27 @@ public final class Trophies {
             if (level.addFreshEntity(display)) shown++;
         }
         EternalBlade2.LOGGER.info("The great hall's Relics on their stands: {} of {}", shown, BAYS.length);
+        gallery(c);
+    }
+
+    /** The paintings in the long gallery, each hung on its two blocks of wall (which way a two-wide one spreads depends
+     * on how it faces, so both are tried). */
+    private static void gallery(Canvas c) {
+        ServerLevel level = c.level;
+        var variants = level.registryAccess().lookupOrThrow(Registries.PAINTING_VARIANT);
+        int hung = 0;
+        for (int i = 0; i < PAINTINGS.length; i++) {
+            var variant = variants.get(ResourceKey.create(Registries.PAINTING_VARIANT, EternalBlade2.id(PAINTINGS[i])));
+            if (variant.isEmpty()) continue;
+            for (int dx : new int[] {1, 0}) {
+                Painting painting = new Painting(level, c.pos(PAINTING_X[i] + dx, PAINTING_Y, GALLERY_WALL + 1), c.back, variant.get());
+                if (painting.survives()) {
+                    if (level.addFreshEntity(painting)) hung++;
+                    break;
+                }
+            }
+        }
+        EternalBlade2.LOGGER.info("The long gallery's paintings: {} of {}", hung, PAINTINGS.length);
     }
 
     private static ListTag floats(float... values) {
