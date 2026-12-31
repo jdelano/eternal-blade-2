@@ -110,6 +110,7 @@ public final class Home {
         TravelHall.run(c);
         Wards.run(c);
         Observatory.run(c);
+        Stables.run(c);
         formAt = c;
         formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);

@@ -1029,6 +1029,23 @@ hotbar as the player walks in. What's there now:
   track was torn through the woods from the dome's edge out; the radar showed it and raised its warning, the lamp lit
   and the siren wailed. The dome doesn't stop an earthquake, so one called up badly aimed could still crack the
   grounds **(to confirm: leave earthquakes on the controller?)**.
+- **The stables and pens** *(built)*: the Fold's eternal animals, brought home, on the lawns either side of the
+  glasshouse, under the dome. A door out of each side of the glazed passage leads to a path round the back towers. On
+  the east lawn, the stables: a timber barn of spruce on a stone plinth under a tiled roof, open to the rafters, with
+  lanterns down a mud-floored aisle. Down one side, three stalls under a hayloft, each with a door, a hay bale, a
+  water trough, a lantern and a hanging sign: the Ashgrazers, the Cinder Goats and the Glassbacks. Across the aisle,
+  the feed store (hay, barrels, a trough). On the west lawn, the pens along a walk lit by lantern posts: a pond three
+  deep for the Tideskates; an aviary of iron bars round an oak for the Stormfinches; and a moth house of glass, with
+  flowers, firefly bushes and a hive, for the Lanternmoths. The cages are roofed with glass. The eternal animals
+  aren't made yet, so each is stood in for by a vanilla one, two or three of each: sheep for the Ashgrazers, goats for
+  the cinder goats, armadillos for the Glassbacks, nautiluses for the Tideskates, parrots for the Stormfinches and
+  bees for the Lanternmoths (John's call). Each place takes its eternal animal by id (`eternalblade2:ashgrazer` and so
+  on) the moment one is registered. The wards let nothing spawn on the grounds, so the animals are put in by hand each
+  time the hall is built. The stalls are closed in with a two-fence-high front under a beam and the hayloft over them,
+  and the hay and water stand clear of the fences between stalls: at first the animals climbed onto them and stepped
+  over the fences, and the goats leapt the stall fronts and left the barn. In game: after three minutes every animal
+  was in its own stall or pen; 0 dark places. The Menagerie's pens in the Fold are still empty, waiting for the
+  eternal animals themselves.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
   Outdoors, the wards keep monsters off the lawns.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
@@ -1069,7 +1086,7 @@ hotbar as the player walks in. What's there now:
   the server near half speed, and the companion mod kept them for it in the meantime. On 0.8.0 the hall runs at full
   speed with every room working (P50 about 13 to 17 ms, P95 about 25 to 29 ms).
 
-Still to come, room by room: the trophies, the stables and pens, and Ada at her desk with a word for each room.
+Still to come, room by room: the trophies, and Ada at her desk with a word for each room.
 
 ## Living in the Fold
 

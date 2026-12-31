@@ -79,6 +79,8 @@ public final class Hall {
             new Room("ward_room", HALF - TOWER + 1, HALF + TOWER - 1, LOOKOUT, CAP - 2, -TOWER + 1, TOWER - 1),
             // The front left tower's (home/Observatory).
             new Room("observatory", -HALF - TOWER + 1, -HALF + TOWER - 1, LOOKOUT, CAP - 2, -TOWER + 1, TOWER - 1),
+            // Out on the lawns beside the glasshouse (home/Stables).
+            new Room("stables", 30, 42, 1, 5, 67, 95), new Room("pens", -43, -30, 1, 4, 61, 102),
             new Room("courtyard", -19, 19, 1, 24, 13, 43),
             new Room("glasshouse", -23, 23, 1, 20, GLASS_Z0 + 1, GLASS_Z1 - 1));
 
@@ -124,6 +126,7 @@ public final class Hall {
         TravelHall.build(c);
         Wards.build(c);
         Observatory.build(c);
+        Stables.build(c);
         lights(c);
         EternalBlade2.LOGGER.info("Built Eternal Hall at {} in {} ms", c.origin, (System.nanoTime() - start) / 1_000_000);
     }

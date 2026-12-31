@@ -41,7 +41,9 @@ Networks Data Centers running every data model at the top tier; its armory, gear
 every MekaSuit module over the Modification Station; its travel hall, a warp plate to every fortress round a waystone
 that brings the player home; its wards, a force field over the house and grounds that lets its people through and
 kills any monster under it; its observatory, a weather station on a tower where storms called up with a weather
-controller can be watched passing by, the dome keeping them off the house; its other rooms waiting for their machines.
+controller can be watched passing by, the dome keeping them off the house; its stables and pens beside the glasshouse,
+a barn of stalls, a pond, an aviary and a moth house for the Fold's eternal animals (vanilla animals stand in for them
+until they're made); its other rooms waiting for their machines.
 
 ## How this repo works
 
