@@ -39,7 +39,7 @@ public final class Hall {
     /** The grounds: levelled and cleared this far round the house and glasshouse, then sloping into the land round them. */
     public static final int SITE_X = 46, SITE_Z0 = -14, SITE_Z1 = 110, CLEAR = 48, SLOPE = 28;
     /** The corner towers' half-width, and the heights of their lookouts' floors and caps. */
-    private static final int TOWER = 4, LOOKOUT = 31, CAP = 36;
+    static final int TOWER = 4, LOOKOUT = 31, CAP = 36;
 
     private static final BlockState WALL = Blocks.QUARTZ_BRICKS.defaultBlockState();
     private static final BlockState PLINTH = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
@@ -75,6 +75,8 @@ public final class Hall {
             new Room("ore_works", -31, -13, 1, 6, 45, 55), new Room("dining_hall", -11, 11, 1, 6, 45, 55), new Room("factory_floor", 13, 31, 1, 6, 45, 55),
             new Room("library", -31, -13, 8, 13, 45, 55), new Room("study", -11, 11, 8, 13, 45, 55), new Room("spare_room", 13, 31, 8, 13, 45, 55),
             new Room("long_gallery", -31, 31, 15, 20, 45, 55),
+            // The front right tower's lookout (home/Wards).
+            new Room("ward_room", HALF - TOWER + 1, HALF + TOWER - 1, LOOKOUT, CAP - 2, -TOWER + 1, TOWER - 1),
             new Room("courtyard", -19, 19, 1, 24, 13, 43),
             new Room("glasshouse", -23, 23, 1, 20, GLASS_Z0 + 1, GLASS_Z1 - 1));
 
@@ -118,6 +120,7 @@ public final class Hall {
         Lab.build(c);
         Armory.build(c);
         TravelHall.build(c);
+        Wards.build(c);
         lights(c);
         EternalBlade2.LOGGER.info("Built Eternal Hall at {} in {} ms", c.origin, (System.nanoTime() - start) / 1_000_000);
     }

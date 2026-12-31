@@ -891,9 +891,9 @@ hotbar as the player walks in. What's there now:
 
 - **The house:** four ranges round a courtyard, 65 blocks wide and 57 deep, three floors under pitched roofs of
   deepslate tile, walls of quartz brick banded with polished deepslate at each floor; a tower at each outer corner
-  rising past the ridge to an open lookout under a pyramid cap (the observatory and the ward room will be up there),
-  a pillared portico at the front door, and chimneys smoking on the ridges. The lawns are levelled round it and
-  slope away into the land.
+  rising past the ridge to an open lookout under a pyramid cap (the ward room is up the front right one, and the
+  observatory will be up another), a pillared portico at the front door, and chimneys smoking on the ridges. The lawns
+  are levelled round it and slope away into the land.
 - **The plan of rooms** **(to confirm)**: on the ground floor, the front range holds the gate room (two floors high,
   with home's gate, where the player arrives and respawns), the great hall (two floors high: a checkered floor,
   quartz pillars, a chandelier) and the travel hall; the west wing is the power hall (two floors high, for the
@@ -991,8 +991,26 @@ hotbar as the player walks in. What's there now:
   list stays as it was, with Eternal Hall added. A fortress whose waystone isn't up yet gets its plate unbound (the
   log says which); by the time the home is reached, every fortress's is. Rebuilding the hall clears Waystones' records
   of what stood there first, so Eternal Hall is never listed twice.
+- **The wards** *(built)*: Modular Force Field Systems' field over the whole of the house and grounds. The ward room
+  is the front right tower's lookout, up a ladder from the bedroom under it: a fortron capacitor running on an
+  infinite power card, the projector, the interdiction matrix and the biometric identifier, all on one frequency. The
+  projector makes a sphere of radius 72, its middle moved by translation modules from the tower down to the ground in
+  the middle of the grounds, so the half above ground is a dome that clears the towers' caps and takes in the
+  glasshouse; the buried half is nothing, since a field is raised only in air, water and plants. Speed modules raise
+  it in under half a minute, a silence module keeps the room quiet, and skylight comes through, so the lawns and the
+  glasshouse keep their light. The interdiction matrix, with an anti-hostile module, kills any monster within reach of
+  the whole dome (116 blocks out from the tower, a cube), so nothing hostile walks the lawns at night; it follows that
+  the stables and pens, when they come, can hold only animals **(to confirm)**. The field lets through only those the
+  identifier holds a card for (and a server's operators): whoever comes home is given one, with every permission,
+  within a few seconds, for up to ten players. Animals and loose items stay on their side. A capacitor on the infinite
+  power card still passes its fortron on at a capacitor's usual rate, 250 each half second, and the dome's upkeep is
+  over twenty times that (about 570 fortron a tick, for its 400-odd modules), so the companion mod lets one on that
+  card pass on as much as its machines want. Rebuilding the hall takes the old field down first. (MFFS's dome module
+  wasn't used: it cuts a field at the projector's own height, which from up the tower would leave only a cap over the
+  roofs.) In game: 37,948 field blocks, up within 30 seconds; a player walked out through it and back; a husk summoned
+  on the lawn was gone within a second, while one beyond the matrix's reach lived; 0 dark places.
 - **Light:** every room is lit so nothing spawns indoors (`/eternalblade2 home dark` counts any spot left dark).
-  The lawns aren't warded yet: that's the MFFS field.
+  Outdoors, the wards keep monsters off the lawns.
 - **The power hall** *(built)*: an Industrial Turbine nine blocks square and eleven high, formed and running on steam
   from a creative chemical tank, its rotor and steam showing through glass, vents round its upper walls; behind it a
   Fusion Reactor, formed but cold **(to confirm: light it?)**; and at the back the real power, six Creative Energy
@@ -1031,8 +1049,8 @@ hotbar as the player walks in. What's there now:
   the server near half speed, and the companion mod kept them for it in the meantime. On 0.8.0 the hall runs at full
   speed with every room working (P50 about 13 to 17 ms, P95 about 25 to 29 ms).
 
-Still to come, room by room: each room's machines (the wards and the observatory), the trophies, the stables and pens,
-and Ada at her desk with a word for each room.
+Still to come, room by room: each room's machines (the observatory), the trophies, the stables and pens, and Ada at
+her desk with a word for each room.
 
 ## Living in the Fold
 

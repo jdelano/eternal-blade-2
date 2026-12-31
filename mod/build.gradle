@@ -121,8 +121,11 @@ dependencies {
     var placebo = packModJar('placebo.pw.toml')
     compileOnly placebo
     localRuntime placebo
-    // Modular Force Field Systems: the Bastion's force fields (fold/Bastion); placed by name, so only run here.
-    localRuntime packModJar('mffs.pw.toml')
+    // Modular Force Field Systems: the Bastion's force fields (fold/Bastion), placed by name; and Eternal Hall's wards
+    // (home/Wards), compiled against to set them up.
+    var mffs = packModJar('mffs.pw.toml')
+    compileOnly mffs
+    localRuntime mffs
     // Waystones (and Balm and Shogi, its libraries): the Waystation's network (compat/WaystoneNetwork), built against its API.
     var waystones = packModJar('waystones.pw.toml')
     compileOnly waystones

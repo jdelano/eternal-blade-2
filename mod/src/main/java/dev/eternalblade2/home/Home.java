@@ -98,6 +98,7 @@ public final class Home {
         BlockPos a = c.pos(-Hall.SITE_X - Hall.SLOPE, Hall.CELLAR - 2, Hall.SITE_Z0 - Hall.SLOPE);
         BlockPos b = c.pos(Hall.SITE_X + Hall.SLOPE, Hall.CLEAR, Hall.SITE_Z1 + Hall.SLOPE);
         for (Entity entity : home.getEntitiesOfClass(Entity.class, AABB.encapsulatingFullBlocks(a, b), e -> !(e instanceof Player))) entity.discard();
+        Wards.takeDown(c);
         Hall.build(c);
         site.flux = PowerHall.power(c, site.flux);
         ServerRoom.stock(c);
@@ -107,6 +108,7 @@ public final class Home {
         Lab.run(c);
         Armory.run(c);
         TravelHall.run(c);
+        Wards.run(c);
         formAt = c;
         formTick = home.getServer().getTickCount() + 40;
         site.hall = Optional.of(origin);
@@ -166,6 +168,8 @@ public final class Home {
         }
         Canvas c = built((ServerLevel) player.level());
         if (c == null) return;
+        // Whoever comes home is let through the wards (home/Wards).
+        if (player.tickCount % 100 == 0) Wards.admit(c, player);
         BlockPos d = player.blockPosition().subtract(c.origin);
         int x = d.getX() * c.right.getStepX() + d.getZ() * c.right.getStepZ();
         int z = d.getX() * c.back.getStepX() + d.getZ() * c.back.getStepZ();

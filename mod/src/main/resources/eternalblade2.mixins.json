@@ -7,6 +7,7 @@
     "compat.mekanism.HeatGeneratorMixin",
     "compat.mekanism.ItemMekaSuitArmorAccessor",
     "compat.mekanism.ModuleHelperMixin",
+    "compat.mffs.FortronCapacitorMixin",
     "entity.LivingEntityLavaMixin",
     "entity.LivingEntityShieldMixin",
     "entity.LivingEntityTotemMixin"
