@@ -15,6 +15,9 @@ public final class ModSounds {
             () -> SoundEvent.createVariableRangeEvent(EternalBlade2.id("shield.hit")));
 
     /** "The Final Homecoming", the first pack's ending song, under the ending (client/EndingScreen; sounds/music/ending.ogg). */
+    /** The first pack's theme, under the opening telling (client/TellingScreen). */
+    public static final DeferredHolder<SoundEvent, SoundEvent> THEME = SOUNDS.register("music.theme",
+            () -> SoundEvent.createVariableRangeEvent(EternalBlade2.id("music.theme")));
     public static final DeferredHolder<SoundEvent, SoundEvent> ENDING = SOUNDS.register("music.ending",
             () -> SoundEvent.createVariableRangeEvent(EternalBlade2.id("music.ending")));
 

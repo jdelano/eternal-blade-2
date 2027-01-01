@@ -77,6 +77,7 @@ public final class EternalBlade2 {
         GearPower.register(modBus);
         CrownCore.register(NeoForge.EVENT_BUS);
         StartingKit.register(NeoForge.EVENT_BUS);
+        dev.eternalblade2.story.Telling.register(modBus, NeoForge.EVENT_BUS);
         KeptGear.register(NeoForge.EVENT_BUS);
         Fold.register(NeoForge.EVENT_BUS);
         Blight.register(NeoForge.EVENT_BUS);

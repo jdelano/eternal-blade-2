@@ -15,5 +15,13 @@
         "stream": true
       }
     ]
+  },
+  "music.theme": {
+    "sounds": [
+      {
+        "name": "eternalblade2:music/theme",
+        "stream": true
+      }
+    ]
   }
 }

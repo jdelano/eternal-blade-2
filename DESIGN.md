@@ -23,6 +23,16 @@ left something running.* Entropy had a failsafe: a last order, armed to fire if 
   else.
 - The Fold, which was only ever everything Entropy unmade, packed small, unfolds into a world.
 
+*Built: the opening telling.* The first time a player joins, the story so far plays as title cards, before they take
+a step: *The Failsafe*, then nine cards, each a picture and a line (drafts, for John to rewrite), to the first pack's
+theme, keeping time to it: Entropy in pieces behind Ada's lock, the player going back in for its Cores, the failsafe
+waking, the Fold Gate and the lock unmade, the wave that leaves only the Eternium, the Fold unfolding, the nine
+generals, Ada's broken signal, and the pack's key art. The cards are painted by tools/gen/telling_art.py in the
+ending's style; a painting put in tools/gen/telling/ stands in for its card (PROMPTS.md there has a prompt for each).
+Space moves on a card and Escape ends it; `/eternalblade2 telling` plays it again, for anyone. It's the first pack's
+telling screen, ported. In single player it pauses the game; on a server nothing hurts the player until it's over (or
+four minutes have passed), and Ada's first fragment waits for it.
+
 ### Ada, on the outside
 
 Ada's lock is gone, so she can't come in, but she's the pack's voice from the first minute: she builds a way out from her
@@ -1311,8 +1321,8 @@ it saves or reloads.
 1. **Foundation:** this document, the pack skeleton and the companion mod skeleton. *Done.*
 2. **The starting kit:** the gear, ported, and the empty start (drained gear, cracked Relic Core). *Done.*
 3. **A playable slice:** the opening telling, the unfolded Fold with the Ashen Reach and the Blight, the Stokehold and
-   the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Started: the Fold, the Ashen
-   Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
+   the Hoard. If the empty-gear loop feels good here, the rest is more of the same. *Built: the opening telling, the
+   Fold, the Ashen Reach and the Blight, the Stokehold and its Stoker, and the Hoard and its Quartermaster.* The Static Sea and the
    Drowned Foundry, with its Remaker and its Smith, the Cinderfields, the Crucible and its Lord, the Glow, the Sealed
    Garden and its Gardener, the Endless Gale, the Menagerie and its Beastmaster, the Lightless, the Bastion and its
    Siegebreaker, the Shattered Heights, the Waystation and its Wayfinder, the Seam, and the Signal Spire and its Herald

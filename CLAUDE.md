@@ -15,6 +15,8 @@ with what's built, and mark anything decided without John as **(to confirm)**.
   changed in the script, not the PNG files; run it from the repo's root. The menus' copy of the key art
   (`textures/gui/menu_art.png`) is made by it from `config/fml/eternal-blade-2-loading.png`, which the loading screen
   and the FancyMenu layouts also show: change that picture, then run the script.
+- The opening telling's cards are painted by `tools/gen/telling_art.py` (and the ending's by `ending_art.py`): change
+  the script, or put a painting in `tools/gen/telling/` to stand in for a card, then run it.
 - The quest book (`config/ftbquests/quests`) is written by `tools/gen/quests.py`: change the script, not those files,
   and run it from anywhere. Run it again after testing the book in game, since FTB Quests rewrites the files when it
   reloads.

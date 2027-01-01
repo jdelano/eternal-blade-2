@@ -44,6 +44,11 @@ public final class Ada {
             player.setData(ModAttachments.ADA_STAGE, HEARD_CLEARLY);
             return;
         }
+        // Her first fragment waits until the opening telling is over (it's the world's time that passes, on a server).
+        if (stage == 0 && Telling.watching(player)) {
+            player.setData(ModAttachments.ADA_NEXT, 0L);
+            return;
+        }
         long next = player.getData(ModAttachments.ADA_NEXT);
         if (next == 0) {
             player.setData(ModAttachments.ADA_NEXT, now + FIRST);

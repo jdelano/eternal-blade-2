@@ -21,6 +21,10 @@ public final class ModAttachments {
             () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG.fieldOf("ready")).copyOnDeath()
                     .sync((holder, to) -> holder == to, ByteBufCodecs.VAR_LONG).build());
 
+    /** Whether a player has been shown the opening telling (story/Telling), kept through death. */
+    public static final Supplier<AttachmentType<Boolean>> TELLING_SEEN = ATTACHMENTS.register("telling_seen",
+            () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("seen")).copyOnDeath().build());
+
     /** Whether a player has had the starting kit (story/StartingKit), kept through death. */
     public static final Supplier<AttachmentType<Boolean>> KIT_GIVEN = ATTACHMENTS.register("kit_given",
             () -> AttachmentType.builder(() -> false).serialize(Codec.BOOL.fieldOf("given")).copyOnDeath().build());
